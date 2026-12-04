@@ -1,0 +1,61 @@
+import { z } from 'zod';
+import { BUILDING_IDS, EconomyStateSchema, IslandStateSchema, PlacementStateSchema, validatePlacement } from '@domain/island';
+import { harborKey, journey } from './harbor-journey';
+import { orderKey, orderSchema } from './orchard-order';
+import { shareKey, shareJourney } from './share-journey';
+import { readUnitRound, unitCheckpointKey, unitRoundSchema } from '@content/unit-one';
+
+const journeys = z.object({
+  harbor: journey.nullable(),
+  order: orderSchema.nullable(),
+  shares: shareJourney.nullable(),
+  unitOne: unitRoundSchema.nullable().optional(),
+});
+
+export const worldBackup = z.object({
+  island: IslandStateSchema.nullable(),
+  economy: EconomyStateSchema.nullable(),
+  placement: PlacementStateSchema.nullable(),
+  journeys,
+}).refine(({ island, economy, placement }) =>
+  Boolean(island) === Boolean(economy) &&
+  (!island || island.unlockedLand === (island.hqLevel === 3 ? 12 : 10)) &&
+  (!placement || (placement.buildings.length === BUILDING_IDS.length &&
+    validatePlacement(placement, island?.unlockedLand ?? 10).valid)));
+
+export function readJourneys(id: string) {
+  const read = (key: string) => JSON.parse(localStorage.getItem(key) ?? 'null');
+  return journeys.parse({
+    harbor: read(harborKey(id)), order: read(orderKey(id)), shares: read(shareKey(id)), unitOne: readUnitRound(id),
+  });
+}
+
+/** Keep the previous raw values until the IndexedDB transaction commits. */
+export function restoreJourneys(id: string, saved: z.infer<typeof journeys>) {
+  const entries = [
+    [harborKey(id), saved.harbor], [orderKey(id), saved.order], [shareKey(id), saved.shares],
+    [unitCheckpointKey(id), saved.unitOne ?? null],
+  ] as const;
+  const previous = entries.map(([key]) => localStorage.getItem(key));
+  let written = 0;
+  const undo = () => {
+    while (written > 0) {
+      const index = --written;
+      const key = entries[index][0];
+      const value = previous[index];
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    }
+  };
+  try {
+    for (const [key, value] of entries) {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify(value));
+      written++;
+    }
+  } catch (error) {
+    undo();
+    throw error;
+  }
+  return undo;
+}

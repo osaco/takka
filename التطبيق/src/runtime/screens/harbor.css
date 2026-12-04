@@ -1,0 +1,147 @@
+.harbor-panel {
+  overflow: hidden;
+  background: white;
+  border-radius: 24px;
+  border: 1px solid #d9e7e0;
+  box-shadow: 0 8px 24px #24372b12;
+}
+.harbor-scene {
+  background: #81cbcf url('../../assets/harbor/harbor.jpg') center / cover no-repeat;
+}
+.harbor-today {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  border-radius: 0;
+  background: white;
+  color: #44278a;
+  padding: 8px 22px;
+  text-align: start;
+}
+.harbor-today small, .harbor-today strong { display: block; }
+.harbor-today small { color: #614c80; font-size: 16px; }
+.harbor-today strong { font-size: 22px; }
+.harbor-today > span:last-child { font-size: 23px; background: #f0ebff; border-radius: 50%; padding: 0 10px; }
+.harbor-page {
+  min-height: 100dvh;
+  background: #f6f7fb;
+  color: #27253b;
+  padding: 16px clamp(10px, 3vw, 24px) 32px;
+}
+.harbor-shell { max-width: 650px; margin: auto; }
+.harbor-head, .harbor-instruction { display: flex; align-items: center; gap: 12px; }
+.harbor-head { justify-content: space-between; margin-bottom: 16px; }
+.harbor-head h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.5; margin: 0; }
+.harbor-head h1:focus { outline: none; }
+.harbor-place { color: #336a55; font-size: 16px; font-weight: 700; }
+.harbor-stop { background: white; color: #47365c; border: 1px solid #c8c3d6; padding: 8px 13px; font-size: 16px; font-weight: 600; }
+.harbor-stop span { margin-inline-start: 4px; }
+.harbor-scene { position: relative; aspect-ratio: 3 / 2; isolation: isolate; overflow: hidden; }
+.harbor-boat-position { position: absolute; width: 32%; bottom: 7%; left: 44%; }
+.harbor-boat { width: 100%; display: block; padding: 0; border: 2px dashed transparent; border-radius: 22px; background: transparent; }
+.harbor-boat:disabled { cursor: default; opacity: 1; }
+.harbor-boat:enabled { border-color: #fff; background: #fff3; box-shadow: 0 0 0 3px #5436a0; }
+.harbor-boat-art { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 2px 2px #1c525957); }
+.harbor-controls { padding: clamp(16px, 4vw, 26px); }
+.harbor-instruction { align-items: flex-start; min-height: 68px; }
+.harbor-instruction h2 { font-size: clamp(20px, 4vw, 26px); margin: 0; }
+.harbor-instruction p { margin: 3px 0; color: #514c61; font-size: 17px; }
+.harbor-letter { flex: none; width: 48px; text-align: center; color: #58399a; background: #efeaff; border-radius: 16px; font-size: 32px; }
+.harbor-action { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px; width: 100%; color: white; background: #583bab; font-size: 20px; font-weight: 700; }
+.harbor-options { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 14px; }
+.harbor-options[data-three="true"] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.harbor-options button { display: grid; justify-items: center; align-content: center; background: #faf9fd; border: 2px solid #e2dcee; color: #372950; font-size: 20px; font-weight: 700; padding: 8px; }
+.harbor-options button[aria-pressed="true"] { border-color: #6544ae; background: #f0eaff; }
+.harbor-options button[data-unloaded="true"] img { opacity: .45; transform: translateY(4px); }
+.harbor-options img { width: 54px; height: 54px; }
+.harbor-scene[data-step="arrived"] .harbor-boat-position { left: 59%; }
+@keyframes harbor-load { from { transform: translate(-52px,-30px); } to { transform: translate(0,0); } }
+@keyframes harbor-wind { from { transform: scaleX(.72); } to { transform: scaleX(1); } }
+@keyframes harbor-cross { from { left: 44%; } to { left: 59%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .harbor-page[data-reduced="false"] .harbor-load { animation: harbor-load .75s ease-out both; }
+  .harbor-page[data-reduced="false"] .harbor-load { pointer-events: none; }
+  .harbor-page[data-reduced="false"] .harbor-scene:not([data-step="choose"]) .harbor-sail {
+    transform-origin: 50% 65%; animation: harbor-wind .55s .5s ease-out both;
+  }
+  .harbor-page[data-reduced="false"] .harbor-scene[data-step="arrived"] .harbor-boat-position {
+    animation: harbor-cross .8s .65s ease-in-out both;
+  }
+}
+
+.harbor-letter img { width: 44px; height: 44px; vertical-align: middle; }
+.harbor-controls { display: flex; flex-direction: column; }
+.harbor-options, .harbor-instruction { order: 0; }
+.harbor-submit { order: 1; min-height: 52px; }
+.harbor-controls > .harbor-tools, .harbor-controls > .harbor-stop { order: 2; }
+.harbor-controls > [role="alert"] { order: 1; }
+.harbor-submit:disabled { background: #ddd6eb; color: #61576f; }
+.harbor-scene { width: 100%; max-height: min(31dvh, 235px); }
+.harbor-controls { padding: 12px 16px 16px; }
+.harbor-options { margin-top: 6px; }
+.harbor-options img { width: 60px; height: 60px; }
+.harbor-emoji { font-size: 38px; line-height: 54px; }
+
+.harbor-page { background: linear-gradient(160deg, #f0eafa, #fbfaff 55%, #e9f1ff); }
+.harbor-guide {
+  flex: none;
+  width: 68px;
+  height: 86px;
+  border-radius: 20px;
+  background: #faf9f5 url('../../assets/identity/girl.webp') 32% 8% / 435% auto no-repeat;
+}
+
+.harbor-tools, .harbor-docks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.harbor-tools:empty { display: none; }
+.harbor-tools button, .harbor-docks button {
+  min-height: 56px; padding: 8px 12px; font: inherit; font-weight: 650;
+  color: #493071; border: 1px solid #d8cde8; background: #f8f5fc;
+}
+.harbor-tools button:focus-visible, .harbor-options button:focus-visible { outline-color: #6847a4; }
+.harbor-option { display: grid; gap: 6px; min-width: 0; }
+.harbor-options .harbor-option-audio { font-size: 16px; background: #f0eaff; padding: 4px; }
+.harbor-options .harbor-option-audio { display: flex; align-items: center; justify-content: center; gap: 5px; }
+.harbor-controls .voice-mark { width: 21px; height: 21px; vertical-align: middle; }
+@media (max-height: 630px) {
+  .harbor-page { padding-top: 6px; }
+  .harbor-head { margin-bottom: 5px; }
+  .harbor-scene { max-height: 22dvh; }
+  .harbor-options img { width: 46px; height: 46px; }
+  .harbor-options button { font-size: 17px; padding: 4px; }
+  .harbor-submit { margin-top: 8px; }
+}
+.harbor-docks button { flex: 1; display: grid; align-items: center; justify-items: center; }
+.harbor-docks button[aria-pressed="true"] { border: 2px solid #6746a3; }
+.harbor-docks button > span { font-size: 27px; min-height: 40px; }
+.harbor-docks img { width: 40px; height: 40px; }
+.harbor-scene .harbor-docks {
+  position: absolute; left: 3%; bottom: 7%; width: min(50%, 230px);
+  flex-wrap: nowrap; gap: 6px; margin: 0;
+}
+.harbor-docks button {
+  min-width: 56px; min-height: 56px; padding: 3px; background: #fff9ec;
+  border-color: #bba780; box-shadow: 0 2px 6px #33204542; font-size: 15px;
+}
+.harbor-docks button > span { height: 32px; min-height: 0; line-height: 32px; }
+.harbor-docks img, .harbor-docks .harbor-emoji { height: 32px; width: 32px; font-size: 26px; line-height: 32px; }
+
+/* تكة: وضوح اللون الأخضر والبطاقات اللمسية داخل درس المرسى. */
+.harbor-page { background: var(--paper); color: var(--ink); }
+.harbor-panel { border: 2px solid var(--fog); border-radius: 26px; box-shadow: 0 5px 0 #e4eee6, var(--shadow-card); }
+.harbor-today { color: var(--ink); }
+.harbor-today small { color: var(--journey-deep); font-weight: 700; }
+.harbor-today > span:last-child { color: var(--journey-deep); background: var(--journey-soft); }
+.harbor-place { color: var(--journey-deep); }
+.harbor-stop { background: #fff; color: var(--ink); border: 2px solid var(--sand); border-bottom-width: 4px; }
+.harbor-boat:enabled { border-color: #fff; box-shadow: 0 0 0 4px var(--journey); }
+.harbor-instruction p { color: #526157; }
+.harbor-letter { color: var(--journey-deep); background: var(--journey-soft); }
+.harbor-action { background: var(--journey-deep); border-color: #237546; border-bottom-width: 5px; border-radius: 18px; }
+.harbor-options button { background: #fff; border: 2px solid var(--sand); border-bottom-width: 4px; color: var(--ink); }
+.harbor-options button[aria-pressed="true"] { border-color: var(--journey-deep); background: var(--journey-soft); }
+.harbor-submit:disabled { background: #e2eae4; color: #65736a; border-color: #cbd9ce; }
+.harbor-tools button:focus-visible, .harbor-options button:focus-visible { outline-color: var(--journey-deep); }
+.harbor-options .harbor-option-audio { background: var(--journey-soft); }
+.harbor-docks button { border-bottom-width: 4px; }
+.harbor-docks button[aria-pressed="true"] { border-color: var(--journey-deep); background: var(--journey-soft); }

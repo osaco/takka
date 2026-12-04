@@ -2,6 +2,10 @@
  * مخزن تكة — الحدّ الوحيد الذي يربط النطاق النقي بالواجهة.
  * القواعد البيداغوجية تُنفَّذ هنا من `domain`، ولا يُعاد كتابتها داخل الشاشات.
  */
+import { saveJourney } from '@data/harbor-journey';
+import { clearOrchardOrder } from '@data/orchard-order';
+import { saveShareJourney } from '@data/share-journey';
+import { writeUnitRound } from '@content/unit-one';
 import { create } from 'zustand';
 import type { Activity } from '@domain/content/schema';
 import type { ProgressRepository } from '@domain/storage/repository';
@@ -49,21 +53,8 @@ import {
   type PlacementState,
 } from '@domain/island';
 import { unlockedLandFor } from './world/stage-view';
-import { playRetry, playSuccess } from './sound';
 
-export type ScreenId = 'splash' | 'profile' | 'map' | 'island' | 'session' | 'end' | 'parent';
-
-/** ألقاب رمزية جاهزة — لا أسماء حقيقية، ولا حقل حرّ إلزامي. */
-export const SUGGESTED_NICKNAMES = [
-  'سنونو',
-  'نورس',
-  'زيتونة',
-  'سنبلة',
-  'ياسمين',
-  'نجمة',
-  'غيمة',
-  'فراشة',
-] as const;
+export type ScreenId = 'splash' | 'profile' | 'map' | 'unit-one' | 'prototype' | 'harbor' | 'orchard' | 'shares' | 'lighthouse' | 'island' | 'session' | 'end' | 'parent';
 
 const LAST_PROFILE_KEY = 'takka.lastProfileId';
 
@@ -73,6 +64,7 @@ let evidenceSeq = 0;
 export interface PhaseRuntime {
   index: number;
   interactionsDone: number;
+  activityId?: string;
   /** مؤشر يتقدّم في كل تفاعل لتنويع النشاط داخل المرحلة. */
   cursor: number;
 }
@@ -112,15 +104,19 @@ export interface RuntimeState {
 }
 
 export interface RuntimeActions {
-  boot(): Promise<void>;
+  recordUnitEvidence(entry: Pick<Evidence, 'id' | 'sessionId' | 'itemId' | 'skillId' | 'kind' | 'templateId' | 'attempts' | 'durationMs'>): Promise<void>;
+  recordHarborRound(entry: Pick<Evidence, 'itemId' | 'skillId' | 'sessionId' | 'attempts' | 'durationMs' | 'kind' | 'id'>): Promise<void>;
+  recordShareRound(entry: Pick<Evidence, 'itemId' | 'skillId' | 'sessionId' | 'attempts' | 'durationMs' | 'kind' | 'id'>): Promise<void>;
+  boot(selectedProfileId?: string): Promise<void>;
   createProfile(nickname: string, grade: Grade): Promise<void>;
   updateProfile(
-    patch: Partial<Pick<Profile, 'nickname' | 'audioEnabled' | 'reducedMotion'>>,
+    patch: Partial<Pick<Profile, 'nickname' | 'audioEnabled' | 'reducedMotion' | 'harborDelivery'>>,
   ): Promise<void>;
   deleteProfile(): Promise<void>;
   go(screen: ScreenId): void;
   openIsland(islandId: string | null): void;
   startSession(opts?: { preferredSkillId?: string; warmOnly?: boolean }): Promise<void>;
+  startStage(activityIds: readonly string[]): void;
   currentActivity(): Activity | null;
   currentPhaseSkillId(): string | null;
   phaseAllowsHints(): boolean;
@@ -169,10 +165,11 @@ function pickActivity(
   skillId: string | null,
   seed: number,
   cursor: number,
+  used: ReadonlySet<string>,
 ): Activity | null {
   if (!skillId) return null;
-  const list = index.activitiesBySkill.get(skillId);
-  if (!list || list.length === 0) return null;
+  const list = index.activitiesBySkill.get(skillId)?.filter(activity => !used.has(activity.id));
+  if (!list?.length) return null;
   return list[(seed + cursor) % list.length] ?? list[0] ?? null;
 }
 
@@ -224,14 +221,17 @@ async function readPlacementFor(
 }
 
 export const useRuntime = create<RuntimeStore>((set, get) => {
+  const pendingAnswers = new Set<Promise<void>>();
+
   /** تسجيل دليل واحد وتحديث الإتقان فوراً — الكتابة أولا، ثم الحالة. */
   const recordEvidence = async (
     skillId: string,
     kind: EvidenceKind,
     templateId: TemplateId,
     itemId: string,
+    round?: Pick<Evidence, 'sessionId' | 'attempts' | 'durationMs' | 'id'>,
   ): Promise<void> => {
-    const { profile, repo, evidence, index, plan, attempts } = get();
+    const { profile, repo, index, plan, attempts } = get();
     if (!profile) return;
     const at = Date.now();
     const entry: Evidence = {
@@ -245,9 +245,11 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
       itemId,
       attempts: attempts + 1,
       durationMs: Math.max(0, at - (get().sessionStartedAt || at)),
+      ...round,
     };
     await repo.saveEvidence(entry);
-    const all = [...evidence, entry];
+    if (profile.id !== get().profile?.id) return;
+    const all = [...get().evidence.filter(previous => previous.id !== entry.id), entry];
     const next = computeMasteryMap(
       index.skills.map((s) => s.id),
       all,
@@ -291,35 +293,39 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
   };
 
   /** مسار واحد للمحاولة: سقالة + تغذية راجعة + عدّادات، مع أو بلا إنهاء تفاعل. */
-  const applyAttempt = (correct: boolean, consumeInteraction: boolean, itemId?: string): void => {
+  const applyAttempt = (correct: boolean, consumeInteraction: boolean): void => {
     const {
       plan,
       phase,
       scaffold,
       attempts,
       correct: correctCount,
-      sessionActivityIds,
       hintRequested,
     } = get();
     const spec = plan?.phases[phase.index];
-    if (!plan || !spec) return;
+    if (!plan || !spec || get().activityDone) return;
 
     const outcome = submitAttempt(scaffold, correct, { requestedHint: hintRequested });
     const activity = get().currentActivity();
     const skillId = spec.skillId;
 
-    // صوت اختياري دائماً، ولا معلومة حصرية بالصوت.
-    const audioOn = get().profile?.audioEnabled ?? false;
-    if (correct) playSuccess(audioOn);
-    else playRetry(audioOn);
-
-    if (consumeInteraction && correct && skillId) {
-      void recordEvidence(
+    if (consumeInteraction && correct && skillId && activity) {
+      const save = recordEvidence(
         skillId,
         outcome.evidenceKind,
-        activity?.template ?? 'listen_identify',
-        itemId ?? activity?.id ?? spec.phase,
-      );
+        activity.template,
+        activity.id,
+      ).catch(() => set({ notice: 'تعذّر حفظ الإجابة على الجهاز.' }));
+      pendingAnswers.add(save);
+      void save.then(() => pendingAnswers.delete(save));
+    }
+
+    // Persist each wrong attempt as exposure-only evidence. It cannot increase mastery,
+    // but survives a reload and keeps the next suggestion from replaying the same item.
+    if (!correct && skillId && activity) {
+      void recordEvidence(skillId, 'exposed_only', activity.template, activity.id).catch(() => {
+        set({ notice: 'تعذّر حفظ المحاولة على الجهاز.' });
+      });
     }
 
     set({
@@ -332,17 +338,55 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
           ? { kind: 'success', text: activity.feedback.success }
           : { kind: 'retry', text: activity.feedback.retry }
         : null,
-      sessionActivityIds: activity
-        ? Array.from(new Set([...sessionActivityIds, activity.id]))
-        : sessionActivityIds,
       phase: consumeInteraction
-        ? { index: phase.index, interactionsDone: phase.interactionsDone + 1, cursor: phase.cursor }
+        ? { ...phase, interactionsDone: phase.interactionsDone + 1 }
         : phase,
       activityDone: get().activityDone || (consumeInteraction && correct),
     });
   };
 
+  function openSessionActivity(from: number, cursor: number, interactionsDone = 0) {
+    const { plan, index, sessionActivityIds, evidence, sessions } = get();
+    if (!plan) return;
+    const day = new Date().toDateString();
+    const used = new Set(sessionActivityIds);
+    for (const attempt of evidence) if (new Date(attempt.at).toDateString() === day) used.add(attempt.itemId);
+    for (const session of sessions) {
+      if (new Date(session.startedAt).toDateString() === day) {
+        for (const id of session.activityIds) used.add(id);
+      }
+    }
+
+    for (let phaseIndex = from; phaseIndex < plan.phases.length; phaseIndex++) {
+      const spec = plan.phases[phaseIndex];
+      const activity = spec.activityId
+        ? index.byActivityId.get(spec.activityId)
+        : spec.phase === 'close' ? null : pickActivity(index, spec.skillId, plan.seed, cursor, used);
+      if (!activity && spec.phase !== 'close') continue;
+      set({
+        phase: { index: phaseIndex, interactionsDone: phaseIndex === from ? interactionsDone : 0, cursor, activityId: activity?.id },
+        sessionActivityIds: activity ? [...sessionActivityIds, activity.id] : sessionActivityIds,
+        scaffold: createScaffold(false), hintRequested: false, lastFeedback: null, activityDone: false,
+      });
+      if (activity) void recordEvidence(activity.skillId, 'exposed_only', activity.template, activity.id).catch(() => {
+        set({ notice: 'تعذّر حفظ السؤال على الجهاز.' });
+      });
+      return;
+    }
+  }
+
   return {
+    async recordUnitEvidence({ skillId, kind, templateId, itemId, ...round }) {
+      if (!get().evidence.some(entry => entry.id === round.id)) {
+        await recordEvidence(skillId, kind, templateId, itemId, round);
+      }
+    },
+    recordHarborRound({ skillId, kind, itemId, ...round }) {
+      return recordEvidence(skillId, kind, skillId === 'harbor.visual.match' ? 'drag_match' : 'listen_identify', itemId, round);
+    },
+    recordShareRound({ skillId, kind, itemId, ...round }) {
+      return recordEvidence(skillId, kind, 'drag_match', itemId, round);
+    },
     screen: 'splash',    index: buildContentIndex(),
     repo: new DexieProgressRepository(),
     booted: false,
@@ -370,7 +414,7 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
     economy: createInitialEconomyState(),
     placement: null,
 
-    async boot() {
+    async boot(selectedProfileId) {
       const { index, repo } = get();
       try {
         assertContentIndex(index);
@@ -385,7 +429,7 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
       void ensurePersistentStorage();
 
       const profiles = await repo.listProfiles();
-      const lastId = readLastProfileId();
+      const lastId = selectedProfileId ?? readLastProfileId();
       const profile = profiles.find((p) => p.id === lastId) ?? profiles[0] ?? null;
       if (!profile) {
         set({ booted: true, screen: 'profile' });
@@ -415,6 +459,7 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
         economy,
         placement,
         screen: 'map',
+        plan: null, activeIslandId: null, phase: initialPhase,
         notice: staleReviewNotice(mastery),
       });
     },
@@ -422,11 +467,12 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
     async createProfile(nickname, grade) {
       const { repo, index } = get();
       const at = Date.now();
+      if (!nickname.trim()) return;
       const profile: Profile = {
         id: makeId('profile', nickname.length + grade, at),
-        nickname: nickname.trim() || SUGGESTED_NICKNAMES[0],
+        nickname: nickname.trim(),
         grade,
-        audioEnabled: true,
+        audioEnabled: false,
         reducedMotion: false,
         createdAt: at,
         schemaVersion: PROFILE_SCHEMA_VERSION,
@@ -448,7 +494,7 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
         economy: createInitialEconomyState(),
         placement: null,
         screen: 'map',
-        notice: 'أهلاً بك. كل شيء يبقى على هذا الجهاز، ولا يحتاج إنترنت.',
+        notice: null,
       });
     },
 
@@ -457,13 +503,17 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
       if (!profile) return;
       const next: Profile = { ...profile, ...patch };
       await repo.saveProfile(next);
-      set({ profile: next });
+      if (get().profile?.id === next.id) set({ profile: next });
     },
 
     async deleteProfile() {
       const { repo, profile } = get();
       if (!profile) return;
       await repo.deleteProfile(profile.id);
+      saveJourney(profile.id, null);
+      clearOrchardOrder(profile.id);
+      try { saveShareJourney(profile.id, null); } catch { /* Local storage is unavailable. */ }
+      try { writeUnitRound(profile.id, null); } catch { /* Local storage is unavailable. */ }
       writeLastProfileId(null);
       set({
         profile: null,
@@ -487,6 +537,34 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
 
     openIsland(islandId) {
       set(islandId ? { screen: 'island', activeIslandId: islandId } : { screen: 'map', activeIslandId: null });
+    },
+
+    startStage(activityIds) {
+      const { profile, index } = get();
+      if (!profile) return;
+      const activities = [...new Set(activityIds)]
+        .map(id => index.byActivityId.get(id))
+        .filter((activity): activity is Activity => Boolean(activity));
+      if (activities.length === 0) return;
+      const now = Date.now();
+      const plan: SessionPlan = {
+        id: makeId('session', ++evidenceSeq, now),
+        profileId: profile.id, grade: profile.grade, createdAt: now,
+        targetSkillId: activities[0]!.skillId, reviewSkillIds: [],
+        phases: [
+          ...activities.map(activity => ({
+            phase: 'guided' as const, activityId: activity.id, skillId: activity.skillId,
+            minutes: 1, interactions: 1, allowHints: true,
+          })),
+          { phase: 'close', skillId: null, minutes: 0, interactions: 0, allowHints: false },
+        ],
+        totalMinutes: activities.length, totalInteractions: activities.length, seed: 0,
+      };
+      set({
+        plan, phase: initialPhase, attempts: 0, correct: 0, hints: 0,
+        sessionActivityIds: [], sessionStartedAt: now, masteredThisSession: 0, screen: 'session', notice: null,
+      });
+      openSessionActivity(0, 0);
     },
 
     async startSession(opts) {
@@ -529,18 +607,12 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
         notice: null,
       });
 
-      // أول لقاء بالمهارة الهدف: دليل «وصل إليها» مرة واحدة، ليظهر التقدّم بأمانة.
-      const firstSkillId = plan.phases[0]?.skillId;
-      if (firstSkillId) {
-        await recordEvidence(firstSkillId, 'exposed_only', 'listen_identify', 'session-open');
-      }
+      openSessionActivity(0, 0);
     },
 
     currentActivity() {
-      const { plan, phase, index } = get();
-      const spec = plan?.phases[phase.index];
-      if (!plan || !spec) return null;
-      return pickActivity(index, spec.skillId, plan.seed, phase.cursor);
+      const { phase, index } = get();
+      return phase.activityId ? index.byActivityId.get(phase.activityId) ?? null : null;
     },
 
     currentPhaseSkillId() {
@@ -567,8 +639,8 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
       applyAttempt(correct, false);
     },
 
-    submit(correct, opts) {
-      applyAttempt(correct, true, opts?.itemId);
+    submit(correct) {
+      applyAttempt(correct, true);
     },
 
     phaseComplete() {
@@ -580,16 +652,7 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
 
     nextRound() {
       const { phase } = get();
-      set({
-        phase: {
-          index: phase.index,
-          interactionsDone: phase.interactionsDone,
-          cursor: phase.cursor + 1,
-        },
-        hintRequested: false,
-        lastFeedback: null,
-        activityDone: false,
-      });
+      openSessionActivity(phase.index, phase.cursor + 1, phase.interactionsDone);
     },
 
     advancePhase() {
@@ -599,13 +662,7 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
         void get().finishSession(false);
         return;
       }
-      set({
-        phase: { index: phase.index + 1, interactionsDone: 0, cursor: phase.cursor + 1 },
-        scaffold: createScaffold(false),
-        hintRequested: false,
-        lastFeedback: null,
-        activityDone: false,
-      });
+      openSessionActivity(phase.index + 1, phase.cursor + 1);
     },
 
     async finishSession(stoppedByChild) {
@@ -639,9 +696,16 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
         activityIds: sessionActivityIds,
         stoppedByChild,
       });
-      await repo.saveSession(record);
-      const sessions = await repo.getSessions(profile.id);
-      set({ sessions, screen: 'end' });
+      try {
+        await Promise.all(pendingAnswers);
+        await repo.saveSession(record);
+        const sessions = await repo.getSessions(profile.id);
+        if (get().plan?.id === plan.id && get().profile?.id === profile.id) {
+          set({ sessions, screen: 'end' });
+        }
+      } catch {
+        set({ notice: 'تعذّر حفظ الجولة. جرّب مرة ثانية.' });
+      }
     },
 
     async upgradeHq() {
@@ -685,6 +749,8 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
       const { repo, index } = get();
       const profile = await repo.importProfile(file);
       const evidence = await repo.getEvidence(profile.id);
+      const sessions = await repo.getSessions(profile.id);
+      const reports = await repo.listReports(profile.id);
       const mastery = computeMasteryMap(
         index.skills.map((s) => s.id),
         evidence,
@@ -696,6 +762,9 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
       set({
         profile,
         evidence,
+        reports,
+        sessions,
+        plan: null, activeIslandId: null, phase: initialPhase,
         mastery,
         island,
         economy,

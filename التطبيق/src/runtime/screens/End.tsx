@@ -1,11 +1,8 @@
-import { resolveAsset } from '@content/registry';
 import { Button, Card } from '@runtime/design';
 import { useRuntime } from '@runtime/store';
 import { closingMessage } from '@domain/session/end';
 import { nextReviewAt } from '@domain/review/spaced-repetition';
 import { DAY_MS } from '@domain/types';
-
-const COMPANION = resolveAsset('svg/companion/fatin.svg');
 
 /**
  * نهاية الجلسة: جملة إغلاق آمنة، بلا درجة ولا وقت ولا مقارنة.
@@ -15,7 +12,6 @@ export function EndScreen() {
   const masteredThisSession = useRuntime((s) => s.masteredThisSession);
   const notice = useRuntime((s) => s.notice);
   const go = useRuntime((s) => s.go);
-  const openIsland = useRuntime((s) => s.openIsland);
   const profile = useRuntime((s) => s.profile);
   const mastery = useRuntime((s) => s.mastery);
   const sessions = useRuntime((s) => s.sessions);
@@ -52,13 +48,8 @@ export function EndScreen() {
         ) : null}
       </Card>
 
-      {COMPANION ? <img src={COMPANION} alt="" width={96} height={110} /> : null}
-
       <div className="takka-row">
-        <Button onClick={() => go('map')}>إلى الخريطة</Button>
-        <Button variant="secondary" onClick={() => openIsland(null)}>
-          كل الجزر
-        </Button>
+        <Button onClick={() => go('map')}>العودة إلى مسار التأسيس</Button>
       </div>
 
       <p className="takka-meta">

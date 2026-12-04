@@ -82,7 +82,10 @@ export const listenIdentifyConfigSchema = z
     prompt: z.string().min(1),
     /** البديل النصي لما «يُسمع». لا معلومة صوتية وحده. */
     spokenText: z.string().min(1),
+    pattern: z.array(glyphSchema).min(2).max(6).optional(),
     audioFile: z.string().min(1).optional(),
+    /** Hide written labels when the measured skill is auditory phoneme awareness. */
+    hideOptionLabels: z.boolean().default(false),
     options: z.array(listenOptionSchema).min(2).max(5),
   })
   .strict();
@@ -93,6 +96,7 @@ export const tracePathConfigSchema = z
     character: z.string().min(1).max(3),
     /** مسار SVG للعرض والقياس. */
     strokePath: z.string().startsWith('M'),
+    dot: z.object({ x: z.number().min(0).max(216), y: z.number().min(0).max(190) }).optional(),
     /** نسبة تغطية مقبولة (الوثيقة 04: 70%). */
     minCoverage: z.number().min(0.5).max(1).default(0.7),
     tolerance: z.number().min(8).max(80).default(28),

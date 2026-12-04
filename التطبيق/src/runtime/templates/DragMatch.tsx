@@ -52,7 +52,7 @@ export function DragMatch({ activity, activityKey, onAttempt, onDone, reducedMot
               className={`takka-drop ${isPlaced ? 'is-placed' : ''} ${
                 shake === target.id && !reducedMotion ? 'takka-wiggle' : ''
               }`}
-              aria-label={target.label}
+              aria-label={target.alt ?? target.label}
               disabled={isPlaced}
               onClick={() => {
                 if (!selected) {
@@ -72,8 +72,7 @@ export function DragMatch({ activity, activityKey, onAttempt, onDone, reducedMot
                 }
               }}
             >
-              {isPlaced ? <ItemVisual item={target} size={64} /> : <span className="takka-drop-mark" />}
-              <span className="takka-item-label">{isPlaced ? target.label : '؟'}</span>
+              <ItemVisual item={target} size={64} />
             </button>
           );
         })}
@@ -89,7 +88,8 @@ export function DragMatch({ activity, activityKey, onAttempt, onDone, reducedMot
             aria-label={pair.draggable.label}
             onClick={() => setSelected(pair.draggable.id)}
           >
-            <ItemVisual item={pair.draggable} size={64} />
+            <ItemVisual item={pair.draggable} size={64}
+              showLabel={!pair.draggable.image && !pair.draggable.char && !pair.draggable.glyph} />
           </button>
         ))}
       </div>

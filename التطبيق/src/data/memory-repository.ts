@@ -18,6 +18,7 @@ export class MemoryProgressRepository implements ProgressRepository {
   private evidence = new Map<string, Evidence[]>();
   private sessions = new Map<string, SessionRecord[]>();
   private reports = new Map<string, LocalReport[]>();
+  private worlds = new Map<string, unknown>();
 
   async loadProfile(profileId: string): Promise<Profile | null> {
     return this.profiles.get(profileId) ?? null;
@@ -36,6 +37,7 @@ export class MemoryProgressRepository implements ProgressRepository {
     this.evidence.delete(profileId);
     this.sessions.delete(profileId);
     this.reports.delete(profileId);
+    this.worlds.delete(profileId);
   }
 
   async saveEvidence(evidence: Evidence): Promise<void> {
@@ -96,6 +98,8 @@ export class MemoryProgressRepository implements ProgressRepository {
       profile,
       evidence: await this.getEvidence(profileId),
       sessions: await this.getSessions(profileId),
+      reports: await this.listReports(profileId),
+      world: this.worlds.get(profileId),
     };
   }
 
@@ -111,10 +115,12 @@ export class MemoryProgressRepository implements ProgressRepository {
     if (!parsed.ok || !parsed.snapshot) {
       throw new Error(parsed.error ?? 'ملف غير صالح.');
     }
-    const { profile, evidence, sessions } = parsed.snapshot;
+    const { profile, evidence, sessions, reports, world } = parsed.snapshot;
     await this.saveProfile(profile);
     this.evidence.set(profile.id, evidence.map((e) => ({ ...e })));
     this.sessions.set(profile.id, sessions.map((s) => ({ ...s })));
+    if (reports) this.reports.set(profile.id, reports);
+    if (world !== undefined) this.worlds.set(profile.id, world);
     return profile;
   }
 }

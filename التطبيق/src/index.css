@@ -1,18 +1,22 @@
 :root {
-  --paper: #f5f1e6;
-  --ink: #173f38;
-  --journey: #286253;
-  --apricot: #e99b54;
-  --gold: #f59e0b;
-  --gentle: #fb923c;
-  --card: #f8fafc;
-  --sky: #b8d4e3;
-  --sand: #e8d5b7;
-  --leaf: #7baf8b;
-  --fog: #d4dcc8;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  --paper: #f4f8f4;
+  --ink: #24352c;
+  --journey: #48b875;
+  --journey-deep: #2d965b;
+  --journey-soft: #e6f7ec;
+  --accent-purple: #7858c8;
+  --apricot: #f4ad4e;
+  --gold: #f5c84c;
+  --gentle: #f48765;
+  --card: #ffffff;
+  --sky: #dff2f5;
+  --sand: #d9e8dd;
+  --leaf: #72c983;
+  --fog: #eaf2ec;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --shadow-card: 0 5px 14px rgb(33 73 46 / 0.08);
 }
 
 * { box-sizing: border-box; }
@@ -23,7 +27,7 @@ html, body {
   background: var(--paper);
   color: var(--ink);
   font-family: 'Tajawal', 'Readex Pro', 'Segoe UI', Tahoma, Arial, sans-serif;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -36,7 +40,11 @@ button {
   border-radius: var(--radius-md);
   border: 2px solid transparent;
   cursor: pointer;
+  transition: transform 110ms ease, box-shadow 110ms ease, background-color 150ms ease;
 }
+
+button:active:not(:disabled) { transform: translateY(3px); }
+button:disabled { cursor: default; }
 
 button:focus-visible, [tabindex]:focus-visible {
   outline: 3px solid var(--gold);
@@ -65,25 +73,40 @@ button:focus-visible, [tabindex]:focus-visible {
   background: var(--journey);
   color: #fff;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 800;
   padding: 14px 28px;
   width: 100%;
+  border-color: var(--journey-deep);
+  border-width: 0 0 5px;
+  border-radius: 18px;
+  box-shadow: 0 2px 0 rgb(31 99 58 / 0.08);
 }
+
+.takka-btn-primary:active:not(:disabled) {
+  transform: translateY(4px);
+  border-bottom-width: 1px;
+}
+.takka-btn-primary:disabled { background: #dfe9e1; color: #66736a; border-color: #cbd9ce; }
 
 .takka-btn-secondary {
   background: var(--card);
   color: var(--ink);
-  border-color: var(--ink);
+  border-color: var(--sand);
   font-size: 18px;
   padding: 12px 20px;
+  font-weight: 700;
+  border-width: 2px 2px 4px;
+  box-shadow: none;
 }
+.takka-btn-secondary:active:not(:disabled) { border-bottom-width: 2px; }
 
 .takka-card {
   background: var(--card);
   border-radius: var(--radius-lg);
-  padding: 16px;
+  border: 2px solid var(--fog);
+  padding: 18px;
   margin: 12px 0;
-  box-shadow: 0 2px 8px rgb(23 63 56 / 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .takka-row { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -316,6 +339,63 @@ html, body {
 .takka-pack { border-top: 2px dashed var(--fog); padding-top: 10px; margin-top: 10px; }
 .takka-error { font-size: 13px; white-space: pre-wrap; direction: ltr; text-align: left; background: var(--paper); padding: 12px; border-radius: var(--radius-md); }
 
+/* أسلوب تكة المرح: مسار واضح، أسطح بيضاء، وأفعال ملموسة. */
+.takka-btn-primary { background: var(--journey-deep); border-color: #237546; }
+.takka-btn-primary:hover:not(:disabled) { background: #26824f; }
+.takka-btn-secondary:hover:not(:disabled) { background: var(--journey-soft); border-color: var(--journey); }
+.takka-title, .takka-section { font-weight: 800; letter-spacing: -0.02em; }
+.takka-section { font-size: 23px; }
+.takka-instruction { font-size: 19px; }
+.takka-card { border-color: #e5eee7; }
+.takka-learning-card {
+  margin: 16px 0;
+  padding: clamp(16px, 4vw, 26px);
+  background: var(--card);
+  border: 2px solid #e3eee5;
+  border-radius: 28px;
+  box-shadow: 0 5px 0 #e6efe8, 0 12px 24px rgb(33 73 46 / 0.06);
+}
+.takka-learning-card > .takka-section { margin: 0 0 8px; }
+.takka-learning-card > .takka-instruction { margin-block: 8px 18px; }
+.takka-phase-label { color: var(--journey-deep); }
+.takka-session-head {
+  align-items: center;
+  margin: 4px 0 16px;
+  padding: 12px 14px;
+  border: 2px solid var(--fog);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 3px 0 #e6efe8;
+}
+.takka-map-head { align-items: center; margin-block: 4px 12px; }
+.takka-map-head .takka-instruction { margin-block: 2px 0; font-size: 17px; }
+.takka-parent-btn { min-height: 48px; border-radius: 16px; }
+.takka-name-input { border: 2px solid var(--sand); background: #fff; }
+.takka-name-input:focus { border-color: var(--journey-deep); outline: 3px solid var(--journey-soft); }
+.takka-chip.is-selected { background: var(--journey-deep); border-color: var(--journey-deep); }
+.takka-card-chip.is-selected, .takka-option.is-selected {
+  border-color: var(--journey-deep);
+  background: var(--journey-soft);
+  box-shadow: 0 4px 0 #bee5ca;
+}
+.takka-drop.is-placed { border-color: var(--journey-deep); background: var(--journey-soft); }
+.takka-option.is-trying { border-color: var(--apricot); background: #fff8e8; }
+.takka-feedback { border-color: var(--journey); background: var(--journey-soft); }
+.takka-model-answer { color: var(--journey-deep); }
+.takka-explore summary { border-width: 2px; border-color: var(--sand); box-shadow: 0 3px 0 #e6efe8; }
+.takka-delivery { color: var(--journey-deep); }
+.takka-hint { border-style: solid; border-color: #f4d68d; background: #fffaf0; }
+.takka-spoken { border: 2px solid var(--fog); color: var(--ink); }
+.takka-spoken-label { color: var(--journey-deep); }
+.takka-trace-fill { background: var(--journey); }
+.takka-start:disabled { background: #e2eae4; color: #65736a; }
+
+@media (max-width: 480px) {
+  .takka-screen { padding-inline: 12px; }
+  .takka-learning-card { border-radius: 22px; }
+  .takka-instruction { font-size: 18px; }
+}
+
 @media (max-width: 480px) {
   .takka-balance-pans { grid-template-columns: 1fr; }
   .takka-title { font-size: 24px; }
@@ -402,3 +482,43 @@ html, body {
 .takka-modal-actions > .takka-btn-secondary { width: 100%; }
 
 
+.takka-name-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 28rem;
+  min-height: 3rem;
+  margin-block: .5rem;
+  padding: .5rem .8rem;
+  border: 1px solid #827494;
+  border-radius: .75rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+.takka-profile-head {
+  overflow: hidden;
+  padding-inline-end: 1rem;
+  border-radius: 24px;
+  border: 1px solid var(--sand);
+  background: #fdfbff;
+}
+.takka-profile-head .takka-crew {
+  width: clamp(106px, 30%, 174px);
+  align-self: stretch;
+  object-fit: cover;
+  object-position: center 54%;
+  max-height: 230px;
+}
+.takka-profile-head .takka-instruction { font-size: 1.05rem; }
+
+.takka-start:disabled { background: #e5dff0; color: #665a75; cursor: default; }
+.takka-map-head > div { min-width: 0; overflow-wrap: anywhere; }
+.takka-explore { margin-block: 18px; }
+.takka-explore summary {
+  cursor: pointer; padding: 16px; border: 1px solid var(--sand);
+  border-radius: 16px; background: white; font-weight: 700;
+}
+.takka-delivery { padding-inline: 12px; color: var(--journey); }
+.takka-explore summary:focus-visible { outline: 3px solid var(--journey); }

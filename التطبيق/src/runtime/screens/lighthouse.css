@@ -1,0 +1,85 @@
+.lighthouse-map-entry { background: #f4efff; border-color: #e1d7f3; color: #4d396e; }
+.lighthouse-map-entry .orchard-mail-icon { background: #e9dcfa; color: #66468e; }
+.lighthouse-page { background: #f7f4fa; color: #30213f; }
+.lighthouse-world {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(160px, 52vw, 290px);
+  border-radius: 22px 22px 0 0;
+  background: #302b51 url('../../assets/lighthouse/lighthouse.jpg') center 58% / cover no-repeat;
+}
+.lighthouse-content { border-color: #e5dbee; }
+.lighthouse-content .takka-btn-primary { background: #5a3987; }
+.lighthouse-content button + button { margin-top: 8px; }
+.lighthouse-content .takka-btn-primary:disabled { opacity: .55; }
+.lighthouse-boat {
+  position: absolute;
+  bottom: 14%;
+  left: 34%;
+  transform: translateX(-50%);
+  font-size: clamp(33px, 8vw, 55px);
+  transition: left .65s ease-in-out;
+  filter: drop-shadow(0 3px 6px #272139aa);
+}
+.lighthouse-world[data-boat="1"] .lighthouse-boat { left: 55%; }
+.lighthouse-world[data-boat="2"] .lighthouse-boat { left: 77%; }
+.lighthouse-beam {
+  position: absolute;
+  inset: 20% 0 6% 10%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(100deg, #ffdc77b8, #ffdb6b0a);
+  clip-path: polygon(0 25%, 89% 0, 100% 95%);
+  color: #ffec99;
+  font-size: clamp(52px, 15vw, 104px);
+  text-shadow: 0 0 18px #cba34d;
+}
+.lighthouse-beam span { translate: 14% 12%; }
+.lighthouse-stamps, .lighthouse-pattern {
+  margin: 10px 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+.lighthouse-stamps { max-height: 210px; overflow: auto; }
+.lighthouse-stamps li {
+  display: grid;
+  justify-items: center;
+  border: 1px solid #ede0b6;
+  background: #fff6dc;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.lighthouse-stamps span { color: #785509; font-size: 25px; }
+.lighthouse-pattern li {
+  width: clamp(40px, 12vw, 61px);
+  height: 57px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d8c9e9;
+  border-radius: 12px;
+  background: #f2ebfa;
+  color: #5c3f85;
+  font-size: 27px;
+}
+.lighthouse-pattern li:last-child { border-style: dashed; background: white; }
+.lighthouse-choices { display: flex; gap: 8px; margin: 10px 0; }
+.lighthouse-choices button {
+  flex: 1 1 56px;
+  background: #5a3987;
+  color: white;
+  font-size: 26px;
+}
+.lighthouse-choices button + button { margin-top: 0; }
+.lighthouse-page[data-reduced="true"] .lighthouse-boat { transition: none; }
+@media (prefers-reduced-motion: reduce) { .lighthouse-boat { transition: none; } }
+
+.lighthouse-page { background: var(--paper); color: var(--ink); }
+.lighthouse-content { border-color: var(--fog); }
+.lighthouse-content .takka-btn-primary { background: var(--journey-deep); border-color: #237546; }
+.lighthouse-content .takka-btn-primary:disabled { background: #e2eae4; color: #65736a; border-color: #cbd9ce; }
+.lighthouse-choices button { background: var(--journey-deep); border-color: #237546; border-bottom-width: 5px; border-radius: 16px; }

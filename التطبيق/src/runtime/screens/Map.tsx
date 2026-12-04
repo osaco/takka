@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { resolveAsset } from '@content/registry';
+import { readJourney } from '@data/harbor-journey';
+import { lighthouseAvailable, readOrchardOrder } from '@data/orchard-order';
+import { readShareJourney } from '@data/share-journey';
 import { Button, Card } from '@runtime/design';
 import { HqUpgradePanel } from '@runtime/HqUpgradePanel';
 import { WorldStage } from '@runtime/world';
@@ -8,8 +10,13 @@ import { buildingCenter, computeGridMetrics } from '@runtime/world/grid-layout';
 import { islandViewFor } from '@runtime/world/islands';
 import { useRuntime } from '@runtime/store';
 import { SUBJECT_LABELS } from '@domain/types';
+import { HARBOR_CARGO, HARBOR_LISTEN_SKILL, HARBOR_PRACTICE, HARBOR_CHALLENGE } from '@content/harbor-questions';
+import { nextShareItem } from '@content/orchard-shares';
+import { nextFoundationItem } from '@domain/foundations';
+import './island-map.css';
+import { IslandPassage } from './IslandPassage';
+import { resolveAsset } from '@content/registry';
 
-const COMPANION = resolveAsset('svg/companion/fatin.svg');
 
 const MOOD_TEXT: Record<'sleeping' | 'awakening' | 'blooming', string> = {
   sleeping: 'نائمة — لم نصل إليها بعد',
@@ -25,11 +32,33 @@ export function MapScreen() {
   const index = useRuntime((s) => s.index);
   const mastery = useRuntime((s) => s.mastery);
   const profile = useRuntime((s) => s.profile);
+  const evidence = useRuntime((s) => s.evidence);
   const notice = useRuntime((s) => s.notice);
   const dismissNotice = useRuntime((s) => s.dismissNotice);
   const openIsland = useRuntime((s) => s.openIsland);
   const startSession = useRuntime((s) => s.startSession);
   const go = useRuntime((s) => s.go);
+  const [offlineReady, setOfflineReady] = useState(false);
+  useEffect(() => {
+    if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+    const worker = navigator.serviceWorker;
+    const check = () => setOfflineReady(worker.controller?.scriptURL === new URL(import.meta.env.BASE_URL + 'sw.js', location.origin).href);
+    check();
+    worker.addEventListener('controllerchange', check);
+    return () => worker.removeEventListener('controllerchange', check);
+  }, []);
+  const resumeHarbor = useMemo(() => profile && readJourney(profile.id)?.step === 'choose', [profile]);
+  const shareJourney = useMemo(() => profile && readShareJourney(profile.id), [profile]);
+  const resumeShares = shareJourney && !evidence.some(entry => entry.id === shareJourney.id);
+  const lastPractice = evidence.filter(entry => /^(harbor|shares)\//.test(entry.itemId))
+    .reduce<(typeof evidence)[number] | undefined>((last, entry) =>
+      !last || entry.at >= last.at ? entry : last, undefined);
+  const harborReady = Boolean(nextFoundationItem(evidence, 'harbor/', HARBOR_LISTEN_SKILL, HARBOR_PRACTICE, HARBOR_CHALLENGE, 'sand'));
+  const sharesReady = Boolean(nextShareItem(evidence));
+  const today = resumeHarbor ? 'harbor' : resumeShares ? 'shares'
+    : sharesReady && (!harborReady || lastPractice?.itemId.startsWith('harbor/')) ? 'shares'
+    : harborReady ? 'harbor' : null;
+  const enterHarbor = () => go('harbor');
 
   const views = useMemo(
     () =>
@@ -49,6 +78,7 @@ export function MapScreen() {
   const upgradeHq = useRuntime((s) => s.upgradeHq);
   const [hint, setHint] = useState<{ name: string; text: string } | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
+  const [sailing, setSailing] = useState(false);
   const [burst, setBurst] = useState(false);
   const burstTimer = useRef<number | null>(null);
 
@@ -82,15 +112,16 @@ export function MapScreen() {
     burstTimer.current = window.setTimeout(() => setBurst(false), 700);
   };
 
-  const masteredTotal = Object.values(mastery).filter((m) => m.mastered).length;
+  const delivery = profile?.harborDelivery;
+  const orchardOrder = profile && readOrchardOrder(profile.id);
 
   return (
-    <div className="takka-screen">
+    <div className="takka-screen takka-island-home">
       <header className="takka-map-head">
         <div>
           <h1 className="takka-title">أهلاً {profile?.nickname ?? 'صديقي'}</h1>
           <p className="takka-instruction">
-            أتقنت حتى الآن {masteredTotal} خطوة. اختر جزيرة، أو خُذ «تكة» قصيرة.
+            {resumeHarbor ? 'قاربك بانتظارك عند المرسى.' : 'اختَر مكانًا على جزيرتك.'}
           </p>
         </div>
         <Button variant="secondary" className="takka-parent-btn" onClick={() => go('parent')}>
@@ -98,6 +129,7 @@ export function MapScreen() {
         </Button>
       </header>
 
+      {offlineReady && <p className="takka-meta" role="status">جاهزة للعب دون إنترنت</p>}
       {notice ? (
         <div className="takka-notice" role="status">
           <span>{notice}</span>
@@ -118,9 +150,44 @@ export function MapScreen() {
         </div>
       ) : null}
 
+      <section className="island-home-card" aria-label="خريطة الجزيرة التفاعلية">
+        <div className="island-home-scene" data-lens={orchardOrder?.lens}>
+          {sailing ? <IslandPassage reduced={Boolean(profile?.reducedMotion)} onDock={enterHarbor} onLeave={() => setSailing(false)} /> : <>
+          <span className="island-home-glow" aria-hidden="true" />
+          <button className="island-vessel" onClick={() => setSailing(true)}>
+            <img src={resolveAsset('svg/ar/boat.svg') ?? undefined} alt="" />قُد القارب
+          </button>
+          <button className="island-marker island-marker--harbor" onClick={enterHarbor} aria-label="ادخل المرسى">
+            <span aria-hidden="true"><img src={resolveAsset('svg/ar/box.svg') ?? undefined} alt="" /></span><strong>المرسى</strong>
+            <small>{delivery ? 'الحمولة وصلت' : 'قارب الرّاء'}</small>
+          </button>
+          {orchardOrder && <>
+            <button className="island-marker island-marker--orchard" onClick={() => go('orchard')}>
+              <span aria-hidden="true"><img src={resolveAsset(orchardOrder.marketOpen ? 'svg/ar/cup.svg' : 'svg/ar/rumman.svg') ?? undefined} alt="" /></span><strong>البستان</strong>
+              <small>{orchardOrder.marketOpen ? 'السّوق مفتوح' : 'بريد الجزيرة'}</small>
+            </button>
+            <button className="island-marker island-marker--lighthouse" onClick={() => go('lighthouse')}>
+              <span aria-hidden="true">{lighthouseAvailable(orchardOrder) ? '✦' : '▤'}</span><strong>المنارة</strong>
+              <small>{orchardOrder.lens === 'mounted' ? 'لعبة الضّوء'
+                : lighthouseAvailable(orchardOrder) ? 'ليلة المنارة' : 'دفتر الرّحلات'}</small>
+            </button>
+          </>}
+          </>}
+        </div>
+        <button className="harbor-today" disabled={!today} onClick={() => { if (today) go(today); }}>
+          <span><small>{resumeHarbor || resumeShares ? 'كمّل رحلتك' : 'تكّة اليوم'}</small>
+            <strong>{today === 'shares' ? 'حصص البستان' : today === 'harbor' ? 'قارِبُ الرّاء' : 'خلصت مراجعات اليوم'}</strong></span>
+          <span aria-hidden="true">←</span>
+        </button>
+      </section>
+
+      {delivery && <p className="takka-delivery">{HARBOR_CARGO[delivery.cargo]?.label ?? 'الحمولة'} عند {delivery.place === 'basket' ? 'سلّة الرصيف' : 'صندوق الرصيف'}.</p>}
+      <details className="takka-explore">
+        <summary>استكشف مباني الجزيرة</summary>
       <div className="takka-stage-wrap">
         <WorldStage
           buildings={stage.buildings}
+          reducedMotion={profile?.reducedMotion || undefined}
           onPick={(id) => {
             if (id === 'hq') setPanelOpen(true);
           }}
@@ -169,17 +236,7 @@ export function MapScreen() {
         ))}
       </div>
 
-      <Card className="takka-quick">
-        <h2 className="takka-section">تكة اليوم</h2>
-        <p className="takka-instruction">
-          جلسة قصيرة يختارها التطبيق من خطواتك القادمة، من 4 إلى 6 دقائق.
-        </p>
-        <Button onClick={() => void startSession()}>ابدأ تكة</Button>
-      </Card>
-
-      {COMPANION ? (
-        <img src={COMPANION} alt="فطين، رفيق الرحلة" className="takka-companion takka-companion--map" width={96} height={110} />
-      ) : null}
+      </details>
 
       {panelOpen ? (
         <HqUpgradePanel

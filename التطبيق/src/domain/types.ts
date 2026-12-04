@@ -168,6 +168,7 @@ export const PHASE_LABELS: Record<SessionPhase, string> = {
 
 export interface SessionPhaseSpec {
   phase: SessionPhase;
+  activityId?: string;
   minutes: number;
   interactions: number;
   skillId: string | null;
@@ -209,9 +210,12 @@ export interface SessionRecord {
 // الملف الرمزي — بلا هوية
 // ---------------------------------------------------------------------------
 
+export type HarborDeliveryCargo = 'rishah' | 'robot' | 'radio' | 'man' | 'ragheef' | 'head' | 'sand';
+
 export interface Profile {
   id: string;
-  /** لقب رمزي محلي فقط. لا اسم حقيقي. */
+  harborDelivery?: { sessionId: string; cargo: HarborDeliveryCargo; place: 'basket' | 'box' };
+  /** اسم العرض المحلي. قد تحتفظ الملفات القديمة بلقب الطفل. */
   nickname: string;
   grade: Grade;
   audioEnabled: boolean;

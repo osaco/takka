@@ -1,92 +1,64 @@
-import { useState } from 'react';
-import { resolveAsset } from '@content/registry';
+import { useEffect, useState } from 'react';
 import { Button, Card } from '@runtime/design';
-import { SUGGESTED_NICKNAMES, useRuntime } from '@runtime/store';
-import type { Grade } from '@domain/types';
+import { useRuntime } from '@runtime/store';
+import type { Profile } from '@domain/types';
+import { TakkaMascot } from './TakkaMascot';
 
-const COMPANION = resolveAsset('svg/companion/fatin.svg');
-
-const GRADES: Grade[] = [1, 2, 3, 4, 5, 6];
-/** المحتوى المنشور الآن للصف الأول فقط؛ ما بعده يظهر بصدق كـ«قريباً». */
-const AVAILABLE_GRADES = new Set<Grade>([1]);
-
-/** ملف رمزي بلا هوية: لقب من قائمة جاهزة، لا اسم حقيقي ولا بريد ولا حساب. */
 export function ProfileScreen() {
   const createProfile = useRuntime((s) => s.createProfile);
   const profile = useRuntime((s) => s.profile);
-  const index = useRuntime((s) => s.index);
-  const [nickname, setNickname] = useState<string>(SUGGESTED_NICKNAMES[0]);
-  const [grade, setGrade] = useState<Grade>(1);
+  const [nickname, setNickname] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const scopeNote = index.packs[0]?.manifest.scopeNote;
+  const repo = useRuntime(s => s.repo);
+  const boot = useRuntime(s => s.boot);
+  const [profiles, setProfiles] = useState<Profile[]>([]);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    let active = true;
+    repo.listProfiles().then(items => { if (active) setProfiles(items); })
+      .catch(() => { if (active) setError(true); });
+    return () => { active = false; };
+  }, [repo]);
+
 
   return (
-    <div className="takka-screen">
-      <header className="takka-profile-head">
-        {COMPANION ? <img src={COMPANION} alt="" width={88} height={100} /> : null}
+    <div className="takka-screen unit-app">
+      <header className="takka-card unit-profile-head">
+        <TakkaMascot />
         <div>
           <h1 className="takka-title">من يلعب اليوم؟</h1>
           <p className="takka-instruction">
-            اختر لقباً رمزياً. لا نطلب اسماً حقيقياً، ولا نرسل شيئاً إلى الإنترنت.
+            اكتب اسمك الأوّل لتبدأ التعلّم. يُحفظ اسمك على هذا الجهاز.
           </p>
         </div>
       </header>
 
-      <Card>
-        <h2 className="takka-section">اللقب</h2>
-        <div className="takka-chips" role="group" aria-label="ألقاب جاهزة">
-          {SUGGESTED_NICKNAMES.map((name) => (
-            <button
-              key={name}
-              type="button"
-              className={`takka-chip ${nickname === name ? 'is-selected' : ''}`}
-              aria-pressed={nickname === name}
-              onClick={() => setNickname(name)}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
-      </Card>
-
-      <Card>
-        <h2 className="takka-section">الصف</h2>
-        <div className="takka-chips" role="group" aria-label="اختيار الصف">
-          {GRADES.map((g) => (
-            <button
-              key={g}
-              type="button"
-              className={`takka-chip ${grade === g ? 'is-selected' : ''}`}
-              aria-pressed={grade === g}
-              disabled={!AVAILABLE_GRADES.has(g)}
-              onClick={() => setGrade(g)}
-            >
-              {g}
-              {!AVAILABLE_GRADES.has(g) ? <span className="takka-chip-note">قريباً</span> : null}
-            </button>
-          ))}
-        </div>
-      </Card>
-
-      <Card>
-        <h2 className="takka-section">ما في هذا الإصدار</h2>
-        <p className="takka-meta">{scopeNote ?? 'حزم الصف الأول: العربية والرياضيات.'}</p>
-        <p className="takka-meta">
-          يعمل بلا إنترنت · بلا حساب · بلا إعلانات · بلا قياس سلوك. التقدّم يبقى على هذا الجهاز.
-        </p>
-      </Card>
-
-      <Button
-        disabled={busy}
-        onClick={async () => {
+      {profiles.length > 0 && <Card>
+        <h2 className="takka-section">كمّل التعلّم</h2>
+        {profiles.map(child => <Button key={child.id} disabled={busy} variant="secondary" onClick={async () => {
           setBusy(true);
-          await createProfile(nickname, grade);
-          setBusy(false);
-        }}
-      >
-        {profile ? 'ابدأ من جديد' : 'ابدأ'}
-      </Button>
+          try { await boot(child.id); } catch { setError(true); } finally { setBusy(false); }
+        }}>{child.nickname}</Button>)}
+      </Card>}
+      {error && <p role="alert">تعذّر فتح ملف الطفل. جرّب مرة ثانية.</p>}
+      <Card>
+        <form onSubmit={async event => {
+          event.preventDefault();
+          if (busy || !nickname.trim()) return;
+          setBusy(true);
+          try { await createProfile(nickname.trim(), 1); }
+          catch { setError(true); }
+          finally { setBusy(false); }
+        }}>
+          <label className="takka-section" htmlFor="child-name">اسمك الأوّل</label>
+          <input id="child-name" className="takka-name-input" type="text" autoComplete="off" required
+            maxLength={40} value={nickname} onChange={event => setNickname(event.target.value)} />
+          <button className="takka-btn-primary takka-start" type="submit" disabled={busy || !nickname.trim()}>
+            {profile ? 'أضف طفلًا جديدًا' : 'ابدأ'}
+          </button>
+        </form>
+      </Card>
     </div>
   );
 }

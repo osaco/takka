@@ -27,6 +27,8 @@ export function SessionScreen() {
   const finishSession = useRuntime((s) => s.finishSession);
   const reducedMotion = useRuntime((s) => s.profile?.reducedMotion ?? false);
   const scaffold = useRuntime((s) => s.scaffold);
+  const shownActivities = useRuntime((s) => s.sessionActivityIds.length);
+  const notice = useRuntime((s) => s.notice);
 
   if (!plan) {
     return (
@@ -40,26 +42,32 @@ export function SessionScreen() {
   const phaseName: SessionPhase = spec?.phase ?? 'close';
   const isModeling = phaseName === 'model';
   const isClosing = phaseName === 'close';
+  const isPathStage = Boolean(plan.phases[0]?.activityId);
   const activityKey = `${plan.id}:${phase.index}:${phase.cursor}`;
 
   return (
-    <div className="takka-screen">
+    <div className={`takka-screen${isPathStage ? ' learning-session' : ''}`}>
       <header className="takka-session-head">
         <div>
-          <p className="takka-phase-label">{PHASE_LABELS[phaseName]}</p>
+          <p className="takka-phase-label">{isPathStage ? 'مسار التأسيس' : PHASE_LABELS[phaseName]}</p>
           <ProgressBar
             value={plan.phases.length <= 1 ? 1 : phase.index / (plan.phases.length - 1)}
-            label={`المرحلة ${phase.index + 1} من ${plan.phases.length}`}
+            label={isPathStage
+              ? isClosing ? 'نهاية الجولة' : `سؤال ${phase.index + 1} من ${plan.totalInteractions}`
+              : `المرحلة ${phase.index + 1} من ${plan.phases.length}`}
           />
         </div>
         <Button variant="secondary" className="takka-stop" onClick={() => void finishSession(true)}>
           نوقف هون
         </Button>
       </header>
+      {notice && <p className="takka-notice" role="status">{notice}</p>}
 
       {isClosing ? (
         <Card className="takka-close-card">
-          <p className="takka-instruction">وصلنا إلى نهاية تكة اليوم. خُذ نفساً هادئاً.</p>
+          <p className="takka-instruction">{isPathStage ? 'وصلت لنهاية الجولة.' : shownActivities
+            ? 'وصلنا إلى نهاية تكة اليوم. خُذ نفساً هادئاً.'
+            : 'خلصت أسئلة هالمهارة اليوم. فيك تختار نشاط ثاني من الجزيرة.'}</p>
           <Button onClick={() => advancePhase()}>أنهِ بهدوء</Button>
         </Card>
       ) : null}
@@ -69,9 +77,9 @@ export function SessionScreen() {
       ) : null}
 
       {!isClosing && !isModeling && activity ? (
-        <section aria-label={activity.title}>
+        <section className="takka-learning-card" aria-label={activity.title}>
           <h2 className="takka-section">{activity.title}</h2>
-          <p className="takka-instruction">{activity.config.prompt}</p>
+          {activity.config.prompt !== activity.title && <p className="takka-instruction">{activity.config.prompt}</p>}
 
           <ActivityStage
             key={activityKey}
@@ -82,8 +90,12 @@ export function SessionScreen() {
             reducedMotion={reducedMotion}
           />
 
+          {lastFeedback && <HintBox aria-live="polite" className="takka-feedback" data-kind={lastFeedback.kind}>
+            {lastFeedback.text}
+          </HintBox>}
+          {scaffold.level >= 2 && !activityDone && <HintBox>{activity.scaffolding.hint}</HintBox>}
           <div className="takka-session-foot">
-            {canHint ? (
+            {canHint && !activityDone ? (
               <Button variant="secondary" onClick={() => requestHint()}>
                 تلميح لطيف
               </Button>
@@ -92,6 +104,8 @@ export function SessionScreen() {
               <Button onClick={() => nextRound()}>جولة أخرى</Button>
             ) : null}
             {phaseComplete ? <Button onClick={() => advancePhase()}>متابعة</Button> : null}
+            {lastFeedback?.kind === 'retry' && !activityDone &&
+              <Button variant="secondary" onClick={() => isPathStage ? advancePhase() : nextRound()}>تخطَّ السؤال</Button>}
           </div>
         </section>
       ) : null}
@@ -100,19 +114,7 @@ export function SessionScreen() {
         <Card>لا نشاط لهذه المرحلة بعد. نكمل بهدوء.</Card>
       ) : null}
 
-      {lastFeedback ? (
-        <HintBox aria-live="polite" className="takka-feedback">
-          {lastFeedback.text}
-        </HintBox>
-      ) : null}
-
-      {scaffold.level >= 2 && !isModeling && activity ? (
-        <HintBox>
-          تلميح إضافي: {activity.scaffolding.hint}
-        </HintBox>
-      ) : null}
-
-      {COMPANION ? (
+      {!isPathStage && COMPANION ? (
         <img src={COMPANION} alt="" className="takka-companion" width={96} height={110} />
       ) : null}
     </div>

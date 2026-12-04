@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
+import { Glyph } from '@runtime/design';
 import { ItemVisual } from './ItemVisual';
 import type { ListenIdentifyProps } from './types';
 
+const SHAPE_LABELS = { circle: 'دائرة', square: 'مربع', triangle: 'مثلث', star: 'نجمة', dot: 'نقطة', apple: 'تفاحة' };
+
 /**
- * «اسمع واختر»: أزرار كبيرة بمحتوى بصري، والبديل النصي لما «يُسمع»
- * موجود دائماً، فلا معلومة صوتية وحدها.
+ * خيارات مصوّرة للأنشطة البصرية. التعليمة تظهر في شاشة الجلسة.
  */
 export function ListenIdentify({ activity, activityKey, onAttempt, onDone, reducedMotion }: ListenIdentifyProps) {
   const [picked, setPicked] = useState<string | null>(null);
@@ -17,11 +19,16 @@ export function ListenIdentify({ activity, activityKey, onAttempt, onDone, reduc
 
   return (
     <div>
-      <p className="takka-spoken" lang="ar">
-        <span className="takka-spoken-label">الصوت</span>
-        {activity.config.spokenText}
-      </p>
-
+      {activity.config.pattern && (
+        <div className="learning-pattern" role="group" aria-label="النمط من اليمين إلى اليسار">
+          {activity.config.pattern.map((glyph, index) => (
+            <span key={index} role="img" aria-label={SHAPE_LABELS[glyph]}>
+              <Glyph glyph={glyph} size={32} />
+            </span>
+          ))}
+          <span aria-label="مكان الشكل التالي">؟</span>
+        </div>
+      )}
       <div className="takka-options" role="group" aria-label="الخيارات">
         {activity.config.options.map((option) => {
           const isPicked = picked === option.id;
@@ -31,7 +38,7 @@ export function ListenIdentify({ activity, activityKey, onAttempt, onDone, reduc
               key={option.id}
               type="button"
               className={`takka-option ${isPicked && !option.correct ? 'is-trying' : ''} ${
-                reveal ? 'takka-celebrate' : ''
+                reveal ? 'is-correct takka-celebrate' : ''
               } ${isPicked && !option.correct && !reducedMotion ? 'takka-wiggle' : ''}`}
               aria-label={option.label}
               disabled={settled}
@@ -46,7 +53,7 @@ export function ListenIdentify({ activity, activityKey, onAttempt, onDone, reduc
               }}
             >
               <ItemVisual item={option} size={72} />
-              <span className="takka-item-label">{option.label}</span>
+              {!activity.config.hideOptionLabels && <span className="takka-item-label">{option.label}</span>}
             </button>
           );
         })}

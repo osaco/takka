@@ -1,0 +1,180 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  answerId, createUnitRound, PILOT_SIZE, readUnitRound, stageCompletionId, UNIT_ONE,
+  unitItems, unitOptions, unitProgress, unitSkillId, writeUnitRound,
+  type UnitRound, type UnitStage,
+} from '@content/unit-one';
+import { Button, ProgressBar } from '@runtime/design';
+import { useRuntime } from '@runtime/store';
+import { optionPicture, UnitOneScene, UnitPicture, usesScreenDirections, visiblePrompt } from './UnitOneScene';
+import { TakkaMascot } from './TakkaMascot';
+import { UnitIcon, UnitOnePath } from './UnitOnePath';
+import './unit-one.css';
+
+const format = (value: number) => value.toLocaleString('ar-u-nu-arab');
+const stages = UNIT_ONE.stages;
+
+export function UnitOneScreen({ playing }: { playing: boolean }) {
+  const profile = useRuntime(s => s.profile);
+  const evidence = useRuntime(s => s.evidence);
+  const go = useRuntime(s => s.go);
+  const record = useRuntime(s => s.recordUnitEvidence);
+  const [round, setRound] = useState(() => profile ? readUnitRound(profile.id) : null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const inFlight = useRef(false);
+  const title = useRef<HTMLHeadingElement>(null);
+  const feedback = useRef<HTMLDivElement>(null);
+  const { completed, due } = unitProgress(evidence);
+  const next = stages.slice(0, PILOT_SIZE).find(stage => !completed.has(stage.stageId));
+  const resumable = round && round.index < round.itemIds.length;
+  const stage = round && stages.find(entry => entry.stageId === round.stageId);
+  const item = round && unitItems.get(round.itemIds[round.index] ?? '');
+  const result = round && evidence.find(entry => entry.id === answerId(round));
+
+  useEffect(() => {
+    if (!playing) return;
+    if (result) feedback.current?.focus();
+    else title.current?.focus();
+  }, [playing, round?.index, result]);
+
+  if (!profile) return null;
+  const profileId = profile.id;
+
+  function save(nextRound: UnitRound | null): boolean {
+    try {
+      writeUnitRound(profileId, nextRound);
+      setRound(nextRound);
+      setError('');
+      return true;
+    } catch {
+      setError('تعذّر حفظ الجولة على هذا الجهاز. جرّب مرة ثانية.');
+      return false;
+    }
+  }
+
+  function start(chosen: UnitStage, review = false) {
+    if (save(createUnitRound(chosen, due, review))) go('unit-one');
+  }
+
+  async function persist(action: () => Promise<void>) {
+    if (inFlight.current) return;
+    inFlight.current = true;
+    setBusy(true);
+    try {
+      await action();
+    } catch {
+      setError('تعذّر حفظ المحاولة. اضغط مرة ثانية للحفظ.');
+    } finally {
+      setBusy(false);
+      inFlight.current = false;
+    }
+  }
+
+  if (playing && round && stage) {
+    if (!item) {
+      const correct = round.itemIds.filter((_, index) =>
+        evidence.some(entry => entry.id === answerId(round, index) && entry.kind !== 'exposed_only'),
+      ).length;
+      return <div className="takka-screen unit-app unit-summary">
+        <div className="unit-summary-celebration"><TakkaMascot named />
+          <span className="unit-summary-mark"><UnitIcon name="check" /></span>
+        </div>
+        <h1 ref={title} tabIndex={-1}>{round.review ? 'أنهيت المراجعة' : 'أنهيت المرحلة'}</h1>
+        <p>{format(correct)} من {format(round.itemIds.length)} إجابات صحيحة</p>
+        <Button onClick={() => go('map')}>العودة للمسار</Button>
+      </div>;
+    }
+
+    const { options, expected, order } = unitOptions(item);
+    const isFork = usesScreenDirections(item);
+    const sideRank = (text: string) => text === 'اليسار' ? 0 : text === 'اليمين' ? 1 : 2;
+    const displayedOptions = isFork ? [...options].sort((a, b) => sideRank(a.text) - sideRank(b.text)) : options;
+    const solution = expected.map(id => options.find(option => option.id === id)?.text).join(' ← ');
+    const correct = round.selected.length === expected.length && expected.every((id, i) => round.selected[i] === id);
+    const success = result && result.kind !== 'exposed_only';
+
+    return <div className="takka-screen unit-app unit-play">
+      <header className="unit-play-head">
+        <Button variant="secondary" disabled={busy} onClick={() => go('map')}>نوقف هون</Button>
+        <ProgressBar value={(round.index + Number(Boolean(result))) / round.itemIds.length}
+          label={`سؤال ${format(round.index + 1)} من ${format(round.itemIds.length)}`} />
+      </header>
+      <div className="unit-question" key={item.itemId}>
+        <div className="unit-prompt">
+          <TakkaMascot character={item.subject === 'science' ? 'filfil' : 'mawja'} />
+          <div>
+            <p className="unit-context">{round.review ? 'مراجعة' : stage.title}</p>
+            <h1 ref={title} tabIndex={-1}>{visiblePrompt(item)}</h1>
+          </div>
+        </div>
+        <UnitOneScene item={item} marked={round.marked} settled={busy || Boolean(result)} onMark={id => {
+          const marked = round.marked.includes(id) ? round.marked.filter(mark => mark !== id) : [...round.marked, id];
+          save({ ...round, marked });
+        }} />
+        {order && <div className="unit-order" role="group" aria-label="رتّب البطاقات">
+          {round.selected.length === 0 && <p>المس البطاقات بالترتيب المطلوب.</p>}
+          {round.selected.map((id, index) => <button key={id} type="button" disabled={Boolean(result) || busy}
+            aria-label={`إزالة ${options.find(option => option.id === id)?.text}`}
+            onClick={() => save({ ...round, selected: round.selected.filter(value => value !== id) })}>
+            <span aria-hidden="true">{format(index + 1)} </span>{options.find(option => option.id === id)?.text}
+          </button>)}
+        </div>}
+        <div className="unit-options" role="group" aria-label={order ? 'البطاقات المتاحة' : 'اختر جوابًا'}
+          data-order={order} data-fork={Boolean(isFork)}
+          data-numeric={!order && options.every(option => /^[٠-٩]+$/.test(option.text))}
+          dir={isFork ? 'ltr' : 'rtl'}>
+          {displayedOptions.map(option => {
+            const selected = round.selected.includes(option.id);
+            const picture = optionPicture(item, option.text);
+            return <button type="button" key={option.id} disabled={busy || Boolean(result) || (order && selected)}
+              data-fork-side={isFork ? option.text === 'اليسار' ? 'left' : option.text === 'اليمين' ? 'right' : 'equal' : undefined}
+              data-answer={result && !order && expected.includes(option.id) ? 'correct' : undefined}
+              aria-pressed={selected}
+              onClick={() => save({ ...round, selected: order ? [...round.selected, option.id] : [option.id] })}>
+              {picture && <UnitPicture kind={picture} />}
+              <bdi>{option.text}</bdi>
+            </button>;
+          })}
+        </div>
+        {!result && round.hinted && <p className="unit-hint" role="status">{item.hint}</p>}
+      </div>
+      <footer className="unit-play-foot">
+        {result && <div className="unit-feedback" data-success={Boolean(success)} role="status" tabIndex={-1} ref={feedback}>
+          <span className="unit-feedback-mark"><UnitIcon name={success ? 'check' : 'review'} /></span>
+          <div><strong>{success ? 'أحسنت!' : 'شوف الحل'}</strong>
+            <p><bdi>{solution}</bdi></p>
+          </div>
+        </div>}
+        {error && <p role="alert" className="unit-error">{error}</p>}
+        {!result ? <div className="unit-actions">
+          <Button variant="secondary" disabled={busy || round.hinted} onClick={() => save({ ...round, hinted: true })}>تلميح</Button>
+          <Button disabled={busy || round.selected.length !== expected.length} onClick={() => void persist(() => record({
+            id: answerId(round), sessionId: round.id, itemId: item.itemId, skillId: unitSkillId(item.skillId),
+            kind: correct ? round.hinted ? 'with_hint' : 'independent' : 'exposed_only',
+            templateId: order ? 'drag_match' : 'listen_identify', attempts: 1,
+            durationMs: Math.max(0, Date.now() - round.startedAt),
+          }))}>تحقّق</Button>
+        </div> : <Button disabled={busy} onClick={() => void persist(async () => {
+          const index = round.index + 1;
+          if (index === round.itemIds.length && !round.review) {
+            await record({
+              id: `${round.id}:complete`, sessionId: round.id, itemId: stageCompletionId(stage.stageId),
+              skillId: 'unit1/completion', kind: 'exposed_only', templateId: 'listen_identify',
+              attempts: round.itemIds.length, durationMs: Math.max(0, Date.now() - round.startedAt),
+            });
+          }
+          save({ ...round, index, selected: [], marked: [], hinted: false, startedAt: Date.now() });
+        })}>{round.index + 1 === round.itemIds.length ? 'إنهاء الجولة' : 'متابعة'}</Button>}
+      </footer>
+    </div>;
+  }
+
+  return <UnitOnePath completed={completed} next={next} active={resumable && !round.review ? stage : null}
+    resumeLabel={resumable && stage ? round.review ? 'المراجعة' : stage.title : null}
+    dueCount={due.length} error={error} onStage={chosen => resumable ? go('unit-one') : start(chosen)}
+    onResume={() => go('unit-one')} onParent={() => go('parent')} onReview={() => {
+      const reviewStage = stages.find(entry => entry.stageId === due[0]?.stageId);
+      if (reviewStage) start(reviewStage, true);
+    }} />;
+}

@@ -1,0 +1,100 @@
+.island-home-card {
+  border: 2px solid #e2eee5;
+  border-radius: 28px;
+  overflow: hidden;
+  margin: 16px 0 20px;
+  background: white;
+  box-shadow: 0 5px 0 #e4eee6, 0 12px 28px rgb(33 73 46 / 0.08);
+}
+.island-home-scene {
+  position: relative;
+  height: clamp(260px, 72vw, 390px);
+  background: #f8f7f2 url('../../assets/identity/turtle-island.webp') center / auto 100% no-repeat;
+}
+.island-marker {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 30px auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 6px;
+  min-height: 56px;
+  padding: 5px 8px;
+  white-space: nowrap;
+  text-align: start;
+  color: var(--ink);
+  border: 2px solid #e1eee4;
+  background: #fffffff5;
+  box-shadow: 0 4px 0 #b9ddc4, 0 8px 14px rgb(36 67 43 / 0.15);
+}
+.island-marker:hover { background: #effaf2; }
+.island-marker:active { transform: translateY(3px); box-shadow: 0 1px 0 #93caa2; }
+.island-marker > span {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  background: #e6f7ec;
+  border-radius: 10px;
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+}
+.island-marker strong { font-size: 16px; line-height: 1.4; }
+.island-marker img { width: 28px; height: 28px; }
+.island-vessel { position: absolute; bottom: 4%; left: 5%; display: grid; justify-items: center; padding: 4px 10px; color: var(--ink); background: #fff; border: 2px solid #cde5d3; box-shadow: 0 4px 0 #96c7a4; }
+.island-vessel img { width: 48px; height: 42px; }
+.passage { position: absolute; inset: 0; padding: 10px 14px; display: flex; flex-direction: column; background: #f8f1db; color: #284656; }
+.passage header { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.passage header button { background: #fff; color: #284656; font-size: 14px; min-height: 44px; }
+.passage-water { position: relative; flex: 1; min-height: 105px; overflow: hidden; border-radius: 14px; background: repeating-linear-gradient(172deg,transparent 0 21px,#ffffff24 22px 24px,transparent 25px 44px),linear-gradient(120deg,#95d9ce,#3495a0); }
+.passage-point, .passage-vessel { position: absolute; transform: translate(-50%,-50%); }
+.passage-point { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; background: transparent; border: 2px dashed #fff; border-radius: 50%; }
+.passage-point:disabled { opacity: .7; border-color: transparent; }
+.passage-point i { width: 27px; height: 24px; background: linear-gradient(125deg,#b1ac9f 40%,#686f70 42%); clip-path: polygon(0 95%,18% 42%,36% 48%,53% 2%,78% 31%,100% 96%); }
+.passage-point[data-safe="true"] i { width: 15px; height: 28px; border-radius: 65% 65% 30% 30%; background: repeating-linear-gradient(#ba533d 0 7px,#fff2ca 7px 13px); box-shadow: 0 2px 0 #486976; clip-path: none; }
+.passage-vessel { width: 44px; height: 44px; pointer-events: none; }
+.passage p { margin: 4px 0; }
+.passage .harbor-action { min-height: 44px; margin: 0; }
+@media (prefers-reduced-motion:no-preference) {
+  .passage:not([data-reduced="true"]) .passage-vessel { transition: left .45s ease, top .45s ease; }
+}
+.island-marker small { font-size: 12px; line-height: 1.4; color: #56685b; }
+.island-marker--orchard { top: 22%; left: 5%; }
+.island-marker--lighthouse { top: 11%; right: 5%; }
+.island-marker--harbor { bottom: 11%; right: 8%; }
+.island-home-glow {
+  position: absolute;
+  display: none;
+  height: 58px;
+  width: 58px;
+  top: 19%;
+  left: 61%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff59b 0%, #ffd56499 35%, transparent 70%);
+}
+.island-home-scene[data-lens="mounted"] .island-home-glow { display: block; }
+.island-home-scene[data-lens="mounted"] .island-marker--lighthouse > span { background: #ffecad; color: #734c05; }
+.island-home-card .harbor-today { border-top: 2px solid #e8f1e9; }
+.island-home-card .harbor-today:focus-visible { outline-offset: -4px; }
+.island-marker { border-radius: 18px; }
+.island-marker > span { border-radius: 50%; background: var(--journey-soft); }
+.island-home-card .harbor-today {
+  min-height: 78px;
+  padding: 12px 18px;
+  border-top: 0;
+  background: var(--journey-deep);
+  color: #fff;
+  text-align: start;
+}
+.island-home-card .harbor-today small { color: #e6f7ec; font-size: 15px; font-weight: 700; }
+.island-home-card .harbor-today strong { font-size: 22px; font-weight: 800; }
+.island-home-card .harbor-today > span:last-child { background: #ffffff24; color: white; font-size: 26px; padding: 1px 12px; }
+.island-home-card .harbor-today:disabled { background: #dfe9e2; color: #66736a; }
+.island-home-card .harbor-today:disabled small { color: #66736a; }
+@media (min-width: 540px) {
+  .island-marker--orchard { left: 22%; }
+  .island-marker--lighthouse { right: 15%; }
+  .island-marker--harbor { right: 21%; }
+}

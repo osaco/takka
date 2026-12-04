@@ -9,7 +9,7 @@ const VIEW = { w: 216, h: 190 };
  * الوثيقة 04 تشترط تغطية 70%؛ وما دونها يُعاد بلطف بلا وسم خطأ.
  */
 export function TracePath({ activity, activityKey, onAttempt, onDone }: TracePathProps) {
-  const { strokePath, tolerance, minCoverage, showGuide } = activity.config;
+  const { strokePath, dot, tolerance, minCoverage, showGuide } = activity.config;
   const svgRef = useRef<SVGSVGElement>(null);
   const [drawn, setDrawn] = useState<Point[]>([]);
   const [drawing, setDrawing] = useState(false);
@@ -47,6 +47,12 @@ export function TracePath({ activity, activityKey, onAttempt, onDone }: TracePat
 
   const polyline = drawn.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
   const first = samples[0] ?? { x: VIEW.w / 2, y: 40 };
+  const waitingForDot = Boolean(dot && coverage >= minCoverage && !solved);
+
+  function finish() {
+    setSolved(true);
+    onDone(true, activity.id);
+  }
 
   return (
     <div>
@@ -61,6 +67,15 @@ export function TracePath({ activity, activityKey, onAttempt, onDone }: TracePat
           if (solved) return;
           const p = toLocal(e);
           if (!p) return;
+          if (dot && waitingForDot) {
+            if (Math.hypot(p.x - dot.x, p.y - dot.y) <= 22) finish();
+            else onAttempt(false);
+            return;
+          }
+          if (dot && Math.hypot(p.x - first.x, p.y - first.y) > 22) {
+            onAttempt(false);
+            return;
+          }
           // الالتقاط على عنصر الـsvg نفسه: لا نثق بعنصر هدف قد يُستبدل أثناء الرسم.
           try {
             svgRef.current?.setPointerCapture(e.pointerId);
@@ -86,8 +101,8 @@ export function TracePath({ activity, activityKey, onAttempt, onDone }: TracePat
           setDrawing(false);
           const ratio = coverageRatio(samples, thin(drawn), tolerance);
           setCoverage(ratio);
-          if (ratio >= minCoverage) onDone(true, activity.id);
-          else onAttempt(false);
+          if (ratio < minCoverage) onAttempt(false);
+          else if (!dot) finish();
         }}
         onPointerCancel={() => setDrawing(false)}
       >
@@ -127,6 +142,9 @@ export function TracePath({ activity, activityKey, onAttempt, onDone }: TracePat
         {/* نقطة البداية */}
         <circle cx={first.x} cy={first.y} r={9} fill="var(--gold)" stroke="var(--ink)" strokeWidth={2} />
         <circle cx={first.x} cy={first.y} r={3} fill="var(--ink)" />
+        {dot && <circle cx={dot.x} cy={dot.y} r={solved ? 7 : 10}
+          fill={solved ? 'var(--ink)' : 'none'} stroke="var(--gold)" strokeWidth={3}
+          strokeDasharray={solved ? undefined : '4 3'} opacity={waitingForDot || solved ? 1 : 0.38} />}
       </svg>
 
       <div className="takka-trace-meter" role="status" aria-live="polite">
@@ -137,8 +155,8 @@ export function TracePath({ activity, activityKey, onAttempt, onDone }: TracePat
           />
         </div>
         <p className="takka-instruction">
-          {coverage >= minCoverage
-            ? 'وصلت إلى آخر المسار.'
+          {waitingForDot ? 'المس مكان النقطة تحت الباء.' : coverage >= minCoverage
+            ? 'اكتملت الرسمة.'
             : 'مرّر إصبعك على الخط الذهبي من النقطة إلى نهايته.'}
         </p>
       </div>

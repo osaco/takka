@@ -39,6 +39,9 @@ export interface ProgressSnapshot {
   profile: Profile;
   evidence: Evidence[];
   sessions: SessionRecord[];
+  reports?: LocalReport[];
+  /** Serialized island data is validated by the storage adapter before writing. */
+  world?: unknown;
 }
 
 export interface ExportEnvelope {

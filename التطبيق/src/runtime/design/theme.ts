@@ -1,20 +1,23 @@
 /**
- * تكة — رموز التصميم المعتمدة (DESIGN 0.1)
- * «مغامرة هادئة»: ورق دافئ + حبر بحري. ممنوع الأحمر الصارخ #EF4444 والأسود النقي والأبيض النقي.
+ * تكة — نظام واجهة مستوحى من ألعاب التعلّم ذات المسارات الواضحة.
+ * أخضر تكة للخطوة التالية، وأبيض للمحتوى، مع الإبقاء على عالم الجزيرة وشخصياتها.
  */
 export const theme = {
   color: {
-    paper: '#F5F1E6',
-    ink: '#173F38',
-    journey: '#286253',
-    apricot: '#E99B54',
-    gold: '#F59E0B',
-    gentle: '#FB923C',
-    card: '#F8FAFC',
-    sky: '#B8D4E3',
-    sand: '#E8D5B7',
-    leaf: '#7BAF8B',
-    fog: '#D4DCC8',
+    paper: '#F4F8F4',
+    ink: '#24352C',
+    journey: '#48B875',
+    journeyDeep: '#2D965B',
+    journeySoft: '#E6F7EC',
+    accentPurple: '#7858C8',
+    apricot: '#F4AD4E',
+    gold: '#F5C84C',
+    gentle: '#F48765',
+    card: '#FFFFFF',
+    sky: '#DFF2F5',
+    sand: '#D9E8DD',
+    leaf: '#72C983',
+    fog: '#EAF2EC',
   },
   font: {
     family: "'Tajawal','Readex Pro','Segoe UI',Tahoma,Arial,sans-serif",
@@ -31,7 +34,7 @@ export const theme = {
     dragMin: 56,
     safeEdge: 16,
   },
-  radius: { sm: 10, md: 16, lg: 24 },
+  radius: { sm: 12, md: 18, lg: 26 },
 } as const;
 
 export type Theme = typeof theme;

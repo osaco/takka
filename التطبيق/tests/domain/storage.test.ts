@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MemoryProgressRepository } from '@data/memory-repository';
-import { parseEnvelope, stableStringify, fnv1a } from '@data/export-import';
+import { parseEnvelope, serializeEnvelope, stableStringify, fnv1a } from '@data/export-import';
+import { createDefaultPlacement, createInitialEconomyState, createInitialIslandState } from '@domain/island';
 import type { Evidence, Profile, SessionRecord } from '@domain/types';
 
 const profile: Profile = {
@@ -96,6 +97,24 @@ describe('المستودع في الذاكرة', () => {
     const parsed = parseEnvelope(tampered);
     expect(parsed.ok).toBe(false);
     expect(parsed.error).toContain('بصمة');
+  });
+
+  it('يقرأ النسخة القديمة ويحفظ الملاحظات والجزيرة ويرفض مواضع المباني المتداخلة', async () => {
+    const old = { format: 'takka-progress', version: 1, exportedAt: 1, profile, evidence: [evidence], sessions: [session] } as const;
+    const base = { ...old, sessions: [session], evidence: [evidence] };
+    const repo = new MemoryProgressRepository();
+    await repo.importProfile(new Blob([serializeEnvelope(base, 2)]));
+    const world = {
+      island: createInitialIslandState(), economy: createInitialEconomyState(), placement: createDefaultPlacement(),
+      journeys: { harbor: null, order: null, shares: null },
+    };
+    const reports = [{ id: 'note', profileId: profile.id, message: 'تجربة', activityId: 'a1', createdAt: 2, exported: false }];
+    await repo.importProfile(new Blob([serializeEnvelope({ ...base, world, reports }, 3)]));
+    const result = parseEnvelope(await (await repo.exportProfile(profile.id)).text()).snapshot;
+    expect(result?.world).toEqual(world);
+    expect(result?.reports).toEqual(reports);
+    world.placement.buildings[1] = { ...world.placement.buildings[0] };
+    expect(parseEnvelope(serializeEnvelope({ ...base, world }, 4)).ok).toBe(false);
   });
 
   it('الملف التالف لا يُستورد', async () => {

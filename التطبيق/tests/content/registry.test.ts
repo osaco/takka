@@ -9,6 +9,7 @@ import {
 import { validatePack } from '../../src/domain/content/validator';
 import arPack from '../../src/content-packs/g1-ar-v1.0/pack.json';
 import mathPack from '../../src/content-packs/g1-math-v1.0/pack.json';
+import { FOUNDATION_UNITS } from '../../src/content/learning-path';
 
 /**
  * البوابة: هذا الاختبار يفشل إذا دخلت حزمة غير مُدقَّقة،
@@ -58,11 +59,23 @@ describe('حزم المحتوى', () => {
 describe('فهرس المحتوى', () => {
   it('يجمع الحزم ويبني الفهارس الفرعية', () => {
     const index = buildContentIndex();
-    expect(index.packs.length).toBe(2);
-    expect(index.skills.length).toBe(17);
-    expect(index.activities.length).toBe(17);
-    expect(index.islands.length).toBe(6);
+    expect(index.packs.length).toBe(3);
+    expect(index.skills.length).toBe(18);
+    expect(index.activities.length).toBe(19);
+    expect(index.islands.length).toBe(7);
     expect(() => assertContentIndex(index)).not.toThrow();
+  });
+
+  it('يعرض كل سؤال بصري في المسار مرة واحدة ويربطه بحزمة صالحة', () => {
+    const index = buildContentIndex();
+    const ids = FOUNDATION_UNITS.flatMap(unit => unit.stages.flatMap(stage => stage.activities));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) {
+      const activity = index.byActivityId.get(id);
+      expect(activity, id).toBeDefined();
+      expect(activity?.audio?.optional ?? true).toBe(true);
+      expect(id).not.toMatch(/^g1\.ar\..*\.listen\./);
+    }
   });
 
   it('كل مهارة يخدمها نشاط واحد على الأقل', () => {

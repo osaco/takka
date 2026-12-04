@@ -214,7 +214,7 @@
       "islandId": "island-numbers",
       "skillId": "g1.math.count.1-5",
       "template": "drag_match",
-      "title": "اسحب المجموعة إلى عددها",
+      "title": "طابق المجموعة مع عددها",
       "difficulty": 1,
       "scaffolding": {
         "level": 1,
@@ -240,7 +240,7 @@
         "retry": "قريب. عُدّ مرة أخرى وابدأ من اليسار."
       },
       "config": {
-        "prompt": "عُدّ كل مجموعة، ثم اسحبها إلى عددها.",
+        "prompt": "المس المجموعة، ثم المس عددها.",
         "shuffleTargets": true,
         "pairs": [
           {
@@ -295,6 +295,7 @@
       "config": {
         "prompt": "أي مجموعة فيها 7 نجوم؟",
         "spokenText": "سَبْع",
+        "hideOptionLabels": true,
         "options": [
           { "id": "a", "label": "خمس نجوم", "count": 5, "glyph": "star", "correct": false },
           { "id": "b", "label": "سبع نجوم", "count": 7, "glyph": "star", "correct": true },
@@ -336,6 +337,7 @@
       "config": {
         "prompt": "أي مجموعة فيها أشياء أكثر؟",
         "spokenText": "أَكْثَر",
+        "hideOptionLabels": true,
         "options": [
           { "id": "a", "label": "ثلاث تفاحات", "count": 3, "glyph": "apple", "correct": false },
           { "id": "b", "label": "ست تفاحات", "count": 6, "glyph": "apple", "correct": true },
@@ -350,7 +352,7 @@
       "islandId": "island-numbers",
       "skillId": "g1.math.teens.read",
       "template": "drag_match",
-      "title": "اسحب المجموعة إلى عددها: 11 إلى 19",
+      "title": "طابق المجموعة مع عددها: ١١ إلى ١٩",
       "difficulty": 3,
       "scaffolding": {
         "level": 1,
@@ -375,7 +377,7 @@
         "retry": "قريب. عُدّ إلى العشرة، ثم تابع العدّ واحداً واحداً."
       },
       "config": {
-        "prompt": "عُدّ كل مجموعة، ثم اسحبها إلى عددها.",
+        "prompt": "المس المجموعة، ثم المس عددها.",
         "shuffleTargets": true,
         "pairs": [
           {
@@ -402,7 +404,7 @@
       "difficulty": 2,
       "scaffolding": {
         "level": 1,
-        "hint": "ابدأ من الثلاثة، ثم أضف واحدة واحدة: أربعة، خمسة."
+        "hint": "ابدأ من الثلاثة، ثم أضف القطعتين واحدةً واحدة، وحرّك إصبعك مع كل قطعة."
       },
       "source": {
         "kind": "pack",
@@ -420,7 +422,7 @@
       "audio": { "optional": true },
       "feedback": {
         "success": "ثلاثة واثنان يصيران خمسة. الميزان استوى.",
-        "retry": "قريب. ابدأ بالثلاثة وعُدّ اثنتين بعدها."
+        "retry": "ابدأ من الثلاثة، وأضف قطعة واحدة في كل مرة. راقب الميزان."
       },
       "config": {
         "prompt": "في الطرف الأول 3 و2. كم يساوي المجموع؟",
@@ -453,7 +455,7 @@
       "difficulty": 3,
       "scaffolding": {
         "level": 1,
-        "hint": "الميزان يخبرك: ما العدد الذي مع الثلاثة يصير سبعة؟"
+        "hint": "تخيّل سبع قطع. أخرج منها ثلاثاً واحدةً واحدة، ثم عُدّ ما بقي."
       },
       "source": {
         "kind": "pack",
@@ -471,7 +473,7 @@
       "audio": { "optional": true },
       "feedback": {
         "success": "سبعة فيها ثلاثة وأربعة. الطرح صحيح.",
-        "retry": "قريب. جرّب: ثلاثة وأي عدد يصير سبعة؟"
+        "retry": "ابدأ بسبع قطع، وخذ منها ثلاثاً. عُدّ القطع التي بقيت."
       },
       "config": {
         "prompt": "كان عندنا 7، وأخذنا 3. كم بقي؟",
@@ -571,6 +573,7 @@
       },
       "config": {
         "prompt": "أي شكل هو الدائرة؟",
+        "hideOptionLabels": true,
         "spokenText": "دائرة",
         "options": [
           { "id": "a", "label": "مربع", "glyph": "square", "correct": false },

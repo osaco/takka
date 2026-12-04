@@ -55,7 +55,6 @@ export function Balance({ activity, activityKey, onAttempt, onDone, reducedMotio
               ))
             )}
           </div>
-          <span className="takka-pan-total">المجموع المطلوب: {leftSide.total}</span>
         </div>
 
         <div className="takka-pan" aria-label="الطرف الثاني: اختر بطاقة">
@@ -79,6 +78,7 @@ export function Balance({ activity, activityKey, onAttempt, onDone, reducedMotio
                 className={`takka-weight-btn ${pick === option.id ? 'is-selected' : ''}`}
                 aria-pressed={pick === option.id}
                 aria-label={`الوزن ${option.label}`}
+                disabled={pick === correctAnswer}
                 onClick={() => choose(option)}
               >
                 <span className="takka-numeral">{option.label}</span>

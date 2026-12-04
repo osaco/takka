@@ -1,0 +1,80 @@
+{
+  "manifest": {
+    "id": "g1-patterns-v1.0",
+    "grade": 1,
+    "subject": "math",
+    "version": "0.1.0",
+    "title": "التفكير بالأشكال",
+    "edition": "أمثلة تكة الأصلية",
+    "publishedAt": "2026-12-04",
+    "auditStatus": "internal_reviewed",
+    "scopeNote": "عيّنة تأسيسية داخلية من مثالين بصريين.",
+    "coverage": { "declared": "توقّع العنصر التالي في نمط دوري بصري." }
+  },
+  "islands": [
+    { "id": "visual-patterns", "title": "الأنماط البصرية", "subject": "math" }
+  ],
+  "skills": [
+    {
+      "id": "g1.math.patterns.extend",
+      "grade": 1,
+      "subject": "math",
+      "islandId": "visual-patterns",
+      "title": "يتوقّع الشكل التالي في نمط متكرر",
+      "order": 0,
+      "sourceRef": { "kind": "foundational" }
+    }
+  ],
+  "activities": [
+    {
+      "id": "g1.math.patterns.choose.01",
+      "grade": 1,
+      "subject": "math",
+      "islandId": "visual-patterns",
+      "skillId": "g1.math.patterns.extend",
+      "title": "كمّل صف الأشكال",
+      "difficulty": 1,
+      "template": "listen_identify",
+      "source": { "kind": "foundational" },
+      "audit": { "status": "internal_reviewed", "reviewedAt": "2026-12-04", "notes": "فحص تسلسل المثال والإجابة داخليًا. المراجعة التربوية الميدانية معلقة." },
+      "scaffolding": { "level": 1, "hint": "ابدأ من اليمين. أي شكلين يرجعان بنفس الترتيب؟" },
+      "feedback": { "success": "دائرة ثم مربع، وتبدأ المجموعة من جديد بدائرة.", "retry": "تتبّع الأشكال بإصبعك وشوف شو بيتكرر." },
+      "config": {
+        "prompt": "أي شكل تحطّ مكان علامة السؤال؟",
+        "spokenText": "كمّل النمط",
+        "pattern": ["circle", "square", "circle", "square"],
+        "hideOptionLabels": true,
+        "options": [
+          { "id": "triangle", "glyph": "triangle", "label": "مثلث", "correct": false },
+          { "id": "circle", "glyph": "circle", "label": "دائرة", "correct": true },
+          { "id": "square", "glyph": "square", "label": "مربع", "correct": false }
+        ]
+      }
+    },
+    {
+      "id": "g1.math.patterns.choose.02",
+      "grade": 1,
+      "subject": "math",
+      "islandId": "visual-patterns",
+      "skillId": "g1.math.patterns.extend",
+      "title": "كمّل نمطًا من ثلاثة أشكال",
+      "difficulty": 2,
+      "template": "listen_identify",
+      "source": { "kind": "foundational" },
+      "audit": { "status": "internal_reviewed", "reviewedAt": "2026-12-04", "notes": "فحص تسلسل المثال والإجابة داخليًا. المراجعة التربوية الميدانية معلقة." },
+      "scaffolding": { "level": 1, "hint": "انظر لأول ثلاثة أشكال. تابع المجموعة الثانية بنفس الترتيب." },
+      "feedback": { "success": "مثلث ثم دائرة ثم نجمة. النجمة تكمل المجموعة الثانية.", "retry": "قارن المجموعة الجديدة بأول ثلاثة أشكال." },
+      "config": {
+        "prompt": "أي شكل تحطّ مكان علامة السؤال؟",
+        "spokenText": "كمّل النمط",
+        "pattern": ["triangle", "circle", "star", "triangle", "circle"],
+        "hideOptionLabels": true,
+        "options": [
+          { "id": "circle", "glyph": "circle", "label": "دائرة", "correct": false },
+          { "id": "triangle", "glyph": "triangle", "label": "مثلث", "correct": false },
+          { "id": "star", "glyph": "star", "label": "نجمة", "correct": true }
+        ]
+      }
+    }
+  ]
+}

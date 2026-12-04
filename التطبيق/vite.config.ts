@@ -25,6 +25,7 @@ export default defineConfig({
           vendor: ['react', 'react-dom', 'zustand'],
           storage: ['dexie'],
           schema: ['zod'],
+          'unit-one-bank': [r('./src/content/unit-one-bank.json')],
         },
       },
     },

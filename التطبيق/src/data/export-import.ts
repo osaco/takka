@@ -1,4 +1,5 @@
 import type { ExportEnvelope, ProgressSnapshot } from '@domain/storage/repository';
+import { worldBackup } from './world-backup';
 
 /**
  * بصمة تحقق بسيطة (FNV-1a 32-bit) — تكفي لمنع الاستيراد التالف،
@@ -27,7 +28,7 @@ export function stableStringify(value: unknown): string {
 }
 
 export function createEnvelope(snapshot: ProgressSnapshot, now: number): ExportEnvelope {
-  const payload: ProgressSnapshot = { ...snapshot, exportedAt: now };
+  const payload: ProgressSnapshot = JSON.parse(JSON.stringify({ ...snapshot, exportedAt: now }));
   return {
     format: 'takka-progress-export',
     version: 1,
@@ -55,7 +56,7 @@ export function parseEnvelope(text: string): ParseResult {
   }
 
   const env = raw as Partial<ExportEnvelope>;
-  if (env.format !== 'takka-progress-export' || env.version !== 1) {
+  if (!env || env.format !== 'takka-progress-export' || env.version !== 1) {
     return { ok: false, error: 'ملف تقدّم غير معروف الإصدار.' };
   }
   if (!env.payload || typeof env.checksum !== 'string') {
@@ -65,8 +66,17 @@ export function parseEnvelope(text: string): ParseResult {
   if (expected !== env.checksum) {
     return { ok: false, error: 'بصمة التحقق لا تطابق المحتوى — الملف تالف.' };
   }
-  if (env.payload.format !== 'takka-progress') {
+  const { profile, evidence, sessions, reports, world } = env.payload;
+  if (env.payload.format !== 'takka-progress' || env.payload.version !== 1 ||
+      !profile || typeof profile.id !== 'string' || !profile.id ||
+      !Array.isArray(evidence) || !Array.isArray(sessions) ||
+      (reports !== undefined && !Array.isArray(reports)) ||
+      ![...evidence, ...sessions, ...(reports ?? [])].every(row =>
+        row && typeof row.id === 'string' && row.profileId === profile.id)) {
     return { ok: false, error: 'محتوى التقدّم غير معروف.' };
+  }
+  if (world !== undefined && !worldBackup.safeParse(world).success) {
+    return { ok: false, error: 'تعذّرت قراءة حالة الجزيرة في الملف.' };
   }
   return { ok: true, snapshot: env.payload };
 }
