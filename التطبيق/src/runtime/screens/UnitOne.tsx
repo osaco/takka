@@ -8,9 +8,10 @@ import { Button, ProgressBar } from '@runtime/design';
 import { useRuntime } from '@runtime/store';
 import { optionPicture, UnitOneScene, UnitPicture, usesScreenDirections, visiblePrompt } from './UnitOneScene';
 import { TakkaMascot } from './TakkaMascot';
-import { UnitIcon, UnitOnePath } from './UnitOnePath';
-import { dueV3, emptyV3, readV3, stageVersion, startV3, V3_MATH_ID, writeV3, type V3Progress } from '@content/unit-one-v3';
+import { UnitOnePath } from './UnitOnePath';
+import { dueV3, emptyV3, LEVELS, readV3, stageVersion, startV3, suggestedV3Level, V3_MATH_ID, writeV3, type V3Progress } from '@content/unit-one-v3';
 import { V3Math } from './V3Math';
+import { RoundContinue, RoundFeedback, RoundFinish, vibrateAnswer } from './RoundFeedback';
 import './unit-one.css';
 
 const format = (value: number) => value.toLocaleString('ar-u-nu-arab');
@@ -24,11 +25,11 @@ export function UnitOneScreen({ playing }: { playing: boolean }) {
   const [round, setRound] = useState(() => profile ? readUnitRound(profile.id) : null);
   const [v3, setV3] = useState(() => profile ? readV3(profile.id) : emptyV3());
   const [v3Open, setV3Open] = useState(false);
+  const [showLevels, setShowLevels] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const inFlight = useRef(false);
   const title = useRef<HTMLHeadingElement>(null);
-  const feedback = useRef<HTMLDivElement>(null);
   const { completed, due } = unitProgress(evidence);
   if (Object.keys(v3.completed).length > 0) completed.add(V3_MATH_ID);
   const mathDue = stageVersion(V3_MATH_ID) === 'v3' ? dueV3(v3) : [];
@@ -42,29 +43,46 @@ export function UnitOneScreen({ playing }: { playing: boolean }) {
 
   useEffect(() => {
     if (!playing) return;
-    if (result) feedback.current?.focus();
-    else title.current?.focus();
+    if (!result) title.current?.focus();
   }, [playing, round?.index, result]);
 
   if (!profile) return null;
   const profileId = profile.id;
+  const reducedMotion = profile.reducedMotion;
 
   function updateV3(edit: (current: V3Progress) => V3Progress) {
     try {
-      const current = readV3(profileId);
+      const current = readV3(profileId, true);
       const updated = edit(current);
-      if (updated !== current) writeV3(profileId, updated);
+      if (updated === current) return false;
+      writeV3(profileId, updated);
       setV3(updated);
       setError('');
+      return true;
     } catch {
-      setError('تعذّر حفظ الجولة على هذا الجهاز. جرّب مرة ثانية.');
+      setError('تعذّر قراءة التقدّم أو حفظه. بقي السجل السابق على الجهاز.');
+      return false;
     }
   }
 
-  function openMath() {
-    setV3(readV3(profileId));
-    setV3Open(true);
-    go('unit-one');
+  function openMath(entry: 'stage' | 'levels' | 'resume' | 'review', reviewId?: string) {
+    try {
+      const current = readV3(profileId, true);
+      let updated = current;
+      if (entry === 'stage') {
+        const level = suggestedV3Level(current) ?? LEVELS[0];
+        if (level) updated = startV3(current, level.id);
+      }
+      if (entry === 'review' && reviewId) updated = startV3(current, reviewId);
+      if (updated !== current) writeV3(profileId, updated);
+      setV3(updated);
+      setShowLevels(entry === 'levels');
+      setV3Open(true);
+      setError('');
+      go('unit-one');
+    } catch {
+      setError('تعذّر فتح جولة العدّ. بقي سجلّك السابق على الجهاز.');
+    }
   }
 
   function save(nextRound: UnitRound | null): boolean {
@@ -98,6 +116,7 @@ export function UnitOneScreen({ playing }: { playing: boolean }) {
   }
 
   if (playing && v3Open) return <V3Math progress={v3} update={updateV3} error={error}
+    reducedMotion={reducedMotion} showLevels={showLevels} setShowLevels={setShowLevels}
     exit={() => { setV3Open(false); go('map'); }} />;
 
   if (playing && round && stage) {
@@ -105,14 +124,10 @@ export function UnitOneScreen({ playing }: { playing: boolean }) {
       const correct = round.itemIds.filter((_, index) =>
         evidence.some(entry => entry.id === answerId(round, index) && entry.kind !== 'exposed_only'),
       ).length;
-      return <div className="takka-screen unit-app unit-summary">
-        <div className="unit-summary-celebration"><TakkaMascot named />
-          <span className="unit-summary-mark"><UnitIcon name="check" /></span>
-        </div>
-        <h1 ref={title} tabIndex={-1}>{round.review ? 'أنهيت المراجعة' : 'أنهيت المرحلة'}</h1>
-        <p>{format(correct)} من {format(round.itemIds.length)} إجابات صحيحة</p>
+      return <RoundFinish title={round.review ? 'أنهيت المراجعة' : 'أنهيت المرحلة'}
+        correct={correct} total={round.itemIds.length} character={stage.subject === 'science' ? 'filfil' : 'mawja'}>
         <Button onClick={() => go('map')}>العودة للمسار</Button>
-      </div>;
+      </RoundFinish>;
     }
 
     const { options, expected, order } = unitOptions(item);
@@ -169,22 +184,22 @@ export function UnitOneScreen({ playing }: { playing: boolean }) {
         {!result && round.hinted && <p className="unit-hint" role="status">{item.hint}</p>}
       </div>
       <footer className="unit-play-foot">
-        {result && <div className="unit-feedback" data-success={Boolean(success)} role="status" tabIndex={-1} ref={feedback}>
-          <span className="unit-feedback-mark"><UnitIcon name={success ? 'check' : 'review'} /></span>
-          <div><strong>{success ? 'أحسنت!' : 'شوف الحل'}</strong>
-            <p><bdi>{solution}</bdi></p>
-          </div>
-        </div>}
+        {result && <RoundFeedback correct={Boolean(success)} title={success ? 'أحسنت!' : 'شوف الحل'}>
+          <p><bdi>{solution}</bdi></p>
+        </RoundFeedback>}
         {error && <p role="alert" className="unit-error">{error}</p>}
         {!result ? <div className="unit-actions">
           <Button variant="secondary" disabled={busy || round.hinted} onClick={() => save({ ...round, hinted: true })}>تلميح</Button>
-          <Button disabled={busy || round.selected.length !== expected.length} onClick={() => void persist(() => record({
-            id: answerId(round), sessionId: round.id, itemId: item.itemId, skillId: unitSkillId(item.skillId),
-            kind: correct ? round.hinted ? 'with_hint' : 'independent' : 'exposed_only',
-            templateId: order ? 'drag_match' : 'listen_identify', attempts: 1,
-            durationMs: Math.max(0, Date.now() - round.startedAt),
-          }))}>تحقّق</Button>
-        </div> : <Button disabled={busy} onClick={() => void persist(async () => {
+          <Button disabled={busy || round.selected.length !== expected.length} onClick={() => void persist(async () => {
+            await record({
+              id: answerId(round), sessionId: round.id, itemId: item.itemId, skillId: unitSkillId(item.skillId),
+              kind: correct ? round.hinted ? 'with_hint' : 'independent' : 'exposed_only',
+              templateId: order ? 'drag_match' : 'listen_identify', attempts: 1,
+              durationMs: Math.max(0, Date.now() - round.startedAt),
+            });
+            vibrateAnswer(correct, reducedMotion);
+          })}>تحقّق</Button>
+        </div> : <RoundContinue disabled={busy} last={round.index + 1 === round.itemIds.length} onClick={() => void persist(async () => {
           const index = round.index + 1;
           if (index === round.itemIds.length && !round.review) {
             await record({
@@ -194,7 +209,7 @@ export function UnitOneScreen({ playing }: { playing: boolean }) {
             });
           }
           save({ ...round, index, selected: [], marked: [], hinted: false, startedAt: Date.now() });
-        })}>{round.index + 1 === round.itemIds.length ? 'إنهاء الجولة' : 'متابعة'}</Button>}
+        })} />}
       </footer>
     </div>;
   }
@@ -204,13 +219,13 @@ export function UnitOneScreen({ playing }: { playing: boolean }) {
     resumeLabel={resumable && stage ? round.review ? 'المراجعة' : stage.title : mathPending ? 'جولة العدّ' : null}
     dueCount={due.length + mathDue.length} error={error} onStage={chosen => {
       if (resumable) go('unit-one');
-      else if (stageVersion(chosen.stageId) === 'v3') openMath();
+      else if (stageVersion(chosen.stageId) === 'v3') openMath('stage');
       else start(chosen);
     }}
-    onResume={() => { if (resumable) go('unit-one'); else openMath(); }} onParent={() => go('parent')} onReview={() => {
+    onLevels={() => openMath('levels')}
+    onResume={() => { if (resumable) go('unit-one'); else openMath('resume'); }} onParent={() => go('parent')} onReview={() => {
       if (mathDue[0]) {
-        openMath();
-        updateV3(current => startV3(current, mathDue[0]!.id));
+        openMath('review', mathDue[0].id);
         return;
       }
       const reviewStage = stages.find(entry => entry.stageId === due[0]?.stageId);

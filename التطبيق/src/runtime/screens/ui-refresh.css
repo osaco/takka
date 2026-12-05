@@ -1,5 +1,5 @@
 /* Light palette for this release's surfaces. Existing V2 activities keep their theme. */
-.takka-app[data-takka-theme="coast"]:has(.unit-path, .v3-screen, .refresh-parent) {
+.takka-app[data-takka-theme="coast"]:has(.unit-path, .v3-screen, .refresh-parent, .round-finish) {
   color-scheme: light;
   --paper: #f5f1e8;
   --card: #fffdf7;
@@ -47,15 +47,15 @@
   --refresh-shadow: 0 var(--refresh-raised) var(--coast-depth);
   font-family: 'Readex Pro', 'Segoe UI', Tahoma, Arial, sans-serif;
 }
-.takka-app[data-takka-theme="coast"]:has(.unit-path, .v3-screen, .refresh-parent) .takka-btn-primary {
+.takka-app[data-takka-theme="coast"]:has(.unit-path, .v3-screen, .refresh-parent, .round-finish) .takka-btn-primary {
   color: var(--refresh-on-primary);
   background: var(--journey);
   border-color: var(--journey-deep);
 }
-.takka-app[data-takka-theme="coast"]:has(.unit-path, .v3-screen, .refresh-parent) .takka-btn-primary:hover:not(:disabled) {
+.takka-app[data-takka-theme="coast"]:has(.unit-path, .v3-screen, .refresh-parent, .round-finish) .takka-btn-primary:hover:not(:disabled) {
   background: var(--journey-deep);
 }
-.takka-app[data-takka-theme="coast"]:has(.unit-path, .v3-screen, .refresh-parent) .takka-btn-primary:disabled {
+.takka-app[data-takka-theme="coast"]:has(.unit-path, .v3-screen, .refresh-parent, .round-finish) .takka-btn-primary:disabled {
   color: var(--unit-muted);
   background: var(--coast-raised);
   border-color: var(--fog);

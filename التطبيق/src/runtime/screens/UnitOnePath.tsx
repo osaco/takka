@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Button } from '@runtime/design';
 import { PILOT_SIZE, UNIT_ONE, type UnitStage } from '@content/unit-one';
+import { stageVersion } from '@content/unit-one-v3';
 import { TakkaMascot } from './TakkaMascot';
 
 const number = new Intl.NumberFormat('ar-u-nu-arab');
@@ -47,13 +48,14 @@ interface UnitOnePathProps {
   dueCount: number;
   error: string;
   onStage: (stage: UnitStage) => void;
+  onLevels: () => void;
   onResume: () => void;
   onReview: () => void;
   onParent: () => void;
 }
 
 export function UnitOnePath({
-  completed, next, active, resumeLabel, dueCount, error, onStage, onResume, onReview, onParent,
+  completed, next, active, resumeLabel, dueCount, error, onStage, onLevels, onResume, onReview, onParent,
 }: UnitOnePathProps) {
   const review = useRef<HTMLElement>(null);
   const nextNode = useRef<HTMLButtonElement>(null);
@@ -105,7 +107,6 @@ export function UnitOnePath({
               <summary>
                 <span className="coast-round-title"><strong>{group[0]?.roundTitle}</strong>
                   <span>{index < 2 ? group[0]?.bridge : 'قيد تجهيز الأنشطة'}</span></span>
-                {index === 1 && <TakkaMascot character="filfil" named />}
                 <UnitIcon name="arrow" />
               </summary>
               <div className="coast-steps">
@@ -118,6 +119,7 @@ export function UnitOnePath({
                   const available = (done || current) && (!resumeLabel || chosen.stageId === active?.stageId);
                   const state = available && current ? 'ready' : done ? 'done' : 'locked';
                   const action = state === 'ready' ? active ? 'كمّل' : 'ابدأ' : done ? 'أعد' : 'مقفلة';
+                  const companion = chosen.position === 2 ? 'mawja' : chosen.position === 8 ? 'filfil' : null;
                   return <li key={chosen.stageId} className="coast-stop" data-state={state} data-subject={chosen.subject}>
                     <button type="button" className="coast-node" ref={current ? nextNode : null} disabled={!available}
                       aria-current={state === 'ready' ? 'step' : undefined} aria-label={`${action} ${chosen.title}`}
@@ -127,6 +129,13 @@ export function UnitOnePath({
                       {state === 'ready' && <span className="coast-stop-action" aria-hidden="true">{action}</span>}
                     </button>
                     <span className="coast-stop-name">{chosen.title}</span>
+                    {available && !resumeLabel && stageVersion(chosen.stageId) === 'v3' &&
+                      <button className="coast-level-shortcut" type="button" aria-label="مستويات العدّ" onClick={onLevels}>
+                        <UnitIcon name="layers" /> مستويات
+                      </button>}
+                    {companion && <div className="coast-stop-companion">
+                      <TakkaMascot character={companion} named />
+                    </div>}
                   </li>;
                 })}</ol>
               </div>

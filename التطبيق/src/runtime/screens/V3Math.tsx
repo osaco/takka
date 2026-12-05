@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import {
-  advanceV3, canSubmit, currentTask, LEVELS, mathView, ordered, roundAttempt, startV3, submitV3, V3_MATH,
+  advanceV3, canSubmit, currentTask, isCorrect, LEVELS, mathView, ordered, roundAttempt, startV3, submitV3,
+  suggestedV3Level, V3_MATH,
   type MathAnswer, type MathView, type V3Progress, type V3Round,
 } from '@content/unit-one-v3';
 import { Button, ProgressBar } from '@runtime/design';
 import { TakkaMascot } from './TakkaMascot';
 import { UnitIcon } from './UnitOnePath';
 import { CountingPiece } from './CountingPiece';
+import { RoundContinue, RoundFeedback, RoundFinish, vibrateAnswer } from './RoundFeedback';
 import './v3-math.css';
 
 const number = new Intl.NumberFormat('ar-u-nu-arab');
@@ -103,7 +105,7 @@ function MathScene({ view, round, change }: { view: MathView; round: V3Round; ch
 }
 
 type Edit = (state: V3Progress) => V3Progress;
-type Update = (edit: Edit) => void;
+type Update = (edit: Edit) => boolean;
 
 function Demo({ view, onHelp }: { view: MathView; onHelp: () => void }) {
   const [marked, setMarked] = useState(false);
@@ -122,13 +124,14 @@ function Demo({ view, onHelp }: { view: MathView; onHelp: () => void }) {
   </details>;
 }
 
-export function V3Math({ progress, update, exit, error }: {
+export function V3Math({ progress, update, exit, error, reducedMotion, showLevels, setShowLevels }: {
   progress: V3Progress; update: Update; exit: () => void; error: string;
+  reducedMotion: boolean; showLevels: boolean; setShowLevels: (value: boolean) => void;
 }) {
   const round = progress.active;
   const view = round && mathView(currentTask(round) ?? '');
   const result = roundAttempt(progress);
-  const next = LEVELS.find(level => progress.completed[level.id] === undefined);
+  const next = suggestedV3Level(progress);
   const level = LEVELS.find(level => level.id === round?.levelId);
   const editRound = (edit: (round: V3Round) => V3Round) => update(state =>
     state.active?.id === round?.id && state.active && state.active.phase === round?.phase &&
@@ -137,15 +140,26 @@ export function V3Math({ progress, update, exit, error }: {
     state.active?.id === round?.id && state.active?.phase === round?.phase && state.active?.index === round?.index
       ? edit(state) : state);
   const done = round?.phase === 'done';
+  if (done && !showLevels) {
+    const isReview = round.core.length === 1;
+    const correct = progress.attempts.filter(attempt =>
+      attempt.session === round.id && round.core.includes(attempt.id) && attempt.correct).length;
+    return <RoundFinish title={isReview ? 'أنهيت المراجعة!' : 'أحسنت، أنهيت الجولة!'}
+      correct={correct} total={round.core.length}>
+      <Button onClick={exit}>العودة للمسار</Button>
+      {!isReview && next && <Button variant="secondary" onClick={() => update(state => startV3(state, next.id))}>المستوى التالي</Button>}
+      {!isReview && <Button variant="secondary" onClick={() => setShowLevels(true)}>كل المستويات</Button>}
+      {error && <p className="unit-error" role="alert">{error}</p>}
+    </RoundFinish>;
+  }
   if (!round || done) return <div className="takka-screen unit-app v3-screen v3-stage">
     <Button variant="secondary" onClick={exit}>العودة للمسار</Button>
     <div className="unit-prompt"><TakkaMascot /><div>
-      {done && <p className="unit-context" role="status">{round.core.length === 1 ? 'أنهيت مراجعة اليوم!' : 'أحسنت، أنهيت الجولة!'}</p>}
       <h1>{V3_MATH.title}</h1>
     </div></div>
     <div className="v3-levels">{LEVELS.map(level =>
       <Button key={level.id} variant="secondary" data-next={level === next}
-        onClick={() => update(state => startV3(state, level.id))}>
+        onClick={() => { if (update(state => startV3(state, level.id))) setShowLevels(false); }}>
         <span className="v3-level-icon"><UnitIcon name={progress.completed[level.id] !== undefined ? 'check' : levelIcons[level.index - 1] ?? 'trail'} /></span>
         <span className="v3-level-copy"><strong>{number.format(level.index)}. {level.title}</strong>
           {level === next && <small>المستوى المقترح</small>}
@@ -184,14 +198,16 @@ export function V3Math({ progress, update, exit, error }: {
     </div>
     <footer className="unit-play-foot">
       {round.submitted ? <>
-        <div className="unit-feedback" data-success={Boolean(result?.correct)} role="status"><div>
-          <strong>{result?.correct ? 'أحسنت!' : round.phase === 'core' ? 'سجّلنا المحاولة' : 'جرّبت مثالًا جديدًا'}</strong>
-          {round.phase !== 'core' && !result?.correct && <p>{view.feedbackAfterLevel}</p>}
-        </div></div>
-        <Button onClick={() => apply(advanceV3)}>متابعة</Button>
+        <RoundFeedback correct={Boolean(result?.correct)} title={result?.correct ? 'أحسنت!' : 'قريبة، جرّبناها!'}>
+          {!result?.correct && <p>{round.phase === 'core' ? 'بنجرب مثالًا جديدًا بعد الجولة.' : view.feedbackAfterLevel}</p>}
+        </RoundFeedback>
+        <RoundContinue last={round.index + 1 === total && (round.phase !== 'core' || round.repairs.length === 0)}
+          onClick={() => apply(advanceV3)} />
       </> : <div className="unit-actions">
         <Button variant="secondary" disabled={round.hinted} onClick={() => editRound(round => ({ ...round, hinted: true }))}>تلميح</Button>
-        <Button disabled={!canSubmit(view, round.answer)} onClick={() => apply(submitV3)}>تحقّق</Button>
+        <Button disabled={!canSubmit(view, round.answer)} onClick={() => {
+          if (apply(submitV3)) vibrateAnswer(isCorrect(view.id, round.answer), reducedMotion);
+        }}>تحقّق</Button>
       </div>}
       {error && <p className="unit-error" role="alert">{error}</p>}
     </footer>

@@ -65,7 +65,7 @@ export const emptyAnswer = (): MathAnswer => ({ picks: [], numbers: [] });
 
 export function canSubmit(view: MathView, answer: MathAnswer) {
   switch (view.mode) {
-    case 'build': return true;
+    case 'build': return answer.picks.length > 0;
     case 'tap': case 'audit': case 'select': case 'proof': return answer.picks.length > 0;
     case 'trace': return answer.picks.length > 0 && answer.numbers[0] != null;
     case 'compare_counts': case 'two_counts': case 'match_two': return answer.numbers[0] != null && answer.numbers[1] != null;
@@ -115,13 +115,18 @@ export type V3Round = z.infer<typeof roundSchema>;
 export const emptyV3 = (): V3Progress => ({ version: bank.version, active: null, completed: {}, attempts: [] });
 export const v3ProgressKey = (profileId: string) => `takka.unit1.v3.${profileId}`;
 
-export function readV3(profileId: string): V3Progress {
+export function readV3(profileId: string, requireReadable = false): V3Progress {
   try {
-    const parsed = v3ProgressSchema.safeParse(JSON.parse(localStorage.getItem(v3ProgressKey(profileId)) ?? 'null'));
-    return parsed.success ? parsed.data : emptyV3();
-  } catch {
+    const saved = localStorage.getItem(v3ProgressKey(profileId));
+    return saved === null ? emptyV3() : v3ProgressSchema.parse(JSON.parse(saved));
+  } catch (error) {
+    if (requireReadable) throw error;
     return emptyV3();
   }
+}
+
+export function suggestedV3Level(progress: V3Progress) {
+  return LEVELS.find(level => progress.completed[level.id] === undefined);
 }
 
 export function writeV3(profileId: string, state: V3Progress | null) {

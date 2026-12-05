@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { UNIT_ONE, unitProgress } from '@content/unit-one';
 import { readJourneys, restoreJourneys } from '../../src/data/world-backup';
 import {
-  advanceV3, currentTask, dueV3, emptyV3, hasV3Mastery, isCorrect, LEVELS, mathView,
-  ordered, readV3, stageVersion, startV3, submitV3, V3_BANK, V3_MATH, V3_TASKS, writeV3,
+  advanceV3, canSubmit, currentTask, dueV3, emptyV3, hasV3Mastery, isCorrect, LEVELS, mathView,
+  ordered, readV3, stageVersion, startV3, submitV3, suggestedV3Level, V3_BANK, V3_MATH, V3_TASKS, v3ProgressKey, writeV3,
   type MathAnswer, type V3Progress,
 } from '@content/unit-one-v3';
 
@@ -56,6 +56,26 @@ function mockStorage() {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Takka V3 math pilot', () => {
+  it('suggests a five-task level and blocks a commit with an empty tray', () => {
+    const state = startV3(emptyV3(), suggestedV3Level(emptyV3())!.id, day);
+    expect(state.active?.core).toHaveLength(5);
+    const build = mathView('U1.math.01.L1.Q3')!;
+    expect(canSubmit(build, blank)).toBe(false);
+    expect(canSubmit(build, { ...blank, picks: [0] })).toBe(true);
+    const tray = { ...state, active: { ...state.active!, index: 2 } };
+    expect(submitV3(tray, day)).toBe(tray);
+    expect(suggestedV3Level(play(state))?.id).toBe(LEVELS[1]?.id);
+  });
+
+  it('holds unreadable or other-version progress in place when opening a round for editing', () => {
+    mockStorage();
+    const saved = JSON.stringify({ ...emptyV3(), version: 'different-content-version' });
+    for (const raw of [saved, '{broken']) {
+      localStorage.setItem(v3ProgressKey('child'), raw);
+      expect(() => readV3('child', true)).toThrow();
+      expect(localStorage.getItem(v3ProgressKey('child'))).toBe(raw);
+    }
+  });
   it('uses all 53 math tasks with safe child views and authored grading', () => {
     expect(V3_TASKS).toHaveLength(53);
     expect(new Set(V3_TASKS.map(task => task.exampleFamilyId)).size).toBe(53);
