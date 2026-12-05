@@ -7,6 +7,7 @@ import { templateCounts } from '@content/registry';
 import { HARBOR_CARGO } from '@content/harbor-questions';
 import { SHARE_ITEMS } from '@content/orchard-shares';
 import { PILOT_SIZE, UNIT_ONE, unitItems, unitProgress } from '@content/unit-one';
+import { dueV3, hasV3Mastery, readV3, V3_MATH_ID } from '@content/unit-one-v3';
 import type { HarborDeliveryCargo } from '@domain/types';
 import type { ShareItem } from '@content/orchard-shares';
 
@@ -40,6 +41,8 @@ export function ParentScreen() {
   const totalMinutes = Math.round(sessions.reduce((sum, s) => sum + s.durationMs, 0) / 60000);
   const unitAttempts = evidence.filter(entry => unitItems.has(entry.itemId));
   const { completed, due } = unitProgress(evidence);
+  const v3 = profile ? readV3(profile.id) : null;
+  if (v3 && Object.keys(v3.completed).length > 0) completed.add(V3_MATH_ID);
 
   return (
     <div className="takka-screen unit-app">
@@ -99,7 +102,12 @@ export function ParentScreen() {
             }</li>;
           })}
         </ul>}
-        <p className="takka-meta">المحتوى تجريبي. إكمال المرحلة يعني إنهاء أسئلتها، والإجابات تُسجّل بحسب نوع المحاولة.</p>
+        {v3 && v3.attempts.length > 0 && <div>
+          <h3>العدّ حتى ٩</h3>
+          <p className="takka-meta">{Object.keys(v3.completed).length} من ٥ مستويات مكتملة · {dueV3(v3).length} مراجعات جاهزة</p>
+          <p className="takka-meta">{v3.attempts.filter(attempt => attempt.independent).length} أمثلة جديدة حُلّت باستقلال · {hasV3Mastery(v3) ? 'ظهر دليل إتقان العدّ' : 'نجمع أدلة التعلّم من زيارات مختلفة'}</p>
+        </div>}
+        <p className="takka-meta">المحتوى تجريبي. نسجّل إكمال الجولة ودليل الإتقان على حدة.</p>
       </Card>
 
       <Card>
