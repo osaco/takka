@@ -9,6 +9,8 @@ import { useRuntime } from '@runtime/store';
 import { optionPicture, UnitOneScene, UnitPicture, usesScreenDirections, visiblePrompt } from './UnitOneScene';
 import { TakkaMascot } from './TakkaMascot';
 import { UnitIcon, UnitOnePath } from './UnitOnePath';
+import { dueV3, emptyV3, readV3, stageVersion, startV3, V3_MATH_ID, writeV3, type V3Progress } from '@content/unit-one-v3';
+import { V3Math } from './V3Math';
 import './unit-one.css';
 
 const format = (value: number) => value.toLocaleString('ar-u-nu-arab');
@@ -20,12 +22,18 @@ export function UnitOneScreen({ playing }: { playing: boolean }) {
   const go = useRuntime(s => s.go);
   const record = useRuntime(s => s.recordUnitEvidence);
   const [round, setRound] = useState(() => profile ? readUnitRound(profile.id) : null);
+  const [v3, setV3] = useState(() => profile ? readV3(profile.id) : emptyV3());
+  const [v3Open, setV3Open] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const inFlight = useRef(false);
   const title = useRef<HTMLHeadingElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
   const { completed, due } = unitProgress(evidence);
+  if (Object.keys(v3.completed).length > 0) completed.add(V3_MATH_ID);
+  const mathDue = stageVersion(V3_MATH_ID) === 'v3' ? dueV3(v3) : [];
+  const mathPending = stageVersion(V3_MATH_ID) === 'v3' && v3.active && v3.active.phase !== 'done';
+  const mathStage = stages.find(entry => entry.stageId === V3_MATH_ID);
   const next = stages.slice(0, PILOT_SIZE).find(stage => !completed.has(stage.stageId));
   const resumable = round && round.index < round.itemIds.length;
   const stage = round && stages.find(entry => entry.stageId === round.stageId);
@@ -40,6 +48,24 @@ export function UnitOneScreen({ playing }: { playing: boolean }) {
 
   if (!profile) return null;
   const profileId = profile.id;
+
+  function updateV3(edit: (current: V3Progress) => V3Progress) {
+    try {
+      const current = readV3(profileId);
+      const updated = edit(current);
+      if (updated !== current) writeV3(profileId, updated);
+      setV3(updated);
+      setError('');
+    } catch {
+      setError('تعذّر حفظ الجولة على هذا الجهاز. جرّب مرة ثانية.');
+    }
+  }
+
+  function openMath() {
+    setV3(readV3(profileId));
+    setV3Open(true);
+    go('unit-one');
+  }
 
   function save(nextRound: UnitRound | null): boolean {
     try {
@@ -70,6 +96,9 @@ export function UnitOneScreen({ playing }: { playing: boolean }) {
       inFlight.current = false;
     }
   }
+
+  if (playing && v3Open) return <V3Math progress={v3} update={updateV3} error={error}
+    exit={() => { setV3Open(false); go('map'); }} />;
 
   if (playing && round && stage) {
     if (!item) {
@@ -170,10 +199,20 @@ export function UnitOneScreen({ playing }: { playing: boolean }) {
     </div>;
   }
 
-  return <UnitOnePath completed={completed} next={next} active={resumable && !round.review ? stage : null}
-    resumeLabel={resumable && stage ? round.review ? 'المراجعة' : stage.title : null}
-    dueCount={due.length} error={error} onStage={chosen => resumable ? go('unit-one') : start(chosen)}
-    onResume={() => go('unit-one')} onParent={() => go('parent')} onReview={() => {
+  return <UnitOnePath completed={completed} next={next}
+    active={resumable && !round.review ? stage : mathPending ? mathStage : null}
+    resumeLabel={resumable && stage ? round.review ? 'المراجعة' : stage.title : mathPending ? 'جولة العدّ' : null}
+    dueCount={due.length + mathDue.length} error={error} onStage={chosen => {
+      if (resumable) go('unit-one');
+      else if (stageVersion(chosen.stageId) === 'v3') openMath();
+      else start(chosen);
+    }}
+    onResume={() => { if (resumable) go('unit-one'); else openMath(); }} onParent={() => go('parent')} onReview={() => {
+      if (mathDue[0]) {
+        openMath();
+        updateV3(current => startV3(current, mathDue[0]!.id));
+        return;
+      }
       const reviewStage = stages.find(entry => entry.stageId === due[0]?.stageId);
       if (reviewStage) start(reviewStage, true);
     }} />;

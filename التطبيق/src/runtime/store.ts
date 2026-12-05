@@ -6,6 +6,7 @@ import { saveJourney } from '@data/harbor-journey';
 import { clearOrchardOrder } from '@data/orchard-order';
 import { saveShareJourney } from '@data/share-journey';
 import { writeUnitRound } from '@content/unit-one';
+import { writeV3 } from '@content/unit-one-v3';
 import { create } from 'zustand';
 import type { Activity } from '@domain/content/schema';
 import type { ProgressRepository } from '@domain/storage/repository';
@@ -514,6 +515,7 @@ export const useRuntime = create<RuntimeStore>((set, get) => {
       clearOrchardOrder(profile.id);
       try { saveShareJourney(profile.id, null); } catch { /* Local storage is unavailable. */ }
       try { writeUnitRound(profile.id, null); } catch { /* Local storage is unavailable. */ }
+      try { writeV3(profile.id, null); } catch { /* Local storage is unavailable. */ }
       writeLastProfileId(null);
       set({
         profile: null,

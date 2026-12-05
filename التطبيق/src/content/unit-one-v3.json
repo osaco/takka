@@ -1,0 +1,3729 @@
+{
+  "version": "3.0-pilot.1",
+  "unit": "U1",
+  "stages": [
+    {
+      "id": "U1.math.01",
+      "title": "أعدّ عناصر المجموعة حتى ٩",
+      "subject": "math",
+      "levels": [
+        {
+          "id": "U1.math.01.L1",
+          "index": 1,
+          "title": "أفهم",
+          "tasks": [
+            {
+              "id": "U1.math.01.L1.Q1",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "tap",
+              "role": "core",
+              "prompt": "المس كلّ كوب مرة واحدة.",
+              "answerKey": {
+                "visitedEachObjectExactlyOnce": true,
+                "objectCount": 1
+              },
+              "hintFirst": "ابدأ من طرف وتتبّع القطع واحدةً واحدة.",
+              "feedbackAfterLevel": "لكل شيء لمسة واحدة. العلامة تخبرك بما عَدَدْت.",
+              "exampleFamilyId": "U1.math.01:tap:أكواب:صف",
+              "independence": {
+                "eligibleAsEvidence": false,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L1.Q1.R",
+              "surface": {
+                "objectType": "أكواب",
+                "groupSize": 1
+              }
+            },
+            {
+              "id": "U1.math.01.L1.Q2",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "count",
+              "role": "core",
+              "prompt": "كم كتابًا ترى؟",
+              "answerKey": {
+                "total": 2
+              },
+              "hintFirst": "حرّك إصبعك على الأشياء من طرف واحد.",
+              "feedbackAfterLevel": "آخر عدد في العدّ الصحيح يصف عدد كل الأشياء.",
+              "exampleFamilyId": "U1.math.01:count:كتب:صف",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L1.Q2.R",
+              "surface": {
+                "objectType": "كتب",
+                "groupSize": 2
+              }
+            },
+            {
+              "id": "U1.math.01.L1.Q3",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "build",
+              "role": "core",
+              "prompt": "ضع في الصينية ثلاث دوائر.",
+              "answerKey": {
+                "total": 3
+              },
+              "hintFirst": "انظر للبطاقة ثم عدّ ما وضعت قبل أن تزيد.",
+              "feedbackAfterLevel": "أوقف الإضافة عندما يصبح عدد القطع مساويًا للطلب.",
+              "exampleFamilyId": "U1.math.01:build:دوائر:صينية مفتوحة بلا خانات ومخزون ٥ قطع؛ بطاقة ٣",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L1.Q3.R",
+              "surface": {
+                "objectType": "دوائر",
+                "targetNumber": 3,
+                "supplyMin": 5,
+                "capacityMode": "open_unmarked_area"
+              }
+            },
+            {
+              "id": "U1.math.01.L1.Q4",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "match",
+              "role": "core",
+              "prompt": "صِل مجموعة الأوراق ببطاقة عددها.",
+              "answerKey": {
+                "total": 2
+              },
+              "hintFirst": "عدّ المجموعة أولًا، ثم ابحث عن بطاقة آخر عدد.",
+              "feedbackAfterLevel": "نطابق الرقم مع عدد القطع، لا مع طول الصف أو حجمها.",
+              "exampleFamilyId": "U1.math.01:match:أوراق:صف",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L1.Q4.R",
+              "surface": {
+                "objectType": "أوراق",
+                "groupSize": 2,
+                "numberPool": [
+                  1,
+                  2,
+                  3
+                ],
+                "shufflePool": true
+              }
+            },
+            {
+              "id": "U1.math.01.L1.Q5",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "tap",
+              "role": "core",
+              "prompt": "المس كل صندوق مرة واحدة.",
+              "answerKey": {
+                "visitedEachObjectExactlyOnce": true,
+                "objectCount": 3
+              },
+              "hintFirst": "ابدأ من طرف وتتبّع القطع واحدةً واحدة.",
+              "feedbackAfterLevel": "لكل شيء لمسة واحدة. العلامة تخبرك بما عَدَدْت.",
+              "exampleFamilyId": "U1.math.01:tap:صناديق:مثلث بسيط",
+              "independence": {
+                "eligibleAsEvidence": false,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L1.Q5.R",
+              "surface": {
+                "objectType": "صناديق",
+                "groupSize": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "U1.math.01.L2",
+          "index": 2,
+          "title": "أتدرّب",
+          "tasks": [
+            {
+              "id": "U1.math.01.L2.Q1",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "count",
+              "role": "core",
+              "prompt": "كم مكعّبًا ترى؟",
+              "answerKey": {
+                "total": 4
+              },
+              "hintFirst": "حرّك إصبعك على الأشياء من طرف واحد.",
+              "feedbackAfterLevel": "آخر عدد في العدّ الصحيح يصف عدد كل الأشياء.",
+              "exampleFamilyId": "U1.math.01:count:مكعبات:صف",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L2.Q1.R",
+              "surface": {
+                "objectType": "مكعبات",
+                "groupSize": 4
+              }
+            },
+            {
+              "id": "U1.math.01.L2.Q2",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "build",
+              "role": "core",
+              "prompt": "ضع في الصندوق من الأقلام بقدر ما تُظهر البطاقة ٥.",
+              "answerKey": {
+                "total": 5
+              },
+              "hintFirst": "انظر للبطاقة ثم عدّ ما وضعت قبل أن تزيد.",
+              "feedbackAfterLevel": "أوقف الإضافة عندما يصبح عدد القطع مساويًا للطلب.",
+              "exampleFamilyId": "U1.math.01:build:أقلام:صندوق فارغ؛ ٧ أقلام في المخزون",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L2.Q2.R",
+              "surface": {
+                "objectType": "أقلام",
+                "targetNumber": 5,
+                "supplyMin": 7,
+                "capacityMode": "open_unmarked_area"
+              }
+            },
+            {
+              "id": "U1.math.01.L2.Q3",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "match",
+              "role": "core",
+              "prompt": "طابق المجموعة ببطاقة عددها.",
+              "answerKey": {
+                "total": 4
+              },
+              "hintFirst": "عدّ المجموعة أولًا، ثم ابحث عن بطاقة آخر عدد.",
+              "feedbackAfterLevel": "نطابق الرقم مع عدد القطع، لا مع طول الصف أو حجمها.",
+              "exampleFamilyId": "U1.math.01:match:أكواب:مربع؛ بدائل ٣ و٤ و٥",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L2.Q3.R",
+              "surface": {
+                "objectType": "أكواب",
+                "groupSize": 4,
+                "numberPool": [
+                  3,
+                  4,
+                  5
+                ],
+                "shufflePool": true
+              }
+            },
+            {
+              "id": "U1.math.01.L2.Q4",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "audit",
+              "role": "core",
+              "prompt": "المس الورقة التي لم تُعَدّ.",
+              "answerKey": {
+                "objectIndexOneBased": 3,
+                "markFault": "missing"
+              },
+              "hintFirst": "افحص علامة كل قطعة. لكل واحدة علامة واحدة فقط.",
+              "feedbackAfterLevel": "القطعة المعَدودة مرة واحدة لها أثر واحد، لا صفر ولا أثران.",
+              "exampleFamilyId": "U1.math.01:audit:أوراق:صف؛ علامة واحدة لكل ورقة عدا الثالثة بلا علامة",
+              "independence": {
+                "eligibleAsEvidence": false,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L2.Q4.R",
+              "surface": {
+                "objectType": "أوراق",
+                "groupSize": 5,
+                "countMarks": [
+                  1,
+                  1,
+                  0,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "U1.math.01.L2.Q5",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "select",
+              "role": "core",
+              "prompt": "المس مجموعة المشابك التي تطابق البطاقة ٤.",
+              "answerKey": {
+                "groupId": "g4"
+              },
+              "hintFirst": "عُدّ مجموعة واحدة في المرّة، مهما كان ترتيبها.",
+              "feedbackAfterLevel": "المجموعة الصحيحة فيها عدد الأشياء المكتوب، حتى لو بدا صفّها أقصر.",
+              "exampleFamilyId": "U1.math.01:select:مشابك:مجموعات مرسومة ٣ و٤ و٥ بتباعد متساوٍ",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L2.Q5.R",
+              "surface": {
+                "objectType": "مشابك",
+                "groups": [
+                  {
+                    "id": "g3",
+                    "count": 3
+                  },
+                  {
+                    "id": "g4",
+                    "count": 4
+                  },
+                  {
+                    "id": "g5",
+                    "count": 5
+                  }
+                ],
+                "shuffleGroups": true,
+                "targetNumber": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "U1.math.01.L3",
+          "index": 3,
+          "title": "أطبّق",
+          "tasks": [
+            {
+              "id": "U1.math.01.L3.Q1",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "tap",
+              "role": "core",
+              "prompt": "المس كل صدفة مرة واحدة.",
+              "answerKey": {
+                "visitedEachObjectExactlyOnce": true,
+                "objectCount": 6
+              },
+              "hintFirst": "ابدأ من طرف وتتبّع القطع واحدةً واحدة.",
+              "feedbackAfterLevel": "لكل شيء لمسة واحدة. العلامة تخبرك بما عَدَدْت.",
+              "exampleFamilyId": "U1.math.01:tap:أصداف:خلية من صفّين بثلاث خانات في كل صف",
+              "independence": {
+                "eligibleAsEvidence": false,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L3.Q1.R",
+              "surface": {
+                "objectType": "أصداف",
+                "groupSize": 6
+              }
+            },
+            {
+              "id": "U1.math.01.L3.Q2",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "count",
+              "role": "core",
+              "prompt": "كم قاربًا ورقيًا ترى؟",
+              "answerKey": {
+                "total": 7
+              },
+              "hintFirst": "حرّك إصبعك على الأشياء من طرف واحد.",
+              "feedbackAfterLevel": "آخر عدد في العدّ الصحيح يصف عدد كل الأشياء.",
+              "exampleFamilyId": "U1.math.01:count:قوارب ورقية:مشهد شاطئ مسطّح دون أشياء شبيهة",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L3.Q2.R",
+              "surface": {
+                "objectType": "قوارب ورقية",
+                "groupSize": 7
+              }
+            },
+            {
+              "id": "U1.math.01.L3.Q3",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "build",
+              "role": "core",
+              "prompt": "ضع في القارب بطاقات بقدر ما تُظهر البطاقة ٦.",
+              "answerKey": {
+                "total": 6
+              },
+              "hintFirst": "انظر للبطاقة ثم عدّ ما وضعت قبل أن تزيد.",
+              "feedbackAfterLevel": "أوقف الإضافة عندما يصبح عدد القطع مساويًا للطلب.",
+              "exampleFamilyId": "U1.math.01:build:بطاقات:مخزون ثماني بطاقات وسطح قارب فارغ",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L3.Q3.R",
+              "surface": {
+                "objectType": "بطاقات",
+                "targetNumber": 6,
+                "supplyMin": 8,
+                "capacityMode": "open_unmarked_area"
+              }
+            },
+            {
+              "id": "U1.math.01.L3.Q4",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "match",
+              "role": "core",
+              "prompt": "صِل الكمية ببطاقة عددها.",
+              "answerKey": {
+                "total": 7
+              },
+              "hintFirst": "عدّ المجموعة أولًا، ثم ابحث عن بطاقة آخر عدد.",
+              "feedbackAfterLevel": "نطابق الرقم مع عدد القطع، لا مع طول الصف أو حجمها.",
+              "exampleFamilyId": "U1.math.01:match:مكعّبات:إطار عشرة بلا ترقيم؛ بدائل ٦ و٧ و٨",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L3.Q4.R",
+              "surface": {
+                "objectType": "مكعّبات",
+                "groupSize": 7,
+                "numberPool": [
+                  6,
+                  7,
+                  8
+                ],
+                "shufflePool": true
+              }
+            },
+            {
+              "id": "U1.math.01.L3.Q5",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "trace",
+              "role": "core",
+              "prompt": "عُدّ الأوراق، ثم سجّل آخر عدد وصلت إليه.",
+              "answerKey": {
+                "total": 6
+              },
+              "hintFirst": "أكمل المرور على كل الأشياء، وبعدها سجّل العدد.",
+              "feedbackAfterLevel": "أثر كل لمسة يساعدك تتابع؛ العدد الأخير بعد اكتمال المرور هو الكل.",
+              "exampleFamilyId": "U1.math.01:trace:أوراق:قصة لوحة أوراق؛ علامات تتقدّم ١ إلى ٦ على كل ورقة بالترتيب بعد لمسها مرة واحدة",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L3.Q5.R",
+              "surface": {
+                "objectType": "أوراق",
+                "groupSize": 6
+              }
+            }
+          ]
+        },
+        {
+          "id": "U1.math.01.L4",
+          "index": 4,
+          "title": "أتحدى نفسي",
+          "tasks": [
+            {
+              "id": "U1.math.01.L4.Q1",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "count",
+              "role": "core",
+              "prompt": "كم زرًّا ترى؟",
+              "answerKey": {
+                "total": 8
+              },
+              "hintFirst": "حرّك إصبعك على الأشياء من طرف واحد.",
+              "feedbackAfterLevel": "آخر عدد في العدّ الصحيح يصف عدد كل الأشياء.",
+              "exampleFamilyId": "U1.math.01:count:أزرار:شكل دائري دون نقطة بداية مفروضة",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L4.Q1.R",
+              "surface": {
+                "objectType": "أزرار",
+                "groupSize": 8
+              }
+            },
+            {
+              "id": "U1.math.01.L4.Q2",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "tap",
+              "role": "core",
+              "prompt": "المس كل قطعة حصى مرة واحدة.",
+              "answerKey": {
+                "visitedEachObjectExactlyOnce": true,
+                "objectCount": 9
+              },
+              "hintFirst": "ابدأ من طرف وتتبّع القطع واحدةً واحدة.",
+              "feedbackAfterLevel": "لكل شيء لمسة واحدة. العلامة تخبرك بما عَدَدْت.",
+              "exampleFamilyId": "U1.math.01:tap:حصى مرسومة:توزيع غير منتظم دون تداخل",
+              "independence": {
+                "eligibleAsEvidence": false,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L4.Q2.R",
+              "surface": {
+                "objectType": "حصى مرسومة",
+                "groupSize": 9
+              }
+            },
+            {
+              "id": "U1.math.01.L4.Q3",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "audit",
+              "role": "core",
+              "prompt": "المس البطاقة التي عُدَّت مرتين.",
+              "answerKey": {
+                "objectIndexOneBased": 4,
+                "markFault": "duplicate"
+              },
+              "hintFirst": "افحص علامة كل قطعة. لكل واحدة علامة واحدة فقط.",
+              "feedbackAfterLevel": "القطعة المعَدودة مرة واحدة لها أثر واحد، لا صفر ولا أثران.",
+              "exampleFamilyId": "U1.math.01:audit:بطاقات:مشهد ظلّ؛ البطاقة رقم ٤ داخليًا عليها علامتان، والباقي علامة واحدة",
+              "independence": {
+                "eligibleAsEvidence": false,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L4.Q3.R",
+              "surface": {
+                "objectType": "بطاقات",
+                "groupSize": 7,
+                "countMarks": [
+                  1,
+                  1,
+                  1,
+                  2,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "U1.math.01.L4.Q4",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "compare_counts",
+              "role": "core",
+              "prompt": "عُدّ النقاط في كلّ لوحة. سجّل العددين.",
+              "answerKey": {
+                "totals": [
+                  8,
+                  8
+                ]
+              },
+              "hintFirst": "افحص كل لوحة من جديد، قطعة قطعة.",
+              "feedbackAfterLevel": "تحريك الأشياء لا يضيف إليها ولا يأخذ منها.",
+              "exampleFamilyId": "U1.math.01:compare_counts:نقاط:نفس القطع الثماني تُنقل من صف إلى شكل متعرّج بلا حذف أو إضافة؛ عرض قبل وبعد دون أعداد مطبوعة",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L4.Q4.R",
+              "surface": {
+                "objectType": "نقاط",
+                "groupSize": 8,
+                "groups": [
+                  {
+                    "id": "before",
+                    "count": 8,
+                    "layout": "منتظم"
+                  },
+                  {
+                    "id": "after",
+                    "count": 8,
+                    "layout": "غير منتظم"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "U1.math.01.L4.Q5",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "match",
+              "role": "core",
+              "prompt": "صِل الكمية ببطاقة العدد بعد أن تعدّها.",
+              "answerKey": {
+                "total": 9
+              },
+              "hintFirst": "عدّ المجموعة أولًا، ثم ابحث عن بطاقة آخر عدد.",
+              "feedbackAfterLevel": "نطابق الرقم مع عدد القطع، لا مع طول الصف أو حجمها.",
+              "exampleFamilyId": "U1.math.01:match:أغلفة دفاتر:صف غير منتظم؛ بدائل ٧ و٨ و٩",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L4.Q5.R",
+              "surface": {
+                "objectType": "أغلفة دفاتر",
+                "groupSize": 9,
+                "numberPool": [
+                  7,
+                  8,
+                  9
+                ],
+                "shufflePool": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "U1.math.01.L5",
+          "index": 5,
+          "title": "أستخدم ما تعلمته",
+          "tasks": [
+            {
+              "id": "U1.math.01.L5.Q1",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "select",
+              "role": "transfer",
+              "prompt": "أي مجموعة تطابق البطاقة ٧؟",
+              "answerKey": {
+                "groupId": "g7"
+              },
+              "hintFirst": "عُدّ مجموعة واحدة في المرّة، مهما كان ترتيبها.",
+              "feedbackAfterLevel": "المجموعة الصحيحة فيها عدد الأشياء المكتوب، حتى لو بدا صفّها أقصر.",
+              "exampleFamilyId": "U1.math.01:select:أعلام ورقية:ثلاث مجموعات متباعدة ٦ و٧ و٨؛ مجموعة السبعة متقاربة",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L5.Q1.R",
+              "surface": {
+                "objectType": "أعلام ورقية",
+                "groups": [
+                  {
+                    "id": "g6",
+                    "count": 6
+                  },
+                  {
+                    "id": "g7",
+                    "count": 7
+                  },
+                  {
+                    "id": "g8",
+                    "count": 8
+                  }
+                ],
+                "shuffleGroups": true,
+                "targetNumber": 7
+              }
+            },
+            {
+              "id": "U1.math.01.L5.Q2",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "count",
+              "role": "transfer",
+              "prompt": "كم تفاحة ترى في الصندوق؟",
+              "answerKey": {
+                "total": 9
+              },
+              "hintFirst": "حرّك إصبعك على الأشياء من طرف واحد.",
+              "feedbackAfterLevel": "آخر عدد في العدّ الصحيح يصف عدد كل الأشياء.",
+              "exampleFamilyId": "U1.math.01:count:تفاحات مرسومة:صندوق سوق؛ ٩ تفاحات موزعة دون تداخل؛ لا أرقام أو تركيب مجموعتين",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L5.Q2.R",
+              "surface": {
+                "objectType": "تفاحات مرسومة",
+                "groupSize": 9
+              }
+            },
+            {
+              "id": "U1.math.01.L5.Q3",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "build",
+              "role": "transfer",
+              "prompt": "ضع من النجوم بقدر ما تُظهر البطاقة ٨.",
+              "answerKey": {
+                "total": 8
+              },
+              "hintFirst": "انظر للبطاقة ثم عدّ ما وضعت قبل أن تزيد.",
+              "feedbackAfterLevel": "أوقف الإضافة عندما يصبح عدد القطع مساويًا للطلب.",
+              "exampleFamilyId": "U1.math.01:build:قطع على شكل نجمة:مخزون عشر قطع ولوحة فارغة؛ يمكن اختيار مواضع مختلفة",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L5.Q3.R",
+              "surface": {
+                "objectType": "قطع على شكل نجمة",
+                "targetNumber": 8,
+                "supplyMin": 10,
+                "capacityMode": "open_unmarked_area"
+              }
+            },
+            {
+              "id": "U1.math.01.L5.Q4",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "proof",
+              "role": "transfer",
+              "prompt": "أي طريق عدّ مرّ على كل قطعة مرة واحدة؟",
+              "answerKey": {
+                "routeId": "valid",
+                "visitsAllExactlyOnce": true
+              },
+              "hintFirst": "اتبع الطريقين، وراقب أين تكرر المرور أو فاتت قطعة.",
+              "feedbackAfterLevel": "الطريق الصالح يمر على كل قطعة مرة واحدة، ولو لم يكن الأقصر.",
+              "exampleFamilyId": "U1.math.01:proof:أحجار مسطّحة:لوحة فيها ٧ قطع؛ مساران مرسومان: أحدهما يمر بجميع القطع مرة والآخر يكرّر الخامسة ويترك الثالثة؛ يختلفان في العلامات لا الطول",
+              "independence": {
+                "eligibleAsEvidence": false,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.math.01.L5.Q4.R",
+              "surface": {
+                "objectType": "أحجار مسطّحة",
+                "groupSize": 7,
+                "routes": [
+                  {
+                    "id": "valid",
+                    "visits": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      7
+                    ]
+                  },
+                  {
+                    "id": "retry_position",
+                    "visits": [
+                      1,
+                      2,
+                      5,
+                      4,
+                      5,
+                      6,
+                      7
+                    ]
+                  }
+                ],
+                "shuffleRoutes": true
+              }
+            },
+            {
+              "id": "U1.math.01.L5.Q5",
+              "stageId": "U1.math.01",
+              "skillId": "math.count",
+              "mode": "match_two",
+              "role": "transfer",
+              "prompt": "ضع بطاقة العدد تحت كل مجموعة.",
+              "answerKey": {
+                "groups": {
+                  "groupA": 7,
+                  "groupB": 8
+                }
+              },
+              "hintFirst": "عُدّ كل مجموعة وحدها، ثم اختر بطاقة مستقلة لها.",
+              "feedbackAfterLevel": "كل بطاقة تصف مجموعتها فقط.",
+              "exampleFamilyId": "U1.math.01:match_two:بذور مرسومة:مشهد فصل دراسي: ٧ بذور في ترتيب غير منتظم و٨ بذور في صفّين؛ بطاقات ٧ و٨ و٩",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": true
+              },
+              "remediationRef": "U1.math.01.L5.Q5.R",
+              "surface": {
+                "objectType": "بذور مرسومة",
+                "numberPool": [
+                  7,
+                  8,
+                  9
+                ],
+                "shufflePool": true,
+                "groups": [
+                  {
+                    "id": "groupA",
+                    "count": 7
+                  },
+                  {
+                    "id": "groupB",
+                    "count": 8
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "remediation": [
+        {
+          "id": "U1.math.01.L1.Q1.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "tap",
+          "role": "remediation",
+          "prompt": "المس كل صدفة مرة واحدة.",
+          "answerKey": {
+            "visitedEachObjectExactlyOnce": true,
+            "objectCount": 2
+          },
+          "hintFirst": "ابدأ من طرف وتتبّع القطع واحدةً واحدة.",
+          "feedbackAfterLevel": "لكل شيء لمسة واحدة. العلامة تخبرك بما عَدَدْت.",
+          "exampleFamilyId": "U1.math.01:tap:صَدَفتان:صف؛ مساحات كبيرة قابلة للمس",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L1.Q1",
+          "surface": {
+            "objectType": "صَدَفتان",
+            "groupSize": 2
+          }
+        },
+        {
+          "id": "U1.math.01.L1.Q2.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "count",
+          "role": "remediation",
+          "prompt": "كم زهرة ترى؟",
+          "answerKey": {
+            "total": 3
+          },
+          "hintFirst": "حرّك إصبعك على الأشياء من طرف واحد.",
+          "feedbackAfterLevel": "آخر عدد في العدّ الصحيح يصف عدد كل الأشياء.",
+          "exampleFamilyId": "U1.math.01:count:زهرات:ثلاث صور في مثلث واسع",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L1.Q2",
+          "surface": {
+            "objectType": "زهرات",
+            "groupSize": 3
+          }
+        },
+        {
+          "id": "U1.math.01.L1.Q3.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "build",
+          "role": "remediation",
+          "prompt": "ضع على الرف حجرين.",
+          "answerKey": {
+            "total": 2
+          },
+          "hintFirst": "انظر للبطاقة ثم عدّ ما وضعت قبل أن تزيد.",
+          "feedbackAfterLevel": "أوقف الإضافة عندما يصبح عدد القطع مساويًا للطلب.",
+          "exampleFamilyId": "U1.math.01:build:أحجار دائرية:رف مفتوح لا خانات فيه ومخزون أربع قطع؛ بطاقة ٢",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L1.Q3",
+          "surface": {
+            "objectType": "أحجار دائرية",
+            "targetNumber": 2,
+            "supplyMin": 4,
+            "capacityMode": "open_unmarked_area"
+          }
+        },
+        {
+          "id": "U1.math.01.L1.Q4.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "match",
+          "role": "remediation",
+          "prompt": "صِل مجموعة القوارب بعددها.",
+          "answerKey": {
+            "total": 3
+          },
+          "hintFirst": "عدّ المجموعة أولًا، ثم ابحث عن بطاقة آخر عدد.",
+          "feedbackAfterLevel": "نطابق الرقم مع عدد القطع، لا مع طول الصف أو حجمها.",
+          "exampleFamilyId": "U1.math.01:match:قوارب صغيرة:صف؛ بطاقات ٢ و٣ و٤",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L1.Q4",
+          "surface": {
+            "objectType": "قوارب صغيرة",
+            "groupSize": 3,
+            "numberPool": [
+              2,
+              3,
+              4
+            ],
+            "shufflePool": true
+          }
+        },
+        {
+          "id": "U1.math.01.L1.Q5.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "tap",
+          "role": "remediation",
+          "prompt": "المس كل وعاء مرة واحدة.",
+          "answerKey": {
+            "visitedEachObjectExactlyOnce": true,
+            "objectCount": 2
+          },
+          "hintFirst": "ابدأ من طرف وتتبّع القطع واحدةً واحدة.",
+          "feedbackAfterLevel": "لكل شيء لمسة واحدة. العلامة تخبرك بما عَدَدْت.",
+          "exampleFamilyId": "U1.math.01:tap:أوعِيَة:متباعدة قطريًا",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L1.Q5",
+          "surface": {
+            "objectType": "أوعِيَة",
+            "groupSize": 2
+          }
+        },
+        {
+          "id": "U1.math.01.L2.Q1.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "count",
+          "role": "remediation",
+          "prompt": "كم نجمة ترى؟",
+          "answerKey": {
+            "total": 5
+          },
+          "hintFirst": "حرّك إصبعك على الأشياء من طرف واحد.",
+          "feedbackAfterLevel": "آخر عدد في العدّ الصحيح يصف عدد كل الأشياء.",
+          "exampleFamilyId": "U1.math.01:count:نجوم:صف قصير",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L2.Q1",
+          "surface": {
+            "objectType": "نجوم",
+            "groupSize": 5
+          }
+        },
+        {
+          "id": "U1.math.01.L2.Q2.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "build",
+          "role": "remediation",
+          "prompt": "ضع على الرف بطاقات بقدر ما تُظهر البطاقة ٤.",
+          "answerKey": {
+            "total": 4
+          },
+          "hintFirst": "انظر للبطاقة ثم عدّ ما وضعت قبل أن تزيد.",
+          "feedbackAfterLevel": "أوقف الإضافة عندما يصبح عدد القطع مساويًا للطلب.",
+          "exampleFamilyId": "U1.math.01:build:بطاقات صغيرة:رف فارغ ومخزون ست بطاقات؛ بطاقة عدد ٤",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L2.Q2",
+          "surface": {
+            "objectType": "بطاقات صغيرة",
+            "targetNumber": 4,
+            "supplyMin": 6,
+            "capacityMode": "open_unmarked_area"
+          }
+        },
+        {
+          "id": "U1.math.01.L2.Q3.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "match",
+          "role": "remediation",
+          "prompt": "طابق المجموعة مع عددها.",
+          "answerKey": {
+            "total": 5
+          },
+          "hintFirst": "عدّ المجموعة أولًا، ثم ابحث عن بطاقة آخر عدد.",
+          "feedbackAfterLevel": "نطابق الرقم مع عدد القطع، لا مع طول الصف أو حجمها.",
+          "exampleFamilyId": "U1.math.01:match:أقراص خضراء:ترتيب صليب هندسي؛ بدائل ٤ و٥ و٦",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L2.Q3",
+          "surface": {
+            "objectType": "أقراص خضراء",
+            "groupSize": 5,
+            "numberPool": [
+              4,
+              5,
+              6
+            ],
+            "shufflePool": true
+          }
+        },
+        {
+          "id": "U1.math.01.L2.Q4.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "audit",
+          "role": "remediation",
+          "prompt": "المس الشكل الذي لم يُعَدّ.",
+          "answerKey": {
+            "objectIndexOneBased": 2,
+            "markFault": "missing"
+          },
+          "hintFirst": "افحص علامة كل قطعة. لكل واحدة علامة واحدة فقط.",
+          "feedbackAfterLevel": "القطعة المعَدودة مرة واحدة لها أثر واحد، لا صفر ولا أثران.",
+          "exampleFamilyId": "U1.math.01:audit:أشكال بيضوية:أربع صور، والثانية وحدها بلا علامة؛ لا تعرض الترتيب الرقمي",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L2.Q4",
+          "surface": {
+            "objectType": "أشكال بيضوية",
+            "groupSize": 4,
+            "countMarks": [
+              1,
+              0,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "U1.math.01.L2.Q5.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "select",
+          "role": "remediation",
+          "prompt": "المس المجموعة التي تطابق ٥.",
+          "answerKey": {
+            "groupId": "g5"
+          },
+          "hintFirst": "عُدّ مجموعة واحدة في المرّة، مهما كان ترتيبها.",
+          "feedbackAfterLevel": "المجموعة الصحيحة فيها عدد الأشياء المكتوب، حتى لو بدا صفّها أقصر.",
+          "exampleFamilyId": "U1.math.01:select:أطباق:ثلاث مجموعات ٤ و٥ و٦؛ اجعل كل شكل مختلفًا قليلًا دون أن يغير عدد العناصر",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L2.Q5",
+          "surface": {
+            "objectType": "أطباق",
+            "groups": [
+              {
+                "id": "g4",
+                "count": 4
+              },
+              {
+                "id": "g5",
+                "count": 5
+              },
+              {
+                "id": "g6",
+                "count": 6
+              }
+            ],
+            "shuffleGroups": true,
+            "targetNumber": 5
+          }
+        },
+        {
+          "id": "U1.math.01.L3.Q1.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "tap",
+          "role": "remediation",
+          "prompt": "المس كل زهرة مرة واحدة.",
+          "answerKey": {
+            "visitedEachObjectExactlyOnce": true,
+            "objectCount": 7
+          },
+          "hintFirst": "ابدأ من طرف وتتبّع القطع واحدةً واحدة.",
+          "feedbackAfterLevel": "لكل شيء لمسة واحدة. العلامة تخبرك بما عَدَدْت.",
+          "exampleFamilyId": "U1.math.01:tap:زهور ورقية:صف أربع وصف ثلاث؛ مساحة لمس كبيرة",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L3.Q1",
+          "surface": {
+            "objectType": "زهور ورقية",
+            "groupSize": 7
+          }
+        },
+        {
+          "id": "U1.math.01.L3.Q2.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "count",
+          "role": "remediation",
+          "prompt": "كم حقيبة ترى؟",
+          "answerKey": {
+            "total": 6
+          },
+          "hintFirst": "حرّك إصبعك على الأشياء من طرف واحد.",
+          "feedbackAfterLevel": "آخر عدد في العدّ الصحيح يصف عدد كل الأشياء.",
+          "exampleFamilyId": "U1.math.01:count:حقائب:رسم حقائب غير متداخلة في محل؛ بلا أعداد",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L3.Q2",
+          "surface": {
+            "objectType": "حقائب",
+            "groupSize": 6
+          }
+        },
+        {
+          "id": "U1.math.01.L3.Q3.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "build",
+          "role": "remediation",
+          "prompt": "ضع في السلة قطعًا بقدر ما تُظهر البطاقة ٧.",
+          "answerKey": {
+            "total": 7
+          },
+          "hintFirst": "انظر للبطاقة ثم عدّ ما وضعت قبل أن تزيد.",
+          "feedbackAfterLevel": "أوقف الإضافة عندما يصبح عدد القطع مساويًا للطلب.",
+          "exampleFamilyId": "U1.math.01:build:قطع خشبية:مخزون تسع قطع وسلّة فارغة",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L3.Q3",
+          "surface": {
+            "objectType": "قطع خشبية",
+            "targetNumber": 7,
+            "supplyMin": 9,
+            "capacityMode": "open_unmarked_area"
+          }
+        },
+        {
+          "id": "U1.math.01.L3.Q4.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "match",
+          "role": "remediation",
+          "prompt": "طابق الرسمة مع العدد.",
+          "answerKey": {
+            "total": 6
+          },
+          "hintFirst": "عدّ المجموعة أولًا، ثم ابحث عن بطاقة آخر عدد.",
+          "feedbackAfterLevel": "نطابق الرقم مع عدد القطع، لا مع طول الصف أو حجمها.",
+          "exampleFamilyId": "U1.math.01:match:قطع قماش:إطار خانات من صفين، ستّ خانات ممتلئة؛ بدائل ٥ و٦ و٧",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L3.Q4",
+          "surface": {
+            "objectType": "قطع قماش",
+            "groupSize": 6,
+            "numberPool": [
+              5,
+              6,
+              7
+            ],
+            "shufflePool": true
+          }
+        },
+        {
+          "id": "U1.math.01.L3.Q5.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "trace",
+          "role": "remediation",
+          "prompt": "المس كل هلال ثم سجّل آخر عدد.",
+          "answerKey": {
+            "total": 7
+          },
+          "hintFirst": "أكمل المرور على كل الأشياء، وبعدها سجّل العدد.",
+          "feedbackAfterLevel": "أثر كل لمسة يساعدك تتابع؛ العدد الأخير بعد اكتمال المرور هو الكل.",
+          "exampleFamilyId": "U1.math.01:trace:رموز قمر:لوحة سبعة أهلة؛ التسلسل يظهر بعد لمس كل هلال لا قبله",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L3.Q5",
+          "surface": {
+            "objectType": "رموز قمر",
+            "groupSize": 7
+          }
+        },
+        {
+          "id": "U1.math.01.L4.Q1.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "count",
+          "role": "remediation",
+          "prompt": "كم حبّة ترى؟",
+          "answerKey": {
+            "total": 9
+          },
+          "hintFirst": "حرّك إصبعك على الأشياء من طرف واحد.",
+          "feedbackAfterLevel": "آخر عدد في العدّ الصحيح يصف عدد كل الأشياء.",
+          "exampleFamilyId": "U1.math.01:count:حبات بازلاء مرسومة:قوس عريض؛ لا تداخل",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L4.Q1",
+          "surface": {
+            "objectType": "حبات بازلاء مرسومة",
+            "groupSize": 9
+          }
+        },
+        {
+          "id": "U1.math.01.L4.Q2.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "tap",
+          "role": "remediation",
+          "prompt": "المس كل مغلف مرة واحدة.",
+          "answerKey": {
+            "visitedEachObjectExactlyOnce": true,
+            "objectCount": 8
+          },
+          "hintFirst": "ابدأ من طرف وتتبّع القطع واحدةً واحدة.",
+          "feedbackAfterLevel": "لكل شيء لمسة واحدة. العلامة تخبرك بما عَدَدْت.",
+          "exampleFamilyId": "U1.math.01:tap:مغلفات:توزيع في سطح نظيف، لا علامات مكررة",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L4.Q2",
+          "surface": {
+            "objectType": "مغلفات",
+            "groupSize": 8
+          }
+        },
+        {
+          "id": "U1.math.01.L4.Q3.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "audit",
+          "role": "remediation",
+          "prompt": "المس العلبة التي عُدَّت مرتين.",
+          "answerKey": {
+            "objectIndexOneBased": 1,
+            "markFault": "duplicate"
+          },
+          "hintFirst": "افحص علامة كل قطعة. لكل واحدة علامة واحدة فقط.",
+          "feedbackAfterLevel": "القطعة المعَدودة مرة واحدة لها أثر واحد، لا صفر ولا أثران.",
+          "exampleFamilyId": "U1.math.01:audit:علب:ست علب؛ الأولى عليها علامتان وغيرها علامة واحدة",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L4.Q3",
+          "surface": {
+            "objectType": "علب",
+            "groupSize": 6,
+            "countMarks": [
+              2,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "U1.math.01.L4.Q4.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "two_counts",
+          "role": "remediation",
+          "prompt": "عُدّ كل لوحة وحدها وسجّل العددين.",
+          "answerKey": {
+            "totals": [
+              6,
+              8
+            ]
+          },
+          "hintFirst": "عُدّ اللوحة الثانية من جديد، ثم سجّل رقمًا منفصلًا.",
+          "feedbackAfterLevel": "لكل لوحة عددها. افحصهما كلتيهما ولو اختلف ترتيب القطع.",
+          "exampleFamilyId": "U1.math.01:two_counts:مربعات مخملية:ست قطع في صفين متباعدين في اللوحة الأولى وثمان في صفوف متقاربة في الثانية؛ لا أرقام ولا علامة مساواة",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L4.Q4",
+          "surface": {
+            "objectType": "مربعات مخملية",
+            "groups": [
+              {
+                "id": "first",
+                "count": 6,
+                "layout": "متباعد"
+              },
+              {
+                "id": "second",
+                "count": 8,
+                "layout": "غير منتظم"
+              }
+            ],
+            "showNumberPool": false
+          }
+        },
+        {
+          "id": "U1.math.01.L4.Q5.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "match",
+          "role": "remediation",
+          "prompt": "صِل الأكواب ببطاقة عددها.",
+          "answerKey": {
+            "total": 8
+          },
+          "hintFirst": "عدّ المجموعة أولًا، ثم ابحث عن بطاقة آخر عدد.",
+          "feedbackAfterLevel": "نطابق الرقم مع عدد القطع، لا مع طول الصف أو حجمها.",
+          "exampleFamilyId": "U1.math.01:match:أكواب تطريز مرسومة:صفان متداخلان مكانيًا دون تلامس؛ بدائل ٧ و٨ و٩",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L4.Q5",
+          "surface": {
+            "objectType": "أكواب تطريز مرسومة",
+            "groupSize": 8,
+            "numberPool": [
+              7,
+              8,
+              9
+            ],
+            "shufflePool": true
+          }
+        },
+        {
+          "id": "U1.math.01.L5.Q1.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "select",
+          "role": "remediation",
+          "prompt": "أي مجموعة تطابق البطاقة ٨؟",
+          "answerKey": {
+            "groupId": "g8"
+          },
+          "hintFirst": "عُدّ مجموعة واحدة في المرّة، مهما كان ترتيبها.",
+          "feedbackAfterLevel": "المجموعة الصحيحة فيها عدد الأشياء المكتوب، حتى لو بدا صفّها أقصر.",
+          "exampleFamilyId": "U1.math.01:select:أوراق شجر:ثلاث مجموعات ٧ و٨ و٩ بأحجام تباعد مختلفة",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L5.Q1",
+          "surface": {
+            "objectType": "أوراق شجر",
+            "groups": [
+              {
+                "id": "g7",
+                "count": 7
+              },
+              {
+                "id": "g8",
+                "count": 8
+              },
+              {
+                "id": "g9",
+                "count": 9
+              }
+            ],
+            "shuffleGroups": true,
+            "targetNumber": 8
+          }
+        },
+        {
+          "id": "U1.math.01.L5.Q2.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "count",
+          "role": "remediation",
+          "prompt": "كم برتقالة ترى؟",
+          "answerKey": {
+            "total": 8
+          },
+          "hintFirst": "حرّك إصبعك على الأشياء من طرف واحد.",
+          "feedbackAfterLevel": "آخر عدد في العدّ الصحيح يصف عدد كل الأشياء.",
+          "exampleFamilyId": "U1.math.01:count:برتقالات:في رف عليه ثماني برتقالات غير متداخلة؛ لا توجد مجموعة ثانية",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L5.Q2",
+          "surface": {
+            "objectType": "برتقالات",
+            "groupSize": 8
+          }
+        },
+        {
+          "id": "U1.math.01.L5.Q3.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "build",
+          "role": "remediation",
+          "prompt": "ضع من الخرزات بقدر ما تُظهر البطاقة ٩.",
+          "answerKey": {
+            "total": 9
+          },
+          "hintFirst": "انظر للبطاقة ثم عدّ ما وضعت قبل أن تزيد.",
+          "feedbackAfterLevel": "أوقف الإضافة عندما يصبح عدد القطع مساويًا للطلب.",
+          "exampleFamilyId": "U1.math.01:build:خرزات مرسومة:مخزون ١١ على لوحة بيضاء؛ هدف مبين ببطاقة ٩",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L5.Q3",
+          "surface": {
+            "objectType": "خرزات مرسومة",
+            "targetNumber": 9,
+            "supplyMin": 11,
+            "capacityMode": "open_unmarked_area"
+          }
+        },
+        {
+          "id": "U1.math.01.L5.Q4.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "proof",
+          "role": "remediation",
+          "prompt": "أي مسار مرّ على كل قطعة مرة؟",
+          "answerKey": {
+            "routeId": "valid",
+            "visitsAllExactlyOnce": true
+          },
+          "hintFirst": "اتبع الطريقين، وراقب أين تكرر المرور أو فاتت قطعة.",
+          "feedbackAfterLevel": "الطريق الصالح يمر على كل قطعة مرة واحدة، ولو لم يكن الأقصر.",
+          "exampleFamilyId": "U1.math.01:proof:قطع فسيفساء:ثماني قطع ومساران؛ الصحيح يمر بكل قطعة مرة، والثاني يكرر الرابعة ويترك السابعة؛ لا فرق في لون الصحيح",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L5.Q4",
+          "surface": {
+            "objectType": "قطع فسيفساء",
+            "groupSize": 8,
+            "routes": [
+              {
+                "id": "valid",
+                "visits": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              },
+              {
+                "id": "retry_position",
+                "visits": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  4,
+                  8
+                ]
+              }
+            ],
+            "shuffleRoutes": true
+          }
+        },
+        {
+          "id": "U1.math.01.L5.Q5.R",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "match_two",
+          "role": "remediation",
+          "prompt": "ضع بطاقة العدد تحت كل مجموعة.",
+          "answerKey": {
+            "groups": {
+              "groupA": 8,
+              "groupB": 9
+            }
+          },
+          "hintFirst": "عُدّ كل مجموعة وحدها، ثم اختر بطاقة مستقلة لها.",
+          "feedbackAfterLevel": "كل بطاقة تصف مجموعتها فقط.",
+          "exampleFamilyId": "U1.math.01:match_two:مشابك ورقية:لوحة فيها ٨ مشابك على انحناء و٩ بترتيب ٣×٣؛ بدائل ٧ و٨ و٩",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.math.01.L5.Q5",
+          "surface": {
+            "objectType": "مشابك ورقية",
+            "numberPool": [
+              8,
+              9,
+              7
+            ],
+            "shufflePool": true,
+            "groups": [
+              {
+                "id": "groupA",
+                "count": 8
+              },
+              {
+                "id": "groupB",
+                "count": 9
+              }
+            ]
+          }
+        }
+      ],
+      "delayed": [
+        {
+          "id": "U1.math.01.D1",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "match",
+          "role": "delayed",
+          "prompt": "طابق الثمار مع العدد.",
+          "answerKey": {
+            "total": 4
+          },
+          "hintFirst": "عدّ المجموعة أولًا، ثم ابحث عن بطاقة آخر عدد.",
+          "feedbackAfterLevel": "نطابق الرقم مع عدد القطع، لا مع طول الصف أو حجمها.",
+          "exampleFamilyId": "U1.math.01:match:ثمار تين:أربع ثمار على شكل قوس وبطاقات ٣ و٤ و٥؛ لا عدد في السؤال",
+          "independence": {
+            "eligibleAsEvidence": true,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "delayDays": 1,
+          "requiresTaughtLevelId": "U1.math.01.L2",
+          "surface": {
+            "objectType": "ثمار تين",
+            "groupSize": 4,
+            "numberPool": [
+              3,
+              4,
+              5
+            ],
+            "shufflePool": true
+          }
+        },
+        {
+          "id": "U1.math.01.D2",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "trace",
+          "role": "delayed",
+          "prompt": "عُدّ السهام. ما العدد الأخير؟",
+          "answerKey": {
+            "total": 7
+          },
+          "hintFirst": "أكمل المرور على كل الأشياء، وبعدها سجّل العدد.",
+          "feedbackAfterLevel": "أثر كل لمسة يساعدك تتابع؛ العدد الأخير بعد اكتمال المرور هو الكل.",
+          "exampleFamilyId": "U1.math.01:trace:سهام ورقية:شكل سلّم من سبع قطع؛ أظهر أثر الالتقاط فقط لا الرقم قبل التسليم",
+          "independence": {
+            "eligibleAsEvidence": true,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "delayDays": 3,
+          "requiresTaughtLevelId": "U1.math.01.L3",
+          "surface": {
+            "objectType": "سهام ورقية",
+            "groupSize": 7
+          }
+        },
+        {
+          "id": "U1.math.01.D3",
+          "stageId": "U1.math.01",
+          "skillId": "math.count",
+          "mode": "two_counts",
+          "role": "delayed",
+          "prompt": "كم صدفة في كل لوحة؟ سجّل العددين.",
+          "answerKey": {
+            "totals": [
+              7,
+              9
+            ]
+          },
+          "hintFirst": "عُدّ اللوحة الثانية من جديد، ثم سجّل رقمًا منفصلًا.",
+          "feedbackAfterLevel": "لكل لوحة عددها. افحصهما كلتيهما ولو اختلف ترتيب القطع.",
+          "exampleFamilyId": "U1.math.01:two_counts:أصداف زخرفية:سبع أصداف على منحنى في لوحة المرسى وتسع متناثرة في لوحة الرف؛ لا بنك للأعداد؛ قدّم اللوحتين دون ترتيب مكاني يوحي بالنتيجة",
+          "independence": {
+            "eligibleAsEvidence": true,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": true
+          },
+          "delayDays": 7,
+          "requiresTaughtLevelId": "U1.math.01.L4",
+          "surface": {
+            "objectType": "أصداف زخرفية",
+            "groups": [
+              {
+                "id": "first",
+                "count": 7,
+                "layout": "متباعد"
+              },
+              {
+                "id": "second",
+                "count": 9,
+                "layout": "غير منتظم"
+              }
+            ],
+            "showNumberPool": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "U1.arabic.01",
+      "title": "الحرف الأول المكتوب: ر، د، ب",
+      "subject": "arabic",
+      "levels": [
+        {
+          "id": "U1.arabic.01.L1",
+          "index": 1,
+          "title": "أفهم",
+          "tasks": [
+            {
+              "id": "U1.arabic.01.L1.Q1",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "locate",
+              "role": "core",
+              "prompt": "المس الحرف الأول في الكلمة.",
+              "answerKey": {
+                "letterIndexFromStart": 1,
+                "baseLetter": "ر"
+              },
+              "hintFirst": "ابدأ من جهة اليمين. ابحث عن الحرف نفسه، لا الحركة.",
+              "feedbackAfterLevel": "أول الحروف المكتوبة هو الواقع في بداية الكلمة؛ الحركة ليست حرفًا مستقلًا.",
+              "exampleFamilyId": "U1.arabic.01:locate:رَأْس",
+              "independence": {
+                "eligibleAsEvidence": false,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L1.Q1.R",
+              "surface": {
+                "words": [
+                  "رَأْس"
+                ],
+                "letterBank": null,
+                "targetLetter": null,
+                "shuffleWords": false,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L1.Q2",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "match",
+              "role": "core",
+              "prompt": "طابق الحرف الأول من الكلمة مع البطاقة.",
+              "answerKey": "ر",
+              "hintFirst": "انظر إلى البداية أولًا، ولا تحسب الحرف الموجود في الوسط.",
+              "feedbackAfterLevel": "المطلوب أوّل حرف مكتوب؛ وجوده في وسط الكلمة لا يكفي.",
+              "exampleFamilyId": "U1.arabic.01:match:رَمْل",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L1.Q2.R",
+              "surface": {
+                "words": [
+                  "رَمْل"
+                ],
+                "letterBank": [
+                  "ز",
+                  "ر",
+                  "ق"
+                ],
+                "targetLetter": null,
+                "shuffleWords": false,
+                "shuffleLetterBank": true,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L1.Q3",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "locate",
+              "role": "core",
+              "prompt": "ضع علامة على الحرف الأول.",
+              "answerKey": {
+                "letterIndexFromStart": 1,
+                "baseLetter": "ر"
+              },
+              "hintFirst": "ابدأ من جهة اليمين. ابحث عن الحرف نفسه، لا الحركة.",
+              "feedbackAfterLevel": "أول الحروف المكتوبة هو الواقع في بداية الكلمة؛ الحركة ليست حرفًا مستقلًا.",
+              "exampleFamilyId": "U1.arabic.01:locate:رِيشَة",
+              "independence": {
+                "eligibleAsEvidence": false,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L1.Q3.R",
+              "surface": {
+                "words": [
+                  "رِيشَة"
+                ],
+                "letterBank": null,
+                "targetLetter": null,
+                "shuffleWords": false,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L1.Q4",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "match",
+              "role": "core",
+              "prompt": "صِل بطاقة «ر» بالكلمة التي تبدأ بها.",
+              "answerKey": "رَجُل",
+              "hintFirst": "انظر إلى البداية أولًا، ولا تحسب الحرف الموجود في الوسط.",
+              "feedbackAfterLevel": "المطلوب أوّل حرف مكتوب؛ وجوده في وسط الكلمة لا يكفي.",
+              "exampleFamilyId": "U1.arabic.01:match:رَجُل|قَمَر",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L1.Q4.R",
+              "surface": {
+                "words": [
+                  "رَجُل",
+                  "قَمَر"
+                ],
+                "letterBank": [
+                  "ر"
+                ],
+                "targetLetter": "ر",
+                "shuffleWords": true,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L1.Q5",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "sort",
+              "role": "core",
+              "prompt": "ضع في الجيب الكلمات التي تبدأ بـ«ر».",
+              "answerKey": [
+                "رُكْن",
+                "رَفّ"
+              ],
+              "hintFirst": "ابدأ من اليمين في كل بطاقة وافحص موضع النقطة عند الحاجة.",
+              "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+              "exampleFamilyId": "U1.arabic.01:sort:رُكْن|نَار|رَفّ|وَرَق",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L1.Q5.R",
+              "surface": {
+                "words": [
+                  "رَفّ",
+                  "رُكْن",
+                  "نَار",
+                  "وَرَق"
+                ],
+                "letterBank": [
+                  "ر"
+                ],
+                "targetLetter": "ر",
+                "shuffleWords": true,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            }
+          ]
+        },
+        {
+          "id": "U1.arabic.01.L2",
+          "index": 2,
+          "title": "أتدرّب",
+          "tasks": [
+            {
+              "id": "U1.arabic.01.L2.Q1",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "pair",
+              "role": "core",
+              "prompt": "صِل كل كلمة بالحرف المكتوب في بدايتها.",
+              "answerKey": {
+                "رَسْم": "ر",
+                "دَرْج": "د",
+                "بُوق": "ب"
+              },
+              "hintFirst": "قارن أول حرف في كل كلمة ببطاقات الحروف، لا بترتيبها.",
+              "feedbackAfterLevel": "تطابق بداية الكلمة الحرف نفسه، وقد يتغير شكل اتصاله بما بعده.",
+              "exampleFamilyId": "U1.arabic.01:pair:رَسْم=ر|دَرْج=د|بُوق=ب",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L2.Q1.R",
+              "surface": {
+                "words": [
+                  "رَسْم",
+                  "دَرْج",
+                  "بُوق"
+                ],
+                "letterBank": [
+                  "د",
+                  "ب",
+                  "ر"
+                ],
+                "targetLetter": null,
+                "shuffleWords": true,
+                "shuffleLetterBank": true,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L2.Q2",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "locate",
+              "role": "core",
+              "prompt": "المس الحرف الأول في الكلمة.",
+              "answerKey": {
+                "letterIndexFromStart": 1,
+                "baseLetter": "د"
+              },
+              "hintFirst": "ابدأ من جهة اليمين. ابحث عن الحرف نفسه، لا الحركة.",
+              "feedbackAfterLevel": "أول الحروف المكتوبة هو الواقع في بداية الكلمة؛ الحركة ليست حرفًا مستقلًا.",
+              "exampleFamilyId": "U1.arabic.01:locate:دُبّ",
+              "independence": {
+                "eligibleAsEvidence": false,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L2.Q2.R",
+              "surface": {
+                "words": [
+                  "دُبّ"
+                ],
+                "letterBank": null,
+                "targetLetter": null,
+                "shuffleWords": false,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L2.Q3",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "classify",
+              "role": "core",
+              "prompt": "ضع كل كلمة تحت الحرف الذي تبدأ به.",
+              "answerKey": {
+                "بُرْج": "ب",
+                "دَار": "د",
+                "رِمَال": "ر"
+              },
+              "hintFirst": "افحص بداية كل بطاقة قبل وضعها تحت عنوان.",
+              "feedbackAfterLevel": "نضع كل كلمة تحت حرفها الأول، لا حرف داخلها.",
+              "exampleFamilyId": "U1.arabic.01:classify:بُرْج|دَار|رِمَال",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L2.Q3.R",
+              "surface": {
+                "words": [
+                  "رِمَال",
+                  "دَار",
+                  "بُرْج"
+                ],
+                "letterBank": [
+                  "ر",
+                  "ب",
+                  "د"
+                ],
+                "targetLetter": null,
+                "shuffleWords": true,
+                "shuffleLetterBank": true,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L2.Q4",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "match",
+              "role": "core",
+              "prompt": "أي كلمة تبدأ بـ«ر»؟",
+              "answerKey": "رُمَّان",
+              "hintFirst": "انظر إلى البداية أولًا، ولا تحسب الحرف الموجود في الوسط.",
+              "feedbackAfterLevel": "المطلوب أوّل حرف مكتوب؛ وجوده في وسط الكلمة لا يكفي.",
+              "exampleFamilyId": "U1.arabic.01:match:مَرْسَم|رُمَّان",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L2.Q4.R",
+              "surface": {
+                "words": [
+                  "رُمَّان",
+                  "مَرْسَم"
+                ],
+                "letterBank": [
+                  "ر"
+                ],
+                "targetLetter": "ر",
+                "shuffleWords": true,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L2.Q5",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "sort",
+              "role": "core",
+              "prompt": "اختر كل الكلمات التي تبدأ بـ«ب».",
+              "answerKey": [
+                "بَلَد",
+                "بَرْق"
+              ],
+              "hintFirst": "ابدأ من اليمين في كل بطاقة وافحص موضع النقطة عند الحاجة.",
+              "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+              "exampleFamilyId": "U1.arabic.01:sort:بَلَد|جَبَل|بَرْق|دَرْب",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L2.Q5.R",
+              "surface": {
+                "words": [
+                  "جَبَل",
+                  "بَرْق",
+                  "دَرْب",
+                  "بَلَد"
+                ],
+                "letterBank": [
+                  "ب"
+                ],
+                "targetLetter": "ب",
+                "shuffleWords": true,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            }
+          ]
+        },
+        {
+          "id": "U1.arabic.01.L3",
+          "index": 3,
+          "title": "أطبّق",
+          "tasks": [
+            {
+              "id": "U1.arabic.01.L3.Q1",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "pair",
+              "role": "core",
+              "prompt": "صِل أول حرف من لافتات الحي ببطاقته.",
+              "answerKey": {
+                "رَغِيف": "ر",
+                "دَلْو": "د",
+                "بِسَاط": "ب"
+              },
+              "hintFirst": "قارن أول حرف في كل كلمة ببطاقات الحروف، لا بترتيبها.",
+              "feedbackAfterLevel": "تطابق بداية الكلمة الحرف نفسه، وقد يتغير شكل اتصاله بما بعده.",
+              "exampleFamilyId": "U1.arabic.01:pair:رَغِيف=ر|دَلْو=د|بِسَاط=ب",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L3.Q1.R",
+              "surface": {
+                "words": [
+                  "رَغِيف",
+                  "بِسَاط",
+                  "دَلْو"
+                ],
+                "letterBank": [
+                  "ر",
+                  "ب",
+                  "د"
+                ],
+                "targetLetter": null,
+                "shuffleWords": true,
+                "shuffleLetterBank": true,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L3.Q2",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "locate",
+              "role": "core",
+              "prompt": "على بطاقة الحديقة، المس حرف البداية.",
+              "answerKey": {
+                "letterIndexFromStart": 1,
+                "baseLetter": "ب"
+              },
+              "hintFirst": "ابدأ من جهة اليمين. ابحث عن الحرف نفسه، لا الحركة.",
+              "feedbackAfterLevel": "أول الحروف المكتوبة هو الواقع في بداية الكلمة؛ الحركة ليست حرفًا مستقلًا.",
+              "exampleFamilyId": "U1.arabic.01:locate:بُذُور",
+              "independence": {
+                "eligibleAsEvidence": false,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L3.Q2.R",
+              "surface": {
+                "words": [
+                  "بُذُور"
+                ],
+                "letterBank": null,
+                "targetLetter": null,
+                "shuffleWords": false,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L3.Q3",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "match",
+              "role": "core",
+              "prompt": "أي بطاقة تبدأ بالدال؟",
+              "answerKey": "دَفْتَر",
+              "hintFirst": "انظر إلى البداية أولًا، ولا تحسب الحرف الموجود في الوسط.",
+              "feedbackAfterLevel": "المطلوب أوّل حرف مكتوب؛ وجوده في وسط الكلمة لا يكفي.",
+              "exampleFamilyId": "U1.arabic.01:match:دَفْتَر|مَدْرَسَة",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L3.Q3.R",
+              "surface": {
+                "words": [
+                  "دَفْتَر",
+                  "مَدْرَسَة"
+                ],
+                "letterBank": [
+                  "د"
+                ],
+                "targetLetter": "د",
+                "shuffleWords": true,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L3.Q4",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "classify",
+              "role": "core",
+              "prompt": "ضع بطاقات الطريق تحت حروفها الأولى.",
+              "answerKey": {
+                "رُصِيف": "ر",
+                "بَحْر": "ب",
+                "دَرَّاجَة": "د"
+              },
+              "hintFirst": "افحص بداية كل بطاقة قبل وضعها تحت عنوان.",
+              "feedbackAfterLevel": "نضع كل كلمة تحت حرفها الأول، لا حرف داخلها.",
+              "exampleFamilyId": "U1.arabic.01:classify:رُصِيف|بَحْر|دَرَّاجَة",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L3.Q4.R",
+              "surface": {
+                "words": [
+                  "بَحْر",
+                  "دَرَّاجَة",
+                  "رُصِيف"
+                ],
+                "letterBank": [
+                  "د",
+                  "ب",
+                  "ر"
+                ],
+                "targetLetter": null,
+                "shuffleWords": true,
+                "shuffleLetterBank": true,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L3.Q5",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "sort",
+              "role": "core",
+              "prompt": "ضع في الحافظة ما يبدأ بـ«ب».",
+              "answerKey": [
+                "بَاب",
+                "بَلُّوط"
+              ],
+              "hintFirst": "ابدأ من اليمين في كل بطاقة وافحص موضع النقطة عند الحاجة.",
+              "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+              "exampleFamilyId": "U1.arabic.01:sort:ثَوْب|بَاب|حَبْل|بَلُّوط",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L3.Q5.R",
+              "surface": {
+                "words": [
+                  "ثَوْب",
+                  "بَاب",
+                  "حَبْل",
+                  "بَلُّوط"
+                ],
+                "letterBank": [
+                  "ب"
+                ],
+                "targetLetter": "ب",
+                "shuffleWords": true,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            }
+          ]
+        },
+        {
+          "id": "U1.arabic.01.L4",
+          "index": 4,
+          "title": "أتحدى نفسي",
+          "tasks": [
+            {
+              "id": "U1.arabic.01.L4.Q1",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "sort",
+              "role": "core",
+              "prompt": "اختر كل الكلمات التي تبدأ بالرّاء لا بالزاي.",
+              "answerKey": [
+                "رَائِحَة",
+                "رَمْز"
+              ],
+              "hintFirst": "قارن موضع النقطة وعدد النقاط في أول حرف فقط.",
+              "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+              "exampleFamilyId": "U1.arabic.01:sort:زَهْرَة|رَائِحَة|رَمْز|مِرْوَحَة",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L4.Q1.R",
+              "surface": {
+                "words": [
+                  "مِرْوَحَة",
+                  "رَائِحَة",
+                  "رَمْز",
+                  "زَهْرَة"
+                ],
+                "letterBank": [
+                  "ر"
+                ],
+                "targetLetter": "ر",
+                "shuffleWords": true,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L4.Q2",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "sort",
+              "role": "core",
+              "prompt": "ضع في الجيب البطاقات التي تبدأ بالدال، لا الذال.",
+              "answerKey": [
+                "دَرَجَة",
+                "دُرَّة"
+              ],
+              "hintFirst": "قارن موضع النقطة وعدد النقاط في أول حرف فقط.",
+              "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+              "exampleFamilyId": "U1.arabic.01:sort:ذِرَاع|دَرَجَة|دُرَّة|ذَهَب",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L4.Q2.R",
+              "surface": {
+                "words": [
+                  "دُرَّة",
+                  "ذِرَاع",
+                  "ذَهَب",
+                  "دَرَجَة"
+                ],
+                "letterBank": [
+                  "د"
+                ],
+                "targetLetter": "د",
+                "shuffleWords": true,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L4.Q3",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "match",
+              "role": "core",
+              "prompt": "أي كلمة تبدأ بـ«د» لا بـ«ذ»؟",
+              "answerKey": "دِيك",
+              "hintFirst": "قارن موضع النقطة وعدد النقاط في أول حرف فقط.",
+              "feedbackAfterLevel": "المطلوب أوّل حرف مكتوب؛ وجوده في وسط الكلمة لا يكفي.",
+              "exampleFamilyId": "U1.arabic.01:match:ذُرَة|دِيك",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L4.Q3.R",
+              "surface": {
+                "words": [
+                  "دِيك",
+                  "ذُرَة"
+                ],
+                "letterBank": [
+                  "د"
+                ],
+                "targetLetter": "د",
+                "shuffleWords": true,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L4.Q4",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "pair",
+              "role": "core",
+              "prompt": "طابق كل بداية بالحرف المكتوب وانتبه للنقط.",
+              "answerKey": {
+                "رَفِيق": "ر",
+                "بَطَّة": "ب",
+                "دَفَّة": "د"
+              },
+              "hintFirst": "قارن أول حرف في كل كلمة ببطاقات الحروف، لا بترتيبها.",
+              "feedbackAfterLevel": "تطابق بداية الكلمة الحرف نفسه، وقد يتغير شكل اتصاله بما بعده.",
+              "exampleFamilyId": "U1.arabic.01:pair:رَفِيق=ر|بَطَّة=ب|دَفَّة=د",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L4.Q4.R",
+              "surface": {
+                "words": [
+                  "دَفَّة",
+                  "بَطَّة",
+                  "رَفِيق"
+                ],
+                "letterBank": [
+                  "ر",
+                  "ب",
+                  "د"
+                ],
+                "targetLetter": null,
+                "shuffleWords": true,
+                "shuffleLetterBank": true,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L4.Q5",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "sort",
+              "role": "core",
+              "prompt": "ضع في الجيب الكلمات التي تبدأ بالباء.",
+              "answerKey": [
+                "بَكَرَة",
+                "بُسْتَان"
+              ],
+              "hintFirst": "قارن موضع النقطة وعدد النقاط في أول حرف فقط.",
+              "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+              "exampleFamilyId": "U1.arabic.01:sort:تَذْكِرَة|بَكَرَة|نَجْمَة|بُسْتَان",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L4.Q5.R",
+              "surface": {
+                "words": [
+                  "بَكَرَة",
+                  "نَجْمَة",
+                  "تَذْكِرَة",
+                  "بُسْتَان"
+                ],
+                "letterBank": [
+                  "ب"
+                ],
+                "targetLetter": "ب",
+                "shuffleWords": true,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            }
+          ]
+        },
+        {
+          "id": "U1.arabic.01.L5",
+          "index": 5,
+          "title": "أستخدم ما تعلمته",
+          "tasks": [
+            {
+              "id": "U1.arabic.01.L5.Q1",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "classify",
+              "role": "transfer",
+              "prompt": "صنّف لافتات الرف حسب أول حرف مكتوب.",
+              "answerKey": {
+                "بَوَّابَة": "ب",
+                "دُخَان": "د",
+                "رَحْلَة": "ر"
+              },
+              "hintFirst": "افحص بداية كل بطاقة قبل وضعها تحت عنوان.",
+              "feedbackAfterLevel": "نضع كل كلمة تحت حرفها الأول، لا حرف داخلها.",
+              "exampleFamilyId": "U1.arabic.01:classify:بَوَّابَة|دُخَان|رَحْلَة",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": true
+              },
+              "remediationRef": "U1.arabic.01.L5.Q1.R",
+              "surface": {
+                "words": [
+                  "رَحْلَة",
+                  "دُخَان",
+                  "بَوَّابَة"
+                ],
+                "letterBank": [
+                  "د",
+                  "ر",
+                  "ب"
+                ],
+                "targetLetter": null,
+                "shuffleWords": true,
+                "shuffleLetterBank": true,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L5.Q2",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "match",
+              "role": "transfer",
+              "prompt": "أي بطاقة على الرف تبدأ بالرّاء؟",
+              "answerKey": "رَحِيق",
+              "hintFirst": "انظر إلى البداية أولًا، ولا تحسب الحرف الموجود في الوسط.",
+              "feedbackAfterLevel": "المطلوب أوّل حرف مكتوب؛ وجوده في وسط الكلمة لا يكفي.",
+              "exampleFamilyId": "U1.arabic.01:match:قَرِيب|رَحِيق",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L5.Q2.R",
+              "surface": {
+                "words": [
+                  "رَحِيق",
+                  "قَرِيب"
+                ],
+                "letterBank": [
+                  "ر"
+                ],
+                "targetLetter": "ر",
+                "shuffleWords": true,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L5.Q3",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "locate",
+              "role": "transfer",
+              "prompt": "المس بداية هذه الكلمة الجديدة.",
+              "answerKey": {
+                "letterIndexFromStart": 1,
+                "baseLetter": "د"
+              },
+              "hintFirst": "ابدأ من جهة اليمين. ابحث عن الحرف نفسه، لا الحركة.",
+              "feedbackAfterLevel": "أول الحروف المكتوبة هو الواقع في بداية الكلمة؛ الحركة ليست حرفًا مستقلًا.",
+              "exampleFamilyId": "U1.arabic.01:locate:دَائِرَة",
+              "independence": {
+                "eligibleAsEvidence": false,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L5.Q3.R",
+              "surface": {
+                "words": [
+                  "دَائِرَة"
+                ],
+                "letterBank": null,
+                "targetLetter": null,
+                "shuffleWords": false,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L5.Q4",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "pair",
+              "role": "transfer",
+              "prompt": "أعد ترتيب بطاقات الدفتر تحت أول حرف.",
+              "answerKey": {
+                "بِرْكَة": "ب",
+                "دَمْعَة": "د",
+                "رِيح": "ر"
+              },
+              "hintFirst": "قارن أول حرف في كل كلمة ببطاقات الحروف، لا بترتيبها.",
+              "feedbackAfterLevel": "تطابق بداية الكلمة الحرف نفسه، وقد يتغير شكل اتصاله بما بعده.",
+              "exampleFamilyId": "U1.arabic.01:pair:بِرْكَة=ب|دَمْعَة=د|رِيح=ر",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L5.Q4.R",
+              "surface": {
+                "words": [
+                  "بِرْكَة",
+                  "دَمْعَة",
+                  "رِيح"
+                ],
+                "letterBank": [
+                  "د",
+                  "ر",
+                  "ب"
+                ],
+                "targetLetter": null,
+                "shuffleWords": true,
+                "shuffleLetterBank": true,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            },
+            {
+              "id": "U1.arabic.01.L5.Q5",
+              "stageId": "U1.arabic.01",
+              "skillId": "arabic.first-letter",
+              "mode": "sort",
+              "role": "transfer",
+              "prompt": "اختر كل البطاقات التي تبدأ بالباء، لا التي فيها باء في مكان آخر.",
+              "answerKey": [
+                "بَسْمَة",
+                "بَذْرَة"
+              ],
+              "hintFirst": "ابدأ من اليمين في كل بطاقة وافحص موضع النقطة عند الحاجة.",
+              "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+              "exampleFamilyId": "U1.arabic.01:sort:حَبَّة|بَسْمَة|كُتُب|بَذْرَة",
+              "independence": {
+                "eligibleAsEvidence": true,
+                "firstCommittedOnly": true,
+                "disallowAfterHelpOrReveal": true,
+                "transferCandidate": false
+              },
+              "remediationRef": "U1.arabic.01.L5.Q5.R",
+              "surface": {
+                "words": [
+                  "بَذْرَة",
+                  "حَبَّة",
+                  "بَسْمَة",
+                  "كُتُب"
+                ],
+                "letterBank": [
+                  "ب"
+                ],
+                "targetLetter": "ب",
+                "shuffleWords": true,
+                "shuffleLetterBank": false,
+                "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+                "rtl": true,
+                "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+              }
+            }
+          ]
+        }
+      ],
+      "remediation": [
+        {
+          "id": "U1.arabic.01.L1.Q1.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "locate",
+          "role": "remediation",
+          "prompt": "المس أول حرف مكتوب.",
+          "answerKey": {
+            "letterIndexFromStart": 1,
+            "baseLetter": "ر"
+          },
+          "hintFirst": "ابدأ من جهة اليمين. ابحث عن الحرف نفسه، لا الحركة.",
+          "feedbackAfterLevel": "أول الحروف المكتوبة هو الواقع في بداية الكلمة؛ الحركة ليست حرفًا مستقلًا.",
+          "exampleFamilyId": "U1.arabic.01:locate:رَوْضَة",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L1.Q1",
+          "surface": {
+            "words": [
+              "رَوْضَة"
+            ],
+            "letterBank": null,
+            "targetLetter": null,
+            "shuffleWords": false,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L1.Q2.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "match",
+          "role": "remediation",
+          "prompt": "طابق أول الحروف بالبطاقة.",
+          "answerKey": "ر",
+          "hintFirst": "انظر إلى البداية أولًا، ولا تحسب الحرف الموجود في الوسط.",
+          "feedbackAfterLevel": "المطلوب أوّل حرف مكتوب؛ وجوده في وسط الكلمة لا يكفي.",
+          "exampleFamilyId": "U1.arabic.01:match:رِمْح",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L1.Q2",
+          "surface": {
+            "words": [
+              "رِمْح"
+            ],
+            "letterBank": [
+              "ز",
+              "ر",
+              "ق"
+            ],
+            "targetLetter": null,
+            "shuffleWords": false,
+            "shuffleLetterBank": true,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L1.Q3.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "locate",
+          "role": "remediation",
+          "prompt": "ضع إصبعك على حرف البداية.",
+          "answerKey": {
+            "letterIndexFromStart": 1,
+            "baseLetter": "ر"
+          },
+          "hintFirst": "ابدأ من جهة اليمين. ابحث عن الحرف نفسه، لا الحركة.",
+          "feedbackAfterLevel": "أول الحروف المكتوبة هو الواقع في بداية الكلمة؛ الحركة ليست حرفًا مستقلًا.",
+          "exampleFamilyId": "U1.arabic.01:locate:رُكْبَة",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L1.Q3",
+          "surface": {
+            "words": [
+              "رُكْبَة"
+            ],
+            "letterBank": null,
+            "targetLetter": null,
+            "shuffleWords": false,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L1.Q4.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "match",
+          "role": "remediation",
+          "prompt": "صِل «ر» بالكلمة التي تبدأ به.",
+          "answerKey": "رَمَاد",
+          "hintFirst": "انظر إلى البداية أولًا، ولا تحسب الحرف الموجود في الوسط.",
+          "feedbackAfterLevel": "المطلوب أوّل حرف مكتوب؛ وجوده في وسط الكلمة لا يكفي.",
+          "exampleFamilyId": "U1.arabic.01:match:رَمَاد|بَحَّار",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L1.Q4",
+          "surface": {
+            "words": [
+              "رَمَاد",
+              "بَحَّار"
+            ],
+            "letterBank": [
+              "ر"
+            ],
+            "targetLetter": "ر",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L1.Q5.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "sort",
+          "role": "remediation",
+          "prompt": "اختر الكلمات التي تبدأ بالرّاء.",
+          "answerKey": [
+            "رَايَة",
+            "رُطْب"
+          ],
+          "hintFirst": "ابدأ من اليمين في كل بطاقة وافحص موضع النقطة عند الحاجة.",
+          "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+          "exampleFamilyId": "U1.arabic.01:sort:رَايَة|نَهْر|رُطْب|مَطَر",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L1.Q5",
+          "surface": {
+            "words": [
+              "رُطْب",
+              "نَهْر",
+              "مَطَر",
+              "رَايَة"
+            ],
+            "letterBank": [
+              "ر"
+            ],
+            "targetLetter": "ر",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L2.Q1.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "pair",
+          "role": "remediation",
+          "prompt": "طابق كل كلمة بحرف بدايتها.",
+          "answerKey": {
+            "رَحْب": "ر",
+            "دَقِيق": "د",
+            "بِئْر": "ب"
+          },
+          "hintFirst": "قارن أول حرف في كل كلمة ببطاقات الحروف، لا بترتيبها.",
+          "feedbackAfterLevel": "تطابق بداية الكلمة الحرف نفسه، وقد يتغير شكل اتصاله بما بعده.",
+          "exampleFamilyId": "U1.arabic.01:pair:رَحْب=ر|دَقِيق=د|بِئْر=ب",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L2.Q1",
+          "surface": {
+            "words": [
+              "دَقِيق",
+              "بِئْر",
+              "رَحْب"
+            ],
+            "letterBank": [
+              "ر",
+              "د",
+              "ب"
+            ],
+            "targetLetter": null,
+            "shuffleWords": true,
+            "shuffleLetterBank": true,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L2.Q2.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "locate",
+          "role": "remediation",
+          "prompt": "المس أول حرف مكتوب.",
+          "answerKey": {
+            "letterIndexFromStart": 1,
+            "baseLetter": "د"
+          },
+          "hintFirst": "ابدأ من جهة اليمين. ابحث عن الحرف نفسه، لا الحركة.",
+          "feedbackAfterLevel": "أول الحروف المكتوبة هو الواقع في بداية الكلمة؛ الحركة ليست حرفًا مستقلًا.",
+          "exampleFamilyId": "U1.arabic.01:locate:دَوْر",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L2.Q2",
+          "surface": {
+            "words": [
+              "دَوْر"
+            ],
+            "letterBank": null,
+            "targetLetter": null,
+            "shuffleWords": false,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L2.Q3.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "classify",
+          "role": "remediation",
+          "prompt": "ضع الكلمات تحت بطاقات بداياتها.",
+          "answerKey": {
+            "بَطّ": "ب",
+            "دَفْتَرَانِ": "د",
+            "رَابِط": "ر"
+          },
+          "hintFirst": "افحص بداية كل بطاقة قبل وضعها تحت عنوان.",
+          "feedbackAfterLevel": "نضع كل كلمة تحت حرفها الأول، لا حرف داخلها.",
+          "exampleFamilyId": "U1.arabic.01:classify:بَطّ|دَفْتَرَانِ|رَابِط",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L2.Q3",
+          "surface": {
+            "words": [
+              "رَابِط",
+              "دَفْتَرَانِ",
+              "بَطّ"
+            ],
+            "letterBank": [
+              "ب",
+              "ر",
+              "د"
+            ],
+            "targetLetter": null,
+            "shuffleWords": true,
+            "shuffleLetterBank": true,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L2.Q4.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "match",
+          "role": "remediation",
+          "prompt": "أي بطاقة تبدأ بالرّاء؟",
+          "answerKey": "رُبْع",
+          "hintFirst": "انظر إلى البداية أولًا، ولا تحسب الحرف الموجود في الوسط.",
+          "feedbackAfterLevel": "المطلوب أوّل حرف مكتوب؛ وجوده في وسط الكلمة لا يكفي.",
+          "exampleFamilyId": "U1.arabic.01:match:مِرْآة|رُبْع",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L2.Q4",
+          "surface": {
+            "words": [
+              "مِرْآة",
+              "رُبْع"
+            ],
+            "letterBank": [
+              "ر"
+            ],
+            "targetLetter": "ر",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L2.Q5.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "sort",
+          "role": "remediation",
+          "prompt": "انقل الكلمات التي تبدأ بالباء.",
+          "answerKey": [
+            "بَطَاطَا",
+            "بِلَاد"
+          ],
+          "hintFirst": "ابدأ من اليمين في كل بطاقة وافحص موضع النقطة عند الحاجة.",
+          "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+          "exampleFamilyId": "U1.arabic.01:sort:بَطَاطَا|أَرْنَب|بِلَاد|سَبَق",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L2.Q5",
+          "surface": {
+            "words": [
+              "أَرْنَب",
+              "سَبَق",
+              "بِلَاد",
+              "بَطَاطَا"
+            ],
+            "letterBank": [
+              "ب"
+            ],
+            "targetLetter": "ب",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L3.Q1.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "pair",
+          "role": "remediation",
+          "prompt": "اربط الكلمات بأوّل حروفها.",
+          "answerKey": {
+            "رَاحَة": "ر",
+            "دَهْلِيز": "د",
+            "بُرْتُقَال": "ب"
+          },
+          "hintFirst": "قارن أول حرف في كل كلمة ببطاقات الحروف، لا بترتيبها.",
+          "feedbackAfterLevel": "تطابق بداية الكلمة الحرف نفسه، وقد يتغير شكل اتصاله بما بعده.",
+          "exampleFamilyId": "U1.arabic.01:pair:رَاحَة=ر|دَهْلِيز=د|بُرْتُقَال=ب",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L3.Q1",
+          "surface": {
+            "words": [
+              "رَاحَة",
+              "بُرْتُقَال",
+              "دَهْلِيز"
+            ],
+            "letterBank": [
+              "د",
+              "ر",
+              "ب"
+            ],
+            "targetLetter": null,
+            "shuffleWords": true,
+            "shuffleLetterBank": true,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L3.Q2.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "locate",
+          "role": "remediation",
+          "prompt": "المس الحرف الأول في البطاقة.",
+          "answerKey": {
+            "letterIndexFromStart": 1,
+            "baseLetter": "ب"
+          },
+          "hintFirst": "ابدأ من جهة اليمين. ابحث عن الحرف نفسه، لا الحركة.",
+          "feedbackAfterLevel": "أول الحروف المكتوبة هو الواقع في بداية الكلمة؛ الحركة ليست حرفًا مستقلًا.",
+          "exampleFamilyId": "U1.arabic.01:locate:بَرْمِيل",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L3.Q2",
+          "surface": {
+            "words": [
+              "بَرْمِيل"
+            ],
+            "letterBank": null,
+            "targetLetter": null,
+            "shuffleWords": false,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L3.Q3.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "match",
+          "role": "remediation",
+          "prompt": "أي بطاقة تبدأ بالدال؟",
+          "answerKey": "دَلِيل",
+          "hintFirst": "انظر إلى البداية أولًا، ولا تحسب الحرف الموجود في الوسط.",
+          "feedbackAfterLevel": "المطلوب أوّل حرف مكتوب؛ وجوده في وسط الكلمة لا يكفي.",
+          "exampleFamilyId": "U1.arabic.01:match:دَلِيل|مَقْعَد",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L3.Q3",
+          "surface": {
+            "words": [
+              "دَلِيل",
+              "مَقْعَد"
+            ],
+            "letterBank": [
+              "د"
+            ],
+            "targetLetter": "د",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L3.Q4.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "classify",
+          "role": "remediation",
+          "prompt": "صنّف بطاقات المتجر بحسب الحرف الأول.",
+          "answerKey": {
+            "رُسُوم": "ر",
+            "بَصَل": "ب",
+            "دِرْع": "د"
+          },
+          "hintFirst": "افحص بداية كل بطاقة قبل وضعها تحت عنوان.",
+          "feedbackAfterLevel": "نضع كل كلمة تحت حرفها الأول، لا حرف داخلها.",
+          "exampleFamilyId": "U1.arabic.01:classify:رُسُوم|بَصَل|دِرْع",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L3.Q4",
+          "surface": {
+            "words": [
+              "بَصَل",
+              "دِرْع",
+              "رُسُوم"
+            ],
+            "letterBank": [
+              "ر",
+              "ب",
+              "د"
+            ],
+            "targetLetter": null,
+            "shuffleWords": true,
+            "shuffleLetterBank": true,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L3.Q5.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "sort",
+          "role": "remediation",
+          "prompt": "ضع الكلمات التي تبدأ بـ«ب» في الجيب.",
+          "answerKey": [
+            "بِطَاقَة",
+            "بَلَاح"
+          ],
+          "hintFirst": "ابدأ من اليمين في كل بطاقة وافحص موضع النقطة عند الحاجة.",
+          "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+          "exampleFamilyId": "U1.arabic.01:sort:ثَلْج|بِطَاقَة|مِصْبَاح|بَلَاح",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L3.Q5",
+          "surface": {
+            "words": [
+              "مِصْبَاح",
+              "بَلَاح",
+              "بِطَاقَة",
+              "ثَلْج"
+            ],
+            "letterBank": [
+              "ب"
+            ],
+            "targetLetter": "ب",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L4.Q1.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "sort",
+          "role": "remediation",
+          "prompt": "اختر كلمات تبدأ بـ«ر» ولا تبدأ بـ«ز».",
+          "answerKey": [
+            "رَسَّام",
+            "رُطُوبَة"
+          ],
+          "hintFirst": "قارن موضع النقطة وعدد النقاط في أول حرف فقط.",
+          "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+          "exampleFamilyId": "U1.arabic.01:sort:زَيْت|رَسَّام|رُطُوبَة|مَرْكَب",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L4.Q1",
+          "surface": {
+            "words": [
+              "رُطُوبَة",
+              "زَيْت",
+              "رَسَّام",
+              "مَرْكَب"
+            ],
+            "letterBank": [
+              "ر"
+            ],
+            "targetLetter": "ر",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L4.Q2.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "sort",
+          "role": "remediation",
+          "prompt": "اختر كلمات تبدأ بدال بلا نقطة.",
+          "answerKey": [
+            "دُخُول",
+            "دَوَاء"
+          ],
+          "hintFirst": "قارن موضع النقطة وعدد النقاط في أول حرف فقط.",
+          "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+          "exampleFamilyId": "U1.arabic.01:sort:ذُبَاب|دُخُول|دَوَاء|ذَيْل",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L4.Q2",
+          "surface": {
+            "words": [
+              "ذُبَاب",
+              "دُخُول",
+              "ذَيْل",
+              "دَوَاء"
+            ],
+            "letterBank": [
+              "د"
+            ],
+            "targetLetter": "د",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L4.Q3.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "match",
+          "role": "remediation",
+          "prompt": "أي كلمة تبدأ بالدال؟",
+          "answerKey": "دَفْعَة",
+          "hintFirst": "قارن موضع النقطة وعدد النقاط في أول حرف فقط.",
+          "feedbackAfterLevel": "المطلوب أوّل حرف مكتوب؛ وجوده في وسط الكلمة لا يكفي.",
+          "exampleFamilyId": "U1.arabic.01:match:ذِئْب|دَفْعَة",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L4.Q3",
+          "surface": {
+            "words": [
+              "دَفْعَة",
+              "ذِئْب"
+            ],
+            "letterBank": [
+              "د"
+            ],
+            "targetLetter": "د",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L4.Q4.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "pair",
+          "role": "remediation",
+          "prompt": "أعد توصيل كل كلمة بحرفها الأول.",
+          "answerKey": {
+            "دَرْس": "د",
+            "بِذْلَة": "ب",
+            "رَافِعَة": "ر"
+          },
+          "hintFirst": "قارن موضع النقطة وعدد النقاط في أول حرف فقط.",
+          "feedbackAfterLevel": "تطابق بداية الكلمة الحرف نفسه، وقد يتغير شكل اتصاله بما بعده.",
+          "exampleFamilyId": "U1.arabic.01:pair:دَرْس=د|بِذْلَة=ب|رَافِعَة=ر",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L4.Q4",
+          "surface": {
+            "words": [
+              "بِذْلَة",
+              "دَرْس",
+              "رَافِعَة"
+            ],
+            "letterBank": [
+              "ر",
+              "د",
+              "ب"
+            ],
+            "targetLetter": null,
+            "shuffleWords": true,
+            "shuffleLetterBank": true,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L4.Q5.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "sort",
+          "role": "remediation",
+          "prompt": "انقل الكلمات التي تبدأ بالباء.",
+          "answerKey": [
+            "بُقْعَة",
+            "بُومَة"
+          ],
+          "hintFirst": "قارن موضع النقطة وعدد النقاط في أول حرف فقط.",
+          "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+          "exampleFamilyId": "U1.arabic.01:sort:تَمْرِين|بُقْعَة|نُجُوم|بُومَة",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L4.Q5",
+          "surface": {
+            "words": [
+              "بُقْعَة",
+              "تَمْرِين",
+              "بُومَة",
+              "نُجُوم"
+            ],
+            "letterBank": [
+              "ب"
+            ],
+            "targetLetter": "ب",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L5.Q1.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "classify",
+          "role": "remediation",
+          "prompt": "صنّف بطاقات الدفتر بحسب أول حرف.",
+          "answerKey": {
+            "بُرْكَان": "ب",
+            "دَمْج": "د",
+            "رَغْوَة": "ر"
+          },
+          "hintFirst": "افحص بداية كل بطاقة قبل وضعها تحت عنوان.",
+          "feedbackAfterLevel": "نضع كل كلمة تحت حرفها الأول، لا حرف داخلها.",
+          "exampleFamilyId": "U1.arabic.01:classify:بُرْكَان|دَمْج|رَغْوَة",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L5.Q1",
+          "surface": {
+            "words": [
+              "رَغْوَة",
+              "بُرْكَان",
+              "دَمْج"
+            ],
+            "letterBank": [
+              "ر",
+              "د",
+              "ب"
+            ],
+            "targetLetter": null,
+            "shuffleWords": true,
+            "shuffleLetterBank": true,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L5.Q2.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "match",
+          "role": "remediation",
+          "prompt": "أي بطاقة تبدأ براء؟",
+          "answerKey": "رَوْنَق",
+          "hintFirst": "انظر إلى البداية أولًا، ولا تحسب الحرف الموجود في الوسط.",
+          "feedbackAfterLevel": "المطلوب أوّل حرف مكتوب؛ وجوده في وسط الكلمة لا يكفي.",
+          "exampleFamilyId": "U1.arabic.01:match:مَرِيض|رَوْنَق",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L5.Q2",
+          "surface": {
+            "words": [
+              "رَوْنَق",
+              "مَرِيض"
+            ],
+            "letterBank": [
+              "ر"
+            ],
+            "targetLetter": "ر",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L5.Q3.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "locate",
+          "role": "remediation",
+          "prompt": "المس بداية هذه البطاقة.",
+          "answerKey": {
+            "letterIndexFromStart": 1,
+            "baseLetter": "د"
+          },
+          "hintFirst": "ابدأ من جهة اليمين. ابحث عن الحرف نفسه، لا الحركة.",
+          "feedbackAfterLevel": "أول الحروف المكتوبة هو الواقع في بداية الكلمة؛ الحركة ليست حرفًا مستقلًا.",
+          "exampleFamilyId": "U1.arabic.01:locate:دَقَّة",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L5.Q3",
+          "surface": {
+            "words": [
+              "دَقَّة"
+            ],
+            "letterBank": null,
+            "targetLetter": null,
+            "shuffleWords": false,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L5.Q4.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "pair",
+          "role": "remediation",
+          "prompt": "اربط الكلمات بحروف البداية.",
+          "answerKey": {
+            "بَحَّارَة": "ب",
+            "دَفْع": "د",
+            "رَكْض": "ر"
+          },
+          "hintFirst": "قارن أول حرف في كل كلمة ببطاقات الحروف، لا بترتيبها.",
+          "feedbackAfterLevel": "تطابق بداية الكلمة الحرف نفسه، وقد يتغير شكل اتصاله بما بعده.",
+          "exampleFamilyId": "U1.arabic.01:pair:بَحَّارَة=ب|دَفْع=د|رَكْض=ر",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L5.Q4",
+          "surface": {
+            "words": [
+              "دَفْع",
+              "بَحَّارَة",
+              "رَكْض"
+            ],
+            "letterBank": [
+              "ب",
+              "د",
+              "ر"
+            ],
+            "targetLetter": null,
+            "shuffleWords": true,
+            "shuffleLetterBank": true,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.L5.Q5.R",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "sort",
+          "role": "remediation",
+          "prompt": "اختر الكلمات التي تبتدئ بالباء.",
+          "answerKey": [
+            "بَحِيرَة",
+            "بَارِد"
+          ],
+          "hintFirst": "ابدأ من اليمين في كل بطاقة وافحص موضع النقطة عند الحاجة.",
+          "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+          "exampleFamilyId": "U1.arabic.01:sort:مَكْتَب|بَحِيرَة|حُبُوب|بَارِد",
+          "independence": {
+            "eligibleAsEvidence": false,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "repairsTaskId": "U1.arabic.01.L5.Q5",
+          "surface": {
+            "words": [
+              "مَكْتَب",
+              "بَارِد",
+              "حُبُوب",
+              "بَحِيرَة"
+            ],
+            "letterBank": [
+              "ب"
+            ],
+            "targetLetter": "ب",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        }
+      ],
+      "delayed": [
+        {
+          "id": "U1.arabic.01.D1",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "pair",
+          "role": "delayed",
+          "prompt": "صِل الكلمات بحروف بدايتها.",
+          "answerKey": {
+            "رَقْم": "ر",
+            "دَفْء": "د",
+            "بَيْت": "ب"
+          },
+          "hintFirst": "قارن أول حرف في كل كلمة ببطاقات الحروف، لا بترتيبها.",
+          "feedbackAfterLevel": "تطابق بداية الكلمة الحرف نفسه، وقد يتغير شكل اتصاله بما بعده.",
+          "exampleFamilyId": "U1.arabic.01:pair:رَقْم=ر|دَفْء=د|بَيْت=ب",
+          "independence": {
+            "eligibleAsEvidence": true,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "delayDays": 1,
+          "requiresTaughtLevelId": "U1.arabic.01.L2",
+          "surface": {
+            "words": [
+              "رَقْم",
+              "دَفْء",
+              "بَيْت"
+            ],
+            "letterBank": [
+              "د",
+              "ب",
+              "ر"
+            ],
+            "targetLetter": null,
+            "shuffleWords": true,
+            "shuffleLetterBank": true,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.D2",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "sort",
+          "role": "delayed",
+          "prompt": "اختر الكلمات التي تبدأ بالدال، لا الذال ولا التي تنتهي بها.",
+          "answerKey": [
+            "دَائِم",
+            "دُمُوع"
+          ],
+          "hintFirst": "قارن موضع النقطة وعدد النقاط في أول حرف فقط.",
+          "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+          "exampleFamilyId": "U1.arabic.01:sort:ذَاكِرَة|دَائِم|دُمُوع|وَلَد",
+          "independence": {
+            "eligibleAsEvidence": true,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "delayDays": 3,
+          "requiresTaughtLevelId": "U1.arabic.01.L4",
+          "surface": {
+            "words": [
+              "دُمُوع",
+              "وَلَد",
+              "ذَاكِرَة",
+              "دَائِم"
+            ],
+            "letterBank": [
+              "د"
+            ],
+            "targetLetter": "د",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        },
+        {
+          "id": "U1.arabic.01.D3",
+          "stageId": "U1.arabic.01",
+          "skillId": "arabic.first-letter",
+          "mode": "sort",
+          "role": "delayed",
+          "prompt": "من لافتات اللوحة الجديدة، اجمع ما يبدأ براء لا ما يحتويها في غير البداية.",
+          "answerKey": [
+            "رَحْمَة",
+            "رَمَادِيّ"
+          ],
+          "hintFirst": "ابدأ من اليمين في كل بطاقة وافحص موضع النقطة عند الحاجة.",
+          "feedbackAfterLevel": "لا تدخل البطاقة المجموعة إلا إذا بدأَت بالحرف المطلوب.",
+          "exampleFamilyId": "U1.arabic.01:sort:بَهْجَة|دَرَج|رَحْمَة|رَمَادِيّ",
+          "independence": {
+            "eligibleAsEvidence": true,
+            "firstCommittedOnly": true,
+            "disallowAfterHelpOrReveal": true,
+            "transferCandidate": false
+          },
+          "delayDays": 7,
+          "requiresTaughtLevelId": "U1.arabic.01.L5",
+          "surface": {
+            "words": [
+              "رَحْمَة",
+              "دَرَج",
+              "بَهْجَة",
+              "رَمَادِيّ"
+            ],
+            "letterBank": [
+              "ر"
+            ],
+            "targetLetter": "ر",
+            "shuffleWords": true,
+            "shuffleLetterBank": false,
+            "shuffleRule": "independent_by_attempt_with_stable_token_keys",
+            "rtl": true,
+            "rendering": "ارسم الكلمات بوصلها الطبيعي وتشكيلها. استخدم نطاقات حروف آمنة بصريًا دون تفكيك اتصال الخط. اعرض أي صورة للسياق خارج البدائل، دون اسم يكشف المفتاح."
+          }
+        }
+      ]
+    }
+  ]
+}
