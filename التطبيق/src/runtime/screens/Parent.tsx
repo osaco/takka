@@ -10,6 +10,7 @@ import { PILOT_SIZE, UNIT_ONE, unitItems, unitProgress } from '@content/unit-one
 import { dueV3, hasV3Mastery, readV3, V3_MATH_ID } from '@content/unit-one-v3';
 import type { HarborDeliveryCargo } from '@domain/types';
 import type { ShareItem } from '@content/orchard-shares';
+import { UnitIcon } from './UnitOnePath';
 
 /**
  * شاشة وليّ الأمر: شفافية كاملة، وبلا إرسال أي شيء إلى أي مكان.
@@ -45,13 +46,17 @@ export function ParentScreen() {
   if (v3 && Object.keys(v3.completed).length > 0) completed.add(V3_MATH_ID);
 
   return (
-    <div className="takka-screen unit-app">
+    <div className="takka-screen unit-app refresh-parent">
       <header className="takka-map-head">
         <h1 className="takka-title">للكبار</h1>
         <Button variant="secondary" onClick={() => go('map')}>
           عودة
         </Button>
       </header>
+      <nav className="parent-sections" aria-label="أقسام صفحة الكبار">
+        <a href="#parent-profile">ملف الطفل</a><a href="#parent-progress">التقدّم</a>
+        <a href="#parent-backup">النسخ الاحتياطي</a><a href="#parent-privacy">الخصوصية</a>
+      </nav>
 
       {notice ? (
         <div className="takka-notice" role="status">
@@ -60,7 +65,7 @@ export function ParentScreen() {
       ) : null}
 
       <Card>
-        <h2 className="takka-section">ملف الطفل</h2>
+        <h2 className="takka-section" id="parent-profile"><UnitIcon name="adult" /> ملف الطفل</h2>
         <Button variant="secondary" onClick={() => go('profile')}>تبديل الطفل أو إضافة طفل</Button>
         <p className="takka-meta">
           الاسم: {profile?.nickname ?? '—'} · أُنشئ قبل{' '}
@@ -87,7 +92,7 @@ export function ParentScreen() {
       </Card>
 
       <Card>
-        <h2 className="takka-section">تقدّم الوحدة الأولى</h2>
+        <h2 className="takka-section" id="parent-progress"><UnitIcon name="trail" /> تقدّم الوحدة الأولى</h2>
         <p>{completed.size} من {PILOT_SIZE} مراحل مكتملة · {due.length} تمارين مستحقة</p>
         <p className="takka-meta">
           {unitAttempts.filter(entry => entry.kind === 'independent').length} صحيحة باستقلال ·{' '}
@@ -179,7 +184,7 @@ export function ParentScreen() {
       </Card>
 
       <Card>
-        <h2 className="takka-section">نسخ احتياطي محلي</h2>
+        <h2 className="takka-section" id="parent-backup"><UnitIcon name="layers" /> نسخ احتياطي محلي</h2>
         <p>يحفظ الملف تقدّم الطفل ومكان توقّفه. استعادة نسخة كاملة ترجع ملفّ هذا الطفل إلى وقت التصدير.</p>
         {backupError && <p role="alert">{backupError}</p>}
         <div className="takka-row">
@@ -249,7 +254,7 @@ export function ParentScreen() {
       </Card>
 
       <Card>
-        <h2 className="takka-section">الخصوصية</h2>
+        <h2 className="takka-section" id="parent-privacy"><UnitIcon name="lock" /> الخصوصية</h2>
         <ul className="takka-list">
           <li>يبقى اسم الطفل وتقدّمه على هذا الجهاز.</li>
           <li>لا شبكة أثناء الاستخدام، ولا تتبّع، ولا إعلانات.</li>

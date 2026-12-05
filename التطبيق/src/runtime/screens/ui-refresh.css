@@ -1,0 +1,96 @@
+/* Light palette for this release's surfaces. Existing V2 activities keep their theme. */
+.takka-app[data-takka-theme="coast"]:has(.unit-path, .v3-screen, .refresh-parent) {
+  color-scheme: light;
+  --paper: #f5f1e8;
+  --card: #fffdf7;
+  --ink: #182b37;
+  --unit-muted: #47616a;
+  --sand: #a5b9b8;
+  --fog: #cbd9d4;
+  --journey: #176957;
+  --journey-deep: #114b3e;
+  --journey-soft: #dcefe5;
+  --gold: #f4c469;
+  --coast-on-color: var(--ink);
+  --coast-depth: #c7d5cc;
+  --coast-raised: #edf3ef;
+  --coast-outline: #7e9c98;
+  --coast-glass: #dbeee3;
+  --coast-glass-fade: #dbeee300;
+  --coast-steel: #e9f1e4;
+  --coast-tide: #c9e4d7;
+  --coast-glow: #b2ddcb;
+  --coast-halo: #e8f4e9;
+  --coast-inset: #ffffff70;
+  --coast-highlight: #fffdf780;
+  --coast-wash: #17695714;
+  --coast-mint-lift: #175c4e;
+  --coast-paper-lift: #334f56;
+  --coast-correct: #daefe2;
+  --coast-correct-ring: #408373;
+  --coast-correct-ink: #194c3d;
+  --coast-focus: #e1eef5;
+  --coast-focus-ring: #315f7e;
+  --coast-retry: #f8edd9;
+  --coast-retry-ink: #654721;
+  --coast-lilac: #dcd9f2;
+  --coast-coral: #f5b8a3;
+  --refresh-sky: #e7eef5;
+  --refresh-tray: #dfeee9;
+  --refresh-amber: #faecd0;
+  --refresh-on-primary: #fffdf7;
+  --refresh-target: 44px;
+  --refresh-gap: 8px;
+  --refresh-inset: 14px;
+  --refresh-radius: 16px;
+  --refresh-raised: 3px;
+  --refresh-shadow: 0 var(--refresh-raised) var(--coast-depth);
+  font-family: 'Readex Pro', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+.takka-app[data-takka-theme="coast"]:has(.unit-path, .v3-screen, .refresh-parent) .takka-btn-primary {
+  color: var(--refresh-on-primary);
+  background: var(--journey);
+  border-color: var(--journey-deep);
+}
+.takka-app[data-takka-theme="coast"]:has(.unit-path, .v3-screen, .refresh-parent) .takka-btn-primary:hover:not(:disabled) {
+  background: var(--journey-deep);
+}
+.takka-app[data-takka-theme="coast"]:has(.unit-path, .v3-screen, .refresh-parent) .takka-btn-primary:disabled {
+  color: var(--unit-muted);
+  background: var(--coast-raised);
+  border-color: var(--fog);
+}
+:is(.unit-path,.v3-screen,.refresh-parent) :is(button,a,summary,input):focus-visible {
+  outline: 3px solid var(--coast-focus-ring);
+  outline-offset: 3px;
+}
+.unit-path .coast-course { position: relative; background: linear-gradient(115deg, var(--refresh-tray), var(--card)); }
+.coast-course-meter { width: min(100%, 14rem); height: 8px; border: 0; border-radius: 999px; display: block; margin-block-start: var(--refresh-gap); accent-color: var(--journey); }
+.coast-course-meter::-webkit-progress-bar { border-radius: inherit; background: var(--fog); }
+.coast-course-meter::-webkit-progress-value { border-radius: inherit; background: var(--journey); }
+.coast-course-meter::-moz-progress-bar { border-radius: inherit; background: var(--journey); }
+.unit-path .coast-round summary { border-color: var(--sand); }
+.unit-path .coast-stop[data-state="locked"] .coast-node { box-shadow: var(--refresh-shadow); }
+.unit-path .coast-stop[data-state="ready"] .coast-node {
+  box-shadow: 0 5px 0 var(--coast-depth), 0 0 0 6px var(--refresh-amber), inset 0 3px var(--coast-highlight);
+  border: 2px solid var(--journey);
+}
+.unit-path .coast-stop[data-state="ready"] { --node-color: var(--gold); }
+.unit-path .coast-node:hover:not(:disabled) { translate: 0; }
+.unit-path .coast-stop-action { box-shadow: var(--refresh-shadow); }
+.unit-path .coast-practice[data-due="true"] { border: 2px solid var(--coast-correct-ring); background: var(--journey-soft); }
+.refresh-parent .takka-card { margin-block: var(--refresh-inset); }
+.refresh-parent .takka-section { font-size: 1.22rem; display: flex; gap: var(--refresh-gap); align-items: center; scroll-margin-block-start: 1rem; }
+.refresh-parent .takka-section svg { width: 22px; height: 22px; flex: none; color: var(--journey); }
+.refresh-parent .takka-meta { line-height: 1.85; }
+.refresh-parent .takka-toggle input { margin: 0; accent-color: var(--journey); }
+.refresh-parent .takka-toggle { display: flex; align-items: center; gap: var(--refresh-gap); min-height: var(--refresh-target); }
+.parent-sections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--refresh-gap); }
+.parent-sections a { display: grid; place-items: center; text-align: center; min-height: var(--refresh-target); border-radius: var(--refresh-radius); color: var(--journey-deep); background: var(--journey-soft); text-underline-offset: 4px; }
+@media (min-width: 620px) {
+  .parent-sections { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.unit-path,.v3-screen,.refresh-parent) *, :is(.unit-path,.v3-screen,.refresh-parent) *::before { animation: none !important; }
+}
+[data-reduced-motion="true"] :is(.unit-path,.v3-screen,.refresh-parent) * { animation: none !important; }

@@ -7,6 +7,11 @@ const number = new Intl.NumberFormat('ar-u-nu-arab');
 const groups = Array.from(new Set(UNIT_ONE.stages.map(stage => stage.round)),
   round => UNIT_ONE.stages.filter(stage => stage.round === round));
 const symbols = {
+  touch: 'M8 13V6a2 2 0 0 1 4 0v5l5-1a3 3 0 0 1 3 3v3a5 5 0 0 1-5 5h-3a5 5 0 0 1-4-2l-3-4a2 2 0 0 1 3-2Z',
+  pieces: 'M3 15h18v5H3zM9 9h6v6H9zM6 4h5v5H6z',
+  layers: 'M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5',
+  search: 'M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-2 4 6 6',
+  star: 'm12 3 2.6 5.5 6.1.9-4.4 4.3 1 6.1-5.3-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z',
   trail: 'M5 20c8 0 3-8 9-8h3m-3 0v-8l5 2-5 2M5 20h.01',
   review: 'M4 10a8 8 0 0 1 13-5l3 3m0-5v5h-5M20 14a8 8 0 0 1-13 5l-3-3m0 5v-5h5',
   adult: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1',
@@ -80,6 +85,7 @@ export function UnitOnePath({
             <p className="coast-eyebrow">الوحدة الأولى</p>
             <h1 id="unit-title">{UNIT_ONE.title}</h1>
             <p className="coast-course-progress">{number.format(completed.size)} من {number.format(PILOT_SIZE)} مراحل مكتملة</p>
+            <progress className="coast-course-meter" aria-label="تقدّم الوحدة الأولى" value={completed.size} max={PILOT_SIZE} />
           </div>
           <div className="coast-course-mascot"><TakkaMascot /></div>
           <svg className="coast-course-compass" viewBox="0 0 124 124" fill="none" aria-hidden="true">
@@ -138,7 +144,7 @@ export function UnitOnePath({
               : 'المس الدائرة المضيئة ونكمّل سوا!'}</p>
           </div>
         </section>
-        <section className="coast-practice" id="unit-review" ref={review} tabIndex={-1} aria-labelledby="unit-review-title">
+        <section className="coast-practice" data-due={dueCount > 0} id="unit-review" ref={review} tabIndex={-1} aria-labelledby="unit-review-title">
           <div className="coast-practice-heading"><UnitIcon name="review" /><h2 id="unit-review-title">مراجعتي</h2></div>
           <p>{dueCount ? `${number.format(dueCount)} تمارين جاهزة من زيارات سابقة` : 'ما في مراجعة مستحقة اليوم.'}</p>
           {dueCount > 0 && <Button variant="secondary" disabled={Boolean(resumeLabel)} onClick={onReview}>ابدأ المراجعة</Button>}

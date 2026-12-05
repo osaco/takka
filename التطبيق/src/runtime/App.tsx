@@ -9,6 +9,7 @@ import { EndScreen } from './screens/End';
 import { ParentScreen } from './screens/Parent';
 import './screens/tokens-coast.css';
 import './screens/coast.css';
+import './screens/ui-refresh.css';
 
 /** مخرج واحد للتطبيق: الشاشة تُختار من الحالة، لا من المسار. */
 export function App() {

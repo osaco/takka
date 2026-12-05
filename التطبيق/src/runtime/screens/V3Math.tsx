@@ -5,27 +5,16 @@ import {
 } from '@content/unit-one-v3';
 import { Button, ProgressBar } from '@runtime/design';
 import { TakkaMascot } from './TakkaMascot';
-import { UnitPicture } from './UnitOneScene';
+import { UnitIcon } from './UnitOnePath';
+import { CountingPiece } from './CountingPiece';
 import './v3-math.css';
 
 const number = new Intl.NumberFormat('ar-u-nu-arab');
 const range = (count: number) => Array.from({ length: count }, (_, index) => index);
 const digits = range(9).map(index => index + 1);
 
-function Piece({ view }: { view: MathView }) {
-  const kind = view.surface.objectType;
-  const image = /كوب|أكواب|أوعِيَة/.test(kind) ? 'cup'
-    : /كتب|دفاتر/.test(kind) ? 'book' : /قلم|أقلام/.test(kind) ? 'pencil'
-    : /صناديق|علب/.test(kind) ? 'box' : /حقائب/.test(kind) ? 'bag'
-    : /نجم/.test(kind) ? 'star' : /حصى|أحجار/.test(kind) ? 'stone'
-    : /مكع|مربع|فسيفساء/.test(kind) ? 'square' : null;
-  if (image) return <UnitPicture kind={image} />;
-  const shape = /قوارب/.test(kind) ? 'boat' : /أصداف|صَدَف/.test(kind) ? 'shell'
-    : /أوراق|زه|بذور/.test(kind) ? 'leaf' : /بطاقات|قماش|مغلفات/.test(kind) ? 'card'
-    : /سهام|أعلام/.test(kind) ? 'flag' : /تفاح|برتقال|تين/.test(kind) ? 'fruit'
-    : /قمر/.test(kind) ? 'moon' : 'dot';
-  return <span aria-hidden="true" className="v3-shape" data-shape={shape} />;
-}
+const Piece = ({ view }: { view: MathView }) => <CountingPiece objectType={view.surface.objectType} />;
+const levelIcons = ['touch', 'pieces', 'layers', 'search', 'star'] as const;
 
 function MathScene({ view, round, change }: { view: MathView; round: V3Round; change: (answer: MathAnswer) => void }) {
   const { answer, submitted } = round;
@@ -53,9 +42,9 @@ function MathScene({ view, round, change }: { view: MathView; round: V3Round; ch
     return range(size).map(index => <span key={index} className="v3-piece"><Piece view={view} /></span>);
   }
 
-  if (mode === 'build') return <>
+  if (mode === 'build') return <div className="v3-build">
     <div className="v3-target" aria-label={`العدد المطلوب ${number.format(scene.targetNumber!)}`}>{number.format(scene.targetNumber!)}</div>
-    <div className="v3-pieces" role="group" aria-label="القطع المتاحة">
+    <div className="v3-pieces v3-supply" role="group" aria-label="القطع المتاحة">
       {range(scene.supplyMin!).filter(index => !answer.picks.includes(index)).map(index =>
         <button className="v3-piece" key={index} type="button" disabled={submitted}
           aria-label={`أضف القطعة ${number.format(index + 1)}`} onClick={() => toggle(index)}><Piece view={view} /></button>)}
@@ -64,7 +53,7 @@ function MathScene({ view, round, change }: { view: MathView; round: V3Round; ch
       {answer.picks.map((index, slot) => <button className="v3-piece" key={index} type="button" disabled={submitted}
         aria-label={`أرجع القطعة ${number.format(slot + 1)}`} onClick={() => toggle(index)}><Piece view={view} /></button>)}
     </div>
-  </>;
+  </div>;
   if (mode === 'select') {
     const groups = scene.groups ?? [];
     return <>
@@ -89,8 +78,8 @@ function MathScene({ view, round, change }: { view: MathView; round: V3Round; ch
         onClick={() => choose(index)}>
         {range(count).map(piece => <span className="v3-piece" key={piece}>
           <Piece view={view} />
-          <span className="v3-mark">{routes[index]!.visits.flatMap((visit, step) =>
-            visit === piece + 1 ? [number.format(step + 1)] : []).join(' ')}</span>
+          <span className="v3-marks">{routes[index]!.visits.map((visit, step) =>
+            visit === piece + 1 ? <span className="v3-mark" key={step}>{number.format(step + 1)}</span> : null)}</span>
         </span>)}
       </button>)}</div>;
   }
@@ -104,7 +93,7 @@ function MathScene({ view, round, change }: { view: MathView; round: V3Round; ch
           aria-pressed={visited !== -1} onClick={() => mode === 'audit' ? choose(index) : toggle(index)}>
           <Piece view={view} />
           {(marks || visited !== -1) ? <span aria-hidden="true" className="v3-mark">
-            {marks ? '•'.repeat(marks) : trace ? number.format(visited + 1) : '✓'}
+            {marks ? '•'.repeat(marks) : trace ? number.format(visited + 1) : <UnitIcon name="check" />}
           </span> : null}
         </button>;
       }) : pieces(count)}
@@ -124,10 +113,10 @@ function Demo({ view, onHelp }: { view: MathView; onHelp: () => void }) {
     <div className="v3-pieces" aria-label="مثال للتدريب">
       <button className="v3-piece" type="button" aria-label={build ? 'انقل المربع' : 'علّم المربع'}
         aria-pressed={marked} onClick={() => setMarked(!marked)}>
-        {(!build || !marked) && <UnitPicture kind="square" />}
-        {!build && marked && <span className="v3-mark">✓</span>}
+        {(!build || !marked) && <CountingPiece objectType="مربع" />}
+        {!build && marked && <span className="v3-mark"><UnitIcon name="check" /></span>}
       </button>
-      {build && <span className="v3-piece v3-tray">{marked && <UnitPicture kind="square" />}</span>}
+      {build && <span className="v3-piece v3-tray">{marked && <CountingPiece objectType="مربع" />}</span>}
       {!build && marked && <span className="v3-target">١</span>}
     </div>
   </details>;
@@ -148,25 +137,29 @@ export function V3Math({ progress, update, exit, error }: {
     state.active?.id === round?.id && state.active?.phase === round?.phase && state.active?.index === round?.index
       ? edit(state) : state);
   const done = round?.phase === 'done';
-  if (!round || done) return <div className="takka-screen unit-app v3-screen">
+  if (!round || done) return <div className="takka-screen unit-app v3-screen v3-stage">
     <Button variant="secondary" onClick={exit}>العودة للمسار</Button>
     <div className="unit-prompt"><TakkaMascot /><div>
       {done && <p className="unit-context" role="status">{round.core.length === 1 ? 'أنهيت مراجعة اليوم!' : 'أحسنت، أنهيت الجولة!'}</p>}
       <h1>{V3_MATH.title}</h1>
     </div></div>
     <div className="v3-levels">{LEVELS.map(level =>
-      <Button key={level.id} variant={level === next ? 'primary' : 'secondary'}
+      <Button key={level.id} variant="secondary" data-next={level === next}
         onClick={() => update(state => startV3(state, level.id))}>
-        <span>{number.format(level.index)}. {level.title}</span>
-        <small>{level === next ? 'المقترح' : progress.completed[level.id] !== undefined ? 'مكتمل · أعد التدريب' : ''}</small>
+        <span className="v3-level-icon"><UnitIcon name={progress.completed[level.id] !== undefined ? 'check' : levelIcons[level.index - 1] ?? 'trail'} /></span>
+        <span className="v3-level-copy"><strong>{number.format(level.index)}. {level.title}</strong>
+          {level === next && <small>المستوى المقترح</small>}
+          {progress.completed[level.id] !== undefined && <small>مكتمل · أعد التدريب</small>}
+        </span>
+        <UnitIcon name="arrow" />
       </Button>)}</div>
     {error && <p className="unit-error" role="alert">{error}</p>}
   </div>;
-  if (round.phase === 'review-intro') return <div className="takka-screen unit-app v3-screen">
+  if (round.phase === 'review-intro') return <div className="takka-screen unit-app v3-screen v3-repair">
     <Button variant="secondary" onClick={exit}>نوقف هون</Button>
-    <div className="unit-prompt"><TakkaMascot /><h1>نتعلّم من المحاولة</h1></div>
-    <p>نجرّب أمثلة جديدة للتمارين التي احتاجت تدريبًا.</p>
-    <ul>{round.repairs.map(repair => <li key={repair.taskId}>{mathView(repair.coreId)?.prompt}</li>)}</ul>
+    <div className="unit-prompt"><TakkaMascot /><div><h1>نتعلّم من المحاولة</h1>
+      <p>خلّينا نجرّب بطريقة ثانية.</p></div></div>
+    <ul>{round.repairs.map(repair => <li key={repair.taskId}><UnitIcon name="review" />{mathView(repair.coreId)?.prompt}</li>)}</ul>
     <Button onClick={() => apply(advanceV3)}>نجرّب مثالًا جديدًا</Button>
     {error && <p className="unit-error" role="alert">{error}</p>}
   </div>;
@@ -174,14 +167,14 @@ export function V3Math({ progress, update, exit, error }: {
   const total = round.phase === 'repair' ? round.repairs.length : round.core.length;
   const label = `${round.phase === 'core' ? 'سؤال' : 'مراجعة'} ${number.format(round.index + 1)} من ${number.format(total)}`;
   const seen = progress.attempts.some(attempt => attempt.session !== round.id && attempt.family === view.exampleFamilyId);
-  return <div className="takka-screen unit-app unit-play v3-screen">
+  return <div className="takka-screen unit-app unit-play v3-screen" data-activity={view.mode}>
     <header className="unit-play-head">
       <Button variant="secondary" onClick={exit}>نوقف هون</Button>
       <ProgressBar value={(round.index + Number(round.submitted)) / total} label={label} />
     </header>
     <div className="unit-question" key={view.id}>
       <div className="unit-prompt"><TakkaMascot /><div>
-        <p className="unit-context">{label} · {level?.title}</p>
+        {round.phase === 'core' && <p className="unit-context">{level?.title}</p>}
         {seen && <small className="unit-context">تدريب على مثال سابق</small>}
         <h1>{view.prompt}</h1>
       </div></div>
