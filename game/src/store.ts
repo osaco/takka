@@ -1,0 +1,32 @@
+import { createLearningState, isLearningState } from './engine'
+import type { LearningState } from './engine'
+import type { Lesson } from './schema'
+export const SAVE_KEY = 'takka2.valley.profiles.v1'
+export type Settings = {voice:number; effects:number; quiet:boolean; muted:boolean}
+export type Profile = {id:string; name:string; learning:LearningState}
+export type Save = {format:'takka-valley'; version:1; revision:number; active:string; profiles:Profile[]; settings:Settings}
+const id = () => crypto.randomUUID()
+export function newProfile(name:string):Profile {return {id:id(),name:name.trim().slice(0,32)||'مستكشف',learning:createLearningState()}}
+export function empty():Save {const p=newProfile('مستكشف');return {format:'takka-valley',version:1,revision:0,active:p.id,profiles:[p],settings:{voice:0.85,effects:0.3,quiet:false,muted:false}}}
+function record(x:unknown):x is Record<string,unknown> {return !!x&&typeof x==='object'&&!Array.isArray(x)}
+function unit(x:unknown){return typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=1}
+export function valid(x:unknown,lessons:readonly Lesson[]):x is Save {
+ if(!record(x)||x.format!=='takka-valley'||x.version!==1||!Number.isSafeInteger(x.revision)||Number(x.revision)<0||!Array.isArray(x.profiles)||!x.profiles.length||x.profiles.length>64||!record(x.settings))return false
+ const s=x.settings;if(!unit(s.voice)||!unit(s.effects)||typeof s.quiet!=='boolean'||typeof s.muted!=='boolean')return false
+ const ids=new Set<string>();for(const p of x.profiles){if(!record(p)||typeof p.id!=='string'||!/^[-a-zA-Z0-9]{1,80}$/.test(p.id)||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.length>32||!isLearningState(p.learning,lessons))return false;ids.add(p.id)}
+ return typeof x.active==='string'&&ids.has(x.active)
+}
+export function parseBackup(text:string, lessons:readonly Lesson[]){if(text.length>4000000)throw Error('الملف كبير جدًا.');const data:unknown=JSON.parse(text);if(!valid(data,lessons))throw Error('هذا الملف لا يحتوي نسخة صالحة لهذه المنطقة.');return data}
+export function loadSave(db:Pick<Storage,'getItem'>,lessons:readonly Lesson[]){const raw=db.getItem(SAVE_KEY);return raw===null?empty():parseBackup(raw,lessons)}
+export function commitSave(db:Pick<Storage,'getItem'|'setItem'>, prev:Save, next:Save):Save {
+ const raw=db.getItem(SAVE_KEY)
+ if(raw!==null){const old=JSON.parse(raw);if(old.format!=='takka-valley'||old.revision!==prev.revision||old.active!==prev.active)throw Error('تغيّر الحفظ في نافذة أخرى. أعد فتح اللعبة.')}
+ else if(prev.revision!==0) throw Error('تغيّر الحفظ. أعد فتح اللعبة.')
+ const result={...next,revision:prev.revision+1};db.setItem(SAVE_KEY,JSON.stringify(result));return result
+}
+export function importCopies(prev:Save, incoming:Save):Save {
+ if(prev.profiles.length+incoming.profiles.length>64)throw Error('لا تتسع القائمة لملفات إضافية.')
+ const copies=incoming.profiles.map(p=>({...p,id:id(),name:(p.name.slice(0,23)+' · نسخة')}))
+ return {...prev,profiles:[...prev.profiles,...copies],active:copies[incoming.profiles.findIndex(p=>p.id===incoming.active)].id}
+}
+export function localDay(date=new Date()){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')}

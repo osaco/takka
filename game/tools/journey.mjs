@@ -1,0 +1,302 @@
+import assert from 'node:assert/strict'
+import { createReadStream } from 'node:fs'
+import { mkdir, readFile, stat } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import { extname, isAbsolute, relative, resolve, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import axe from 'axe-core'
+import { chromium } from 'playwright'
+import { register } from 'tsx/esm/api'
+
+const unregister = register()
+const { lessons } = await import('../src/lessons.ts')
+unregister()
+const voices = JSON.parse(await readFile(new URL('../src/voices.json', import.meta.url), 'utf8'))
+const dist = fileURLToPath(new URL('../dist/', import.meta.url))
+const evidence = fileURLToPath(new URL('../../docs/evidence/', import.meta.url))
+const screenshots = process.argv.includes('--screenshots')
+const saveKey = 'takka2.valley.profiles.v1'
+const types = {
+  '.css': 'text/css', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript',
+  '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.svg': 'image/svg+xml',
+  '.webmanifest': 'application/manifest+json', '.webp': 'image/webp', '.woff2': 'font/woff2',
+}
+const hiddenWhenPlaced = new Set(['build', 'match', 'move', 'order', 'sort', 'word'])
+const chapterNames = ['جسر البلّور', 'مكتبة الفوانيس', 'بستان السحاب']
+
+await stat(resolve(dist, 'sw.js')).catch(() => { throw Error('Build the offline distribution before running the browser journey.') })
+if (screenshots) await mkdir(evidence, { recursive: true })
+
+const server = createServer(async (request, response) => {
+  try {
+    const pathname = decodeURIComponent(new URL(request.url, 'http://127.0.0.1').pathname)
+    const file = resolve(dist, pathname === '/' ? 'index.html' : `.${pathname}`)
+    const inside = relative(dist, file)
+    assert(inside && !isAbsolute(inside) && inside !== '..' && !inside.startsWith(`..${sep}`))
+    const info = await stat(file)
+    assert(info.isFile())
+    response.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream', 'Content-Length': info.size })
+    createReadStream(file).pipe(response)
+  } catch {
+    response.writeHead(404).end()
+  }
+})
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+const origin = `http://127.0.0.1:${server.address().port}`
+const visitedKinds = new Set()
+const audits = []
+const browserErrors = []
+const outbound = new Set()
+let browser
+
+try {
+  browser = await chromium.launch({ executablePath: process.env.TAKKA_CHROMIUM, channel: process.env.TAKKA_BROWSER_CHANNEL || undefined })
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+    deviceScaleFactor: 1, timezoneId: 'Asia/Hebron', acceptDownloads: true })
+  context.on('request', request => {
+    const url = new URL(request.url())
+    if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== origin) outbound.add(url.href)
+  })
+  const page = await context.newPage()
+  page.setDefaultTimeout(8_000)
+  page.on('pageerror', error => browserErrors.push(error.message))
+  const button = (name, exact = true) => page.getByRole('button', { name, exact })
+  const saved = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), saveKey)
+  const profile = async () => {
+    const save = await saved()
+    return save.profiles.find(item => item.id === save.active)
+  }
+  const progress = async () => (await profile()).learning
+  const setDay = day => page.clock.setFixedTime(new Date(`2026-12-${day}T12:00:00+02:00`))
+
+  async function shot(name) {
+    if (!screenshots) return
+    await page.locator('main').evaluate(element => document.fonts.ready.then(() => element.getBoundingClientRect().width))
+    await page.screenshot({ path: resolve(evidence, `${name}.png`), animations: 'disabled', fullPage: true })
+  }
+
+  async function audit(name) {
+    await page.addScriptTag({ content: axe.source })
+    const violations = await page.evaluate(async () => {
+      const result = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })
+      return result.violations.map(({ id, impact, nodes }) => ({ id, impact, targets: nodes.map(node => node.target.join(' > ')) }))
+    })
+    audits.push({ name, violations })
+    const overflows = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
+    assert(!overflows, `${name} overflows the viewport`)
+  }
+
+  async function openLesson(lesson) {
+    await button(chapterNames[lesson.chapter - 1]).click()
+    await page.locator('.node').filter({ hasText: lesson.title }).click()
+    assert.equal((await progress()).active.lessonId, lesson.id)
+  }
+
+  async function assertVisibleScene(activity) {
+    assert.equal(await page.locator('.prompt').innerText(), activity.prompt)
+    const html = await page.locator('.activity-body').innerHTML()
+    assert(!html.includes(activity.id), `Visible HTML includes activity ID: ${activity.id}`)
+    assert(!/data-(?:answer|correct|family|key)\b|\b(?:id|value)="[pv]\d+"/u.test(html), 'Visible HTML contains answer metadata')
+    if (activity.answer.length) assert(!await page.locator('.feedback').count())
+    for (const option of await page.locator('.activity-options button').all()) {
+      assert(await option.getAttribute('aria-label'), `Unnamed control in ${activity.id}`)
+    }
+    visitedKinds.add(activity.kind)
+  }
+
+  async function choose(activity, indices, removed = []) {
+    for (const index of indices) {
+      const preceding = removed.filter(position => position < index).length
+      await page.locator('.activity-options button').nth(index - preceding).click()
+      if (hiddenWhenPlaced.has(activity.kind)) removed.push(index)
+    }
+  }
+
+  async function reloadAndResume() {
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await button('تابع الرحلة').click()
+  }
+
+  let simulatedMistake = false
+  let failedApplication = false
+  async function playActivities(lesson, { testErrors = false, capture = false } = {}) {
+    const roles = []
+    for (let step = 0; step < 25; step++) {
+      const active = (await progress()).active
+      if (!active || active.phase !== 'activity') break
+      const activity = lesson.activities.find(item => item.id === active.queue[active.index])
+      assert(activity, `Unknown activity ${active.queue[active.index]}`)
+      roles.push(activity.role)
+      await assertVisibleScene(activity)
+      if (!activity.answer.length) {
+        if (capture && activity.role === 'MODEL') {
+          await audit('worked example')
+          await shot('04-model-mobile')
+        }
+        await button('متابعة').click()
+        continue
+      }
+      const mathError = testErrors && lesson.id === lessons[0].id && activity.role === 'INDEPENDENT' && !simulatedMistake
+      const applicationError = testErrors && lesson.id === lessons[1].id && activity.role === 'APPLY' && !failedApplication
+      const indices = activity.answer.map(id => activity.items.findIndex(item => item.id === id))
+      const wrong = mathError || applicationError
+      if (capture && activity.role === 'GUIDED' && activity.kind === 'count') {
+        assert(await page.locator('.hint').isVisible(), 'Guided practice has immediate help')
+        await audit('guided counting')
+        await shot('05-count-mobile')
+      }
+      if (wrong) {
+        const distractor = activity.items.findIndex(item => !activity.answer.includes(item.id))
+        assert(distractor >= 0)
+        await choose(activity, [distractor])
+        if (mathError) {
+          simulatedMistake = true
+          await reloadAndResume()
+          assert.deepEqual((await progress()).active.selection, [distractor])
+          assert.equal(await page.locator('.activity-options button[aria-pressed=true]').count(), 1)
+        } else failedApplication = true
+      } else {
+        if (capture && activity.kind === 'move') {
+          await page.locator('.activity-options button').nth(indices[0]).dragTo(page.locator('.activity-tray'))
+          assert.deepEqual((await progress()).active.selection, [indices[0]], 'Dragging places the card in the tray')
+          await choose(activity, indices.slice(1), [indices[0]])
+        } else {
+          await choose(activity, indices)
+        }
+      }
+      if (capture && activity.role === 'APPLY') {
+        await audit('drag-or-tap application')
+        await shot('07-application-mobile')
+      }
+      await button('تحقّق').click()
+      assert.equal((await progress()).active.feedback, wrong ? 'try-again' : 'correct', activity.id)
+      if (mathError) {
+        const submissions = (await progress()).attempts.length
+        await reloadAndResume()
+        assert.equal((await progress()).attempts.length, submissions)
+        assert.equal(await page.locator('.feedback p').innerText(), activity.explanation)
+        await audit('saved corrective feedback')
+        await shot('06-correction-mobile')
+      }
+      await button('متابعة').click()
+    }
+    assert.notEqual((await progress()).active?.phase, 'activity', `${lesson.id} ran beyond the activity bound`)
+    return roles
+  }
+
+  await setDay('06')
+  await page.goto(origin, { waitUntil: 'domcontentloaded' })
+  await page.waitForFunction(() => navigator.serviceWorker.controller, undefined, { timeout: 45_000 })
+  await page.getByText('جاهز دون إنترنت', { exact: true }).waitFor()
+  await audit('landing')
+  await shot('01-landing-mobile')
+  await button('ابدأ الرحلة').click()
+  await audit('path')
+  await shot('02-path-mobile')
+  await openLesson(lessons[0])
+  assert.equal((await progress()).active.phase, 'story')
+  await shot('03-story-mobile')
+
+  await context.setOffline(true)
+  await reloadAndResume()
+  assert.equal((await progress()).active.phase, 'story')
+  const englishClip = voices.find(clip => clip.id === 'en.home')
+  assert(englishClip, 'Missing local English pronunciation clip')
+  const sound = await page.evaluate(async path => {
+    const response = await fetch(path, { headers: { Range: 'bytes=0-127' } })
+    const player = new Audio(path)
+    const duration = await new Promise((resolve, reject) => {
+      player.onloadedmetadata = () => resolve(player.duration)
+      player.onerror = () => reject(new Error('Could not decode the cached clip.'))
+    })
+    return { status: response.status, bytes: (await response.arrayBuffer()).byteLength, duration }
+  }, `/${englishClip.file}`)
+  assert.equal(sound.status, 206)
+  assert.equal(sound.bytes, 128)
+  assert(sound.duration > 0)
+  await page.locator('.storyArt img').evaluate(image => image.decode())
+
+  for (const [index, lesson] of lessons.entries()) {
+    if (index) await openLesson(lesson)
+    await button(index ? 'تخطّ الحكاية' : 'انطلق').click()
+    const played = await playActivities(lesson, { testErrors: true, capture: index === 0 })
+    assert(played.indexOf('INTRODUCE') < played.indexOf('INDEPENDENT'))
+    assert(played.indexOf('MODEL') < played.indexOf('INDEPENDENT'))
+    assert(played.indexOf('GUIDED') < played.indexOf('INDEPENDENT'))
+    if (!index) assert(played.includes('REMEDIATE'))
+    const learning = await progress()
+    assert.equal(learning.active.phase, 'consequence')
+    assert.equal(learning.active.applied, index !== 1)
+    assert.equal(await page.locator('.storyArt.lit').count(), index === 1 ? 0 : 1)
+    assert.equal(learning.completed[lesson.id], '2026-12-06')
+    if (!index) await shot('08-consequence-mobile')
+    await button('العودة إلى الطريق').click()
+  }
+  console.log(`Offline journey completed ${lessons.length} lessons across ${visitedKinds.size} activity kinds.`)
+
+  await button(chapterNames[0]).click()
+  const beforeRecap = await progress()
+  await page.locator('.trail li').filter({ hasText: lessons[0].title }).getByRole('button', { name: 'اسمع الحكاية' }).click()
+  assert.deepEqual(await progress(), beforeRecap)
+  await page.locator('.storyRecap').getByRole('button', { name: 'إغلاق' }).click()
+  assert.equal(await page.locator('.reviewCard').count(), 0)
+  for (const [day, expected] of [['07', 'REVIEW'], ['10', 'TRANSFER'], ['17', 'REVIEW']]) {
+    await setDay(day)
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await button('تابع الرحلة').click()
+    await page.locator('.reviewCard').click()
+    assert.deepEqual(await playActivities(lessons[0]), [expected])
+  }
+  const afterReview = await progress()
+  const fresh = afterReview.attempts.filter(attempt => attempt.lessonId === lessons[0].id && attempt.eligible)
+  assert.equal(fresh.length, 3)
+  assert.equal(new Set(fresh.map(attempt => attempt.activityId)).size, 3)
+  assert.equal(new Set(fresh.map(attempt => attempt.day)).size, 3)
+  assert(fresh.some(attempt => attempt.role === 'TRANSFER'))
+
+  await button('للأسرة').click()
+  const summary = page.locator('summary').filter({ hasText: lessons[0].title })
+  assert.match(await summary.innerText(), /أتقنها/u)
+  await summary.click()
+  await audit('caregiver progress')
+  await shot('09-caregiver-mobile')
+  const original = await profile()
+  const downloadEvent = page.waitForEvent('download')
+  await button('تنزيل نسخة').click()
+  const downloaded = await downloadEvent
+  assert.equal(downloaded.suggestedFilename(), 'takka-valley-backup.json')
+  const backup = await readFile(await downloaded.path())
+  assert.equal(JSON.parse(backup).active, original.id)
+  await page.getByRole('textbox', { name: 'اسم مستعار' }).fill('نور')
+  await button('إضافة طفل').click()
+  assert.deepEqual((await progress()).completed, {})
+  const importer = page.locator('input[type=file]')
+  await importer.setInputFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{}') })
+  await page.getByText('تعذّرت الاستعادة. لم تتغيّر الملفات الحالية.').waitFor()
+  assert.equal((await saved()).profiles.length, 2)
+  await importer.setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: backup })
+  await page.getByText('أضيفت الملفات المستعادة.').waitFor()
+  const imported = await profile()
+  assert.notEqual(imported.id, original.id)
+  assert.deepEqual(imported.learning, original.learning)
+  assert.equal((await saved()).profiles.length, 3)
+
+  await page.getByRole('checkbox', { name: /وضع هادئ/u }).check()
+  await page.setViewportSize({ width: 320, height: 720 })
+  await button('إلى الرحلة').click()
+  await openLesson(lessons[0])
+  assert.equal((await progress()).active.mode, 'replay')
+  await button('انطلق').click()
+  assert.equal(await page.locator('.activity-object').first().evaluate(node => getComputedStyle(node).animationName), 'none')
+  await audit('320 px reduced-motion demonstration')
+  await shot('10-quiet-320px')
+
+  assert.deepEqual(browserErrors, [], 'Browser JavaScript errors')
+  assert.deepEqual([...outbound], [], 'External requests')
+  const failures = audits.filter(result => result.violations.length > 0)
+  assert.deepEqual(failures, [], `Accessibility violations: ${JSON.stringify(failures)}`)
+  console.log(`Passed ${audits.length} axe scans, offline audio decode and reload, spaced transfer, backup round trip and profile isolation.`)
+} finally {
+  await browser?.close()
+  await new Promise(resolve => server.close(resolve))
+}

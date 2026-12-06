@@ -1,0 +1,5 @@
+name = "qa"
+description = "Independently exercise the production build offline, inspect accessibility, captures and evidence. Record failures and never claim human testing."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = "Read AGENTS.md and docs/TAKKA2_MASTER.md. Independently exercise the production build offline, inspect accessibility, captures and evidence. Record failures and never claim human testing."

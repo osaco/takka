@@ -1,0 +1,1 @@
+Deliver the protected, playable Takka 2.0 rebuild specified in docs/TAKKA2_MASTER.md, with 3 linked adventures, a teaching-first five-domain curriculum, offline evidence and restore, verified quality gates, and a draft PR. Record any external validation blockers honestly.
