@@ -214,6 +214,17 @@ try {
   assert.equal(sound.status, 206)
   assert.equal(sound.bytes, 128)
   assert(sound.duration > 0)
+  const decoded = await page.evaluate(async files => {
+    const audio = new OfflineAudioContext(1, 1, 22050)
+    for (const file of files) {
+      const res = await fetch(file)
+      if (!res.ok) throw Error(file)
+      const pcm = await audio.decodeAudioData(await res.arrayBuffer())
+      if (pcm.duration < 0.08 || !pcm.getChannelData(0).some(v => Math.abs(v) > 0.002)) throw Error('Silent clip '+file)
+    }
+    return files.length
+  }, [...voices.map(clip => './'+clip.file), './audio/chime.wav'])
+  console.log('Decoded non-silent local audio offline:', decoded)
   await page.locator('.storyArt img').evaluate(image => image.decode())
 
   for (const [index, lesson] of lessons.entries()) {

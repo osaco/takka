@@ -1,0 +1,6 @@
+# Browser verification · 6 December 2026
+Tested the production build in headless Chromium with a 390 × 844 touch viewport and a 320 × 720 reduced-motion check. An initial online visit installed the service worker. The automated learner then finished all 15 lessons offline across 12 distinct interaction kinds. It made deliberate mistakes, checked remediation and application outcomes, resumed after reload, and returned on simulated later dates for review and transfer. It verified backup download and import and separation between child profiles.
+
+All 629 local voice files and the original chime decoded to non-silent audio while offline. The English home clip also passed a ranged response check. This verifies file availability and decodability. Pronunciation, comprehension, and naturalness still need human listeners. Eight axe scans returned zero violations for the configured WCAG A/AA rules. The run raised no browser JavaScript errors and detected no external requests. These checks cover desktop Chromium emulation.
+
+Run npm run build and npm run test:e2e. To reproduce screenshots use node tools/journey.mjs --screenshots from game/. See the numbered [screenshots](evidence). See [open field tests](BLOCKERS.md) before release.
