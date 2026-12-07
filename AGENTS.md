@@ -1,3 +1,2 @@
-# العمل على تكة
-
-عند بدء مرحلة من النسخة المجانية أو استئنافها، اقرأ [حالة التنفيذ](<الوثائق/سجل التنفيذ/الحالة.md>) وآخر تقرير مشار إليه، ثم تعليمات المرحلة في [ماستر برومبت التنفيذ](MASTER-PROMPT.md). طابق التقرير مع الفرع والفروق المحلية قبل الكتابة. حدّث تقرير المرحلة والحالة عند التسليم أو الانقطاع. الطلبات المخصصة للنقاش أو البحث أو التخطيط تُنجز ضمن نطاقها.
+# Takka 2.0
+The product specification is docs/TAKKA2_MASTER.md. Develop the new Vite/React client in game/. Keep legacy runtime, saves and unpublished local files intact. Separate visible scenes from validation keys. Do not claim human, audio or device review without evidence. No tracking, remote runtime requests or punishment. Use the three connected chapters Crystal Bridge, Lantern Library, Sky Garden (جسر البلور، مكتبة الفوانيس، بستان السحاب). Each workstream owns separate files and must agree interfaces before integration.

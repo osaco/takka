@@ -1,37 +1,9 @@
-# مشروع تكة
+# Takka 2.0 · وادي الفوانيس
+An Arabic-first offline learning adventure. Follow Mowja through the Crystal Bridge, Lantern Library and Sky Garden. The first region has 15 foundational skills across five domains. This draft awaits educator, pronunciation, child and physical Android review.
 
-**تكة المجانية مسار تأسيس باللعب لأطفال الصفوف ١–٦، يبدأ بأسر غزة.** ترافق السلحفاة «موجة» الطفل عبر مراحل دائرية، ويشارك «فلفل» في تمارين العلوم. تبدأ الوحدة الأولى «من البيت للمدرسة والساحل» بعشر مراحل متاحة من خمس مواد. تعرض الخريطة ٤٠ مرحلة إضافية قيد التجهيز. يُخطّط لاشتراك منفصل للصفوف نفسها يربط التأسيس بمنهاج الطفل.
+## Play and verify
+Use Node 24. From the repository root run `npm ci --prefix game`, then `npm run dev`. For offline use run `npm run build` and `npm run preview`. Open the preview once while online and wait for the offline-ready indicator before disconnecting.
 
-ابدأ من [خطة العمل النشطة](MASTER-PROMPT.md) و[حالة التنفيذ](<الوثائق/سجل التنفيذ/الحالة.md>). تشرح [مواصفة النسخة الحالية](SPEC.md) سلوك اللعب والتخزين، ويحدّد [دستور تكة](تكة.md) قرارات المنتج.
+Run `npm run check` for typechecking, unit tests and curriculum validation. From game run `npx playwright install chromium`, then `node tools/journey.mjs --screenshots` after building. Set TAKKA_CHROMIUM to use a local Chromium executable.
 
-## التطبيق النشط
-
-التطبيق الحالي موجود في **`التطبيق/`** ويستخدم React وTypeScript وVite. يتضمن مسار الوحدات، جلسات التعلم، محرك الإتقان، حزم المحتوى، التخزين المحلي، والقوالب التفاعلية. مشروع Next.js السابق محفوظ في **`التطبيق/legacy-next/`**.
-
-## تشغيل التطبيق
-
-من مجلد المشروع:
-
-```powershell
-npm install --prefix التطبيق
-npm run dev
-```
-
-أوامر البناء والفحص المعرّفة في `package.json` الجذري تمررها إلى التطبيق. لم تُفعّل المزامنة السحابية في النطاق الحالي.
-
-## خريطة المجلدات
-
-- **`تكة.md`** — دستور المنتج ومبادئ التعلم والخصوصية والجاذبية الصحية.
-- **`SPEC.md`** — نطاق النسخة التجريبية وقراراتها المحلية.
-- [دليل التصميم](DESIGN.md) و[تقرير مسار موجة](<الوثائق/سجل التنفيذ/12-مسار-موجة.md>) — هوية تكة البحرية، والشخصيات، والتنقّل، وحالات المراحل.
-- **`التطبيق/src/`** — النواة النشطة وطبقات التشغيل والبيانات والمحتوى.
-- **`التطبيق/legacy-next/`** — نسخة Next.js السابقة، محفوظة كما كانت مع شيفرتها واختباراتها وإعداداتها.
-- **`الوثائق/`** — خطط البناء، معمارية الجزيرة، أبحاث التصميم والتربية، وخريطة الصف الأول.
-- **`المراجع/`** — مصادر المشروع؛ ملفات الكتب PDF تبقى محلية ولا تُرفع إلى GitHub.
-- **`العمل/`** و**`تقارير البوتات/`** — مخرجات التخطيط والتصميم والتدقيق والتقارير.
-
-## ملاحظة عن المحتوى
-
-مهارة المشروع [takka-learning-game](.agents/skills/takka-learning-game/SKILL.md) تساعد على تصميم النشاط وتفسير المحاولة. استعمل مهارة مراجعة التصميم المتاحة عند تقييم الشاشة، ومهارة فحص الواجهات عند اختبار الرحلة. [مهارات فريق المحتوى](<العمل/مهارات البوتات/README.md>) مراجع للعربية والإنجليزية والمواد الأخرى حسب المهمة.
-
-وجود حزمة أو اجتيازها للفحص التقني لا يعني اعتمادها تربويًا أو تغطيتها للمنهاج. تُراجع الحزم مع مصادرها قبل وصفها كمحتوى تعليمي معتمد.
+Read [the full directive](docs/TAKKA2_MASTER.md), [implementation status](docs/IMPLEMENTATION_STATUS.md), [quality gates](docs/QUALITY_GATES.md), and [migration instructions](docs/ARCHITECTURE.md). Historical source is preserved under التطبيق and historical plans under docs/legacy.

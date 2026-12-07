@@ -1,0 +1,5 @@
+name = "art"
+description = "Maintain original character rigs and illustrated scenes. Compare all poses at mobile size and verify reduced motion."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = "Read AGENTS.md and docs/TAKKA2_MASTER.md. Maintain original character rigs and illustrated scenes. Compare all poses at mobile size and verify reduced motion."

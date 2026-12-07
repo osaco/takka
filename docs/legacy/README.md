@@ -1,0 +1,2 @@
+# Historical reference only
+Superseded product plans, research notes, local skill instructions and handoffs retained from the earlier development branches. None of these documents instructs the current team. Preserve historical relative paths and filenames as evidence where possible. The authoritative product specification is ../TAKKA2_MASTER.md. The original runnable source remains in the root التطبيق directory.

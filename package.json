@@ -2,10 +2,13 @@
   "name": "takka-workspace",
   "private": true,
   "scripts": {
-    "dev": "npm --prefix التطبيق run dev",
-    "build": "npm --prefix التطبيق run build",
-    "preview": "npm --prefix التطبيق run preview",
-    "test": "npm --prefix التطبيق run test",
-    "check": "npm --prefix التطبيق run check"
+    "dev": "npm --prefix game run dev",
+    "build": "npm --prefix game run build",
+    "preview": "npm --prefix game run preview",
+    "test": "npm --prefix game run test",
+    "typecheck": "npm --prefix game run typecheck",
+    "check": "npm --prefix game run check",
+    "validate": "npm --prefix game run validate",
+    "test:e2e": "npm --prefix game run test:e2e"
   }
 }

@@ -1,0 +1,5663 @@
+[
+  {
+    "id": "ar.046af764eeaaefda",
+    "script": "أنا موجة. ضاع نور الوادي بعد المطر. ساعدني على إضاءة جسر البلّور، ثمّ لنحمل الضوء إلى مكتبة الفوانيس وبستان السحاب.",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.046af764eeaaefda.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5d4e8bd87f85690e",
+    "script": "نُعيد للجسر درجاته، ونتتبّع أثرًا تركه المطر.",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5d4e8bd87f85690e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.924ab0422a521931",
+    "script": "في المكتبة رسالة ناقصة. نُكملها لنجد باب البستان.",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.924ab0422a521931.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5d6e7661ab3893f5",
+    "script": "نصل إلى البستان ونعيد الحياة إلى ممرّاته.",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5d6e7661ab3893f5.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e3b6dce26eb17e26",
+    "script": "ابدأ الرحلة",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e3b6dce26eb17e26.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f9a168717859b8a3",
+    "script": "تابع الرحلة",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f9a168717859b8a3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.551f9a7eeb0ae037",
+    "script": "اختر محطتك المضيئة.",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.551f9a7eeb0ae037.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c24556b1df26298d",
+    "script": "انطلق",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c24556b1df26298d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.cf3a8fd3c64efc2d",
+    "script": "اسمع",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.cf3a8fd3c64efc2d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.674c3de1a0d09881",
+    "script": "تحقّق",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.674c3de1a0d09881.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.322b7b613468d0ed",
+    "script": "متابعة",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.322b7b613468d0ed.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.66ce1b79e9c11a35",
+    "script": "نجرّب بطريقة أخرى.",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.66ce1b79e9c11a35.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e5ff3336f37d49d5",
+    "script": "أحسنت المحاولة.",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e5ff3336f37d49d5.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d9c22865c5333243",
+    "script": "تمّ حفظ مكانك.",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d9c22865c5333243.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.da0743c9c7559d9c",
+    "script": "كيف نلعب؟",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.da0743c9c7559d9c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.741c24ab7b4808e5",
+    "script": "المس الأشكال، ثم اضغط تحقّق. يمكنك سماع التعليمات مرة أخرى.",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.741c24ab7b4808e5.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.014789e027596911",
+    "script": "لنعد إلى الخريطة.",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.014789e027596911.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.63cafc3b353d28f0",
+    "script": "أنهيت التدريب. يمكننا العودة إلى هذه المحطة وتجربة المهمة مرة أخرى.",
+    "language": "ar",
+    "purpose": "navigation",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.63cafc3b353d28f0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.76bcf4f932ef317a",
+    "script": "قالت موجة: فقد جسر البلّور مصابيحه في المطر. قال عدّود: على هذا المقبض ثلاث فتحات. لنعدّ له ثلاث بلّورات.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.76bcf4f932ef317a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f355beee1bea2810",
+    "script": "أضاء المقبض في يد عدّود، وارتفعت أول درجة من الجسر.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f355beee1bea2810.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bcee2360d29e960d",
+    "script": "بلّورات الجسر",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bcee2360d29e960d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.dabe61adab10ca91",
+    "script": "المس كل بلّورة مرّة، وقل عددًا واحدًا عند كل لمسة. العدد الأخير يخبرك كم بلّورة ترى.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.dabe61adab10ca91.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0b8e6a9f3de10315",
+    "script": "يعدّ عدّود الحلقات: واحدة، اثنتان. توقّف عند اثنتين، إذن هنا حلقتان.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0b8e6a9f3de10315.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.537dcdbcaa60087c",
+    "script": "٢",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.537dcdbcaa60087c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a89b1a1086d941a8",
+    "script": "اضغط أربع بلّورات، واحدة بعد الأخرى.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a89b1a1086d941a8.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d0f8336ae2b71d56",
+    "script": "أشرتَ إلى أربع بلّورات: واحدة، اثنتان، ثلاث، أربع.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d0f8336ae2b71d56.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.26409be9e4b25950",
+    "script": "قل عددًا عند كل لمسة للبلّورة، واترك الحلقات مكانها.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.26409be9e4b25950.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.38b8b62dff60510a",
+    "script": "كم بذرة ترى؟ اختر العدد.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.38b8b62dff60510a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.006d5ff3785d33e1",
+    "script": "آخر عدد عند عدّ البذور هو ثلاثة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.006d5ff3785d33e1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.aa3d5e533194318f",
+    "script": "ابدأ من أول بذرة وأشر إلى كل واحدة مرة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.aa3d5e533194318f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.17cd7f45b26f7804",
+    "script": "٤",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.17cd7f45b26f7804.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1a4fd527b171239a",
+    "script": "٣",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1a4fd527b171239a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.21acf2a37ab75e77",
+    "script": "كم حصاة هنا؟ اختر العدد.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.21acf2a37ab75e77.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.55e24e28f50dec72",
+    "script": "نعدّ الحصى: واحدة، اثنتان، ثلاث، أربع، خمس. المجموع خمس.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.55e24e28f50dec72.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9e49fe2de7000201",
+    "script": "عدّ كل حصاة مرة واحدة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9e49fe2de7000201.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.398ca650b279b1d9",
+    "script": "٥",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.398ca650b279b1d9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.dced7334d3c7fe7b",
+    "script": "يحتاج المقبض إلى ثلاث بلّورات. انقل البلّورات إلى المقبض.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.dced7334d3c7fe7b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fbaccdc4c3525f58",
+    "script": "ملأت ثلاث بلّورات الفتحات الثلاث. المقبض جاهز.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fbaccdc4c3525f58.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0d441a729a7a7096",
+    "script": "انقل البلّورات فقط، وعدّها واحدة واحدة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0d441a729a7a7096.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5a66898286c894d3",
+    "script": "عدّ المصابيح. ما العدد الأخير؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5a66898286c894d3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bf17fd32f9e71415",
+    "script": "كان هناك مصباح واحد. نعدّه مرة ونقف.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bf17fd32f9e71415.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.025fc2129a1f1b52",
+    "script": "أشر إلى المصباح، ثم انظر إن كان بجانبه مصباح آخر.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.025fc2129a1f1b52.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.628f6d71f724c951",
+    "script": "١",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.628f6d71f724c951.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1873d60d7d2aabce",
+    "script": "كم قطرة ترى في بطاقة عدّود؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1873d60d7d2aabce.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ddd7fd397224f298",
+    "script": "نعدّ القطرات حتى أربع. هذا عددها كلّها.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ddd7fd397224f298.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2a1fb711a076a69b",
+    "script": "مرّ بعينيك على القطرات دون الرجوع إلى قطرة عدَدتَها.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2a1fb711a076a69b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.6fafc99405b0a3c0",
+    "script": "لكل طائر كوب واحد. اختر الصينية التي تكفي الطيور بالضبط.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.6fafc99405b0a3c0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7fdce8f3fb4187d1",
+    "script": "أربعة طيور وأربعة أكواب: لكل طائر كوب ولا كوب زائد.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7fdce8f3fb4187d1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7e3ea592c03982c6",
+    "script": "عدّ الطيور، ثم عدّ الأكواب في كل صينية.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7e3ea592c03982c6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d7befb555bc2db9a",
+    "script": "انقل أربع بذور إلى الكيس. اترك الحصى على الطاولة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d7befb555bc2db9a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.3461674b6d778d36",
+    "script": "وضعت أربع بذور، من غير حصى.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.3461674b6d778d36.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.106bbff5d230dfc7",
+    "script": "عدّ البذور وأنت تضعها، ولا تعدّ الحصى.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.106bbff5d230dfc7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4bd83a8d163b1fd4",
+    "script": "تحتاج المائدة إلى خمس قطع. أيّ صينية ما زالت تحتاج إلى قطعة أخرى؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4bd83a8d163b1fd4.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.49b68a22af1c104b",
+    "script": "في هذه الصينية أربع قطع. نضيف واحدة ليصبح عددها خمسًا.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.49b68a22af1c104b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b45f6cc294c56e2c",
+    "script": "عدّ القطع في كل صينية، ثم قارن كلّ عدد بالخمسة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b45f6cc294c56e2c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.107631e64e6ec7a2",
+    "script": "على الدرجة لوحة تشير إلى البوابة. قالت نقطة: تناثرت حروفها. معي أول حرف، لكنني فقدت نقطته.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.107631e64e6ec7a2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.35d3317af7bffc9d",
+    "script": "ركّبت نقطة بطاقة الباء في اللوحة، فظهر سهم يشير إلى البوابة.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.35d3317af7bffc9d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ed2b9991b06e00c3",
+    "script": "أثر الباء",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ed2b9991b06e00c3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f6887da78cb4bf22",
+    "script": "هذا حرف الباء: ب. له نقطة واحدة تحت جسمه.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f6887da78cb4bf22.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f3748f86ed504ae2",
+    "script": "أبدأ من يمين كلمة بَاب. أرى باءً متصلة بالألف. بقيت نقطة الباء تحت الحرف.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f3748f86ed504ae2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.52a66021861b5d29",
+    "script": "اختر الباء من البطاقات.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.52a66021861b5d29.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e9fd93fb2abdc153",
+    "script": "نقطة واحدة تحت الجسم تدلّ على الباء في هذه البطاقات.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e9fd93fb2abdc153.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d17124bdd0d4abb1",
+    "script": "ابحث عن النقطة أسفل الحرف.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d17124bdd0d4abb1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f7c6758e96970896",
+    "script": "أي كلمة أول حرف فيها باء؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f7c6758e96970896.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.dd667abea9d9f50c",
+    "script": "الباء في أول بُرْتُقَال. نقطتها تحتها، عند يمين الكلمة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.dd667abea9d9f50c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.72086b2f3e28a365",
+    "script": "ابدأ من طرف كل بطاقة الأيمن.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.72086b2f3e28a365.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.39fd0f72fabba713",
+    "script": "هنا اسم المكان: بَوَّابَة. ضع الحرف الأول منه في لوحة الطريق.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.39fd0f72fabba713.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d1c520230a9044f2",
+    "script": "حرف الباء أول بَوَّابَة. هكذا تستطيع نقطة إكمال لوحتها.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d1c520230a9044f2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.83f12468e3af5fea",
+    "script": "انظر إلى الحرف في أقصى اليمين.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.83f12468e3af5fea.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.01cc737d721d0aa4",
+    "script": "انظر إلى أول حرف في بَذْرَة. اختر الشكل المطابق له.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.01cc737d721d0aa4.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e12725f507c8e6bd",
+    "script": "أول بَذْرَة باء. النقطة تحت جسم الباء.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e12725f507c8e6bd.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8b447f252df8e1d6",
+    "script": "قارن مكان النقطة في الكلمة بمكانها على البطاقات.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8b447f252df8e1d6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.175c45a1dbd3be3c",
+    "script": "علّم الكلمتين اللتين تبدآن بحرف الباء.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.175c45a1dbd3be3c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1145b310ae0dee2d",
+    "script": "بَحْر وبَيْت تبدآن بباء. التاء والثاء نقطهما فوق جسم الحرف.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1145b310ae0dee2d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.95a63a922b175ffd",
+    "script": "انظر إلى الحرف الأول في كل كلمة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.95a63a922b175ffd.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.39cb3681687b35ac",
+    "script": "في المكتبة بطاقات أسماء. اختر بطاقة الاسم التي تبدأ بباء.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.39cb3681687b35ac.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.832391651d5b5602",
+    "script": "بَاسِل يبدأ بحرف الباء مثل الكلمات في لوحة الطريق.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.832391651d5b5602.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2563cd285b4b6341",
+    "script": "أسماء الناس تبدأ أيضًا من اليمين.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2563cd285b4b6341.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d62468a64f01b7fe",
+    "script": "في أيّ كلمة نرى الباء في أقصى اليمين؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d62468a64f01b7fe.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a907745645873c23",
+    "script": "في يمين بَيْضَة باء. نقطتها أسفل جسمها.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a907745645873c23.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.95666b8f13cb6b03",
+    "script": "ابدأ من يمين الكلمة ثم قارن مكان النقاط.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.95666b8f13cb6b03.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9d050f88b1065575",
+    "script": "اجمع بطاقات الفهرس التي تبدأ بحرف الباء في خانة الباء.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9d050f88b1065575.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.653715831b21eb4d",
+    "script": "الباء في يمين بَيْت وبُخَار. في مِصْبَاح ليست في البداية.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.653715831b21eb4d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b9f4dfceeacc9d3e",
+    "script": "انظر لأول حرف فقط عند فرز البطاقات.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b9f4dfceeacc9d3e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.75fb2fe6cee4f924",
+    "script": "عند الجسر آلة تقول كلمة بالإنجليزية وترسم طريقًا. قالت نقطة: إن عثرنا على الصورة التي تقصدها، فسنعرف أين نستريح.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.75fb2fe6cee4f924.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9019998d5b42f1bd",
+    "script": "كشفت الآلة طريقًا إلى بيت الحارس قرب آخر الجسر.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9019998d5b42f1bd.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fd51695447e6a117",
+    "script": "خريطة البيت",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fd51695447e6a117.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d1543d3d8eadd372",
+    "script": "هذا بيت. نعيش ونستريح فيه. اسمع كيف نقول بيت بالإنجليزية.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d1543d3d8eadd372.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "en.home",
+    "script": "home",
+    "language": "en-US",
+    "purpose": "pronunciation",
+    "speaker": "English narrator",
+    "file": "audio/en.home.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.99554e57880ecffe",
+    "script": "أسمع الكلمة الإنجليزية، فأنظر إلى الصور وأشير إلى صورة البيت.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.99554e57880ecffe.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e5f5c441e04b996b",
+    "script": "استمع للكلمة. اضغط صورة الشيء الذي سمعته.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e5f5c441e04b996b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.972fc1967077796d",
+    "script": "الصورة صورة بيت. استمع للكلمة مرة أخرى إذا أحببت.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.972fc1967077796d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.863f5a35efd1d122",
+    "script": "تذكّر الصورة التي أشارت إليها نقطة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.863f5a35efd1d122.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.6acfc0b4acdf83c6",
+    "script": "استمع واختر صورة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.6acfc0b4acdf83c6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4370dbaa03b7df9d",
+    "script": "الكلمة المسموعة تعني بيتًا، حتى لو اختلف شكله.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4370dbaa03b7df9d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.82c0ce76a4ec1a8a",
+    "script": "أعد سماع الكلمة وتذكّر معناها.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.82c0ce76a4ec1a8a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.525236732b1204e9",
+    "script": "اسمع المحطة الأخيرة في رسالة الآلة، ثم اختر أين نذهب.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.525236732b1204e9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.33e755ef33fbb5b6",
+    "script": "دلّت الكلمة موجة على صورة البيت، فاختارت الطريق إليه.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.33e755ef33fbb5b6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8e01b9b9c2e49373",
+    "script": "اسمع الرسالة ثانية، ثم اختر صورة مكان.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8e01b9b9c2e49373.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.44ea1341df08ddac",
+    "script": "استمع. اختر الصورة التي تصلح للكلمة نفسها.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.44ea1341df08ddac.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.3f13e410adec6e48",
+    "script": "نقول الكلمة التي سمعتها عندما نعني البيت الذي نعيش فيه.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.3f13e410adec6e48.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b7671bfede492fd0",
+    "script": "تخيّل الصورة التي تعلّمنا بها الكلمة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b7671bfede492fd0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.07ad94e15a12a82c",
+    "script": "أي صورة تناسب الكلمة التي ستسمعها؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.07ad94e15a12a82c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.127ed2471e0d34ac",
+    "script": "اخترت البيت كلّه. الباب جزء منه.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.127ed2471e0d34ac.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2b6046071e580b15",
+    "script": "استمع مرة أخرى إذا نسيت الكلمة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2b6046071e580b15.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.96775f5f4eebbe3f",
+    "script": "هذه رسالة مصوّرة. استمع، ثم انقل صورة ما سمعت إلى الرسالة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.96775f5f4eebbe3f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.96536ba823af7cbf",
+    "script": "أضفت صورة البيت إلى الرسالة، فصارت تدل على المكان المقصود.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.96536ba823af7cbf.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9f647d8b8ce00e2e",
+    "script": "اسمع الكلمة، ثم انقل الصورة التي تعبّر عنها.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9f647d8b8ce00e2e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4cf9dec492faf8e0",
+    "script": "استمع إلى كلمة المرشد. اختر رسمها من بطاقات الرحلة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4cf9dec492faf8e0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.adbb7880e702e839",
+    "script": "اخترت رسم البيت بعد سماع اسمه بالإنجليزية.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.adbb7880e702e839.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.838dd611ec61c71a",
+    "script": "استمع ثانية إذا احتجت.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.838dd611ec61c71a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c98aca242f82bbf1",
+    "script": "أرسل المستكشف بطاقة يريدها. استمع لطلبه، ثم ضع البطاقة المناسبة في الظرف.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c98aca242f82bbf1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5d2bca74fdfa9b5d",
+    "script": "اخترت بطاقة البيت المطلوبة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5d2bca74fdfa9b5d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d93daac202824a8a",
+    "script": "استمع إلى الاسم قبل إغلاق الظرف.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d93daac202824a8a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.00ad1f1f6121e00e",
+    "script": "وصلت موجة إلى البيت ومعها صفحة مبتلّة تحمل موعد لقاء المكتبة. فرشتها قليلًا كي تجفّ.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.00ad1f1f6121e00e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9e61f8e28feefa2a",
+    "script": "جفّت الصفحة واستطاعت موجة إعادتها إلى الحقيبة.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9e61f8e28feefa2a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.46528294eddd3614",
+    "script": "أين ذهب الماء؟",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.46528294eddd3614.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ad43eb3afe132efd",
+    "script": "الورقة المبتلّة عليها قطرات. عندما تجفّ، لا نرى القطرات. ضع الصورتين جنبًا إلى جنب بعينيك.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ad43eb3afe132efd.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bf5515c55b5248c7",
+    "script": "تركت موجة الورقة المبتلّة مكشوفة. بعد وقت جفّت من غير أن يمسحها أحد. تحوّل الماء إلى بخار لا نراه في الهواء. هذا هو التبخّر.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bf5515c55b5248c7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.80697ba87ef869f1",
+    "script": "قطرة على ورقة مكشوفة. جفّت الورقة بعد وقت ولم تُمسح. رتّب الصورتين من البداية.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.80697ba87ef869f1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.72b1726120ecdb1e",
+    "script": "أولًا رأينا القطرة. بعد وقت جفّت الورقة عندما تبخّر الماء.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.72b1726120ecdb1e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d969f03933683911",
+    "script": "ابدأ بما رأته موجة عند سقوط القطرة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d969f03933683911.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2fbb1b8d339a04f8",
+    "script": "ترك عدّود قليلًا من الماء في طبق مكشوف. لم ينسكب ولم يمسحه أحد. في اليوم التالي جفّ الطبق. ماذا حدث للماء؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2fbb1b8d339a04f8.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.adeb8bb101f89733",
+    "script": "نقص الماء السائل بالتبخّر حتى جفّ الطبق.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.adeb8bb101f89733.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b2d516fed6f6807b",
+    "script": "قارن حال الطبق في الوقتين.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b2d516fed6f6807b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0db29b0f0e40fa96",
+    "script": "تجمّد في الطبق",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0db29b0f0e40fa96.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7a243683849262a5",
+    "script": "تحوّل إلى بخار",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7a243683849262a5.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ba40b6688717cafc",
+    "script": "بقي في الطبق كما هو",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ba40b6688717cafc.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bfe846dedcea0aa2",
+    "script": "صفحة الموعد مبتلّة. ماذا تختار ليسمح للماء أن يتبخّر منها في البيت؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bfe846dedcea0aa2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.afe82c5579633b18",
+    "script": "عندما تبقى الورقة مكشوفة، يتبخّر الماء منها تدريجيًّا.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.afe82c5579633b18.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5ec8e2982ffa9fa2",
+    "script": "فكّر في أثر الهواء والوقت على الورقة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5ec8e2982ffa9fa2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.42c37129ad3aef2f",
+    "script": "أتركها مكشوفة في الهواء",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.42c37129ad3aef2f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ca8a03eab91f15c0",
+    "script": "أغمرها في الماء",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ca8a03eab91f15c0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.44959282a04223d7",
+    "script": "على بلاطة مستوية قطرات. جفّت من دون مسح أو انسكاب. أين صار الماء؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.44959282a04223d7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d597f8f30ac44032",
+    "script": "القَطَرات تحوّلت إلى بخار ماء في الهواء. التبخّر قد يحدث دون غليان.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d597f8f30ac44032.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.39f46b16c30b7a98",
+    "script": "تذكّر إلى ماذا يتحوّل الماء عندما يتبخّر.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.39f46b16c30b7a98.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.559f7d3046637c32",
+    "script": "داخل حجر آخر",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.559f7d3046637c32.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.43499dd1b4078473",
+    "script": "لا يزال قطرات ظاهرة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.43499dd1b4078473.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e1f84b3119dce0a2",
+    "script": "في الهواء على شكل بخار",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e1f84b3119dce0a2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b85ed8fd51beba5e",
+    "script": "أيّ ملاحظة تدلّ على التبخّر؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b85ed8fd51beba5e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c4e3678dedea3fbf",
+    "script": "في الصينية المكشوفة كان هناك ماء ثم جفّت من غير إزالة الماء بالمسح أو الشرب.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c4e3678dedea3fbf.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.945002656c7f13be",
+    "script": "ابحث عن تغيّر حصل مع الوقت.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.945002656c7f13be.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.57d456171705cd38",
+    "script": "نقص الماء بعد أن شربه طائر",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.57d456171705cd38.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a3881aeffca66344",
+    "script": "جفّت الصينية بعد أن تُركت مكشوفة بلا مسح",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a3881aeffca66344.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9dce8ee8b45ac1fa",
+    "script": "امتلأت الصينية عند إضافة ماء",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9dce8ee8b45ac1fa.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b4fa88abd93716cb",
+    "script": "راعت موجة ألا ينسكب شيء من صحن ماء على رفّ الزراعة. تؤكّد صديقتها أنها لم تلمسه. ما الملاحظة التي تساعدها على معرفة أن بعض الماء تبخّر؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b4fa88abd93716cb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.343929bfdaf91fd8",
+    "script": "قلّ ارتفاع الماء حين تبخّر بعضه، حتى لو بقي جزء سائل في الصحن.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.343929bfdaf91fd8.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.cff04482655aa6f1",
+    "script": "انظر إلى كمية الماء قبل مرور الوقت وبعده.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.cff04482655aa6f1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.eb3929cb4fdadacb",
+    "script": "تغيّر لون الرفّ",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.eb3929cb4fdadacb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d1bbed07f8daf7e9",
+    "script": "ظلّ الماء على نفس الارتفاع",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d1bbed07f8daf7e9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.6afb9400a2bb72c6",
+    "script": "صار ارتفاع الماء أقل",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.6afb9400a2bb72c6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bec56c49651f49c0",
+    "script": "أزيل الماء عن لوحة بالمسح. وجفّت أخرى بعدما تركناها زمنًا في الهواء. أيّ لوحة تعطينا مثالًا أوضح على التبخّر؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bec56c49651f49c0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4d6baf181c8569ab",
+    "script": "جفّت اللوحة المكشوفة دون مسح. هذا المثال أوضح على التبخّر.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4d6baf181c8569ab.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.002eba8bd04f7d0c",
+    "script": "ابحث عن سطح جفّ من غير أن ننقل الماء بقطعة قماش.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.002eba8bd04f7d0c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b816407fd5291ea6",
+    "script": "اللوحة التي تُركت في الهواء",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b816407fd5291ea6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.08bcfdf8f73e2aaf",
+    "script": "اللوحة الممسوحة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.08bcfdf8f73e2aaf.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0482837a5ef7f755",
+    "script": "بلّل طفل قطعة قماش وتركها على الحبل حتى توقّفت عن التنقيط. لاحظ بعد ساعة أن القماش صار أقلّ بللًا ولم يمسّه أحد. ما التفسير المناسب لهذا التغيّر؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0482837a5ef7f755.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7fbbd1bec66b692e",
+    "script": "تبخّر بعض الماء بعد أن توقّفت القطرات عن السقوط، فقلّ البلل.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7fbbd1bec66b692e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5a685ce426fde2d2",
+    "script": "ما الذي يمكن أن يحدث للماء حين يبقى القماش في الهواء؟",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5a685ce426fde2d2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.500e73a66399ceef",
+    "script": "أضيف الماء إلى القماش",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.500e73a66399ceef.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b71a2ad9a7d8f584",
+    "script": "تجمّد الماء على الحبل",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b71a2ad9a7d8f584.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0b94a82132ae647d",
+    "script": "انتقل بعض الماء إلى الهواء بالتبخّر",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0b94a82132ae647d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.625fedb08605a4cf",
+    "script": "عند بيت الجسر، قال الحارس من الباب: السلام عليكم. جاءت موجة تسلّم صفحة الموعد وتسأل عن المكتبة.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.625fedb08605a4cf.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1e42cf60ef269337",
+    "script": "تبادلوا السلام وتحدّثوا قليلًا. أشار الحارس إلى ممرّ المكتبة.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1e42cf60ef269337.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a77e5620514b9879",
+    "script": "ردّ السلام",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a77e5620514b9879.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.14a07a022db94c6e",
+    "script": "نتعلّم من القرآن أن نردّ التحية بمثلها أو بأحسن منها. عندما يقول أحد: السَّلامُ عَلَيْكُمْ، يمكن أن نقول: وَعَلَيْكُمُ السَّلامُ.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.14a07a022db94c6e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7967def90e7c7c96",
+    "script": "السَّلامُ عَلَيْكُمْ",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7967def90e7c7c96.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bb6c9eaebfe22ee7",
+    "script": "وَعَلَيْكُمُ السَّلامُ",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bb6c9eaebfe22ee7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.142ca176bb0502ae",
+    "script": "قال صديق عند باب المدرسة: السَّلامُ عَلَيْكُمْ. ردّت صديقته: وَعَلَيْكُمُ السَّلامُ وَرَحْمَةُ اللهِ.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.142ca176bb0502ae.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.321e946c71927894",
+    "script": "قالت الخالة: السَّلامُ عَلَيْكُمْ. ما الردّ على تحيتها؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.321e946c71927894.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bf25c8935bcb1f46",
+    "script": "وعليكم السلام ردّ مناسب على السَّلام عليكم.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bf25c8935bcb1f46.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.dc55065fd4a0607e",
+    "script": "ابدأ بالردّ على التحية التي سمعتَها.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.dc55065fd4a0607e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f6b8d152a4584070",
+    "script": "إلى اللقاء",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f6b8d152a4584070.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.cb48fc4870a11f5f",
+    "script": "وعليكم السلام",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.cb48fc4870a11f5f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8797dc65557bf4fc",
+    "script": "شكرًا على الكوب",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8797dc65557bf4fc.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.93fafbc294f44954",
+    "script": "بدأ صديق مكالمة فقال: السَّلامُ عَلَيْكُمْ. كيف تردّ تحيته؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.93fafbc294f44954.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fc1c6808a92ff0cb",
+    "script": "وعليكم السلام ورحمة الله تحية ردّ فيها السلام وزيادة الدعاء بالرحمة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fc1c6808a92ff0cb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a15addb75e302d77",
+    "script": "أي جواب يردّ السلام؟",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a15addb75e302d77.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4c79f315a706422c",
+    "script": "وعليكم السلام ورحمة الله",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4c79f315a706422c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7689cfbdbd9eb91c",
+    "script": "سأغلق الآن",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7689cfbdbd9eb91c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b6f88b263ecf64be",
+    "script": "أين كتابي؟",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b6f88b263ecf64be.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2b8f1a044ef65587",
+    "script": "قال حارس الجسر: السَّلامُ عَلَيْكُمْ. اختر ما يقوله الزائر قبل أن يسأل عن الطريق.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2b8f1a044ef65587.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.835ea90d7bc16de3",
+    "script": "ردّ الزائر التحية أولًا، ثم سأل عن المكتبة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.835ea90d7bc16de3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5eaf1fe66a46ec81",
+    "script": "ما الكلام المناسب قبل سؤال الحارس؟",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5eaf1fe66a46ec81.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ca466ffaae4f0a22",
+    "script": "هل المكتبة بعيدة؟",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ca466ffaae4f0a22.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2f525c79a122d756",
+    "script": "مع السلامة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2f525c79a122d756.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7583d5514a959f0b",
+    "script": "حيّا طفل أسرته فقال: السَّلامُ عَلَيْكُمْ. اختر ما يسمعه ردًّا على تحيته.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7583d5514a959f0b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.85dc0d9fae9ccb3a",
+    "script": "قلنا وعليكم السلام ردًّا على تحية الطفل.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.85dc0d9fae9ccb3a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.aa5834e3b8cb099b",
+    "script": "اختر الكلام الذي فيه تحية.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.aa5834e3b8cb099b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.30d16f27dd1c9e06",
+    "script": "ضع الكوب هنا",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.30d16f27dd1c9e06.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.09df88d98dc9fe9f",
+    "script": "قال الجار: السَّلامُ عَلَيْكُمْ. رتّب جواب ليلى: تردّ تحيته ثم تسأله عن حاله.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.09df88d98dc9fe9f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f3db6dcea4826f36",
+    "script": "أجابت ليلى التحية ثم سألت عن حال جارها.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f3db6dcea4826f36.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bb65797be1e018b3",
+    "script": "ابدأ بالجملة التي تردّ تحية الجار.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bb65797be1e018b3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b87d261c0da30405",
+    "script": "كيف حالك اليوم؟",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b87d261c0da30405.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.50b14f79c235e296",
+    "script": "سمع فادي في رسالة صوتية: السَّلامُ عَلَيْكُمْ. أيّ رسالة جواب تبدأ بردّ التحية؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.50b14f79c235e296.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.936541504594bb4f",
+    "script": "بدأ فادي بردّ السلام، ثم أكّد وصول الرسالة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.936541504594bb4f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.29218fd3437f46cf",
+    "script": "اسمع أو اقرأ أول كلمات كلّ رسالة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.29218fd3437f46cf.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4a083f4e52bb7db5",
+    "script": "هذا صوتي. وعليكم السلام.",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4a083f4e52bb7db5.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.93e3e115d035298d",
+    "script": "وعليكم السلام. وصلت رسالتك.",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.93e3e115d035298d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f8cc85358b2d6cc9",
+    "script": "وصلت رسالتك. كيف حالك؟",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f8cc85358b2d6cc9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.22fa80995fe70393",
+    "script": "استقبلت الجارة الأطفال في ورشتها وقالت: السَّلامُ عَلَيْكُمْ. كيف يجيبونها؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.22fa80995fe70393.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.959d7c4d4bfd65d6",
+    "script": "ردّ الأطفال تحيتها بالسلام والدعاء بالرحمة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.959d7c4d4bfd65d6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f3dd87774bdd93f5",
+    "script": "اسمع أو اقرأ بداية كل ردّ.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f3dd87774bdd93f5.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a5894e5cd5eebd46",
+    "script": "أين الطين؟",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a5894e5cd5eebd46.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.97b073b4de68e6c3",
+    "script": "أُحبّ الفخّار",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.97b073b4de68e6c3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.295a8919627b482b",
+    "script": "وصلتك رسالة تبدأ بالسلام عليكم. علّم الردّين اللذين يبدآن بتحية مناسبة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.295a8919627b482b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c84baeba0ecc16f4",
+    "script": "ردّ الأوّل التحية بمثلها. وردّ الثاني السلام وزاد الدعاء بالرحمة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c84baeba0ecc16f4.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.76fa66552545f5a8",
+    "script": "يجوز أن تردّ السلام بمثله أو بأحسن منه.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.76fa66552545f5a8.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7dc54bc53238338c",
+    "script": "وعليكم السلام. قرأت رسالتك.",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7dc54bc53238338c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.95d7619d864b8d92",
+    "script": "هل رأيت حقيبتي؟",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.95d7619d864b8d92.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8508b8f24d423aba",
+    "script": "وعليكم السلام ورحمة الله. شكرًا لك.",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8508b8f24d423aba.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.79b0064e2ff813b8",
+    "script": "بلغ الأصدقاء مكتبة الفوانيس. قال عدّود: هذه الأضواء مرتّبة كإيقاع. إذا أكملنا الصفّ، أضاء لنا السُّلَّم.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.79b0064e2ff813b8.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4940c3ff15f91715",
+    "script": "تتابع ضوء الفوانيس على السُّلَّم، فعرفت موجة الطريق إلى الرفوف.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4940c3ff15f91715.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7e20dad1547e1968",
+    "script": "صفّ الفوانيس",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7e20dad1547e1968.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4e6dbeb07b6520a3",
+    "script": "انظر من اليمين: فانوس، حلقة. نعيد المجموعة نفسها: فانوس، حلقة. هذا نمط متكرّر.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4e6dbeb07b6520a3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c779a1c5e9a6e422",
+    "script": "دائرة، دائرة، مربّع. أعيد هذه المجموعة بالترتيب نفسه: دائرة، دائرة، مربّع.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c779a1c5e9a6e422.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.32c3a2886babe3f7",
+    "script": "ما القطعة التالية في صفّ الكتب؟ ابدأ من اليمين.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.32c3a2886babe3f7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9c197bf86ee18de5",
+    "script": "كتاب، حلقة. بعد آخر حلقة تبدأ المجموعة من جديد بكتاب.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9c197bf86ee18de5.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0ca57133f5cd7fdb",
+    "script": "اقرأ أول قطعتين ثم اقرأ المجموعة الثانية.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0ca57133f5cd7fdb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.75e75d7b609d3dec",
+    "script": "في الصفّ مجموعتان كاملتان وبداية مجموعة. ما القطعة التالية؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.75e75d7b609d3dec.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.053cc4512b399dcd",
+    "script": "كل مجموعة فيها مثلّثان وقطرة. بعد المثلّث الأول يأتي المثلّث الثاني.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.053cc4512b399dcd.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.122d0d9279d3a5ae",
+    "script": "انظر إلى ترتيب أول ثلاث قطع.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.122d0d9279d3a5ae.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b71ce29681ca2ee6",
+    "script": "أي قطعة تكمل الصفّ من اليمين؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b71ce29681ca2ee6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.dc924f3259b5b349",
+    "script": "بعد بلّورتين تأتي ورقة. هكذا تعود المجموعة نفسها.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.dc924f3259b5b349.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b79c0ab4ddb7d831",
+    "script": "تتبّع مقطعًا كاملًا من البداية.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b79c0ab4ddb7d831.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c38e7ba239b39a43",
+    "script": "أكمل ترتيب فوانيس السُّلَّم. ما القطعة التالية؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c38e7ba239b39a43.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.32d18e8e1015e4ca",
+    "script": "نمط السُّلَّم فانوس وفانوس وبلّورة. بعد البلّورة يبدأ صفّ جديد من هذا النمط بفانوس.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.32d18e8e1015e4ca.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.630a6b6e0692c79d",
+    "script": "تذكّر أن المجموعة تضمّ ثلاث قطع.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.630a6b6e0692c79d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f9a03de2669d523e",
+    "script": "انظر إلى الخرز من اليمين. أي قطعة تكمل النمط؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f9a03de2669d523e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4cafda73f33d1824",
+    "script": "كل دائرة يتبعها مثلّث. أكملتَ المجموعة الأخيرة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4cafda73f33d1824.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.abc82448450f1c33",
+    "script": "قل اسم كل قطعة بترتيبها من اليمين.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.abc82448450f1c33.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.cdd327718e33e8fc",
+    "script": "ما الذي يتكرّر في هذا الصفّ؟ اختر أصغر مجموعة تتكرّر كاملة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.cdd327718e33e8fc.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.36d9d400cec0e2cd",
+    "script": "بذرتان ثم ورقة. هذه المجموعة الصغيرة عادت مرّتين.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.36d9d400cec0e2cd.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fb0fea8c8622ed07",
+    "script": "قسّم الصف إلى مجموعات لها الترتيب نفسه.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fb0fea8c8622ed07.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d68115c7651d4259",
+    "script": "بذرة ثم ورقة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d68115c7651d4259.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.41c73897e91ceb6a",
+    "script": "ورقتان ثم بذرة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.41c73897e91ceb6a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b81f05f0a7fabee0",
+    "script": "بذرتان ثم ورقة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b81f05f0a7fabee0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.3af2b23cf66dc16c",
+    "script": "يصنع الأطفال إيقاعًا: تصفيق، تصفيق، نقرة. تصفيق، تصفيق، نقرة. الآن صفّق طفل مرة. ماذا يأتي بعده؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.3af2b23cf66dc16c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c167c42f88d74333",
+    "script": "في كل مجموعة تصفيقتان قبل النقرة. بعد التصفيقة الأولى تأتي الثانية.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c167c42f88d74333.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1fb3d1476d924271",
+    "script": "تتبّع ترتيب الأصوات كما تتبّعت القطع.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1fb3d1476d924271.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.43921c10dfb618ae",
+    "script": "نقرتان",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.43921c10dfb618ae.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fe8a868448997a58",
+    "script": "تصفيقة واحدة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fe8a868448997a58.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ad514302fc2f21d7",
+    "script": "نقرة واحدة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ad514302fc2f21d7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.949182d47ef25812",
+    "script": "بدأ عدّود صفًّا يتكرّر فيه كتاب ثم بذرة. اختر القطعة التي تكسر نمط الصف من اليمين.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.949182d47ef25812.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.916a724ac6acc049",
+    "script": "الخامسة يجب أن تكون كتابًا لبدء المجموعة التالية، لكنها بذرة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.916a724ac6acc049.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d8e72312dc95ab3e",
+    "script": "قسّم الصف من اليمين إلى أزواج: كتاب ثم بذرة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d8e72312dc95ab3e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c6bc755e111fc134",
+    "script": "القطعة الخامسة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c6bc755e111fc134.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.232b3cf254206817",
+    "script": "القطعة الأولى",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.232b3cf254206817.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5115a789f68935b5",
+    "script": "القطعة الثانية",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5115a789f68935b5.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7bf9789ba199a193",
+    "script": "خطوات الرقصة: خطوة، استدارة، خطوة، استدارة. وصلت الرقصة إلى استدارة ثانية. ما الحركة التي تليها؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7bf9789ba199a193.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.dcc55ff9be2b108f",
+    "script": "تبدأ المجموعة من جديد بخطوة ثم تأتي الاستدارة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.dcc55ff9be2b108f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e7e7e7542b088e44",
+    "script": "ما الحركتان اللتان عادتَا بالترتيب نفسه؟",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e7e7e7542b088e44.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9479750032065a7d",
+    "script": "استدارة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9479750032065a7d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.35a84c37c8a356c2",
+    "script": "خطوة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.35a84c37c8a356c2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8b40d3b4cb0a53ac",
+    "script": "وقفة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8b40d3b4cb0a53ac.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c1da025181b33b79",
+    "script": "قالت نقطة: نحتاج إلى كتاب وصف البستان. هذا الرفّ يضمّ بطاقات فيها باء؛ بعضها تغيّر شكلها حين اتصلت بحروف أخرى.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c1da025181b33b79.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1d1269657d7e374d",
+    "script": "ضمّت نقطة بطاقات الباء في جيب واحد، فوجدت موجة اسم كتاب البستان على فهرس الرفّ.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1d1269657d7e374d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a8667f02ff9e8c7b",
+    "script": "الباء بين الرفوف",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a8667f02ff9e8c7b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.64d37fc3fce6c8af",
+    "script": "قد تتّصل الباء بما يجاورها. يتغيّر جسمها ويظلّ لها نقطة تحتها. في هذه البطاقات ترى أشكالها الأربعة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.64d37fc3fce6c8af.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ce11436800c5f3b0",
+    "script": "الباء أول بَلَد، ووسط جَبَل، وآخر كُتُب. في كل مرّة أبحث عن النقطة تحت الحرف.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ce11436800c5f3b0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.08233fc0a9a9c13c",
+    "script": "أين ترى الباء في كلمة مَبْلَغ؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.08233fc0a9a9c13c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5086c8a9519f560f",
+    "script": "الباء بين الميم واللّام. اتّصلت بهما، وبقيت نقطتها تحتها.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5086c8a9519f560f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c7db24485dea931f",
+    "script": "انظر بعد الميم وقبل اللّام.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c7db24485dea931f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.561452e39940672e",
+    "script": "ضع علامة على كلّ كلمة فيها باء.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.561452e39940672e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.89d3cb75c4c45676",
+    "script": "حَبْل فيها باءٌ في الوسط، وقَلْب فيها باء في الآخر.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.89d3cb75c4c45676.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.cd38136455bc398a",
+    "script": "تفحّص النقاط تحت الحروف.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.cd38136455bc398a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a3480b1be3ce2a4a",
+    "script": "انقل بطاقتي الرفّ اللتين فيهما باء.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a3480b1be3ce2a4a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.096ca8aee5de78f7",
+    "script": "وجدت الباء في أول بُسْتَان وآخر تُرَاب.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.096ca8aee5de78f7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ebbf74586b454356",
+    "script": "ابحث في كل الكلمة عن الباء، من البداية إلى النهاية.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ebbf74586b454356.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fbd8d36a337d63e7",
+    "script": "أين الباء في كلمة بَاب؟ علّم موضعيها.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fbd8d36a337d63e7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.09f719a91f39bd35",
+    "script": "أولها باء متصلة بالألف، وآخرها باء منفصلة عنه. لكل واحدة نقطة تحتها.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.09f719a91f39bd35.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.222e6c791897d7fe",
+    "script": "انظر إلى يمين الكلمة ويسارها.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.222e6c791897d7fe.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.3822a031d108a2b2",
+    "script": "صِلْ شكل الباء بكلّ كلمة. ابدأ من يمين صفّ الكلمات.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.3822a031d108a2b2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.77521abe8540d44f",
+    "script": "في بَحْر اتصلت الباء من جهة، وفي عِنَب من الجهة الأخرى، وفي صَبْر من الجهتين.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.77521abe8540d44f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d9614d2185dd3b96",
+    "script": "تحقّق من جهة اتصال الباء في كل كلمة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d9614d2185dd3b96.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0c8303300c10dcd7",
+    "script": "هذه أسماء على رسائل. أيّ بطاقة تنتمي إلى صاحبة اسم آخره باء؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0c8303300c10dcd7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d1a4a2175c4cab38",
+    "script": "زَيْنَب ينتهي بباء. في رُبَى جاءت الباء قبل الحرف الأخير.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d1a4a2175c4cab38.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d590064e6f912e47",
+    "script": "انظر إلى طرف كل اسم الأيسر.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d590064e6f912e47.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.95ca8246696d038f",
+    "script": "في أيّ كلمة في آخرها باء منفصلة؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.95ca8246696d038f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.913cbe60f767e671",
+    "script": "الألف التي قبل الباء في كِتَاب لا تتّصل بما يليها. لذلك بقيت الباء منفصلة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.913cbe60f767e671.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1f75fdf31ae64b89",
+    "script": "انظر إن كانت الباء تلمس الحرف الذي قبلها.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1f75fdf31ae64b89.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.88d0e0cedaeba0c8",
+    "script": "تعلّق المكتبة بطاقتين فيهما باء داخل الكلمة. علّمهما.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.88d0e0cedaeba0c8.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.cc1638cd49e71611",
+    "script": "الباء في داخل خُبْز ومِقْبَض. في بَلَح تقع أولًا، وفي كِتَاب تقع آخرًا.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.cc1638cd49e71611.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.744f6f9d63e3a5e7",
+    "script": "اترك الباء التي في الطرف أو البداية.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.744f6f9d63e3a5e7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.6b10cc08e79dfed5",
+    "script": "خلف الرفّ خريطة لممرّين: باب ونافذة. قالت نقطة: آلة الطريق تنطق باسم المكان الذي علينا أن نفحصه.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.6b10cc08e79dfed5.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bde267542e8492fb",
+    "script": "وجدت موجة علامة الممر عند الباب، وفيها رسم لفانوس صغير يوضّح طريقة فتحه.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bde267542e8492fb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4ad0a1341623abde",
+    "script": "باب أم نافذة؟",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4ad0a1341623abde.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.59c2c073965549b0",
+    "script": "هذا باب. نمرّ منه للدخول. اسمع كيف نقول باب بالإنجليزية.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.59c2c073965549b0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "en.door",
+    "script": "door",
+    "language": "en-US",
+    "purpose": "pronunciation",
+    "speaker": "English narrator",
+    "file": "audio/en.door.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.de9091108cf1441c",
+    "script": "هذه نافذة. نستطيع النظر إلى الخارج من خلالها. اسمع كيف نقول نافذة بالإنجليزية.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.de9091108cf1441c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "en.window",
+    "script": "window",
+    "language": "en-US",
+    "purpose": "pronunciation",
+    "speaker": "English narrator",
+    "file": "audio/en.window.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.99d810e5b8cea794",
+    "script": "تسمع نقطة كلمة نافذة بالإنجليزية، فتشير إلى المكان الذي تنظر منه إلى الخارج.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.99d810e5b8cea794.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.6b2f4ed9ef65d20c",
+    "script": "تسمع نقطة كلمة باب بالإنجليزية، فتشير إلى المكان الذي تعبره للدخول.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.6b2f4ed9ef65d20c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.48b1ffe278d98cbb",
+    "script": "استمع. اختر بطاقة الجزء الذي سمعت اسمه.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.48b1ffe278d98cbb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a58431a4a164a00e",
+    "script": "الكلمة المسموعة تعني نافذة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a58431a4a164a00e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bacac1094946534a",
+    "script": "أي صورة تشبه ما رأيناه في مثال نقطة؟",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bacac1094946534a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.08d0283e69df13bf",
+    "script": "اختر صورة الممرّ الذي تسمّيه الآلة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.08d0283e69df13bf.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b52f2dcec26d87df",
+    "script": "هذه الكلمة تعني بابًا، مهما اختلف شكله.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b52f2dcec26d87df.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7209c0686432fe3e",
+    "script": "اسمع الكلمة مرة أخرى إذا أردت.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7209c0686432fe3e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.176183b432ba8259",
+    "script": "اسمع اقتراح الآلة التالي وحدّد الصورة المطابقة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.176183b432ba8259.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ea2ee6bc321f4540",
+    "script": "طابقت كلمة النافذة مع صورتها الجديدة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ea2ee6bc321f4540.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9d85d3d041fa3e2d",
+    "script": "قارن ما تسمعه الآن بالكلمتين اللتين تعلّمتهما.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9d85d3d041fa3e2d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0227d6cfc1a4fa5c",
+    "script": "تدلّنا الخريطة الناطقة على مكان العلامة. استمع واختر أين ننظر.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0227d6cfc1a4fa5c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.266e6a6c352c426d",
+    "script": "اختارت موجة الباب لأن الكلمة تدلّ عليه.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.266e6a6c352c426d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a0c98002f5d8717b",
+    "script": "أعد تشغيل الخريطة ثم اختر القطعة المناسبة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a0c98002f5d8717b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a52f14325aeb971e",
+    "script": "اسمع الاسم مرة أخرى. ثم اختر ما يشير إليه.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a52f14325aeb971e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7fa2588384ba7d17",
+    "script": "الكلمة المسموعة تعني النافذة. الباب له كلمة أخرى.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7fa2588384ba7d17.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.931947be3ebd106e",
+    "script": "أعد سماع الكلمة وأشر إلى الصورة التي رأيتها عندما تعلّمناها.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.931947be3ebd106e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2a47128fb5366077",
+    "script": "يسمّي عدّود شيئًا يحتاج أن يصلحه. اختر صورته.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2a47128fb5366077.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d56776e5b3a7015d",
+    "script": "باب الغرفة هو ما سمّاه عدّود.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d56776e5b3a7015d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fa1c7099d2ed6deb",
+    "script": "استمع مرة أخرى ثم قارن الرسمين المتشابهين.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fa1c7099d2ed6deb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.99473a329aefdde7",
+    "script": "تحمل نقطة مخطّطًا. استمع إلى الجزء المطلوب ثم انقل صورته إلى المخطّط.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.99473a329aefdde7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e58fe89ac360adaa",
+    "script": "في المخطّط أصبحت صورة النافذة عند الاسم الذي سمعته.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e58fe89ac360adaa.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.48031463c0bbc2bb",
+    "script": "شغّل الاسم ثم انقل صورة الجزء المقصود.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.48031463c0bbc2bb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fa866ce8db380422",
+    "script": "استمع إلى اسم الجزء الناقص من غرفة الخريطة المصوَّرة. اختر صورته.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fa866ce8db380422.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d0b01b12afc60846",
+    "script": "هذه نافذة. هذا هو الجزء الذي سمّاه الصوت.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d0b01b12afc60846.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e76d6368046a9b1b",
+    "script": "استمع مرة أخرى إذا أردت.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e76d6368046a9b1b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.efaaeb46ef1ece9c",
+    "script": "اسمع ما طلب الحارس إصلاحه، ثم ضع صورته في صندوق طلبات الإصلاح.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.efaaeb46ef1ece9c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.dbc93bda35218cd6",
+    "script": "أرسلت بطاقة الباب إلى صندوق طلبات الإصلاح.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.dbc93bda35218cd6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.06f5df7a3fef230b",
+    "script": "انقل الرسم بعد أن تسمع اسم الشيء المطلوب.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.06f5df7a3fef230b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d2eb30e2bcb9b642",
+    "script": "خلف الباب مصباح وبطاقة. قال عدّود: الرسمة تطلب بقعة ظلّ على الشاشة. لنجرب أين نضع البطاقة.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d2eb30e2bcb9b642.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.766fc6621f09aeae",
+    "script": "ظهر ظلّ البطاقة على الشاشة، وكشف رسمًا لمصعد البستان في آخر الرفّ.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.766fc6621f09aeae.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.6a1fc4fee305ae05",
+    "script": "رسالة في الظلّ",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.6a1fc4fee305ae05.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.275166c8f27b5a98",
+    "script": "انظر إلى الرسم. يضيء المصباح مساحة من الحائط. يصل الضوء إليها ما دام الطريق أمامه مفتوحًا.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.275166c8f27b5a98.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.cd265ad090a197db",
+    "script": "وضعت موجة بطاقة معتمة بين المصباح والحائط. حجبت البطاقة جزءًا من الضوء، فظهرت بقعة أغمق خلفها. هذه البقعة ظلّها.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.cd265ad090a197db.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1c145d115ff0ffde",
+    "script": "أين تضع كتابًا ليظهر ظلّه على الحائط المضاء؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1c145d115ff0ffde.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c499d06aa30468f7",
+    "script": "في طريق الضوء، يحجب الكتاب جزءًا منه، فيظهر ظلّه وراءه.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c499d06aa30468f7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c93ffea37e742813",
+    "script": "تتبّع طريق الضوء بعينيك من المصباح إلى الحائط.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c93ffea37e742813.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.732868d8a52d298f",
+    "script": "خلف المصباح",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.732868d8a52d298f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5ce5d585b3204c36",
+    "script": "بين المصباح والحائط",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5ce5d585b3204c36.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.28cbcc39aa3d67e5",
+    "script": "على طرف الطاولة بعيدًا عن الضوء",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.28cbcc39aa3d67e5.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.819bcaf6e0687802",
+    "script": "صنعت بطاقة ظلًّا على الحائط. أبعدها عدّود تمامًا عن طريق الضوء. ماذا يحدث لظلّها على الحائط؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.819bcaf6e0687802.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f1408fa70cd92f26",
+    "script": "عندما أبعد البطاقة عن طريق الضوء، وصل الضوء إلى الموضع الذي كانت تحجبه.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f1408fa70cd92f26.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c73b11b6b84482a0",
+    "script": "تخيّل الطريق بين المصباح والحائط بعد إبعاد البطاقة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c73b11b6b84482a0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.79017522d194bdf6",
+    "script": "يزداد ظلمة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.79017522d194bdf6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8c7e021e69a9b774",
+    "script": "يبقى في مكانه",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8c7e021e69a9b774.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d26d7bbdf53984d8",
+    "script": "يزول ظلّ البطاقة عن الحائط",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d26d7bbdf53984d8.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ce4d6a8b404f5533",
+    "script": "تحتاج رسالة المكتبة إلى ظلّ البطاقة. أيّ رسم يوضّح موضع البطاقة المناسب؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ce4d6a8b404f5533.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5a987da08a8ebc48",
+    "script": "البطاقة في مسار الضوء، فظهر ظلّها على الشاشة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5a987da08a8ebc48.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.84d8e7dac676b1e9",
+    "script": "انظر إلى الموضع بين ضوء المصباح والشاشة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.84d8e7dac676b1e9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2f06fc03a56fa8bc",
+    "script": "وضعنا صندوقًا معتمًا في طريق ضوء مصباح. ما السبب الذي يجعل خلف الصندوق أغمق؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2f06fc03a56fa8bc.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ed15c170a35148c2",
+    "script": "الصندوق حجب الضوء عن منطقة خلفه، فظهر الظلّ.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ed15c170a35148c2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bfdb80480a0ccdf1",
+    "script": "فكّر فيما يمنع الضوء من الوصول.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bfdb80480a0ccdf1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.aeb6082d9bdd0996",
+    "script": "المصباح اختفى",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.aeb6082d9bdd0996.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e96961dcc699196c",
+    "script": "الصندوق حجب بعض الضوء",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e96961dcc699196c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7155545378cb64d8",
+    "script": "الضوء مرّ عبر الصندوق كله",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7155545378cb64d8.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.329f088391428165",
+    "script": "الشمس تضيء الأرض. تحت المقعد بقعة أغمق. ما الذي يفسّر ذلك؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.329f088391428165.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e32d446e4cb5155b",
+    "script": "المقعد بين الشمس والأرض، فيحجب عنها جزءًا من الضوء.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e32d446e4cb5155b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.670cabd336f2434e",
+    "script": "تتبّع طريق الضوء من الشمس إلى الأرض.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.670cabd336f2434e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.225ff36283577d78",
+    "script": "سطح المقعد حجب ضوء الشمس",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.225ff36283577d78.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0d909e769fd42c39",
+    "script": "الأرض أرسلت ضوءًا إلى المقعد",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0d909e769fd42c39.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fbf695eabbe915d2",
+    "script": "تجمَّع الماء تحت المقعد",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fbf695eabbe915d2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.893a88385c828361",
+    "script": "في يوم مشمس، يريد طفل مكانًا أغمق كي يرى لوحة صغيرة بوضوح. أيّ مكان يختار؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.893a88385c828361.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5a06e5b5aa9fe519",
+    "script": "سطح المظلّة يحجب ضوء الشمس في المساحة تحته.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5a06e5b5aa9fe519.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8f9913bd67c40e48",
+    "script": "فكّر في جسم يحجب الضوء عن مكان جلوسه.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8f9913bd67c40e48.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.725717e93efeae1b",
+    "script": "وسط الساحة المكشوفة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.725717e93efeae1b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9337a68b91110991",
+    "script": "أمام سطح يضيء مباشرة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9337a68b91110991.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.35b61c2063be5de6",
+    "script": "تحت سطح المظلّة المعتم",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.35b61c2063be5de6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c6c6237157341aad",
+    "script": "وجّهنا المصباح نحو طاولة بلا غطاء. أضأناها كلها. وضعنا صندوقًا مغلقًا في الطريق. أين تكون بقعة الظلّ على الطاولة؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c6c6237157341aad.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.3028a2e625a21230",
+    "script": "خلف الصندوق منطقة لا يصلها ضوء المصباح لأنه اعترض الطريق.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.3028a2e625a21230.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b873b40b58b28f8c",
+    "script": "من المصباح، تتبّع أين يمر الضوء وأين يتوقّف.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b873b40b58b28f8c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d4b025a6fd58e396",
+    "script": "بين المصباح والصندوق",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d4b025a6fd58e396.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.05cac6064f20cfb2",
+    "script": "خلف الصندوق بعيدًا عن المصباح",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.05cac6064f20cfb2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b141c40a6720eb7b",
+    "script": "على الجدار وراء المصباح",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b141c40a6720eb7b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bdea08bf9fb764c1",
+    "script": "يريد طفلان ظهور ظلّ على الشاشة. علّم التصرّفين اللذين يساعدان على ظهور ظلّ واضح.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bdea08bf9fb764c1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.acc78ec991e93010",
+    "script": "الكتاب والصندوق يحجبان الضوء. يمرّ معظم ضوء المصباح عبر الزجاج الشفّاف.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.acc78ec991e93010.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2c2c592b4ddb2678",
+    "script": "ابحث عن الجسم الذي يمنع الضوء من المرور إلى الشاشة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2c2c592b4ddb2678.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e3d827e5d2e4a7e4",
+    "script": "وضع كتاب معتم بين المصباح والشاشة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e3d827e5d2e4a7e4.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.64b3260aa149a2a8",
+    "script": "وضع الزجاج النظيف الشفّاف تمامًا في الطريق",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.64b3260aa149a2a8.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a3650d1e1ba6a674",
+    "script": "وضع صندوق معتم في طريق الضوء",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a3650d1e1ba6a674.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.12b1de84efecbdb9",
+    "script": "وجدت موجة كتاب البستان بمساعدة أمينة المكتبة. جرّب عدّود حمله وحده فجلس على الأرض والكتاب في حضنه. ضحكت موجة وساعدته.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.12b1de84efecbdb9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.35f02375d43ac2b0",
+    "script": "شكر الأصدقاء أمينة المكتبة وودّعوها. حملوا الكتاب إلى مصعد بستان السحاب.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.35f02375d43ac2b0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5ff1d31f80b57de4",
+    "script": "شكرًا على المساعدة",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5ff1d31f80b57de4.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bf90334a6c5337be",
+    "script": "نشكر الله على نعمه، ونشكر من يساعدنا. إذا وجدت ما يسدّ عطشك قلت: الحمد لله. وإذا ناولك أحد الماء قلت له: شكرًا.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bf90334a6c5337be.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.740741872f2be08e",
+    "script": "أعاد طفل كتاب صديقته. قالت له: شكرًا لأنك أعدت كتابي. هكذا ذكرت شيئًا نافعًا فعله.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.740741872f2be08e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.87b443b21e4a4b1f",
+    "script": "أرادت سلمى أن تشكر الله على نعمة الطعام. ماذا تقول؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.87b443b21e4a4b1f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bff31965a17c57d1",
+    "script": "الحمد لله تعبير عن الشكر لله على نعمه.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bff31965a17c57d1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.babe6b78aa56368a",
+    "script": "من الذي أرادت سلمى أن تشكره؟",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.babe6b78aa56368a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ecca4723c8b3ae25",
+    "script": "ناولني التفاحة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ecca4723c8b3ae25.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.64d2fd2e2ac9ee8c",
+    "script": "الحمد لله",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.64d2fd2e2ac9ee8c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.57c549784900aeff",
+    "script": "أين سلّتي؟",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.57c549784900aeff.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.78a38a497af12a7e",
+    "script": "أصلح صديق درّاجة ليلى. ما الكلام الذي تشكره به عن مساعدته؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.78a38a497af12a7e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.14553b6524935ef9",
+    "script": "شكرت ليلى صديقها، وذكرت المساعدة التي قدّمها.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.14553b6524935ef9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c2cd2e148e54cf60",
+    "script": "ابحث عن كلام يعبّر عن الشكر.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c2cd2e148e54cf60.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9692ae1cf12c653d",
+    "script": "شكرًا لأنك أصلحت درّاجتي",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9692ae1cf12c653d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.04b0e2e81a8ab4e1",
+    "script": "هل رأيتَ درّاجتي؟",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.04b0e2e81a8ab4e1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.82f35a27edbb0e26",
+    "script": "كم سعر هذه الدرّاجة؟",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.82f35a27edbb0e26.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9996e81424ba549e",
+    "script": "أحضرت الأمينة كتاب البستان إلى موجة. اختر رسالة الشكر التي تتركها لها موجة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9996e81424ba549e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1d8a3c4543accc7d",
+    "script": "شكرت موجة أمينة المكتبة على المساعدة التي احتاجتها.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1d8a3c4543accc7d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.24c4385260c32c4b",
+    "script": "فكّر في عمل الأمينة الذي ساعد موجة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.24c4385260c32c4b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9912f9c01d4d1899",
+    "script": "أريد كتابًا آخر",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9912f9c01d4d1899.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5fbc2184300e57a3",
+    "script": "لم أجد المفتاح",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5fbc2184300e57a3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.74a682efd5b47040",
+    "script": "شكرًا لأنك ساعدتني في العثور على الكتاب",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.74a682efd5b47040.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.37694c37e44b1e99",
+    "script": "أعارك صديق معطفًا في يوم بارد. كيف تردّ على لطفه؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.37694c37e44b1e99.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f30ae88e3f61a748",
+    "script": "شكرت صديقك على إعارته المعطف.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f30ae88e3f61a748.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5503b8d7c1f8b03f",
+    "script": "اختر جوابًا يتضمّن شكرًا للمساعدة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5503b8d7c1f8b03f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.88904eb726f8b8f4",
+    "script": "أين باب البيت؟",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.88904eb726f8b8f4.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.84245a232dbe6f8e",
+    "script": "شكرًا لأنك أعرتني معطفك",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.84245a232dbe6f8e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4cea98066ed44dfe",
+    "script": "الجو بارد اليوم",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4cea98066ed44dfe.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.81a2eaa10cd4c323",
+    "script": "جمع صديق أقلام نور من الأرض. رتّب رسالتها: كلمة شكر، ثم ما فعله الصديق.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.81a2eaa10cd4c323.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.09ade2ac0d5e2c98",
+    "script": "جاء الشكر أولًا، ثم أوضحت نور سبب شكرها.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.09ade2ac0d5e2c98.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.29ed4eca6e2c49bf",
+    "script": "ابدأ بكلام الشكر.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.29ed4eca6e2c49bf.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.370a72430e13de25",
+    "script": "جمعتَ أقلامي من الأرض",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.370a72430e13de25.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7fceda2eeba73192",
+    "script": "شكرًا لك",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7fceda2eeba73192.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e44ed0b67a86b26f",
+    "script": "في إذاعة المدرسة، يذكر طفل نعمة العافية ويشكر زملاءه الذين ساعدوه. ما الجملة المناسبة؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e44ed0b67a86b26f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0cde20138a12229c",
+    "script": "حمد الله على النعمة، وشكر زملاءه على المساعدة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0cde20138a12229c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a8005c04971a2692",
+    "script": "ابحث عن جملة فيها شكر للّه وشكر للزملاء.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a8005c04971a2692.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.43098947c42138eb",
+    "script": "الحمد لله على العافية. شكرًا لمن ساعدني.",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.43098947c42138eb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f6cc0a5e556bc060",
+    "script": "أين مكاني في الصفّ؟",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f6cc0a5e556bc060.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.525a2b7e7158076e",
+    "script": "أريد أن أبدأ الإذاعة الآن.",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.525a2b7e7158076e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ca72a02caff07606",
+    "script": "شربت المزروعات بعد المطر. ماذا تقول هند إذا أرادت شكر الله على الماء؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ca72a02caff07606.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9e262094029ab39a",
+    "script": "حمدت هند الله على نعمة المطر.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9e262094029ab39a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.333ccd53782f3fea",
+    "script": "اختر الجملة التي تذكر الله والنعمة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.333ccd53782f3fea.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8621dc6548fb18fd",
+    "script": "الحمد لله على المطر",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8621dc6548fb18fd.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.51bec9adaa0a878f",
+    "script": "أين مظلّتي؟",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.51bec9adaa0a878f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.39aeb808543882eb",
+    "script": "إنها أوراق خضراء",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.39aeb808543882eb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7640b78e45da1fd2",
+    "script": "وجدت ورقة شكر لمجموعة أصلحت ملعب المدرسة. علّم الجملتين اللتين تعبّران عن شكر أصحاب العمل.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7640b78e45da1fd2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c2bf588f1b729fb2",
+    "script": "الجملتان تعبران عن تقدير عمل المجموعة، ولو اختلفت كلماتهما.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c2bf588f1b729fb2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.905d79c21e78be2c",
+    "script": "قد تعبّر جملة عن الشكر دون أن تبدأ بكلمة شكرًا.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.905d79c21e78be2c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5a7df9e3aa21d7fc",
+    "script": "متى بدأتم اللعب؟",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5a7df9e3aa21d7fc.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9dc01c43ead924b4",
+    "script": "شكرًا لكلّ من أصلح الملعب",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9dc01c43ead924b4.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.6f0ede3bf7107c3c",
+    "script": "أقدّر عملكم في إصلاح الملعب",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.6f0ede3bf7107c3c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7817b6e90d34b852",
+    "script": "ارتفع المصعد إلى بستان السحاب. في كتاب البستان رسم لصفّ أكواب الزراعة. قال عدّود: لنضع بذرة في كلّ كوب.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7817b6e90d34b852.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c3db925791281293",
+    "script": "وزّعوا البذور على أكواب الزراعة وتركوا كوبًا بجوارها ليسقوها.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c3db925791281293.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2fa42fb28bf1b0ea",
+    "script": "لكلّ أصيص بذرة",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2fa42fb28bf1b0ea.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fcde0b3815b6892b",
+    "script": "أقابل كلّ كوب ببذرة واحدة. إذا بقيت بذرة بلا كوب، فالبذور أكثر من الأكواب.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fcde0b3815b6892b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fcbda0db8c153a0d",
+    "script": "أعدّ البذور: خمس. أعدّ الأكواب: خمسة. لكلّ كوب بذرة ولا شيء زائد. العددان متساويان.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fcbda0db8c153a0d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9ad7eff04ba39d7d",
+    "script": "أيّ مجموعة فيها عدد أقلّ؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9ad7eff04ba39d7d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.65f875ca6026a647",
+    "script": "هناك ورقتان وثلاث زهرات. اثنان أقلّ من ثلاثة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.65f875ca6026a647.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0ad7edde2ccc1fbb",
+    "script": "قابل كلّ ورقة بزهرة. أيّ مجموعة لا يتبقّى منها شيء؟",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0ad7edde2ccc1fbb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d1cd3a2abdec3d38",
+    "script": "أيّ طبق فيه عدد أكبر من الحصى؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d1cd3a2abdec3d38.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c529ddef76520392",
+    "script": "في هذا الطبق خمس حصيات. خمس أكثر من أربع أو ثلاث.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c529ddef76520392.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1b9f70b018420d44",
+    "script": "عدّ الحصى في كلّ طبق وقارن الأعداد.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1b9f70b018420d44.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.49703b595f14ac34",
+    "script": "اختر المجموعة التي تساوي عدد البلّورات المعروضة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.49703b595f14ac34.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1d7e8ed10c64e5f2",
+    "script": "أربع حلقات تقابل أربع بلّورات. العددان متساويان.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1d7e8ed10c64e5f2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7b47bb51dc6076b3",
+    "script": "قابل حلقة بكلّ بلّورة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7b47bb51dc6076b3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.6482f29ff5abd1f3",
+    "script": "تحتاج الأكواب إلى بذرة في كلّ كوب. هل تكفي البذور؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.6482f29ff5abd1f3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.cd4c4bbcaad5e783",
+    "script": "ثلاث بذور لثلاثة أكواب. لن يبقى كوب فارغ.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.cd4c4bbcaad5e783.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1e2208e77483c85d",
+    "script": "قارن العددين، واحدًا لواحد.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1e2208e77483c85d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4c84311166aa93f7",
+    "script": "نعم، العددان متساويان",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4c84311166aa93f7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1ec642e649ac2e59",
+    "script": "لا، الأكواب أكثر",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1ec642e649ac2e59.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9d18596e262ebaf9",
+    "script": "أيّ بطاقة فيها حلقات بعدد المصابيح؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9d18596e262ebaf9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.37a800c75d02b83a",
+    "script": "لكلّ مصباح حلقة. كلا العددين اثنان.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.37a800c75d02b83a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1d263047aa6e3ab6",
+    "script": "قابل المصباح الأول بحلقة، ثم ابحث عن حلقة للمصباح الثاني.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1d263047aa6e3ab6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.07cf482bbdb2812a",
+    "script": "رتّب بطاقات المطر من الأقلّ قطرات إلى الأكثر.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.07cf482bbdb2812a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ece2a99ec2238e9d",
+    "script": "قطرتان، ثم ثلاث، ثم خمس. كلّ عدد أكبر من السابق.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ece2a99ec2238e9d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.df010b8a36f5c554",
+    "script": "عدّ القطرات في كلّ بطاقة قبل ترتيبها.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.df010b8a36f5c554.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.36dff5bb1e8634db",
+    "script": "لكلّ طائر طبق واحد. انضمّ طائر رابع إلى ثلاثة طيور عند ثلاثة أطباق. ما الذي يكفي الجميع؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.36dff5bb1e8634db.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8747e0a73f3233cf",
+    "script": "أصبح عدد الطيور أربعة. بإضافة طبق واحد صار لكلّ طائر طبق.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8747e0a73f3233cf.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f27fa105d0cf66a2",
+    "script": "قارن عدد الأطباق بعدد الطيور بعد وصول الطائر الجديد.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f27fa105d0cf66a2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.67b79b887ff64b3b",
+    "script": "نُبعد طبقًا",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.67b79b887ff64b3b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.97f351a8e9a986d6",
+    "script": "نضيف طبقًا واحدًا",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.97f351a8e9a986d6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9dbe6d20fb6395af",
+    "script": "نترك الثلاثة كما هي",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9dbe6d20fb6395af.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fdf8266834299b57",
+    "script": "أيّ مجموعة عددها أكثر من عدد الأوراق؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fdf8266834299b57.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ae7d91db3aee364b",
+    "script": "الأوراق ثلاث والبلّورات هنا أربع. أربع أكثر من ثلاث.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ae7d91db3aee364b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.66e3bbc3f6712325",
+    "script": "عدّ الأوراق مرة، ثم قارن عددها بكلّ مجموعة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.66e3bbc3f6712325.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c7fa3b79e7bea8ff",
+    "script": "لدينا خمس بذور وثلاثة أكواب. وضعنا بذرة في كل كوب. كم بذرة بقيت بلا كوب؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c7fa3b79e7bea8ff.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f5315a3405c83fae",
+    "script": "قابلت ثلاث بذور ثلاثة أكواب. بقيت بذرتان.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f5315a3405c83fae.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.67e4a49805a17f37",
+    "script": "قابل كلّ كوب ببذرة، ثم عدّ البذور التي تبقّت.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.67e4a49805a17f37.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9923a62eed7c341e",
+    "script": "نسخت نقطة من كتاب البستان لافتتين. لكلّ منهما باء، لكن خطًّا صغيرًا فوقها أو تحتها يغيّر طريقة قراءتها.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9923a62eed7c341e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.56ef44061a872729",
+    "script": "أضافت نقطة الحركات إلى بطاقات الكتاب ووضعتها عند منضدة الزراعة.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.56ef44061a872729.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.734ecc8de9f97b05",
+    "script": "حركتان على الباء",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.734ecc8de9f97b05.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ab429822b267a52a",
+    "script": "هذه باء. الخطّ المائل فوقها فتحة: بَ. الخطّ المائل تحتها كسرة: بِ. نقطة الباء تحتها في الحالتين.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ab429822b267a52a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.54c70f9cbce8dfa5",
+    "script": "أول بَحْر يُقرأ بَ، لأن الفتحة فوق الباء. أول بِنْت يُقرأ بِ، لأن الكسرة تحت الباء.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.54c70f9cbce8dfa5.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a3564d19b003adfa",
+    "script": "أيّ بطاقة فيها باء عليها فتحة؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a3564d19b003adfa.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a36e4652abd3c931",
+    "script": "الخطّ فوق الباء هو الفتحة. نقرأ بَ.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a36e4652abd3c931.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ca9346b07932f331",
+    "script": "ابحث عن الخطّ القصير فوق الحرف.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ca9346b07932f331.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.84a90996c15d6fa9",
+    "script": "أيّ كلمة تبدأ بباء عليها كسرة؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.84a90996c15d6fa9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.12f6f72f97adf14c",
+    "script": "في بِسَاط، نرى خطّ الكسرة تحت الباء، فنقرأ بِ في البداية.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.12f6f72f97adf14c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b2b874c980bc3aee",
+    "script": "انظر إلى حركة أول حرف في كلّ كلمة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b2b874c980bc3aee.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.61caa5e87f522274",
+    "script": "انقل إلى لوحة نقطة البطاقة التي تطابق أول حرف وحركته في بَذْرَة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.61caa5e87f522274.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0b26bd04f09a21f6",
+    "script": "في بَذْرَة فتحة فوق الباء، لذا اخترنا بَ.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0b26bd04f09a21f6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5034f5f2e86152a0",
+    "script": "قارن مكان الخطّ القصير في الكلمة والبطاقتين.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5034f5f2e86152a0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8d2bd953bf7d50b3",
+    "script": "انظر إلى أول حرف في بِئْر. أين خطّ حركته؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8d2bd953bf7d50b3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.796073d7f020b6cc",
+    "script": "الخطّ القصير تحت أول باء هو الكسرة. نقرأ بِ.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.796073d7f020b6cc.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bda0c313169e3411",
+    "script": "ميّز الخطّ المائل من النقطة الصغيرة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bda0c313169e3411.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e525c0383f3f9c65",
+    "script": "صِلْ كلّ كلمة ببدايتها. اختر بطاقة الكلمة اليمنى أولًا.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e525c0383f3f9c65.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7591b089eb90a85b",
+    "script": "أول بِطَاقَة هو بِ، وأول بَقَرَة هو بَ.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7591b089eb90a85b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d5c0157a0dc7a1b3",
+    "script": "انظر إلى الخطّ على الباء في كلّ كلمة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d5c0157a0dc7a1b3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8c1efeaf7c7dc13f",
+    "script": "تريد نقطة بطاقة ميم عليها كسرة. أيّ بطاقة تضع على منضدتها؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8c1efeaf7c7dc13f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.998a9fc14cba3a2e",
+    "script": "الكسرة تحت الميم في مِ. يبقى الخطّ تحت الحرف حتى عندما يتغيّر الحرف.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.998a9fc14cba3a2e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2b9c460e271df138",
+    "script": "ابحث عن علامة الكسرة على الميم كما بحثتَ عنها على الباء.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2b9c460e271df138.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b5d43aaac4b2c437",
+    "script": "ركّب كلمة بِرّ من القطعتين المطابقتين. ابدأ من الحرف الأيمن.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b5d43aaac4b2c437.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c01ab346606748fd",
+    "script": "الكسرة تحت أول الحرف، ثم تأتي الراء المشدّدة: بِرّ.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c01ab346606748fd.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.da51410a8c4b5158",
+    "script": "انظر إن كان خطّ الحركة فوق الباء أم تحتها.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.da51410a8c4b5158.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b7ebf785df707406",
+    "script": "صِلْ كلّ حرف بالحركة التي يحملها. اختر لبطاقة اليمين أولًا.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b7ebf785df707406.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.03f13add7628df3c",
+    "script": "الفتحة فوق السين والكسرة تحت اللام. موضع الحركتين ثابت حتى لو اختلف الحرف.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.03f13add7628df3c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c4ded97bfe2f242e",
+    "script": "انظر إلى الخطّ القصير فوق السين أو تحت اللام.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c4ded97bfe2f242e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b412af07d38764e9",
+    "script": "عند منضدة الزراعة بطاقات مصوّرة وصندوق ينطق أسماءها بالإنجليزية. قالت نقطة: لنضع بطاقات الأسماء عند أحواضها.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b412af07d38764e9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a88c9d476b9c45b8",
+    "script": "أعادت موجة البطاقات إلى أحواض البستان، وصار بوسع الزوّار سماع أسمائها.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a88c9d476b9c45b8.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5333d226985b241c",
+    "script": "أصوات البستان",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5333d226985b241c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8780de8daa1607b6",
+    "script": "هذه ورقة نبات. اسمع كيف نقول ورقة نبات بالإنجليزية.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8780de8daa1607b6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "en.leaf",
+    "script": "leaf",
+    "language": "en-US",
+    "purpose": "pronunciation",
+    "speaker": "English narrator",
+    "file": "audio/en.leaf.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8cd9870c4887b0dd",
+    "script": "هذه زهرة. اسمع كيف نقول زهرة بالإنجليزية.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8cd9870c4887b0dd.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "en.flower",
+    "script": "flower",
+    "language": "en-US",
+    "purpose": "pronunciation",
+    "speaker": "English narrator",
+    "file": "audio/en.flower.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.40ec94b777b5dc7d",
+    "script": "هذه شجرة. اسمع كيف نقول شجرة بالإنجليزية.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.40ec94b777b5dc7d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "en.tree",
+    "script": "tree",
+    "language": "en-US",
+    "purpose": "pronunciation",
+    "speaker": "English narrator",
+    "file": "audio/en.tree.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.116ce0b7fce3c3f8",
+    "script": "تسمع نقطة اسم الشجرة بالإنجليزية. تشير إلى الشجرة كلّها، من الجذع إلى الأوراق.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.116ce0b7fce3c3f8.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.cb971ed90aefb381",
+    "script": "استمع واختر الصورة. تذكّر شكل البتلات حول وسط الزهرة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.cb971ed90aefb381.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.207c56a2b2dd010d",
+    "script": "هذه الصورة زهرة. الكلمة المسموعة اسمها بالإنجليزية.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.207c56a2b2dd010d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b9ccf3987c44f6e1",
+    "script": "استمع، ثم قارن بطاقة البتلات ببطاقة الورقة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b9ccf3987c44f6e1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9e7be117a4d787e6",
+    "script": "شغّل اسم البطاقة ثم اختر صورتها.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9e7be117a4d787e6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.92b15d03acb01e44",
+    "script": "أشرتَ إلى ورقة. هذه الكلمة اسم الورقة بالإنجليزية.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.92b15d03acb01e44.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d8d1bee593081061",
+    "script": "أعد تشغيل الاسم إذا لزم الأمر.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d8d1bee593081061.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4e80f9e131a8932d",
+    "script": "استمع إلى الاسم التالي في الصندوق. ما الصورة المطابقة؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4e80f9e131a8932d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c35267a5648012f4",
+    "script": "هذه الكلمة تعني شجرة، والصورة تعرض شجرة كاملة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c35267a5648012f4.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.238ef4d5d38eed17",
+    "script": "قارن الكلمة بالأسماء الثلاثة التي سمعتها من نقطة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.238ef4d5d38eed17.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2b1b654ff60e54d7",
+    "script": "هذه بطاقة أخرى. اختر صورتها بعد أن تسمع الكلمة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2b1b654ff60e54d7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.52d193e045deef78",
+    "script": "طابقت اسم الزهرة مع صورتها الجديدة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.52d193e045deef78.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.dba9023db05d4b3e",
+    "script": "استمع مرة أخرى ثم تأمّل الصور.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.dba9023db05d4b3e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.90976957008d85e4",
+    "script": "استمع لبطاقة الحوض ثم انقل الصورة التي تطابقها إلى مكانها.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.90976957008d85e4.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7b6e0235a721b60d",
+    "script": "وضعت موجة صورة الورقة بجانب الاسم الذي سمعته.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7b6e0235a721b60d.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d24c0e6065079c9b",
+    "script": "شغّل صوت البطاقة ثم انقل الصورة المقصودة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d24c0e6065079c9b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4f302da484a53c7c",
+    "script": "استمع للكلمة، ثم اختر صورتها من البطاقتين.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4f302da484a53c7c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a609db5c7c2ab067",
+    "script": "الكلمة التي سمعتها تعني زهرة. انظر إلى بتلات الصورة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a609db5c7c2ab067.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.03f5dce1a8c3f85a",
+    "script": "تذكّر أيّ كلمة سمعتها مع صورة البتلات عندما بدأنا.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.03f5dce1a8c3f85a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.aff28ec278c01a0b",
+    "script": "في دفتر العالِمة ثلاث صور. أيّها تطابق الاسم الذي ستسمعه؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.aff28ec278c01a0b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.317fbb37ceb88d58",
+    "script": "وجدت صورة ورقة النبات في الدفتر.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.317fbb37ceb88d58.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.89aaa99bf3e8b1a9",
+    "script": "اسمع الاسم مرة أخرى، ثم أشر إلى صورته.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.89aaa99bf3e8b1a9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.6b92d4457525cc39",
+    "script": "تعدّ نقطة رسالة مصوّرة لصديقتها. استمع وانقل الصورة المسماة إلى الرسالة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.6b92d4457525cc39.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2cde76eef83861f5",
+    "script": "وضعت صورة الزهرة التي سمّتها نقطة بالإنجليزية في الرسالة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2cde76eef83861f5.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.668b1663288ba83f",
+    "script": "شغّل الاسم ثم انقل الرسم المناسب.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.668b1663288ba83f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.53a3025e9177a72c",
+    "script": "اسمع ما حدّده البستاني على خريطته. اختر الرسم المطابق.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.53a3025e9177a72c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d3d383361c74fbd1",
+    "script": "تشير هذه الكلمة إلى الشجرة على خريطة البستاني.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d3d383361c74fbd1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.194d3045998e50aa",
+    "script": "أعد سماع الكلمة، ثم حدّد الصورة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.194d3045998e50aa.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.73b2e8a35b1e4582",
+    "script": "سمعت وصف المسّاح لمعلَم في الطريق. انقل رسمه إلى الصفحة كي يستفيد الزائر من الخريطة.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.73b2e8a35b1e4582.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.42fdeadab00f6d3e",
+    "script": "انضمّت صورة الشجرة إلى الخريطة بعد سماع اسمها.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.42fdeadab00f6d3e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4ad3ba8c444e08ad",
+    "script": "استمع للكلمة قبل وضع الرسم على الصفحة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4ad3ba8c444e08ad.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.600d2c33937d590a",
+    "script": "وجدت موجة في كتاب البستان رسمًا لبَرْعُمَيْن متشابهَيْن. مرّت أيام، فبقي أحدهما قائمًا وذبل الآخر. أراد عدّود معرفة ما الذي اختلف بينهما.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.600d2c33937d590a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e4a20e8f5c1b0b88",
+    "script": "سقت موجة البراعم التي جفّت تربتها حسب سجلّ الحوض. دوّن عدّود ما شاهده ليراجعه غدًا.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e4a20e8f5c1b0b88.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e33725fcd035b8cf",
+    "script": "معًا نسقي البراعم",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e33725fcd035b8cf.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0f4d0419c8131cbf",
+    "script": "تحتاج النبتة إلى الماء. في هذه المقارنة بدأنا ببرعمين متشابهين، لهما التربة والضوء نفسيهما. سقينا أحدهما وتركنا الآخر بلا ماء.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0f4d0419c8131cbf.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.eec5d14c317649f9",
+    "script": "بعد أيام بقيت أوراق البرعم الذي سُقي قائمة، وتهدّلت أوراق الآخر. هذه ملاحظة. اختلف الماء وحده بين الأصيصين، وهذا يدعم فكرة أن البرعم يحتاج إلى الماء.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.eec5d14c317649f9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c39571399c3506c6",
+    "script": "أيّ جملة تصف ما تراه في الرسمين بعد أيام؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c39571399c3506c6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.aa868602c95daf18",
+    "script": "يمكنك رؤية وضع الأوراق في الرسم. لمعرفة كمّية الماء نحتاج إلى سجلّ السقي.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.aa868602c95daf18.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.22e0abc7fda19dff",
+    "script": "اختر ما يمكن أن تشير إليه في الصورة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.22e0abc7fda19dff.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7945d6665fc2c335",
+    "script": "الأصيصان تلقّيا كمية الماء نفسها",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7945d6665fc2c335.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9e372b2c926ecd01",
+    "script": "أوراق في رسم قائمة، وفي الآخر متهدّلة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9e372b2c926ecd01.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.14965a9345eb9b14",
+    "script": "أُضيف سماد صباحًا",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.14965a9345eb9b14.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.096c2910e0ab4393",
+    "script": "زرع طفلان شتلتي نعناع متشابهتين. الضوء والتربة متماثلان. سُقيت واحدة وبقيت نضرة، وذبلت الأخرى التي لم تُسقَ. ما الذي اختلف؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.096c2910e0ab4393.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b01957a6298b93bc",
+    "script": "السقي هو العامل الذي تغيّر بين الشتلتين. الاختلاف يدعم فكرة أن الشتلتين تحتاجان الماء.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b01957a6298b93bc.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e9eca7e27eb238c1",
+    "script": "راجع ما كان متماثلًا، وما تغيّر.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e9eca7e27eb238c1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a7062f95c4a4a9f0",
+    "script": "الضوء",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a7062f95c4a4a9f0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2d6f3c0f9b8b30c7",
+    "script": "نوع التربة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2d6f3c0f9b8b30c7.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.99d22081a9a6c734",
+    "script": "السقي",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.99d22081a9a6c734.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.acc1932c82aa942f",
+    "script": "تربة نبتة البستان جافّة. تشير بطاقة العناية إلى موعد سقيها الآن. انقل الشيء الذي تحتاجه إلى الأصيص.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.acc1932c82aa942f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.eacb6395d465e883",
+    "script": "أضفت الماء في موعد السقي المناسب للنبتة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.eacb6395d465e883.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.40540f4084014808",
+    "script": "تذكّر ما غيّر حالة البرعم في المقارنة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.40540f4084014808.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b6f3f4b16c9c510f",
+    "script": "موجة تريد أن تعرف أثر الماء. ماذا تغيّر بين أصيصين لنبتتين متشابهتين؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b6f3f4b16c9c510f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fb43a9e7f0b44f6f",
+    "script": "عندما يختلف السقي وحده، يمكنك استخدام الفرق بين النبتتين لمعرفة أثر الماء.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fb43a9e7f0b44f6f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b7b3cc588362ef20",
+    "script": "إذا غيّرت شيئين معًا، فهل تعرف أيّهما أثّر؟",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b7b3cc588362ef20.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c6b9f04027209d58",
+    "script": "الماء والضوء معًا",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c6b9f04027209d58.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f8974574da6ce27c",
+    "script": "الماء وحده",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f8974574da6ce27c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.459d1240505dedf9",
+    "script": "لون بطاقتي الأصيص فقط",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.459d1240505dedf9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b51b5498116d061a",
+    "script": "أيّ مقارنة تساعد صفًّا على معرفة أثر السقي في البراعم؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b51b5498116d061a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.cdb836654962d9f8",
+    "script": "بهذه المقارنة يختلف السقي وحده، فنستطيع أن نلاحظ أثره.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.cdb836654962d9f8.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.94bcf53c73e6412b",
+    "script": "اختر التجربة التي تجعل الماء هو الاختلاف الوحيد.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.94bcf53c73e6412b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d6a72cb58730cfdf",
+    "script": "براعم من أنواع وترب مختلفة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d6a72cb58730cfdf.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.fe238953fd95fcb1",
+    "script": "نبتتان تغيّر الضوء لهما واختلف السقي أيضًا",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.fe238953fd95fcb1.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1659e59e71f78ba0",
+    "script": "نبتتان متشابهتان لهما الضوء نفسه ويختلف السقي فقط",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1659e59e71f78ba0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5fb23e8874d87500",
+    "script": "في البيت لدينا نبتتان متشابهتان. سنسقي واحدة ونترك الأخرى بلا سقي. علّم الشيئين اللذين يجب أن يبقيا متماثلين كي نختبر أثر الماء.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5fb23e8874d87500.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.110aa7476bbd8220",
+    "script": "حافظت على التربة والضوء متشابهين. بذلك تستطيع فحص أثر اختلاف السقي.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.110aa7476bbd8220.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.ad19ccacf0a117c4",
+    "script": "حدّد الأشياء التي لا تريد أن تؤثّر في المقارنة.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.ad19ccacf0a117c4.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5d41617dfd8e8d38",
+    "script": "التربة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5d41617dfd8e8d38.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.c0089b9c26ab7395",
+    "script": "أي سطر يصلح في سجلّ ملاحظة للبرعم في اليوم الرابع؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.c0089b9c26ab7395.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.26a5628370b59302",
+    "script": "تهدّل الأوراق شيء يمكن رؤيته وتسجيله، ثم ندرس سببه.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.26a5628370b59302.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9d3d47877419dd4a",
+    "script": "ميّز وصف ما نراه من الأفكار التي قد تفسّره.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9d3d47877419dd4a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1ec73091c5cf9267",
+    "script": "النبتة لا تحبّني",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1ec73091c5cf9267.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.6368f55fb5871adf",
+    "script": "لا بدّ أن الحوض يحتاج شمسًا",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.6368f55fb5871adf.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8a8de71b192b3097",
+    "script": "أوراق النبتة متهدّلة اليوم",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8a8de71b192b3097.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.509d0fcf282d8005",
+    "script": "سقى صفّ نبتة عند النافذة ولم يسقِ نبتة خلف ستارة داكنة. ماذا يصحّح المقارنة كي ندرس أثر السقي؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.509d0fcf282d8005.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.6c9b7bd962e3485b",
+    "script": "إذا كان الضوء نفسه في المكانين وبقيت شروطهما الأخرى متطابقة، يصير السقي هو الفرق الذي ندرسه.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.6c9b7bd962e3485b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b29296f347e3a980",
+    "script": "حدّد شيئًا آخر قد يؤثّر في النبتة إذا اختلف بين الأصيصين.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b29296f347e3a980.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0c65c5f35e678896",
+    "script": "وضع النبتتين في الضوء نفسه",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0c65c5f35e678896.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.669efa8bfa922c34",
+    "script": "استخدام نبتة من نوع آخر",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.669efa8bfa922c34.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1f5942d941a993a3",
+    "script": "تغيير كمية الضوء والسقي معًا",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1f5942d941a993a3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f223b3a7a50e978b",
+    "script": "عند العشّ طائر يستريح قرب الطريق. همست موجة: لنترك له مساحة، ونمشي إلى الممرّ الثاني بهدوء.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f223b3a7a50e978b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.58d5c2f06c52133b",
+    "script": "ابتعد الأصدقاء عن العشّ بهدوء. ثم فتح عدّود وحدة المصعد، وهبطت موجة لترى أضواء الجسر والمكتبة والبستان معًا.",
+    "language": "ar",
+    "purpose": "dialogue",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.58d5c2f06c52133b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b53c70482d0a7efb",
+    "script": "زائر عند العشّ",
+    "language": "ar",
+    "purpose": "path",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b53c70482d0a7efb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.dead0621932c33be",
+    "script": "يعلّمنا الإسلام الإحسان إلى الحيوان. من الرفق أن ننتبه إلى ما يحتاجه الحيوان وأن نتجنّب إخافته.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.dead0621932c33be.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0bb33796eab3f282",
+    "script": "أخبر النبيّ صلى الله عليه وسلّم عن رجل سقى كلبًا عطشان. وفي بيتنا، نستطيع أن نطلب من شخص بالغ مساعدتنا في وضع ماء نظيف لحيوان نعتني به.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0bb33796eab3f282.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b3014401c64262d5",
+    "script": "قطّة الأسرة نائمة. أيّ عمل يتركها ترتاح؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b3014401c64262d5.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.270ab289700c3b09",
+    "script": "تركها تنام يراعي حاجتها إلى الراحة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.270ab289700c3b09.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1041f6f50fbe753b",
+    "script": "ما الذي تحتاج إليه الآن؟",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1041f6f50fbe753b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5ea363f28a40ee14",
+    "script": "نطرق بقربها",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5ea363f28a40ee14.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.af72b8e40c4be320",
+    "script": "نتركها تنام في مكانها",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.af72b8e40c4be320.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.bea9ea5104e053c6",
+    "script": "نوقظها للّعب",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.bea9ea5104e053c6.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.717e1de8ed981b8a",
+    "script": "رأيت طائرًا غريبًا على الأرض لا يبتعد. ما الخطوة الرفيقة والآمنة؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.717e1de8ed981b8a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.d5ef4e3d19b348e3",
+    "script": "تركت للطائر مساحة، وطلبت من شخص بالغ أن يتصرّف بأمان.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.d5ef4e3d19b348e3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f9972bf73205f56e",
+    "script": "فكّر في فعل يساعد من غير أن يخيف الطائر.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f9972bf73205f56e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a27959957941a21a",
+    "script": "أقف بعيدًا وأخبر شخصًا بالغًا",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a27959957941a21a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1f6f74f55c1121c0",
+    "script": "أطارد الطائر إلى الشجرة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1f6f74f55c1121c0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e8ca778290cd21ed",
+    "script": "أحاول حمله وحدي",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e8ca778290cd21ed.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f532abde2bd2a91a",
+    "script": "يمرّ الطريق قرب عشّ في البستان. أيّ طريق تختار موجة لكي تترك للطائر هدوءه؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f532abde2bd2a91a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.3462cc48e58239b8",
+    "script": "الممرّ الأبعد يترك مساحة للطائر ويُبقي عشّه هادئًا.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.3462cc48e58239b8.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1cdbf2da199c6976",
+    "script": "تخيّل كيف يتأثّر الطائر بالصوت والاقتراب.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1cdbf2da199c6976.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.34c9030326e04d45",
+    "script": "نقترب لنلمس العشّ",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.34c9030326e04d45.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.701e39e9f12a6642",
+    "script": "نقف عند العشّ وننادي",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.701e39e9f12a6642.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.037d634579f90e92",
+    "script": "نأخذ الممرّ الأبعد بهدوء",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.037d634579f90e92.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.519ec7440e65100f",
+    "script": "نفد الماء من وعاء حيوان نعتني به. ماذا نطلب من الكبير أن يساعدنا فيه؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.519ec7440e65100f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.55e5abd53707ee2b",
+    "script": "وضعنا ماءً نظيفًا في متناول الحيوان بمساعدة الكبير.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.55e5abd53707ee2b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.8ec20beda1598ae3",
+    "script": "لقد نفد شيء يحتاج إليه الحيوان. ما هو؟",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.8ec20beda1598ae3.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.cc82facead58a987",
+    "script": "نملأ وعاءه بماء نظيف",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.cc82facead58a987.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.5461c61fe5ca9d03",
+    "script": "ننقل الوعاء بعيدًا ولا نعيده",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.5461c61fe5ca9d03.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.e2059f5a3c9240e0",
+    "script": "نملؤه بالحصى",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.e2059f5a3c9240e0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.1b4cbe915e06083e",
+    "script": "وجد طفل حيوانًا أليفًا نائمًا ووعاء مائه فارغًا. علّم التصرّفين اللذين يراعيان حاجته.",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.1b4cbe915e06083e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.b6454b124e8f718f",
+    "script": "تركت له هدوءه ووفّرت له ماءً بمساعدة شخص بالغ.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.b6454b124e8f718f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.7fd57cd3960b08e9",
+    "script": "تذكّر حاجتين مختلفتين: الراحة والماء.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.7fd57cd3960b08e9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.46d851846670efdb",
+    "script": "أوقظه لأريه الوعاء",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.46d851846670efdb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4a82c2f1d7b9143b",
+    "script": "أتركه ينام",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4a82c2f1d7b9143b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.879b2b379799bfe0",
+    "script": "أطلب مساعدة كبير لملء الوعاء",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.879b2b379799bfe0.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0efced6716fedc2b",
+    "script": "في رحلة إلى الحديقة، اقتربت طيور من الطعام. ما التصرّف الذي يتركها آمنةً ويُبقي المكان نظيفًا؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0efced6716fedc2b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9273fb268a3d7a1f",
+    "script": "جمع البقايا بهدوء يحافظ على المكان، وترك مساحة للطيور يجنّب إخافتها.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9273fb268a3d7a1f.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a3a30d4c4b0c555e",
+    "script": "ابحث عن عمل يخدم الحديقة ويراعي الطيور معًا.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a3a30d4c4b0c555e.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.772cc6aa7a49c9da",
+    "script": "نترك بقايا الطعام على الأرض",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.772cc6aa7a49c9da.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.a57b3fcd94ec5ad2",
+    "script": "نجمع بقايا الطعام بهدوء ونترك مساحة للطيور",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.a57b3fcd94ec5ad2.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.3a7701bef8a144bb",
+    "script": "نركض وراء الطيور لإبعادها",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.3a7701bef8a144bb.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.9c94ad495b7a7c13",
+    "script": "تردّد كلب أليف عند مدخل بيته. أيّ فعل يترك له حرية الدخول بهدوء؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.9c94ad495b7a7c13.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.37539a5bd2a5ddf4",
+    "script": "بقي المدخل مفتوحًا وتمكّن الكلب من الدخول دون خوف.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.37539a5bd2a5ddf4.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.2e1f5fbb6da6cc17",
+    "script": "كيف تمنحه مساحة بدل أن تضطره إلى المرور بقربك؟",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.2e1f5fbb6da6cc17.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.4b8dcd4a5884bee9",
+    "script": "نسدّ المدخل",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.4b8dcd4a5884bee9.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.0b421dc95839705c",
+    "script": "نبتعد قليلًا ونترك الطريق مفتوحًا",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.0b421dc95839705c.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.6d3d408e2e488321",
+    "script": "نصيح نحو الكلب",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.6d3d408e2e488321.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.60744c45bb07b7ce",
+    "script": "رأى طفل عند الملعب حيوانًا غير مألوف عالقًا. كيف يطلب له المساعدة دون أن يخيفه؟",
+    "language": "ar",
+    "purpose": "instruction",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.60744c45bb07b7ce.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.95dbfd577d24cc98",
+    "script": "نبّه بالغًا وترك للحيوان مساحة، ليحصل على مساعدة آمنة.",
+    "language": "ar",
+    "purpose": "feedback",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.95dbfd577d24cc98.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.cdaf3fcbea629166",
+    "script": "اختر عملًا يجمع بين طلب المساعدة وترك مساحة للحيوان.",
+    "language": "ar",
+    "purpose": "hint",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.cdaf3fcbea629166.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.eefab741c907a98b",
+    "script": "يشدّه وحده بقوة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.eefab741c907a98b.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.f419ff5d7911c70a",
+    "script": "يدعو زملاءه للتجمّع حوله",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.f419ff5d7911c70a.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  },
+  {
+    "id": "ar.18542e934f24eb07",
+    "script": "يبقى بعيدًا وينادي شخصًا بالغًا ليطلب المساعدة",
+    "language": "ar",
+    "purpose": "choice",
+    "speaker": "Arabic narrator",
+    "file": "audio/ar.18542e934f24eb07.mp3",
+    "pronunciationReview": "pending native-speaker listening review"
+  }
+]

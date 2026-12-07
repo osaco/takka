@@ -1,0 +1,88 @@
+.storyArt > .story-effect {
+  position: absolute;
+  right: clamp(.45rem, 6%, 2.8rem);
+  bottom: 7%;
+  width: min(46%, 254px);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 5px #191e393b);
+  --story-reveal: 680ms;
+  --story-ease: cubic-bezier(.21, .79, .31, 1);
+}
+
+.story-effect__glyph {
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  direction: rtl;
+}
+
+.story-effect__lift,
+.story-effect__drop,
+.story-effect__spark,
+.story-effect__light,
+.story-effect__paper,
+.story-effect__drops,
+.story-effect__rustle {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.story-effect__lift { animation: story-lift var(--story-reveal) var(--story-ease) both; }
+.story-effect__drop { animation: story-place 520ms var(--story-ease) both; }
+.story-effect__spark,
+.story-effect__light { animation: story-light 525ms var(--story-ease) both; }
+.story-effect__light--second { animation-delay: 112ms; }
+.story-effect__light--third { animation-delay: 224ms; }
+.story-effect__light--fourth { animation-delay: 336ms; }
+.story-effect__trail { animation: story-path 600ms var(--story-ease) both; }
+.story-effect__water { opacity: 0; animation: story-dry 540ms var(--story-ease) both; }
+.story-effect__paper { transform: translate(35px, 10px) rotate(8deg); animation: story-pack 760ms var(--story-ease) both; }
+.story-effect__drops { animation: story-water 600ms var(--story-ease) both; }
+.story-effect__rustle { animation: story-rustle 650ms var(--story-ease) both; }
+
+@keyframes story-lift {
+  from { transform: translateY(16px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes story-place {
+  from { transform: translateY(-20px); opacity: .3; }
+  72% { transform: translateY(2px); opacity: 1; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes story-light {
+  from { opacity: .2; }
+  72%, to { opacity: 1; }
+}
+
+@keyframes story-path {
+  from { stroke-dashoffset: 18; opacity: .15; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes story-dry {
+  from { opacity: 1; }
+  70%, to { opacity: 0; }
+}
+
+@keyframes story-pack {
+  0%, 42% { transform: translate(0, 0) rotate(0); }
+  100% { transform: translate(35px, 10px) rotate(8deg); }
+}
+
+@keyframes story-water {
+  from { transform: translate(-4px, -9px); opacity: .3; }
+  to { transform: translate(0, 0); opacity: 1; }
+}
+
+@keyframes story-rustle {
+  0%, 100% { transform: rotate(0); }
+  48% { transform: rotate(5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-effect * { animation: none; }
+}
+
+:is(.quiet, [data-motion='reduced']) .story-effect * { animation: none; }

@@ -1,0 +1,5 @@
+name = "audio"
+description = "Generate and audit offline speech, pronunciation scripts and effects. Report missing or unintelligible clips."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = "Read AGENTS.md and docs/TAKKA2_MASTER.md. Generate and audit offline speech, pronunciation scripts and effects. Report missing or unintelligible clips."
