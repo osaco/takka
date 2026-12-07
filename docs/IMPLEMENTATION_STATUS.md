@@ -4,3 +4,4 @@ The lead ran GPT-6.2-Astra and all three bounded implementation agents ran GPT-6
 Production browser journey passed for all 15 lessons, eight accessibility scans, ten mobile captures and all 630 decoded voice/effect assets. See [browser evidence](BROWSER_QA.md). The runtime dependency audit reported zero known vulnerabilities.
 The preserved legacy client also passed its original check command. Its historic validator still reports missing audio warnings for legacy packs.
 7 December 2026 — checked the UTF-8 size of combined backups before import and of checkpoints before commit. An oversized write leaves the previous checkpoint intact. 21 tests passed, followed by the production build and full offline journey (15 lessons, 630 decoded audio assets and eight accessibility scans). No physical Android device was connected.
+The extended browser journey verified every delayed scene across all 15 skills and exercised every authored interaction kind. See BROWSER_QA.md.

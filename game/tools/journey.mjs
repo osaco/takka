@@ -251,19 +251,32 @@ try {
   assert.deepEqual(await progress(), beforeRecap)
   await page.locator('.storyRecap').getByRole('button', { name: 'إغلاق' }).click()
   assert.equal(await page.locator('.reviewCard').count(), 0)
-  for (const [day, expected] of [['07', 'REVIEW'], ['10', 'TRANSFER'], ['17', 'REVIEW']]) {
+  for (const [day, expected] of [['07', 'REVIEW'], ['10', 'TRANSFER'], ['17', 'REVIEW'], ['24', 'TRANSFER']]) {
     await setDay(day)
     await page.reload({ waitUntil: 'domcontentloaded' })
     await button('تابع الرحلة').click()
-    await page.locator('.reviewCard').click()
-    assert.deepEqual(await playActivities(lessons[0]), [expected])
+    for (const lesson of lessons) {
+      await page.locator('.reviewCard').click()
+      assert.equal((await progress()).active.lessonId, lesson.id)
+      assert.deepEqual(await playActivities(lesson), [expected])
+    }
+    assert.equal(await page.locator('.reviewCard').count(), 0)
   }
   const afterReview = await progress()
   const fresh = afterReview.attempts.filter(attempt => attempt.lessonId === lessons[0].id && attempt.eligible)
-  assert.equal(fresh.length, 3)
-  assert.equal(new Set(fresh.map(attempt => attempt.activityId)).size, 3)
-  assert.equal(new Set(fresh.map(attempt => attempt.day)).size, 3)
+  assert.equal(fresh.length, 4)
+  assert.equal(new Set(fresh.map(attempt => attempt.activityId)).size, 4)
+  assert.equal(new Set(fresh.map(attempt => attempt.day)).size, 4)
   assert(fresh.some(attempt => attempt.role === 'TRANSFER'))
+  for (const lesson of lessons) {
+    const delayed = afterReview.attempts.filter(a => a.lessonId === lesson.id && ['REVIEW','TRANSFER'].includes(a.role))
+    const expectedIds = lesson.activities.filter(a => ['REVIEW','TRANSFER'].includes(a.role)).map(a => a.id)
+    assert.deepEqual(delayed.map(a => a.activityId).sort(), expectedIds.sort())
+    assert(delayed.every(a => a.eligible && a.correct && a.fresh && !a.hinted))
+  }
+  const allKinds = new Set(lessons.flatMap(l => l.activities.map(a => a.kind)))
+  assert.deepEqual(visitedKinds, allKinds)
+  console.log('Completed all delayed scenes; exercised', visitedKinds.size, 'authored interaction kinds.')
 
   await button('للأسرة').click()
   const summary = page.locator('summary').filter({ hasText: lessons[0].title })
