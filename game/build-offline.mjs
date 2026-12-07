@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile, unlink } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +12,10 @@ async function collect(dir) {
     if (entry.isDirectory()) await collect(path);
     else if (entry.name !== 'sw.js') files.push(relative(dist, path).split(sep).join('/'));
   }
+}
+// Narration is deferred. Remove only generated copies from the build output.
+for (const file of await readdir(join(dist,'audio'))) {
+  if (/^ar\.[0-9a-f]{16}\.mp3$/.test(file)) await unlink(join(dist,'audio',file));
 }
 await collect(dist);
 files.sort();

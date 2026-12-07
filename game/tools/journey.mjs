@@ -12,6 +12,7 @@ const unregister = register()
 const { lessons } = await import('../src/lessons.ts')
 unregister()
 const voices = JSON.parse(await readFile(new URL('../src/voices.json', import.meta.url), 'utf8'))
+const vocabulary = voices.filter(c=>c.language==='en-US')
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const evidence = fileURLToPath(new URL('../../docs/evidence/', import.meta.url))
 const screenshots = process.argv.includes('--screenshots')
@@ -200,6 +201,8 @@ try {
   await context.setOffline(true)
   await reloadAndResume()
   assert.equal((await progress()).active.phase, 'story')
+  const cacheUrls = await page.evaluate(async()=> (await (await caches.open((await caches.keys()).find(k=>k.startsWith('takka2-journey-')))).keys()).map(r=>r.url))
+  assert(!cacheUrls.some(url=>url.includes('/audio/ar.')))
   const englishClip = voices.find(clip => clip.id === 'en.home')
   assert(englishClip, 'Missing local English pronunciation clip')
   const sound = await page.evaluate(async path => {
@@ -223,7 +226,7 @@ try {
       if (pcm.duration < 0.08 || !pcm.getChannelData(0).some(v => Math.abs(v) > 0.002)) throw Error('Silent clip '+file)
     }
     return files.length
-  }, [...voices.map(clip => './'+clip.file), './audio/chime.wav'])
+  }, [...vocabulary.map(clip => './'+clip.file), './audio/chime.wav'])
   console.log('Decoded non-silent local audio offline:', decoded)
   await page.locator('.storyArt img').evaluate(image => image.decode())
 
@@ -247,7 +250,7 @@ try {
 
   await button(chapterNames[0]).click()
   const beforeRecap = await progress()
-  await page.locator('.trail li').filter({ hasText: lessons[0].title }).getByRole('button', { name: 'اسمع الحكاية' }).click()
+  await page.locator('.trail li').filter({ hasText: lessons[0].title }).getByRole('button', { name: 'اعرض الحكاية' }).click()
   assert.deepEqual(await progress(), beforeRecap)
   await page.locator('.storyRecap').getByRole('button', { name: 'إغلاق' }).click()
   assert.equal(await page.locator('.reviewCard').count(), 0)

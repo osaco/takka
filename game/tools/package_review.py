@@ -12,6 +12,8 @@ args.add_argument("output", type=Path)
 out = args.parse_args().output
 head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
 voices = json.loads((root / "game/src/voices.json").read_text("utf8"))
+voices = [c for c in voices if c["language"] == "en-US"]
+assert not list((dist / "audio").glob("ar.*.mp3"))
 assert (dist / "sw.js").is_file() and (dist / "index.html").is_file()
 assert len({c["id"] for c in voices}) == len(voices)
 rows = []
