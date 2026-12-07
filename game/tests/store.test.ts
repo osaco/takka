@@ -11,3 +11,5 @@ it('rejects duplicate profile IDs, unknown versions and truncated backups',()=>{
 it('does not update memory or corrupt old data when a write fails',()=>{const s=empty();expect(()=>commitSave({getItem:()=>null,setItem:()=>{throw Error('quota')}},s,s)).toThrow('quota');expect(s.revision).toBe(0)})
 it('uses the local calendar for review eligibility',()=>{expect(localDay(new Date(2026,11,6,0,1))).toBe('2026-12-06')})
 })
+
+it('keeps a restorable checkpoint when a combined save exceeds the import byte limit',()=>{const db=memory(),s=empty(),prev=commitSave(db,s,s),raw=db.getItem(SAVE_KEY);const oversized={...prev,extra:'م'.repeat(2_000_000)};expect(JSON.stringify(oversized).length).toBeLessThan(4_000_000);expect(()=>commitSave(db,prev,oversized)).toThrow();expect(db.getItem(SAVE_KEY)).toEqual(raw);expect(()=>parseBackup(JSON.stringify(oversized),lessons)).toThrow();expect(parseBackup(raw!,lessons)).toEqual(prev)})

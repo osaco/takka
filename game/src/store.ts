@@ -16,17 +16,20 @@ export function valid(x:unknown,lessons:readonly Lesson[]):x is Save {
  const ids=new Set<string>();for(const p of x.profiles){if(!record(p)||typeof p.id!=='string'||!/^[-a-zA-Z0-9]{1,80}$/.test(p.id)||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.length>32||!isLearningState(p.learning,lessons))return false;ids.add(p.id)}
  return typeof x.active==='string'&&ids.has(x.active)
 }
-export function parseBackup(text:string, lessons:readonly Lesson[]){if(text.length>4000000)throw Error('الملف كبير جدًا.');const data:unknown=JSON.parse(text);if(!valid(data,lessons))throw Error('هذا الملف لا يحتوي نسخة صالحة لهذه المنطقة.');return data}
-export function loadSave(db:Pick<Storage,'getItem'>,lessons:readonly Lesson[]){const raw=db.getItem(SAVE_KEY);return raw===null?empty():parseBackup(raw,lessons)}
+export const MAX_BACKUP_BYTES = 4_000_000
+function checkSize(text:string){if(text.length>MAX_BACKUP_BYTES||new TextEncoder().encode(text).length>MAX_BACKUP_BYTES)throw Error('الملف كبير جدًا.')}
+function decodeSave(text:string, lessons:readonly Lesson[]){const data:unknown=JSON.parse(text);if(!valid(data,lessons))throw Error('هذا الملف لا يحتوي نسخة صالحة لهذه المنطقة.');return data}
+export function parseBackup(text:string, lessons:readonly Lesson[]){checkSize(text);return decodeSave(text,lessons)}
+export function loadSave(db:Pick<Storage,'getItem'>,lessons:readonly Lesson[]){const raw=db.getItem(SAVE_KEY);return raw===null?empty():decodeSave(raw,lessons)}
 export function commitSave(db:Pick<Storage,'getItem'|'setItem'>, prev:Save, next:Save):Save {
  const raw=db.getItem(SAVE_KEY)
  if(raw!==null){const old=JSON.parse(raw);if(old.format!=='takka-valley'||old.revision!==prev.revision||old.active!==prev.active)throw Error('تغيّر الحفظ في نافذة أخرى. أعد فتح اللعبة.')}
  else if(prev.revision!==0) throw Error('تغيّر الحفظ. أعد فتح اللعبة.')
- const result={...next,revision:prev.revision+1};db.setItem(SAVE_KEY,JSON.stringify(result));return result
+ const result={...next,revision:prev.revision+1};const encoded=JSON.stringify(result);checkSize(encoded);db.setItem(SAVE_KEY,encoded);return result
 }
 export function importCopies(prev:Save, incoming:Save):Save {
  if(prev.profiles.length+incoming.profiles.length>64)throw Error('لا تتسع القائمة لملفات إضافية.')
  const copies=incoming.profiles.map(p=>({...p,id:id(),name:(p.name.slice(0,23)+' · نسخة')}))
- return {...prev,profiles:[...prev.profiles,...copies],active:copies[incoming.profiles.findIndex(p=>p.id===incoming.active)].id}
+ const merged={...prev,profiles:[...prev.profiles,...copies],active:copies[incoming.profiles.findIndex(p=>p.id===incoming.active)].id};checkSize(JSON.stringify({...merged,revision:prev.revision+1}));return merged
 }
 export function localDay(date=new Date()){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')}
