@@ -49,4 +49,4 @@ with ZipFile(out) as z:
     for file in dist.rglob("*"):
         if file.is_file():
             assert z.read("game/" + file.relative_to(dist).as_posix()) == file.read_bytes()
-print(out, len(voices), "clips; verified SHA-256", hashlib.sha256(out.read_bytes()).hexdigest())
+print(ascii(str(out)), len(voices), "clips; verified SHA-256", hashlib.sha256(out.read_bytes()).hexdigest())
