@@ -1,0 +1,5 @@
+name = "engine"
+description = "Maintain immutable learning checkpoints, mastery evidence, local saves and migration tests."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = "Read AGENTS.md and docs/TAKKA2_MASTER.md. Maintain immutable learning checkpoints, mastery evidence, local saves and migration tests."

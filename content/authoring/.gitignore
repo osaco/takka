@@ -1,0 +1,6 @@
+inbox/*
+validated/*
+rejected/*
+!inbox/.gitkeep
+!validated/.gitkeep
+!rejected/.gitkeep

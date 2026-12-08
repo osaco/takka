@@ -1,0 +1,5 @@
+# Release blockers and field protocol
+Arabic narration production and listening review are deferred at the product owner’s request. Story and direction text remain visible. Check the six English vocabulary clips with a qualified listener. When testing with a non-reader, record any step where the child needs an adult to read.
+A qualified educator should independently score every key and verify equivalent remediation, transfer and prerequisites. A qualified reviewer must check the Islamic education material against the cited sources.
+With guardian consent, observe an early reader opening the game, listening, manipulating objects and recovering from an error. Record which steps require adult intervention without collecting identifying information.
+On a physical lower-end Android phone, install the full cache, enable airplane mode, close and reopen mid-correction, play speech, and verify the same checkpoint returns. Measure installation size, time and interaction responsiveness. Have a caregiver create two profiles and restore an exported backup without replacing either original. No physical-device or human trials have been completed.

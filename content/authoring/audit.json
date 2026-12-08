@@ -1,0 +1,329 @@
+{
+  "format": "takka-audit-v1",
+  "packId": "takka-first-region",
+  "attribution": {
+    "author": "Codex curriculum workstream",
+    "origin": "Original authored material with public references"
+  },
+  "structure": "passed",
+  "lessonCount": 15,
+  "activityCount": 160,
+  "domains": {
+    "ar": 3,
+    "math": 3,
+    "en": 3,
+    "science": 3,
+    "islam": 3
+  },
+  "roles": {
+    "INTRODUCE": 18,
+    "MODEL": 16,
+    "GUIDED": 17,
+    "INDEPENDENT": 19,
+    "APPLY": 15,
+    "REMEDIATE": 15,
+    "REVIEW": 30,
+    "TRANSFER": 30
+  },
+  "kinds": {
+    "show": 34,
+    "choose": 14,
+    "listen": 20,
+    "count": 1,
+    "build": 1,
+    "match": 3,
+    "sort": 1,
+    "order": 4,
+    "pattern": 8,
+    "mark": 9,
+    "error": 3,
+    "compare": 8,
+    "word": 1,
+    "path": 4,
+    "story": 22,
+    "observe": 16,
+    "move": 11
+  },
+  "skillMap": [
+    {
+      "id": "count-to-five",
+      "title": "بلّورات الجسر",
+      "objective": "يعدّ مجموعات حتى خمسة، ويحمل آخر عدد على أنه مجموع الأشياء.",
+      "domain": "math",
+      "chapter": 1,
+      "prerequisite": [],
+      "sources": [
+        "wwc-early-math"
+      ]
+    },
+    {
+      "id": "find-ba",
+      "title": "أثر الباء",
+      "objective": "يميّز حرف الباء من التاء والثاء، ويحدد الباء المكتوبة في أول الكلمة.",
+      "domain": "ar",
+      "chapter": 1,
+      "prerequisite": [
+        "count-to-five"
+      ],
+      "sources": [
+        "mawrid",
+        "w3c-arabic",
+        "wwc-study"
+      ]
+    },
+    {
+      "id": "hear-home",
+      "title": "خريطة البيت",
+      "objective": "يتعرّف كلمة home المسموعة ويختار صورة البيت عبر رسوم مختلفة.",
+      "domain": "en",
+      "chapter": 1,
+      "prerequisite": [
+        "find-ba"
+      ],
+      "sources": [
+        "bc-listening",
+        "bc-home"
+      ]
+    },
+    {
+      "id": "drying-water",
+      "title": "أين ذهب الماء؟",
+      "objective": "يربط جفاف سطح مكشوف مع مرور الوقت بتبخّر الماء في مثال مضبوط.",
+      "domain": "science",
+      "chapter": 1,
+      "prerequisite": [
+        "hear-home"
+      ],
+      "sources": [
+        "usgs-evaporation"
+      ]
+    },
+    {
+      "id": "return-salam",
+      "title": "ردّ السلام",
+      "objective": "يختار ردًّا مناسبًا لتحية «السلام عليكم» في مواقف يومية.",
+      "domain": "islam",
+      "chapter": 1,
+      "prerequisite": [
+        "drying-water"
+      ],
+      "sources": [
+        "quran-4-86"
+      ]
+    },
+    {
+      "id": "repeat-pattern",
+      "title": "صفّ الفوانيس",
+      "objective": "يتعرّف وحدة تكرار قصيرة ويكمل نمطًا من نوع أ ب أو أ أ ب.",
+      "domain": "math",
+      "chapter": 2,
+      "prerequisite": [
+        "return-salam",
+        "count-to-five"
+      ],
+      "sources": [
+        "wwc-early-math"
+      ]
+    },
+    {
+      "id": "ba-through-word",
+      "title": "الباء بين الرفوف",
+      "objective": "يتعرّف الباء في أول الكلمة ووسطها وآخرها مع تغيّر اتصالها.",
+      "domain": "ar",
+      "chapter": 2,
+      "prerequisite": [
+        "repeat-pattern",
+        "find-ba"
+      ],
+      "sources": [
+        "mawrid",
+        "w3c-arabic",
+        "wwc-study"
+      ]
+    },
+    {
+      "id": "hear-door-window",
+      "title": "باب أم نافذة؟",
+      "objective": "يميّز كلمتي door وwindow عند سماعهما، ويختار المرجع المصوَّر دون قراءة الإنجليزية.",
+      "domain": "en",
+      "chapter": 2,
+      "prerequisite": [
+        "ba-through-word",
+        "hear-home"
+      ],
+      "sources": [
+        "bc-listening",
+        "bc-home"
+      ]
+    },
+    {
+      "id": "light-and-shadow",
+      "title": "رسالة في الظلّ",
+      "objective": "يفسّر تكوّن ظلّ خلف جسم يحجب الضوء، ويستخدم الملاحظة للتنبؤ بموضعه.",
+      "domain": "science",
+      "chapter": 2,
+      "prerequisite": [
+        "hear-door-window"
+      ],
+      "sources": [
+        "ngss-light"
+      ]
+    },
+    {
+      "id": "show-gratitude",
+      "title": "شكرًا على المساعدة",
+      "objective": "يميّز التعبير عن شكر الله على النعمة وعن شكر من قدّم المساعدة.",
+      "domain": "islam",
+      "chapter": 2,
+      "prerequisite": [
+        "light-and-shadow",
+        "return-salam"
+      ],
+      "sources": [
+        "quran-14-7",
+        "abudawud-4811"
+      ]
+    },
+    {
+      "id": "compare-groups",
+      "title": "لكلّ أصيص بذرة",
+      "objective": "يقارن مجموعتين حتى خمسة باستخدام المطابقة واحدًا لواحد أو العدّ.",
+      "domain": "math",
+      "chapter": 3,
+      "prerequisite": [
+        "show-gratitude",
+        "count-to-five"
+      ],
+      "sources": [
+        "wwc-early-math"
+      ]
+    },
+    {
+      "id": "read-ba-vowels",
+      "title": "حركتان على الباء",
+      "objective": "يميّز الفتحة والكسرة ويطابق بَ وبِ مع ظهورهما في أول الكلمة.",
+      "domain": "ar",
+      "chapter": 3,
+      "prerequisite": [
+        "compare-groups",
+        "ba-through-word"
+      ],
+      "sources": [
+        "mawrid",
+        "w3c-arabic",
+        "wwc-study"
+      ]
+    },
+    {
+      "id": "hear-plant-words",
+      "title": "أصوات البستان",
+      "objective": "يميّز الكلمات الإنجليزية leaf وflower وtree مسموعةً في صور مختلفة.",
+      "domain": "en",
+      "chapter": 3,
+      "prerequisite": [
+        "read-ba-vowels",
+        "hear-door-window"
+      ],
+      "sources": [
+        "bc-listening",
+        "bc-plants"
+      ]
+    },
+    {
+      "id": "plants-need-water",
+      "title": "معًا نسقي البراعم",
+      "objective": "يستخدم ملاحظات من مقارنة إنبات مضبوطة ليستدلّ على حاجة البادرات إلى الماء.",
+      "domain": "science",
+      "chapter": 3,
+      "prerequisite": [
+        "hear-plant-words",
+        "drying-water"
+      ],
+      "sources": [
+        "ngss-plants"
+      ]
+    },
+    {
+      "id": "kind-to-animals",
+      "title": "زائر عند العشّ",
+      "objective": "يختار تصرّفًا رفيقًا وآمنًا يلائم حاجة الحيوان في موقف جديد.",
+      "domain": "islam",
+      "chapter": 3,
+      "prerequisite": [
+        "plants-need-water",
+        "show-gratitude"
+      ],
+      "sources": [
+        "bukhari-2363"
+      ]
+    }
+  ],
+  "reviewQueue": [
+    {
+      "lessonId": "count-to-five",
+      "educationalReview": "pending"
+    },
+    {
+      "lessonId": "find-ba",
+      "educationalReview": "pending"
+    },
+    {
+      "lessonId": "hear-home",
+      "educationalReview": "pending",
+      "pronunciationReview": "pending"
+    },
+    {
+      "lessonId": "drying-water",
+      "educationalReview": "pending"
+    },
+    {
+      "lessonId": "return-salam",
+      "educationalReview": "pending",
+      "qualifiedIslamicReview": "pending"
+    },
+    {
+      "lessonId": "repeat-pattern",
+      "educationalReview": "pending"
+    },
+    {
+      "lessonId": "ba-through-word",
+      "educationalReview": "pending"
+    },
+    {
+      "lessonId": "hear-door-window",
+      "educationalReview": "pending",
+      "pronunciationReview": "pending"
+    },
+    {
+      "lessonId": "light-and-shadow",
+      "educationalReview": "pending"
+    },
+    {
+      "lessonId": "show-gratitude",
+      "educationalReview": "pending",
+      "qualifiedIslamicReview": "pending"
+    },
+    {
+      "lessonId": "compare-groups",
+      "educationalReview": "pending"
+    },
+    {
+      "lessonId": "read-ba-vowels",
+      "educationalReview": "pending"
+    },
+    {
+      "lessonId": "hear-plant-words",
+      "educationalReview": "pending",
+      "pronunciationReview": "pending"
+    },
+    {
+      "lessonId": "plants-need-water",
+      "educationalReview": "pending"
+    },
+    {
+      "lessonId": "kind-to-animals",
+      "educationalReview": "pending",
+      "qualifiedIslamicReview": "pending"
+    }
+  ]
+}

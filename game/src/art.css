@@ -1,0 +1,232 @@
+:root {
+  --trail-ink: #192843;
+  --trail-paper: #fff5db;
+  --trail-honey: #ffc863;
+  --trail-glass: #89e4bc;
+  --art-ease: cubic-bezier(.22, .83, .33, 1);
+  --art-reaction: 540ms;
+  --art-walk: 660ms;
+}
+
+.takka-character,
+.takka-object,
+.takka-seal {
+  display: block;
+  max-width: 100%;
+  user-select: none;
+}
+
+.takka-character {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.takka-object {
+  width: 100%;
+  height: auto;
+}
+
+.takka-character__body,
+.takka-character__rays,
+.takka-character__toe,
+.takka-character__heel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.takka-character[data-pose='idle'] .takka-character__body {
+  animation: takka-breath 3.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.takka-character[data-hero='nuqta'][data-pose='idle'] .takka-character__body {
+  animation-name: takka-hover;
+}
+
+.takka-character[data-pose='walk'] .takka-character__body {
+  animation: takka-step var(--art-walk) var(--art-ease) both;
+}
+
+.takka-character[data-pose='walk'] .takka-character__toe {
+  animation: takka-foot 220ms ease-in-out 3 alternate;
+}
+
+.takka-character[data-pose='walk'] .takka-character__heel {
+  animation: takka-foot 220ms ease-in-out 3 alternate-reverse;
+}
+
+.takka-character[data-pose='celebrating'] .takka-character__body {
+  animation: takka-cheer var(--art-reaction) var(--art-ease) both;
+}
+
+.takka-character__rays {
+  animation: takka-sparkle var(--art-reaction) var(--art-ease) both;
+}
+
+.takka-character[data-pose='encouraging'] .takka-character__body {
+  animation: takka-nod var(--art-reaction) var(--art-ease) both;
+}
+
+.takka-seal[data-chapter='1'] {
+  --seal-bg: #303150;
+  --seal-stroke: #b583ac;
+  --seal-ink: #ffbdc3;
+}
+
+.takka-seal[data-chapter='2'] {
+  --seal-bg: #382b4b;
+  --seal-stroke: #b48675;
+  --seal-ink: #ffdc8e;
+}
+
+.takka-seal[data-chapter='3'] {
+  --seal-bg: #224657;
+  --seal-stroke: #6b9d9d;
+  --seal-ink: #a4e4b7;
+}
+
+.takka-landscape {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--night-scene);
+}
+
+.takka-landscape[data-chapter='1'] {
+  --night-scene: linear-gradient(175deg, #519796, #30486d 54%, #1a2943);
+  --scene-glow: #ffe6bd;
+  --scene-position: 52% 56%;
+}
+
+.takka-landscape[data-chapter='2'] {
+  --night-scene: linear-gradient(175deg, #886e9a, #593f68 54%, #271d3a);
+  --scene-glow: #ffdc91;
+  --scene-position: 55% 53%;
+}
+
+.takka-landscape[data-chapter='3'] {
+  --night-scene: linear-gradient(175deg, #e5b88d, #679294 54%, #214859);
+  --scene-glow: #d9fac2;
+  --scene-position: 54% 51%;
+}
+
+.takka-landscape__picture,
+.takka-landscape__glow {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.takka-landscape__picture {
+  object-fit: cover;
+  object-position: var(--scene-position);
+}
+
+.takka-landscape__glow {
+  background: radial-gradient(ellipse at 54% 52%, var(--scene-glow), transparent 58%);
+  animation: takka-gate 780ms var(--art-ease) both;
+}
+
+.takka-landscape__lights {
+  width: 100%;
+  height: 100%;
+  fill: var(--trail-paper);
+  animation: takka-sparkle 620ms var(--art-ease) both;
+}
+
+.takka-trail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.takka-trail__bank,
+.takka-trail__way {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.takka-trail__bank {
+  stroke: var(--trail-ink);
+  stroke-width: 15;
+  opacity: .45;
+}
+
+.takka-trail__way {
+  stroke: var(--trail-honey);
+  stroke-width: 3;
+  stroke-dasharray: 2 11;
+  opacity: .72;
+}
+
+@keyframes takka-breath {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(.981); }
+}
+
+@keyframes takka-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes takka-step {
+  0% { transform: translate(8px, 0) rotate(2deg); }
+  25% { transform: translate(5px, -2px) rotate(-3deg); }
+  50% { transform: translate(3px, 0) rotate(1.5deg); }
+  75% { transform: translate(1px, -2px) rotate(-1deg); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes takka-foot {
+  from { transform: rotate(-9deg) translateY(1px); }
+  to { transform: rotate(11deg) translateY(-2px); }
+}
+
+@keyframes takka-cheer {
+  0%, 100% { transform: translateY(0) scale(1); }
+  20% { transform: translateY(1px) scale(1.04, .95); }
+  55% { transform: translateY(-5px) scale(.99, 1.04); }
+}
+
+@keyframes takka-nod {
+  0%, 100% { transform: rotate(0); }
+  48% { transform: rotate(-3deg); }
+}
+
+@keyframes takka-sparkle {
+  0% { opacity: .35; transform: scale(.7); }
+  70% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes takka-gate {
+  0% { opacity: 0; }
+  65% { opacity: .72; }
+  100% { opacity: .29; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .takka-character .takka-character__body,
+  .takka-character .takka-character__rays,
+  .takka-character .takka-character__toe,
+  .takka-character .takka-character__heel,
+  .takka-landscape__glow,
+  .takka-landscape__lights {
+    animation: none;
+  }
+  .takka-landscape__glow { opacity: .29; }
+}
+
+:is(.quiet, [data-motion='reduced']) :is(.takka-character .takka-character__body, .takka-character__rays, .takka-character .takka-character__toe, .takka-character .takka-character__heel, .takka-landscape__glow, .takka-landscape__lights) {
+  animation: none;
+}
+
+:is(.quiet, [data-motion='reduced']) .takka-landscape__glow { opacity: .29; }

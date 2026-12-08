@@ -1,0 +1,5 @@
+name = "narrative"
+description = "Connect each lesson objective to the chapter problem and its visible consequence. Preserve skip and replay."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = "Read AGENTS.md and docs/TAKKA2_MASTER.md. Connect each lesson objective to the chapter problem and its visible consequence. Preserve skip and replay."

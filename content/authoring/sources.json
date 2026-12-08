@@ -1,0 +1,100 @@
+[
+  {
+    "id": "wwc-early-math",
+    "title": "Teaching Math to Young Children",
+    "url": "https://ies.ed.gov/ncee/wwc/practiceguide/18",
+    "consulted": "2026-12-06",
+    "scope": "Number and operations progression, and visual patterns. Number and operations recommendation has moderate evidence. Pattern guidance is graded minimal."
+  },
+  {
+    "id": "wwc-study",
+    "title": "Organizing Instruction and Study to Improve Student Learning",
+    "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+    "consulted": "2026-12-06",
+    "scope": "Worked examples, graphics with narration, spaced exposure and retrieval. The release's local 1/3/7-day review settings are product defaults."
+  },
+  {
+    "id": "mawrid",
+    "title": "MAWRID: A Model of Arabic Word Reading in Development",
+    "url": "https://cris.iucc.ac.il/en/publications/mawrid-a-model-of-arabic-word-reading-in-development/",
+    "consulted": "2026-12-06",
+    "scope": "Distinguishes Arabic vowelization, morphology and diglossia. Informs diacritic support, never equating a written initial letter with the first spoken phoneme."
+  },
+  {
+    "id": "w3c-arabic",
+    "title": "Arabic & Persian Layout Requirements",
+    "url": "https://www.w3.org/TR/alreq/",
+    "consulted": "2026-12-06",
+    "scope": "Arabic shaping, joining and reading direction."
+  },
+  {
+    "id": "bc-listening",
+    "title": "British Council TeachingEnglish: Kids and listening",
+    "url": "https://www.teachingenglish.org.uk/professional-development/teachers/knowing-subject/kids-and-listening",
+    "consulted": "2026-12-06",
+    "scope": "Visual context, accessible vocabulary preparation and physical response to a spoken prompt."
+  },
+  {
+    "id": "bc-home",
+    "title": "British Council LearnEnglish Kids: Homes and furniture",
+    "url": "https://learnenglishkids.britishcouncil.org/category/topics/homes-and-furniture",
+    "consulted": "2026-12-06",
+    "scope": "Domain reference for home and parts of buildings."
+  },
+  {
+    "id": "bc-plants",
+    "title": "British Council LearnEnglish Kids: Plants",
+    "url": "https://learnenglishkids.britishcouncil.org/grammar-vocabulary/word-games/plants",
+    "consulted": "2026-12-06",
+    "scope": "Domain reference for beginner plants vocabulary."
+  },
+  {
+    "id": "usgs-evaporation",
+    "title": "USGS Water Science School: Evaporation and the Water Cycle",
+    "url": "https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle",
+    "consulted": "2026-12-06",
+    "scope": "Liquid water becomes water vapor during evaporation. In-game observations constrain spills, wiping or drinking."
+  },
+  {
+    "id": "ngss-light",
+    "title": "Next Generation Science Standards 1-PS4-3",
+    "url": "https://www.nextgenscience.org/pe/1-ps4-3-waves-and-their-applications-technologies-information-transfer",
+    "consulted": "2026-12-06",
+    "scope": "Opaque objects block incident light and cast a shadow on a surface behind them."
+  },
+  {
+    "id": "ngss-plants",
+    "title": "Next Generation Science Standards K-LS1-1",
+    "url": "https://www.nextgenscience.org/pe/k-ls1-1-molecules-organisms-structures-and-processes",
+    "consulted": "2026-12-06",
+    "scope": "Plant needs and using observations as evidence."
+  },
+  {
+    "id": "quran-4-86",
+    "title": "Qur’an, An-Nisa 4:86",
+    "url": "https://quran.com/4/86",
+    "consulted": "2026-12-06",
+    "scope": "Respond to a greeting equally or with better. The dialog models ordinary responses."
+  },
+  {
+    "id": "quran-14-7",
+    "title": "Qur’an, Ibrahim 14:7",
+    "url": "https://quran.com/14/7",
+    "consulted": "2026-12-06",
+    "scope": "Provides basis for gratitude to Allah. Examples avoid treating gratitude as an exchange for predicted material rewards."
+  },
+  {
+    "id": "abudawud-4811",
+    "title": "Sunan Abi Dawud 4811",
+    "url": "https://sunnah.com/abudawud:4811",
+    "consulted": "2026-12-06",
+    "scope": "Thanks for acts of kindness. Listed as Sahih by al-Albani in the consulted edition."
+  },
+  {
+    "id": "bukhari-2363",
+    "title": "Sahih al-Bukhari 2363",
+    "url": "https://sunnah.com/bukhari:2363",
+    "consulted": "2026-12-06",
+    "scope": "Reported example of giving water to a thirsty dog and caring for living animals. Playground and pet scenarios are original."
+  }
+]
