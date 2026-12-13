@@ -3,9 +3,13 @@ import type { LearningState } from './engine'
 import type { Lesson } from './schema'
 export const SAVE_KEY = 'takka2.valley.profiles.v1'
 export type Settings = {voice:number; effects:number; quiet:boolean; muted:boolean}
-export type Profile = {id:string; name:string; learning:LearningState}
+export type Profile = {id:string; name:string; learning:LearningState; opened?:string[]}
 export type Save = {format:'takka-valley'; version:1; revision:number; active:string; profiles:Profile[]; settings:Settings}
-const id = () => crypto.randomUUID()
+function id() {
+ // Some browsers only expose randomUUID on HTTPS. LAN previews still need independent profiles.
+ if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
+ return Array.from(crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join('')
+}
 export function newProfile(name:string):Profile {return {id:id(),name:name.trim().slice(0,32)||'مستكشف',learning:createLearningState()}}
 export function empty():Save {const p=newProfile('مستكشف');return {format:'takka-valley',version:1,revision:0,active:p.id,profiles:[p],settings:{voice:0.85,effects:0.3,quiet:false,muted:false}}}
 function record(x:unknown):x is Record<string,unknown> {return !!x&&typeof x==='object'&&!Array.isArray(x)}
@@ -13,7 +17,14 @@ function unit(x:unknown){return typeof x==='number'&&Number.isFinite(x)&&x>=0&&x
 export function valid(x:unknown,lessons:readonly Lesson[]):x is Save {
  if(!record(x)||x.format!=='takka-valley'||x.version!==1||!Number.isSafeInteger(x.revision)||Number(x.revision)<0||!Array.isArray(x.profiles)||!x.profiles.length||x.profiles.length>64||!record(x.settings))return false
  const s=x.settings;if(!unit(s.voice)||!unit(s.effects)||typeof s.quiet!=='boolean'||typeof s.muted!=='boolean')return false
- const ids=new Set<string>();for(const p of x.profiles){if(!record(p)||typeof p.id!=='string'||!/^[-a-zA-Z0-9]{1,80}$/.test(p.id)||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.length>32||!isLearningState(p.learning,lessons))return false;ids.add(p.id)}
+ const ids=new Set<string>()
+ for(const p of x.profiles){
+   if(record(p)&&p.opened!==undefined){
+     if(!Array.isArray(p.opened)||new Set(p.opened).size!==p.opened.length||
+       p.opened.some(day=>typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day)||
+         !Number.isFinite(Date.parse(day))||new Date(day).toISOString().slice(0,10)!==day)) return false
+   }
+   if(!record(p)||typeof p.id!=='string'||!/^[-a-zA-Z0-9]{1,80}$/.test(p.id)||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.length>32||!isLearningState(p.learning,lessons))return false;ids.add(p.id)}
  return typeof x.active==='string'&&ids.has(x.active)
 }
 export const MAX_BACKUP_BYTES = 4_000_000

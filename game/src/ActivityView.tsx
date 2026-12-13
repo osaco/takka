@@ -32,7 +32,7 @@ function ItemContent({ item }: { item: SceneItem }) {
         <ObjectArt art={item.art} />
       </span>)}
     </span>}
-    {item.text && <span className="activity-item-text" dir="auto">{item.text}</span>}
+    {item.text && <span className="activity-item-text" dir={/^[٠-٩□ ×÷+=−/]+$/.test(item.text)?"ltr":"auto"}>{item.text}</span>}
     {!item.art && !item.text && item.count !== undefined && <span className="activity-item-text">{arabicNumber.format(count)}</span>}
   </>
 }

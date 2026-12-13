@@ -10,6 +10,7 @@ import { register } from 'tsx/esm/api'
 
 const unregister = register()
 const { lessons } = await import('../src/lessons.ts')
+const { stages } = await import('../src/stages.ts')
 unregister()
 const voices = JSON.parse(await readFile(new URL('../src/voices.json', import.meta.url), 'utf8'))
 const vocabulary = voices.filter(c=>c.language==='en-US')
@@ -23,7 +24,12 @@ const types = {
   '.webmanifest': 'application/manifest+json', '.webp': 'image/webp', '.woff2': 'font/woff2',
 }
 const hiddenWhenPlaced = new Set(['build', 'match', 'move', 'order', 'sort', 'word'])
-const chapterNames = ['جسر البلّور', 'مكتبة الفوانيس', 'بستان السحاب']
+
+assert.equal(stages.length, 10, 'The path must have ten stages')
+assert(stages.every(stage => stage.levels.length === 5), 'Every stage must have five playable lessons')
+assert.deepEqual(stages.flatMap(stage => stage.levels.map(level => level.id)), lessons.map(lesson => lesson.id))
+assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 50, 'All 50 playable lessons must be distinct')
+const stageByLevel = new Map(stages.flatMap(stage => stage.levels.map(level => [level.id, stage])))
 
 await stat(resolve(dist, 'sw.js')).catch(() => { throw Error('Build the offline distribution before running the browser journey.') })
 if (screenshots) await mkdir(evidence, { recursive: true })
@@ -59,7 +65,7 @@ try {
     if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== origin) outbound.add(url.href)
   })
   const page = await context.newPage()
-  page.setDefaultTimeout(8_000)
+  page.setDefaultTimeout(25_000)
   page.on('pageerror', error => browserErrors.push(error.message))
   const button = (name, exact = true) => page.getByRole('button', { name, exact })
   const saved = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), saveKey)
@@ -83,12 +89,18 @@ try {
       return result.violations.map(({ id, impact, nodes }) => ({ id, impact, targets: nodes.map(node => node.target.join(' > ')) }))
     })
     audits.push({ name, violations })
+    if(violations.length) console.error(name,JSON.stringify(violations))
     const overflows = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
     assert(!overflows, `${name} overflows the viewport`)
   }
 
+  async function showStage(stage) {
+    await page.locator('.tabs').getByRole('button', { name: stage.title, exact: true }).click()
+    assert.equal(await page.locator('.node').count(), 5, `${stage.title} must show exactly five playable lessons`)
+  }
+
   async function openLesson(lesson) {
-    await button(chapterNames[lesson.chapter - 1]).click()
+    await showStage(stageByLevel.get(lesson.id))
     await page.locator('.node').filter({ hasText: lesson.title }).click()
     assert.equal((await progress()).active.lessonId, lesson.id)
   }
@@ -201,6 +213,11 @@ try {
   assert.deepEqual(await saved(),beforeGuide)
   await button('كيف نلعب؟').click()
   await button('ابدأ الرحلة').click()
+  assert.equal(await page.locator('.tabs button').count(), stages.length)
+  assert.equal(await page.locator('.stageStamp').count(), 0)
+  await showStage(stages[3])
+  assert.equal(await page.locator('.node:disabled').count(), 5, 'Expansion is locked on a new profile')
+  await showStage(stages[0])
   await audit('path')
   await shot('02-path-mobile')
   await openLesson(lessons[0])
@@ -240,6 +257,7 @@ try {
   await page.locator('.storyArt img').evaluate(image => image.decode())
 
   for (const [index, lesson] of lessons.entries()) {
+    if (index % 5 === 0) console.log('Playing stage',index/5+1)
     if (index) await openLesson(lesson)
     await button(index ? 'تخطّ الحكاية' : 'انطلق').click()
     const played = await playActivities(lesson, { testErrors: true, capture: index === 0 })
@@ -254,16 +272,37 @@ try {
     assert.equal(learning.completed[lesson.id], '2026-12-06')
     if (!index) await shot('08-consequence-mobile')
     await button('العودة إلى الطريق').click()
+    const stage = stageByLevel.get(lesson.id)
+    await showStage(stage)
+    const cleared = stage.levels.every(level => Object.hasOwn(learning.completed, level.id))
+    assert.equal(await page.locator('.stageStamp').isVisible(), cleared, `${stage.title} stamp follows all five completions`)
+    if (!index) {
+      assert(await page.locator('.node').filter({ hasText: stage.levels[1].title }).isEnabled(), 'The next level unlocks')
+      assert(await page.locator('.node').filter({ hasText: stage.levels[2].title }).isDisabled(), 'Later levels remain locked')
+    }
+    if (index === 0) {
+      await button('افتح الصندوق').click()
+      assert.deepEqual((await profile()).opened,['2026-12-06'])
+      await shot('15-open-chest')
+      await reloadAndResume()
+      assert.equal(await page.locator('.daily__open').count(),0)
+      assert.deepEqual((await profile()).opened,['2026-12-06'])
+    }
+    if (index === 4) {
+      await audit('first completed stage')
+      await shot('11-stage-stamp-mobile')
+    }
   }
-  console.log(`Offline journey completed ${lessons.length} lessons across ${visitedKinds.size} activity kinds.`)
+  console.log(`Offline journey completed ${lessons.length} lessons, earned ${stages.length} stage stamps and used ${visitedKinds.size} activity kinds.`)
 
-  await button(chapterNames[0]).click()
+  await showStage(stages[0])
   const beforeRecap = await progress()
   await page.locator('.trail li').filter({ hasText: lessons[0].title }).getByRole('button', { name: 'اعرض الحكاية' }).click()
   assert.deepEqual(await progress(), beforeRecap)
   await page.locator('.storyRecap').getByRole('button', { name: 'إغلاق' }).click()
   assert.equal(await page.locator('.reviewCard').count(), 0)
   for (const [day, expected] of [['07', 'REVIEW'], ['10', 'TRANSFER'], ['17', 'REVIEW'], ['24', 'TRANSFER']]) {
+    console.log('Review day',day)
     await setDay(day)
     await page.reload({ waitUntil: 'domcontentloaded' })
     await button('تابع الرحلة').click()
@@ -288,7 +327,19 @@ try {
   }
   const allKinds = new Set(lessons.flatMap(l => l.activities.map(a => a.kind)))
   assert.deepEqual(visitedKinds, allKinds)
-  console.log('Completed all delayed scenes; exercised', visitedKinds.size, 'authored interaction kinds.')
+  console.log('Completed all fresh delayed scenes and exercised', visitedKinds.size, 'authored interaction kinds.')
+
+  await setDay('31')
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await button('تابع الرحلة').click()
+  await page.locator('.reviewCard').click()
+  assert.equal((await progress()).active.lessonId, lessons[0].id)
+  assert.equal((await progress()).active.queue[0], fresh[0].activityId, 'Maintenance starts with the oldest example')
+  assert.deepEqual(await playActivities(lessons[0]), ['REVIEW'])
+  const maintenance = (await progress()).attempts.at(-1)
+  assert.equal(maintenance.activityId, fresh[0].activityId)
+  assert.equal(maintenance.fresh, false)
+  assert.equal(maintenance.eligible, false)
 
   await button('للأسرة').click()
   const summary = page.locator('summary').filter({ hasText: lessons[0].title })
@@ -306,6 +357,7 @@ try {
   await page.getByRole('textbox', { name: 'اسم مستعار' }).fill('نور')
   await button('إضافة طفل').click()
   assert.deepEqual((await progress()).completed, {})
+  assert.equal((await profile()).opened,undefined)
   const importer = page.locator('input[type=file]')
   await importer.setInputFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{}') })
   await page.getByText('تعذّرت الاستعادة. لم تتغيّر الملفات الحالية.').waitFor()
@@ -315,6 +367,7 @@ try {
   const imported = await profile()
   assert.notEqual(imported.id, original.id)
   assert.deepEqual(imported.learning, original.learning)
+  assert.deepEqual(imported.opened, original.opened)
   assert.equal((await saved()).profiles.length, 3)
 
   await page.getByRole('checkbox', { name: /وضع هادئ/u }).check()

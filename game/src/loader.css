@@ -1,0 +1,196 @@
+.valley-loader {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.15rem;
+  padding: 1.25rem;
+  color: #fff4dc;
+  background: radial-gradient(ellipse at 50% 38%, #343859, #17213e 73%);
+  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+}
+
+.valley-loader__scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 590px);
+  height: clamp(190px, 52vw, 290px);
+  border: 1px solid #8a7799;
+  border-radius: 1.75rem 1.75rem 1rem 1rem;
+  background: linear-gradient(178deg, #222646 8%, #51466b 57%, #ac697a 100%);
+  box-shadow: 0 1rem 2.5rem #10142b90, inset 0 0 2rem #47395670;
+}
+
+.valley-loader__moon {
+  position: absolute;
+  top: 15%;
+  left: 67%;
+  width: clamp(37px, 10vw, 70px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff3c4, #ffcc79 82%);
+  box-shadow: 0 0 2rem #ffca7b85, 0 0 4.2rem #ffca7b69;
+}
+
+.valley-loader__stars {
+  position: absolute;
+  inset: 0;
+}
+
+.valley-loader__stars i {
+  position: absolute;
+  width: 11px;
+  aspect-ratio: 1;
+  background: #ffe8a6;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: valley-star 2.2s ease-in-out infinite alternate;
+}
+
+.valley-loader__stars i:nth-child(1) { top: 18%; left: 16%; }
+.valley-loader__stars i:nth-child(2) { top: 32%; left: 26%; width: 6px; animation-delay: -.7s; }
+.valley-loader__stars i:nth-child(3) { top: 13%; left: 40%; width: 7px; animation-delay: -1.4s; }
+.valley-loader__stars i:nth-child(4) { top: 24%; left: 52%; width: 5px; animation-delay: -.9s; }
+.valley-loader__stars i:nth-child(5) { top: 14%; left: 84%; width: 8px; animation-delay: -1.8s; }
+.valley-loader__stars i:nth-child(6) { top: 33%; left: 89%; width: 11px; animation-delay: -.5s; }
+.valley-loader__stars i:nth-child(7) { top: 40%; left: 61%; width: 7px; animation-delay: -1.1s; }
+
+.valley-loader__ridge {
+  position: absolute;
+  inset: 32% 0 12%;
+  background: #5c5677;
+  clip-path: polygon(0 77%, 0 41%, 8% 16%, 21% 48%, 36% 9%, 47% 60%, 57% 32%, 68% 51%, 82% 19%, 100% 54%, 100% 100%, 0 100%);
+}
+
+.valley-loader__meadow {
+  position: absolute;
+  inset: auto 0 0;
+  height: 47%;
+  background: radial-gradient(100% 86% at 9% 110%, #234c4b 97%, transparent 99%),
+    radial-gradient(95% 110% at 90% 110%, #395e58 96%, transparent 98%);
+}
+
+.valley-loader__trail {
+  position: absolute;
+  width: 110%;
+  height: 108%;
+  left: -5%;
+  top: 30%;
+  border-top: 2px solid #dbc086;
+  border-radius: 47% 44% 0 0;
+  transform: rotate(-5deg);
+  background: linear-gradient(182deg, #a48a69, #5c625a 42%, transparent 65%);
+}
+
+.valley-loader__trail::after {
+  content: "";
+  position: absolute;
+  inset: 12% 8% auto;
+  height: 30%;
+  border-top: 2px dashed #e9cf9b;
+  border-radius: 42%;
+  opacity: .65;
+}
+
+.valley-loader__grass {
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  background: #244749;
+  clip-path: polygon(0 100%, 0 35%, 3% 10%, 4% 59%, 8% 30%, 10% 70%, 16% 47%, 19% 74%, 29% 89%, 56% 72%, 73% 90%, 87% 61%, 91% 29%, 92% 63%, 96% 16%, 97% 58%, 100% 31%, 100% 100%);
+}
+
+.valley-loader__lantern {
+  position: absolute;
+  bottom: 64%;
+  left: 85%;
+  width: 4px;
+  height: 34%;
+  border-radius: 50% 50% 0 0;
+  background: #2b334a;
+}
+
+.valley-loader__lantern i {
+  position: absolute;
+  top: -18%;
+  left: -6px;
+  width: 15px;
+  height: 22px;
+  border-radius: 55% 55% 28% 28%;
+  border: 2px solid #a97146;
+  background: #ffe5a0;
+  box-shadow: 0 0 1.25rem .25rem #ffd27488;
+}
+
+.valley-loader__walker {
+  position: absolute;
+  left: 8%;
+  bottom: 25%;
+  width: clamp(83px, 25%, 142px);
+  filter: drop-shadow(0 7px 5px #1c314667);
+  animation: valley-walk 2.6s cubic-bezier(.2, .7, .4, 1) both;
+}
+
+.valley-loader .takka-character {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.valley-loader .takka-character__body {
+  animation: valley-step 360ms ease-in-out 7 alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.valley-loader__copy {
+  text-align: center;
+}
+
+.valley-loader__copy h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.valley-loader__copy p {
+  margin: .5rem 0 .65rem;
+  min-height: 1.65em;
+  color: #e6dce9;
+}
+
+.valley-loader__copy button {
+  min-height: 44px;
+  padding: .3rem .9rem;
+  border: 1px solid #b2a3b5;
+  border-radius: 1.1rem;
+  font: inherit;
+  color: #fff4dc;
+  background: #292d49;
+}
+
+.valley-loader__copy button:focus-visible { outline: 3px solid #ffce79; outline-offset: 4px; }
+.valley-loader__copy button[aria-disabled="true"] { opacity: .75; }
+.valley-loader[data-quiet="true"] *,
+.valley-loader[data-stopped="true"] * { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .valley-loader * { animation: none !important; }
+}
+
+@keyframes valley-walk {
+  from { left: 8%; bottom: 25%; }
+  to { left: 64%; bottom: 37%; }
+}
+
+@keyframes valley-step {
+  from { transform: translateY(0) rotate(-1deg); }
+  to { transform: translateY(-4px) rotate(2deg); }
+}
+
+@keyframes valley-star {
+  from { opacity: .5; transform: scale(.82); }
+  to { opacity: 1; transform: scale(1); }
+}

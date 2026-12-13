@@ -86,22 +86,35 @@ function tried(attempts: readonly Evidence[], lessonId: string, activityId: stri
 
 const isReview = (role: Role) => role === 'REVIEW' || role === 'TRANSFER'
 
-function scheduledActivity(state: LearningState, lesson: Lesson, day: string) {
+export function nextReviewDay(state: LearningState, lesson: Lesson) {
   const completedDay = state.completed[lesson.id]
-  if (!completedDay || !validDay(day)) return undefined
+  if (!completedDay) return undefined
   const reviews = state.attempts.filter(attempt => attempt.lessonId === lesson.id && isReview(attempt.role))
   const previous = reviews.at(-1)
-  const successful = reviews.filter(attempt => attempt.eligible).length
-  const gap = previous && !previous.eligible ? reviewIntervals[0] : reviewIntervals[Math.min(successful, reviewIntervals.length - 1)]
-  if (dateIndex(day) - dateIndex(previous?.day ?? completedDay) < gap) return undefined
+  let successful = 0
+  for (let i = reviews.length-1; i>=0 && reviews[i].correct && !reviews[i].hinted; i--) successful++
+  const gap = previous && (!previous.correct || previous.hinted) ? reviewIntervals[0] : reviewIntervals[Math.min(successful, reviewIntervals.length - 1)]
+  return new Date((dateIndex(previous?.day ?? completedDay)+gap)*86_400_000).toISOString().slice(0,10)
+}
+
+function scheduledActivity(state: LearningState, lesson: Lesson, day: string) {
+  const due = nextReviewDay(state,lesson)
+  if (!due || !validDay(day) || day < due) return undefined
+  const reviews = state.attempts.filter(attempt => attempt.lessonId === lesson.id && isReview(attempt.role))
+  const previous = reviews.at(-1)
 
   const available = lesson.activities.filter(activity => isReview(activity.role) && !tried(reviews, lesson.id, activity.id))
   const nextRole = previous?.role === 'REVIEW' ? 'TRANSFER' : 'REVIEW'
-  return available.find(activity => activity.role === nextRole) ?? available[0]
+  const unseen = available.find(activity => activity.role === nextRole) ?? available[0]
+  if (unseen) return unseen
+  // After all variants have been seen, rotate the oldest. Repeated answers cannot earn new mastery evidence.
+  const lastSeen = (id: string) => reviews.reduce((last, r, i) => r.activityId === id ? i : last, -1)
+  return lesson.activities.filter(activity => isReview(activity.role))
+    .sort((a,b) => lastSeen(a.id) - lastSeen(b.id))[0]
 }
 
 export function dueReviews(state: LearningState, lessons: readonly Lesson[], day: string): Lesson[] {
-  return lessons.filter(lesson => scheduledActivity(state, lesson, day))
+  return lessons.filter(lesson => scheduledActivity(state, lesson, day)).sort((a,b) => nextReviewDay(state,a)!.localeCompare(nextReviewDay(state,b)!))
 }
 
 export function lessonStatus(state: LearningState, lesson: Lesson, thresholds = masteryThresholds) {
@@ -223,6 +236,7 @@ export function submitAnswer(state: LearningState, lesson: Lesson, day?: string)
       const available = remediations.filter(practice => !queue.includes(practice.id)
         && !tried(state.attempts, lesson.id, practice.id))
       const correction = available.find(practice => practice.kind === activity.kind) ?? available[0]
+        ?? remediations.find(practice=>!queue.includes(practice.id))
       if (correction) queue.splice(session.index + 1, 0, correction.id)
     }
   }

@@ -1,0 +1,48 @@
+.math-model {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0.25rem auto;
+  border-radius: 16px;
+  background: #fbf8ee;
+  color: #262344;
+}
+
+.math-model text {
+  fill: currentColor;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.math-model .group { fill: #e9e2fa; }
+.math-model .green { fill: #087759; }
+.math-model .orange { fill: #d05a19; }
+.math-model .rose { fill: #b63167; }
+.math-model .blue { fill: #275cad; }
+.math-model .violet { fill: #6b42a9; }
+.math-model .white { fill: #fff; }
+.math-model .on-dark { color: #fff; }
+
+.math-model .axis,
+.math-model .jump,
+.math-model .outline,
+.math-model .removed {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.math-model .axis { stroke: #a598bd; stroke-width: 2; }
+.math-model .jump { stroke: #6b42a9; stroke-width: 2.5; }
+.math-model .outline { stroke: #087759; stroke-width: 4; }
+.math-model .removed { stroke: #b63167; stroke-width: 2.5; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .math-model .appear { animation: math-model-reveal 420ms ease-out both; }
+}
+
+@keyframes math-model-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
