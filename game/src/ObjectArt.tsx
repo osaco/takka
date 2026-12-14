@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import {schoolObjects} from './SchoolObjects'
 
 type Art = { label: string; drawing: ReactNode }
 
@@ -258,6 +259,7 @@ const objects = {
   circle: { label: 'دائرة', drawing: <circle cx="48" cy="48" r="25" fill={gold} strokeWidth="3" /> },
   square: { label: 'مربّع', drawing: <path d="M24 24h48v48H24Z" fill={blue} strokeWidth="3" strokeLinejoin="miter" /> },
   triangle: { label: 'مثلّث', drawing: <path d="M48 21 78 72H18Z" fill={pink} strokeWidth="3" strokeLinejoin="miter" /> },
+  ...schoolObjects,
 } satisfies Record<string, Art>
 
 export const objectArtKeys = Object.keys(objects)

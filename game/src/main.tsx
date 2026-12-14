@@ -44,9 +44,11 @@ function Boot() {
       if (active) setArtReady(true)
       window.clearTimeout(artDeadline)
     })
-    void import('./App').then(({ App }) => {
+    const samples = import.meta.env.MODE === 'grades'
+      ? import('./school-catalog').then(module => module.schoolLessons) : Promise.resolve([])
+    void Promise.all([import('./App'), samples]).then(([{ App }, schoolLessons]) => {
       window.clearTimeout(appDeadline)
-      if (active) setGame(() => App)
+      if (active) setGame(() => () => <App schoolLessons={schoolLessons}/>)
     }, () => {
       window.clearTimeout(appDeadline)
       if (active) setFailed(true)

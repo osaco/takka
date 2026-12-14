@@ -48,6 +48,9 @@ try {
   await button('متابعة').click()
   await page.clock.resume()
   assert(await page.locator('.trail .current button').first().evaluate(node=>document.activeElement===node))
+  // The clock was paused for the scene above. Resume animation-frame polling
+  // before waiting for a service worker that may still be installing.
+  await page.clock.resume()
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null)
   await context.setOffline(true)
   await page.locator('.node:enabled').first().click()

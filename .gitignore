@@ -12,6 +12,8 @@
 !**/.env.example
 **/*.tsbuildinfo
 dist/
+dist-grades/
+dist-grades-portable.html
 .system_generated/
 
 # Local AI/workbuddy workspace + tool artifacts (never uploaded)

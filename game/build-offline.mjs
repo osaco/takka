@@ -3,7 +3,7 @@ import { readdir, readFile, writeFile, unlink } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const dist = fileURLToPath(new URL('./dist/', import.meta.url));
+const dist = fileURLToPath(new URL(process.argv.includes('--grades') ? './dist-grades/' : './dist/', import.meta.url));
 const template = await readFile(new URL('./offline-worker.js', import.meta.url), 'utf8');
 const files = [];
 async function collect(dir) {
