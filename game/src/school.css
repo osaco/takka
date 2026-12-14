@@ -47,3 +47,10 @@
 .schoolPicture>.takka-character{width:min(81px,95%);bottom:0;left:4%}
 .schoolSubject>strong{font-size:1.09rem}.schoolSubject small{font-size:.82rem}
 }
+.subjectRoute{min-width:0;display:grid;gap:14px;align-content:start}
+.subjectRoute h2{display:flex;justify-content:space-between;align-items:center;font-size:1.14rem;padding:0 5px}
+.subjectRoute h2 small{font-size:.81rem;color:#385b54}
+.subjectRoute .schoolSubject{width:100%;min-width:0}
+.subjectRoute .schoolSubject:disabled{opacity:1;background:#f3eee3;box-shadow:0 4px #cbbfae;border-color:#cbbfae;color:#514d47}
+.subjectRoute .schoolSubject:disabled .schoolPicture{filter:saturate(.45)}
+.subjectRoute .schoolSubject:enabled[data-level="2"]{animation:schoolRise .38s ease-out}

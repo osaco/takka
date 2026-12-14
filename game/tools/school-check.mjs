@@ -9,13 +9,9 @@ import { chromium } from 'playwright'
 import { register } from 'tsx/esm/api'
 
 const unregister = register()
-const { gradeMath } = await import('../src/content/grade-math.ts')
-const { gradeArabic } = await import('../src/content/grade-ar.ts')
+const { schoolLessons: lessons } = await import('../src/school-catalog.ts')
 unregister()
-const lessons = gradeMath.flatMap((lesson, i) => [lesson, gradeArabic[i]])
-assert.equal(gradeMath.length, 6)
-assert.equal(gradeArabic.length, 6)
-assert.equal(new Set(lessons.map(l => l.id)).size, 12)
+assert.equal(new Set(lessons.map(l => l.id)).size, 24)
 
 const dist = fileURLToPath(new URL('../dist-grades/', import.meta.url))
 const evidence = fileURLToPath(new URL('../../docs/evidence/', import.meta.url))
@@ -153,16 +149,19 @@ try {
   await context.setOffline(true)
   let foundation
   for (const [index, lesson] of lessons.entries()) {
-    const grade = Math.floor(index / 2) + 1
+    const grade = Math.floor((index%12) / 2) + 1
+    const level = index<12?1:2
     const domain = index % 2 ? 'ar' : 'math'
     assert.equal(lesson.domain, domain)
-    assert.equal(lesson.id, 'ps-g0' + grade + '-' + domain + '-t1-s01-l01')
+    assert.equal(lesson.id, 'ps-g0' + grade + '-' + domain + '-t1-s01-l0'+level)
     await grades.nth(grade - 1).click()
     if (index === 10) {
       await page.setViewportSize({width: 360, height: 800})
       await inspect('sixth')
     }
-    await desk.locator('.schoolSubject[data-domain=' + domain + ']').click()
+    const cards=desk.locator('.schoolSubject[data-domain=' + domain + ']')
+    assert.equal(await cards.nth(1).isDisabled(),level===1)
+    await cards.nth(level-1).click()
     const state = await progress()
     if (!index) foundation = (await profile()).learning
     assert.equal(state.active.lessonId, lesson.id)
@@ -195,8 +194,12 @@ try {
   await page.reload({waitUntil: 'domcontentloaded'})
   await openSchool()
   assert.deepEqual(await progress(), before)
+  await desk.locator('.schoolTerms button').last().click()
+  assert.equal(await desk.locator('.schoolReview').count(),0,'Term two showed a term one review')
+  await desk.locator('.schoolTerms button').first().click()
   await desk.locator('button.schoolReview').first().click()
   const review = (await progress()).active
+  assert.match(review.lessonId,/^ps-g06-/, 'Review must stay in the selected grade')
   assert.equal(review.mode, 'review')
   const lesson = lessons.find(item => item.id === review.lessonId)
   assert(lesson)
@@ -248,7 +251,7 @@ try {
   assert.deepEqual([...external], [])
   assert.deepEqual(errors, [])
   assert.deepEqual(scans.filter(scan => scan.violations.length), [])
-  console.log('Passed 12 grade/subject lessons, offline reload, next-day retrieval, save isolation and', scans.length, 'axe scans.')
+  console.log('Passed', lessons.length,'grade levels, offline reload, next-day retrieval, save isolation and', scans.length, 'axe scans.')
 } finally {
   await browser?.close()
   await new Promise(done => server.close(done))

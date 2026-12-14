@@ -17,12 +17,17 @@ describe('isolated grade preview',()=>{
    expect(lessons).toHaveLength(50)
    expect(schoolTracks).toHaveLength(24)
    for(let grade=1;grade<=6;grade++){
-     expect(samplesFor(schoolLessons,'a',grade,1).map(l=>l.domain)).toEqual(['math','ar'])
+     const rows=samplesFor(schoolLessons,'a',grade,1)
+     expect(rows.map(l=>l.domain)).toEqual(['math','ar','math','ar'])
+     for(const i of [0,1]){
+       expect(rows[i+2].prerequisite).toEqual([rows[i].id])
+       expect(startSession(createLearningState(),rows[i+2],'2026-12-14').active).toBeNull()
+     }
      expect(samplesFor(schoolLessons,'a',grade,2)).toEqual([])
    }
    expect(workshop).toHaveLength(12)
    expect(workshop.every(w=>w.educationalReview==='pending'&&w.blockers.length>0)).toBe(true)
-   expect(workshop.map(w=>w.originalJob).sort()).toEqual(schoolLessons.map(l=>l.id).sort())
+   expect(workshop.map(w=>w.originalJob).sort()).toEqual(schoolLessons.filter(l=>l.id.endsWith('l01')).map(l=>l.id).sort())
    expect(register.map(r=>r.sourceJob)).toEqual(workshop.map(w=>w.originalJob))
  })
  it('validates both exercise sets with distinct keys, sources, visible objects and answer selection',()=>{
@@ -30,7 +35,7 @@ describe('isolated grade preview',()=>{
    for(const {reference:{id,title,url,consulted,scope}} of workshop)sources.push({id,title,url,consulted,scope})
    const {errors}=validatePack({format:'takka-content-v1',packId:'grade-preview',sources,lessons:all,attribution:{author:'Takka',origin:'Internal preview'}},options)
    expect(errors).toEqual([])
-   expect(all.flatMap(l=>l.activities)).toHaveLength(240)
+   expect(all.flatMap(l=>l.activities)).toHaveLength(360)
    for(const l of all)for(const a of l.activities){
      if(a.answer.length)expect(checkAnswer(a,a.answer.map(id=>a.items.findIndex(item=>item.id===id))),a.id).toBe(true)
      for(const token of [...a.items,...a.display??[]]) if(token.count)expect(token.art).toBeTruthy()
