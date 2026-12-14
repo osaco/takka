@@ -75,7 +75,18 @@ function Sprig({ x, y }: { x: number; y: number }) {
   )
 }
 
+function Tray(){return <path fill="#a67d66" d="m30 66 22-21h83l16 20-8 32H39Z M30 66l15 7h92l14-8"/>}
 const effects = {
+  'read-words-with-al': <><path fill="#b08367" d="M27 88h126v8H27z"/><Lantern x={52} y={72}/><LetterTile x={105} y={70} letter="ال"/></>,
+  'group-ten': <><Book x={130} y={72}/>{[60,74,88].map(x=><circle key={x} cx={x} cy="95" r="4" fill={jade}/>)}{Array.from({length:10},(_,i)=><Spark key={i} x={42+i%5*13} y={58+Math.floor(i/5)*19}/>)}</>,
+  'read-place-words': <><path d="M39 89h101m-91 0v10m80-10v10" stroke="#bb966f" strokeWidth="5"/><path d="M62 69h56v20H62z" fill="#ad7558"/><Book x={90} y={53}/></>,
+  'share-equally': <>{[55,121].map(x=><g key={x}><path d={`M${x-22} 73h44q-4 20-22 20t-22-20Z`} fill={jade}/>{[-12,0,12].map(dx=><circle key={dx} cx={x+dx} cy={71} r="5" fill={gold}/>)}</g>)}</>,
+  'understand-short-note': <><path fill={paper} d="m30 62 38-6 7 26-39 6Z"/><path d="m40 68 19-4m-17 11 13-3" fill="none"/><Lantern x={111} y={75}/><g className="story-effect__spark"><Spark x={93} y={51}/><Spark x={133} y={48}/><Spark x={144} y={70}/></g></>,
+  'assemble-five': <><Tray/>{[54,72,90,108,126].map((x,i)=><Crystal key={x} x={x} y={63+i%2*6}/>)}</>,
+  'read-ba-family-words': <><Tray/><path d="M65 52h50v36H65z" fill={paper}/><text x="90" y="77" textAnchor="middle" stroke="none" fill={ink} fontSize="22">باب</text></>,
+  'measure-with-units': <><path fill="#c19873" d="m29 49 115-2 6 19-122 4Z"/>{[34,62,90,118].map((x,i)=><rect key={x} x={x} y="70" width="28" height="21" fill={i%2?jade:quartz}/>)}</>,
+  'read-ta-tha': <><path d="M38 93h104" stroke={gold} strokeWidth="5"/><LetterTile x={63} y={71} letter="ت"/><LetterTile x={119} y={71} letter="ث"/></>,
+  'subtract-count': <><Tray/><Crystal x={77} y={63}/><path fill={paper} d="m102 68 36 4-4 25-36-4Z"/><text x="117" y="89" textAnchor="middle" stroke="none" fill={ink} fontSize="22">١</text></>,
   'count-to-five': <>
     <path d="M23 108h134v10H23Z" fill="#655471" />
     <path d="M29 109V88h31v21m63 0V86h29v23" fill="#c18a9d" />

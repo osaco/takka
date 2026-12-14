@@ -1,0 +1,126 @@
+.daily {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 230px);
+  align-items: center;
+  gap: clamp(12px, 3.5vw, 34px);
+  margin-block: 16px;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid #6a6080;
+  border-radius: 22px;
+  color: #fff6e8;
+  background: radial-gradient(ellipse at 17% 38%, #65475d, transparent 42%), #242842;
+  box-shadow: 0 6px 18px #10152b45;
+}
+
+.daily h2 {
+  width: fit-content;
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+  line-height: 1.45;
+}
+
+.daily ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.daily__mission {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(34px, 32%) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 9px;
+  border: 1px solid #6a6080;
+  border-radius: 9px;
+  background: #1f2339;
+  font-size: .9rem;
+}
+
+.daily progress {
+  width: 100%;
+  height: 7px;
+  appearance: none;
+  border: 0;
+  border-radius: 99px;
+  background: #4b4e69;
+  color: #ffd080;
+}
+
+.daily progress::-webkit-progress-bar { background: #4b4e69; border-radius: inherit; }
+.daily progress::-webkit-progress-value { background: #ffd080; border-radius: inherit; }
+.daily progress::-moz-progress-bar { background: #ffd080; border-radius: inherit; }
+
+.daily__tally {
+  white-space: nowrap;
+  color: #ffe6ac;
+  font-size: .82rem;
+}
+
+.daily p { margin: 0; }
+.daily .daily__streak { margin-top: 8px; color: #ffe6ac; font-size: .87rem; }
+
+.daily__treasure {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  font-size: .83rem;
+}
+
+.daily__art {
+  display: block;
+  width: min(100%, 172px);
+  overflow: visible;
+}
+
+.daily__open {
+  min-height: 44px;
+  margin-bottom: 4px;
+  padding: 5px 12px;
+  border: 1px solid #ffc268;
+  border-bottom: 3px solid #9e5c36;
+  border-radius: 11px;
+  background: #ffda87;
+  color: #362238;
+  font-weight: 700;
+}
+
+.daily__open:focus-visible { outline-color: #fff2bd; }
+.daily__reward, .daily__collection { color: #ffe6ac; }
+.daily__collection { font-weight: 700; }
+
+.daily__lid { transform-origin: 163px 74px; }
+.daily__art[data-open="true"] .daily__lid { transform: translateY(-8px) rotate(22deg) scaleY(.69); }
+.daily__art[data-open="true"][data-celebrate="true"] .daily__lid { animation: daily-lid .48s ease-out both; }
+.daily__art[data-celebrate="true"] .daily__gem { animation: daily-gem .64s .15s cubic-bezier(.2,.7,.4,1.18) both; }
+.daily__art[data-celebrate="true"] :is(.daily__glow, .daily__sparks) { animation: daily-light .5s .23s ease-out both; }
+
+@keyframes daily-lid {
+  from { transform: none; }
+}
+
+@keyframes daily-gem {
+  from { opacity: 0; transform: translateY(39px) scale(.58); }
+}
+
+@keyframes daily-light {
+  from { opacity: 0; }
+}
+
+.daily__gem { transform-origin: 106px 70px; }
+
+@media (max-width: 480px) {
+  .daily { grid-template-columns: minmax(0, 1fr) minmax(95px, 39%); gap: 8px; }
+  .daily__mission { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 6px; padding: 5px; font-size: .8rem; }
+  .daily__mission progress { grid-column: 1 / -1; grid-row: 2; }
+  .daily__tally { font-size: .73rem; }
+  .daily__treasure { font-size: .76rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily__art * { animation: none !important; }
+}
+
+:is(.quiet, [data-motion="reduced"]) .daily__art * { animation: none !important; }

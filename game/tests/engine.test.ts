@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
   advanceSession, checkAnswer, createLearningState, currentScene, dismissSession, dueReviews,
-  isLearningState, lessonStatus, setSelection, startSession, submitAnswer, useHint,
+  isLearningState, lessonStatus, nextReviewDay, setSelection, startSession, submitAnswer, useHint,
 } from '../src/engine'
 import type { LearningState } from '../src/engine'
 import { lessons } from '../src/lessons'
 import type { Activity, Lesson, Role } from '../src/schema'
+import { empty, parseBackup } from '../src/store'
 
 const day = '2026-12-06'
 const tomorrow = '2026-12-07'
@@ -168,9 +169,29 @@ describe('delayed retrieval and transfer', () => {
     expect(freshReview.active?.queue).toEqual(['second-review'])
     expect(lessonStatus(afterTransfer, lesson).independent).toBe(1)
   })
+
+  it('reuses the oldest delayed scene for maintenance after the fresh bank is exhausted', () => {
+    let progress = continueJourney(startSession(createLearningState(), lesson, day), lesson, day)
+    const delayed = [tomorrow, later, '2026-12-17', '2026-12-24']
+    for (const reviewDay of delayed) {
+      expect(nextReviewDay(progress, lesson)).toBe(reviewDay)
+      progress = continueJourney(startSession(progress, lesson, reviewDay, 'review'), lesson, reviewDay)
+    }
+    const mastery = lessonStatus(progress, lesson)
+    expect(mastery).toMatchObject({ mastered: true, independent: 5, transfer: 2 })
+    const maintenanceDay = '2026-12-31'
+    expect(nextReviewDay(progress, lesson)).toBe(maintenanceDay)
+    expect(startSession(progress, lesson, '2026-12-30', 'review')).toBe(progress)
+    const maintenance = startSession(progress, lesson, maintenanceDay, 'review')
+    expect(maintenance.active?.queue).toEqual(['first-review'])
+    const reviewed = continueJourney(maintenance, lesson, maintenanceDay)
+    expect(reviewed.attempts.at(-1)).toMatchObject({ correct: true, fresh: false, eligible: false })
+    expect(lessonStatus(reviewed, lesson)).toEqual(mastery)
+    expect(nextReviewDay(reviewed, lesson)).toBe('2027-01-07')
+  })
 })
 
-it('completes and restores every authored lesson and verifies its first scheduled review', () => {
+it('completes and restores every authored lesson and verifies its first scheduled review', {timeout: 60000}, () => {
   let progress = createLearningState()
   for (const authored of lessons) {
     const session = restored(startSession(progress, authored, day), lessons)
@@ -185,4 +206,60 @@ it('completes and restores every authored lesson and verifies its first schedule
     progress = continueJourney(transfer, authored, later, lessons)
     expect(lessonStatus(progress, authored).mastered).toBe(true)
   }
+})
+
+it('restores a checkpoint from the original 15-lesson pack and unlocks the added stages in order', () => {
+  const originalIds = [
+    'count-to-five', 'find-ba', 'hear-home', 'drying-water', 'return-salam',
+    'repeat-pattern', 'ba-through-word', 'hear-door-window', 'light-and-shadow', 'show-gratitude',
+    'compare-groups', 'read-ba-vowels', 'hear-plant-words', 'plants-need-water', 'kind-to-animals',
+  ]
+  expect(lessons.slice(0, 15).map(level => level.id)).toEqual(originalIds)
+  expect(lessons).toHaveLength(50)
+  const original = lessons.slice(0, originalIds.length)
+  const [extension, following] = lessons.slice(original.length)
+  const finalOriginal = original[original.length - 1]
+  let learning = createLearningState()
+  for (const level of original.slice(0, -1)) {
+    learning = continueJourney(startSession(learning, level, day), level, day, original)
+  }
+  expect(startSession(learning, extension, day)).toBe(learning)
+
+  learning = startSession(learning, finalOriginal, day)
+  for (let step = 0; step < finalOriginal.activities.length && currentScene(learning, finalOriginal)?.role !== 'GUIDED'; step++) {
+    learning = advanceSession(learning, finalOriginal, day)
+  }
+  expect(currentScene(learning, finalOriginal)?.role).toBe('GUIDED')
+  const checkpoint = setSelection(learning, finalOriginal, [0])
+  expect(checkpoint.active?.selection).toEqual([0])
+  const backup = empty()
+  backup.profiles[0].learning = checkpoint
+  const json = JSON.stringify(backup)
+  expect(parseBackup(json, original)).toEqual(backup)
+
+  const upgraded = parseBackup(json, lessons).profiles[0].learning
+  expect(upgraded).toEqual(checkpoint)
+  expect(lessonStatus(upgraded, original[0]).independent).toBe(1)
+  const guide = finalOriginal.activities.find(activity => activity.id === upgraded.active?.queue[upgraded.active.index])!
+  const answer = guide.answer.map(id => guide.items.findIndex(item => item.id === id))
+  const resume = setSelection(upgraded, finalOriginal, answer)
+  const completed = continueJourney(resume, finalOriginal, day, lessons)
+  expect(Object.keys(completed.completed)).toHaveLength(15)
+  expect(startSession(completed, following, day)).toBe(completed)
+  const newSession = startSession(completed, extension, day)
+  expect(newSession.active?.lessonId).toBe(extension.id)
+  expect(newSession.attempts).toEqual(completed.attempts)
+})
+
+it('continues weekly practice after all fresh variants without awarding extra mastery evidence', () => {
+  let s = continueJourney(startSession(createLearningState(),lesson,day),lesson,day)
+  for (const visit of ['2026-12-07','2026-12-10','2026-12-17','2026-12-24']) {
+    s = continueJourney(startSession(s,lesson,visit,'review'),lesson,visit)
+  }
+  const before = lessonStatus(s,lesson)
+  expect(dueReviews(s,[lesson],'2026-12-30')).toEqual([])
+  s = continueJourney(startSession(s,lesson,'2026-12-31','review'),lesson,'2026-12-31')
+  expect(s.attempts.at(-1)?.fresh).toBe(false)
+  expect(lessonStatus(s,lesson)).toEqual(before)
+  expect(dueReviews(s,[lesson],'2027-01-01')).toEqual([])
 })

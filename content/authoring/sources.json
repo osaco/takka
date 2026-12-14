@@ -96,5 +96,47 @@
     "url": "https://sunnah.com/bukhari:2363",
     "consulted": "2026-12-06",
     "scope": "Reported example of giving water to a thirsty dog and caring for living animals. Playground and pet scenarios are original."
-  }
+  },
+{
+  "id": "ps-books",
+  "title": "بوابة الكتب الفلسطينية",
+  "url": "https://moe.edu.ps/pal-books",
+  "consulted": "2026-12-12",
+  "scope": "Selected foundational skills and original reading activities."
+},
+{
+  "id": "ps-grade-2",
+  "title": "الرياضيات الفلسطينية للصف 2",
+  "url": "https://moe.edu.ps/uploads/new_pal_books/math2.pdf",
+  "consulted": "2026-12-12",
+  "scope": "Place value and operations within 99."
+},
+{
+  "id": "ps-grade-3",
+  "title": "الرياضيات الفلسطينية للصف 3",
+  "url": "https://moe.edu.ps/uploads/new_pal_books/math_3.pdf",
+  "consulted": "2026-12-12",
+  "scope": "Multiplication facts and inverse problems."
+},
+{
+  "id": "ps-grade-4",
+  "title": "الرياضيات الفلسطينية للصف 4",
+  "url": "https://moe.edu.ps/uploads/new_pal_books/math_4.pdf",
+  "consulted": "2026-12-12",
+  "scope": "Division with and without remainder."
+},
+{
+  "id": "ps-grade-5",
+  "title": "الرياضيات الفلسطينية للصف 5",
+  "url": "https://elearn.edu.ps/c5/",
+  "consulted": "2026-12-12",
+  "scope": "Common multiples and fractions of sets."
+},
+{
+  "id": "ps-grade-6",
+  "title": "الرياضيات الفلسطينية للصف 6",
+  "url": "https://ibnsina.ps/ar/learn/1964",
+  "consulted": "2026-12-12",
+  "scope": "Ratios and proportional reasoning."
+}
 ]

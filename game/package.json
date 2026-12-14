@@ -11,7 +11,8 @@
     "test": "vitest run",
     "validate": "tsx tools/validate.ts",
     "check": "npm run typecheck && npm test && npm run validate",
-    "test:e2e": "node tools/journey.mjs"
+    "test:e2e": "node tools/journey.mjs",
+    "test:site": "node tools/site-check.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

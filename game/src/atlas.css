@@ -1,0 +1,302 @@
+.atlasSeal {
+  display: block;
+  flex: none;
+  width: 46px;
+  height: 46px;
+}
+
+.homeStages .thumbnail {
+  display: grid;
+  place-items: center;
+}
+
+.homeStages .thumbnail .atlasSeal {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 3px 4px #232638a0);
+}
+
+.atlasHero .mapTitle {
+  padding-inline-end: clamp(102px, 22%, 240px);
+}
+
+.atlasHeroSeal {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 50%;
+  inset-inline-end: clamp(24px, 10%, 110px);
+  width: clamp(80px, 16vw, 153px);
+  aspect-ratio: 1;
+  transform: translateY(-50%) rotate(-8deg);
+  filter: drop-shadow(0 7px 12px #1a223e9e);
+  pointer-events: none;
+}
+
+.atlasHeroSeal .atlasSeal {
+  width: 100%;
+  height: 100%;
+}
+
+.tabs.atlasTabs {
+  max-width: 710px;
+  border: 1px solid #d9c9b1;
+  background: #efe7d6;
+}
+
+.atlasTabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 3px 5px;
+  border: 1px solid transparent;
+  line-height: 1.25;
+}
+
+.atlasTabs button .atlasSeal {
+  width: clamp(32px, 6vw, 43px);
+  height: clamp(32px, 6vw, 43px);
+}
+
+.atlasTabs button[aria-current] {
+  border-color: var(--stage-ink);
+  color: var(--stage-ink);
+  background: var(--stage-light);
+}
+
+.atlasTabs button:hover:not([aria-current]) {
+  background: #fff6df;
+}
+
+.passport {
+  max-width: 704px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid #d2c4ab;
+  border-radius: 16px;
+  background: #fff6e1;
+  color: #35415a;
+}
+
+.passport.stageStamp {
+  color: var(--stage-ink);
+  border-color: var(--stage-ink);
+  background: var(--stage-light);
+}
+
+.passport .atlasSeal {
+  width: 54px;
+  height: 54px;
+}
+
+.passportText {
+  display: grid;
+  flex: 1 1 146px;
+  line-height: 1.45;
+}
+
+.passportText strong { font-size: 1.03rem; }
+.passportText small { font-weight: 700; }
+.passportText > span { font-size: .82rem; }
+.passport .lightBtn { padding-inline: 10px; }
+
+.sealTrack {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.sealTrack i {
+  width: 14px;
+  height: 6px;
+  border: 1px solid #978b7e;
+  border-radius: 4px;
+  background: #f5eddb;
+}
+
+.sealTrack i.filled {
+  background: var(--stage-ink);
+  border-color: var(--stage-ink);
+}
+
+.atlasRoute {
+  --atlas-row: 128px;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 28px);
+  border: 1px solid #ddceb6;
+  border-radius: 21px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 10% 18%, #e2ac6831, transparent 47%),
+    radial-gradient(ellipse at 82% 80%, var(--stage-light), transparent 59%),
+    #fbefd6;
+}
+
+.atlasRoute .sectionTitle {
+  max-width: 560px;
+  margin: 0 auto 14px;
+}
+
+.atlasBoard {
+  position: relative;
+  max-width: 552px;
+  margin: auto;
+}
+
+.atlasThread {
+  position: absolute;
+  top: 36px;
+  left: 35px;
+  width: calc(100% - 70px);
+  height: calc(var(--atlas-row) * 4.25);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.atlasThread path {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.atlasThreadBed {
+  stroke: var(--stage-ink);
+  stroke-width: 11;
+  opacity: .43;
+}
+
+.atlasThreadEdge {
+  stroke: var(--stage-light);
+  stroke-width: 7;
+}
+
+.atlasThreadLight {
+  stroke: var(--stage-ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 2 7;
+}
+
+.atlasRoute .trail {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  grid-auto-rows: var(--atlas-row);
+}
+
+.atlasRoute .trail::before { content: none; }
+
+.atlasRoute .trail li {
+  width: 76%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.atlasRoute .trail li:nth-child(even) { align-items: flex-end; }
+
+.atlasRoute .node {
+  min-height: 73px;
+  gap: 9px;
+  padding: 6px 8px;
+  border-color: #a08877;
+  background: #fff8e4;
+}
+
+.atlasRoute li:nth-child(even) .node { flex-direction: row-reverse; }
+.atlasRoute li:nth-child(even) .nodeLabel { margin-inline-end: auto; }
+
+.atlasRoute .node:focus-visible {
+  outline-color: #254580;
+}
+
+.atlasRoute .nodeSeal {
+  background: var(--stage-light);
+  border: 2px solid var(--stage-ink);
+  color: var(--stage-ink);
+}
+
+.atlasRoute .done .nodeSeal {
+  background: #d1e8c6;
+  border-color: #557658;
+  color: #255642;
+}
+
+.atlasRoute .locked .node {
+  border-color: #bcae9a;
+  background: #f4ead7;
+}
+
+.atlasRoute .locked .nodeSeal {
+  background: #e7dfd0;
+  border-color: #948d87;
+  color: #525564;
+}
+
+.atlasRoute .current .node {
+  border: 2px solid var(--stage-ink);
+  background: var(--stage-light);
+}
+
+.atlasRoute .current .nodeSeal {
+  background: #ffdd91;
+}
+
+.atlasRoute .storyLink {
+  padding: 2px 9px;
+  border-color: #987f70;
+  background: #fff7e9;
+  color: #4b4361;
+  font-size: .82rem;
+}
+
+.storyRecap {
+  max-width: 700px;
+  margin: 14px auto 0;
+  background: #f4ead4;
+}
+
+.storyRecap h3 {
+  margin-bottom: 0;
+}
+
+.storyRecap p { margin-top: 2px; }
+
+@media (max-width: 650px) {
+  .mapBanner.atlasHero { height: 208px; }
+  .atlasHero .mapTitle { padding-inline-end: 91px; }
+  .atlasHero .mapTitle h1 { font-size: clamp(23px, 6.8vw, 38px); }
+  .atlasHeroSeal { inset-inline-end: 10px; width: clamp(70px, 19vw, 97px); }
+
+  .tabs.atlasTabs { gap: 2px; padding: 3px; }
+  .atlasTabs button { font-size: clamp(.67rem, 2.5vw, .84rem); }
+
+  .atlasRoute {
+    padding: 12px 8px;
+    --atlas-row: 126px;
+  }
+
+  .atlasRoute .trail li { width: 87%; }
+  .atlasRoute .nodeLabel > strong { font-size: .96rem; }
+  .atlasRoute .nodeSeal { width: 49px; height: 49px; }
+  .atlasThread { left: 33px; width: calc(100% - 66px); }
+}
+
+@media (max-width: 350px) {
+  .atlasHero .mapTitle { padding-inline-start: 13px; }
+  .atlasTabs button { font-size: .66rem; }
+  .atlasTabs button .atlasSeal { width: 28px; height: 28px; }
+  .atlasRoute .badge { padding-inline: 6px; }
+  .atlasRoute .node { gap: 6px; padding-inline: 5px; }
+  .atlasRoute .nodeSeal { width: 44px; height: 44px; }
+  .atlasThread { left: 27px; width: calc(100% - 54px); }
+}
