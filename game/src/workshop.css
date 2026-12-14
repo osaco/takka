@@ -1,0 +1,21 @@
+.workshop{background:#eef6f6;border-radius:18px;padding:14px;color:#203b45;overflow-wrap:anywhere}
+.workshop>summary{font-weight:800}
+.workshop h3{font-size:1.3rem;margin:15px 0 5px}
+.workshop p{margin:10px 0}
+.workshop .trialSelectors,.workshop .trialNav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.workshop .trialSelectors label{display:grid;flex:1;gap:3px}
+.trialPages{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:14px 0}
+.trialPages button{min-height:44px;border:1px solid #37725f;border-radius:11px;color:#173e37;background:#fff}
+.trialPages button[aria-pressed=true]{color:#fff;background:#235e51}
+.trialExercise{background:#fffaf0;padding:12px;border-radius:14px;margin:12px 0;border:1px solid #d8caa9}
+.trialExercise .activity-item-text{unicode-bidi:isolate}
+.trialExercise .activity-item-text[dir=ltr]{unicode-bidi:isolate-override}
+.trialExercise .actions{justify-content:center;margin-top:14px}
+.trialColumns,.trialTens{display:flex;gap:4px;margin-top:12px;align-items:stretch;text-align:center}
+.trialColumns div,.trialTens div{flex:1;background:#fff;border-radius:8px;border:1px solid #8bb1ad;padding:7px 1px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-width:0}
+.trialColumns small{font-size:.75rem;font-weight:700;line-height:1.45}
+.trialColumns b,.trialTens b{font-size:1.5rem}
+.trialTens span{display:flex;align-items:flex-end;gap:3px}
+.trialTens i,.trialTens em{width:8px;border-radius:2px;height:8px;background:#b45522}
+.trialTens i{background:repeating-linear-gradient(#267769 0 7px,#bce1cf 7px 8px);height:80px}
+@media(max-width:620px){.trialPages{grid-template-columns:repeat(5,minmax(0,1fr))}.workshop{padding:9px}.trialExercise{padding:8px}}

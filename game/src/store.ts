@@ -1,9 +1,9 @@
 import { createLearningState, isLearningState } from './engine'
 import type { LearningState } from './engine'
 import type { Lesson } from './schema'
-export const SAVE_KEY = 'takka2.valley.profiles.v1'
+export const SAVE_KEY = import.meta.env?.MODE === 'grades' ? 'takka2.grades.preview.v1' : 'takka2.valley.profiles.v1'
 export type Settings = {voice:number; effects:number; quiet:boolean; muted:boolean}
-export type Profile = {id:string; name:string; learning:LearningState; opened?:string[]}
+export type Profile = {id:string; name:string; learning:LearningState; opened?:string[]; school?:LearningState; schoolGrade?:number}
 export type Save = {format:'takka-valley'; version:1; revision:number; active:string; profiles:Profile[]; settings:Settings}
 function id() {
  // Some browsers only expose randomUUID on HTTPS. LAN previews still need independent profiles.
@@ -14,11 +14,13 @@ export function newProfile(name:string):Profile {return {id:id(),name:name.trim(
 export function empty():Save {const p=newProfile('مستكشف');return {format:'takka-valley',version:1,revision:0,active:p.id,profiles:[p],settings:{voice:0.85,effects:0.3,quiet:false,muted:false}}}
 function record(x:unknown):x is Record<string,unknown> {return !!x&&typeof x==='object'&&!Array.isArray(x)}
 function unit(x:unknown){return typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=1}
-export function valid(x:unknown,lessons:readonly Lesson[]):x is Save {
+export function valid(x:unknown,lessons:readonly Lesson[],school:readonly Lesson[]=[]):x is Save {
  if(!record(x)||x.format!=='takka-valley'||x.version!==1||!Number.isSafeInteger(x.revision)||Number(x.revision)<0||!Array.isArray(x.profiles)||!x.profiles.length||x.profiles.length>64||!record(x.settings))return false
  const s=x.settings;if(!unit(s.voice)||!unit(s.effects)||typeof s.quiet!=='boolean'||typeof s.muted!=='boolean')return false
  const ids=new Set<string>()
  for(const p of x.profiles){
+   if(record(p) && p.schoolGrade!==undefined && (typeof p.schoolGrade!=='number'||!Number.isInteger(p.schoolGrade)||p.schoolGrade<1||p.schoolGrade>6))return false
+   if(record(p) && p.school!==undefined && (!school.length||!isLearningState(p.school,school)))return false
    if(record(p)&&p.opened!==undefined){
      if(!Array.isArray(p.opened)||new Set(p.opened).size!==p.opened.length||
        p.opened.some(day=>typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day)||
@@ -29,9 +31,9 @@ export function valid(x:unknown,lessons:readonly Lesson[]):x is Save {
 }
 export const MAX_BACKUP_BYTES = 4_000_000
 function checkSize(text:string){if(text.length>MAX_BACKUP_BYTES||new TextEncoder().encode(text).length>MAX_BACKUP_BYTES)throw Error('الملف كبير جدًا.')}
-function decodeSave(text:string, lessons:readonly Lesson[]){const data:unknown=JSON.parse(text);if(!valid(data,lessons))throw Error('هذا الملف لا يحتوي نسخة صالحة لهذه المنطقة.');return data}
-export function parseBackup(text:string, lessons:readonly Lesson[]){checkSize(text);return decodeSave(text,lessons)}
-export function loadSave(db:Pick<Storage,'getItem'>,lessons:readonly Lesson[]){const raw=db.getItem(SAVE_KEY);return raw===null?empty():decodeSave(raw,lessons)}
+function decodeSave(text:string, lessons:readonly Lesson[],school:readonly Lesson[]){const data:unknown=JSON.parse(text);if(!valid(data,lessons,school))throw Error('هذا الملف لا يحتوي نسخة صالحة لهذه المنطقة.');return data}
+export function parseBackup(text:string, lessons:readonly Lesson[],school:readonly Lesson[]=[]){checkSize(text);return decodeSave(text,lessons,school)}
+export function loadSave(db:Pick<Storage,'getItem'>,lessons:readonly Lesson[],school:readonly Lesson[]=[]){const raw=db.getItem(SAVE_KEY);return raw===null?empty():decodeSave(raw,lessons,school)}
 export function commitSave(db:Pick<Storage,'getItem'|'setItem'>, prev:Save, next:Save):Save {
  const raw=db.getItem(SAVE_KEY)
  if(raw!==null){const old=JSON.parse(raw);if(old.format!=='takka-valley'||old.revision!==prev.revision||old.active!==prev.active)throw Error('تغيّر الحفظ في نافذة أخرى. أعد فتح اللعبة.')}

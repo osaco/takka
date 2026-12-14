@@ -5,6 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:grades": "vite --mode grades",
+    "build:grades": "tsc --noEmit && vite build --mode grades --outDir dist-grades && node build-offline.mjs --grades",
+    "preview:grades": "vite preview --mode grades --outDir dist-grades",
+    "test:grades": "node tools/school-check.mjs",
+    "draft:check": "tsx tools/import-draft.ts",
     "preview": "vite preview",
     "build": "tsc --noEmit && vite build && node build-offline.mjs",
     "typecheck": "tsc --noEmit",
