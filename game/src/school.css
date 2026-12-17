@@ -54,3 +54,15 @@
 .subjectRoute .schoolSubject:disabled{opacity:1;background:#f3eee3;box-shadow:0 4px #cbbfae;border-color:#cbbfae;color:#514d47}
 .subjectRoute .schoolSubject:disabled .schoolPicture{filter:saturate(.45)}
 .subjectRoute .schoolSubject:enabled[data-level="2"]{animation:schoolRise .38s ease-out}
+.subjectRoute .stageStamp {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45rem;
+  border:2px solid #dc9b25;
+  border-radius:1rem;
+  padding:.55rem;
+  background:linear-gradient(115deg,#fff7cf,#ffde86);
+  color:#61340a;
+  box-shadow:0 3px #ce8e26;
+}

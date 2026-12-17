@@ -55,6 +55,7 @@ export function SchoolDesk({state,grade,lessons,day,profileId,changeGrade,play,h
       const finished=route.filter(l=>state.completed[l.id]).length
       return <section className="subjectRoute" key={subject}>
         <h2>{domainNames[subject]} <small>أنجزت {number(finished)} من {number(route.length)}</small></h2>
+        {finished===5&&<strong className="stageStamp"><Icon name="star"/> ختم المرحلة الأولى · {domainNames[subject]}</strong>}
         {route.map((l,i)=>{
       const locked=l.prerequisite.some(id=>!state.completed[id])
       const result=lessonStatus(state,l)
@@ -79,7 +80,7 @@ export function SchoolDesk({state,grade,lessons,day,profileId,changeGrade,play,h
 export function SchoolReport({state,grade,lessons,day,profileId}:Child){
   const practiced=lessons.filter(l=>state.completed[l.id]||l.id===state.active?.lessonId||state.attempts.some(a=>a.lessonId===l.id))
   return <section className="schoolReport"><h2>دروس صفّي · الصف {gradeNames[grade-1]}</h2>
-    <p>مستويان في كلّ من العربيّة والرياضيّات لكل صف. نراجع الطبعات والأنشطة قبل نشر الباقات. لا يوجد اشتراك فعلي الآن.</p>
+    <p>خمسة مستويات في كلّ من العربيّة والرياضيّات لكل صف. نراجع الطبعات والأنشطة قبل نشر الباقات. لا يوجد اشتراك فعلي الآن.</p>
     {!practiced.length&&<p>لم يبدأ الطفل دروس الصف بعد.</p>}
     {practiced.map(l=>{
       const owner=gradeNames.findIndex((_,i)=>samplesFor(lessons,profileId,i+1,1).includes(l))

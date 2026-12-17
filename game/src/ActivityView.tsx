@@ -24,7 +24,12 @@ function itemLabel(item: SceneItem, index: number) {
     ? `العنصر ${positionLabel(index)}` : arabicNumber.format(item.count))
 }
 
-function ItemContent({ item }: { item: SceneItem }) {
+export function MathText({text}:{text?:string}){
+  return text?.split(/([٠-٩()□]+(?:\s*[÷×+−=<>]\s*[٠-٩()□]+)+)/u).map((part,i)=>
+    i%2?<bdi key={i} dir="ltr" style={{unicodeBidi:'isolate-override'}}>{part}</bdi>:part)
+}
+
+export function ItemContent({ item }: { item: SceneItem }) {
   const count = item.count ?? 1
   return <>
     {item.art && <span className={`activity-item-art${count > 1 ? ' activity-item-group' : ''}`}>
@@ -32,7 +37,7 @@ function ItemContent({ item }: { item: SceneItem }) {
         <ObjectArt art={item.art} />
       </span>)}
     </span>}
-    {item.text && <span className="activity-item-text" dir={/^[٠-٩□ ×÷+=−/()→]+$/.test(item.text)?"ltr":"auto"}>{item.text}</span>}
+    {item.text && <span className="activity-item-text" dir={/^[٠-٩□ ×÷+=−/()→]+$/.test(item.text)?"ltr":"auto"}><MathText text={item.text}/></span>}
     {!item.art && !item.text && item.count !== undefined && <span className="activity-item-text">{arabicNumber.format(count)}</span>}
   </>
 }

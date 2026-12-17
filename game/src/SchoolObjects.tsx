@@ -3,6 +3,7 @@ const shell=<><path d="M38 73 14 44Q8 29 24 29Q22 14 37 19Q46 5 57 18Q72 12 73 2
 const rock=<path d="M12 62Q17 28 42 25Q73 21 84 61Q73 75 45 73Q18 73 12 62Z" fill="#a5b1cb"/>
 const strip=<path d="M10 37H86L78 48L86 59H10L18 48Z" fill="#eb8e77"/>
 export const schoolObjects={
+  'empty-tray':{label:'إطار فارغ',drawing:<rect x="10" y="16" width="76" height="64" rx="14" fill="none" strokeDasharray="9 7"/>},
   'shell-small':{label:'صدفة صغيرة',drawing:<g transform="translate(18 18) scale(.625)">{shell}</g>},
   shell:{label:'صدفة كبيرة',drawing:shell},
   'small-stone':{label:'حصاة صغيرة',drawing:<g transform="translate(16 16) scale(.66)">{rock}</g>},
