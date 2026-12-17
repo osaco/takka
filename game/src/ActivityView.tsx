@@ -28,8 +28,8 @@ function itemLabel(item: SceneItem, index: number) {
 }
 
 export function MathText({text}:{text?:string}){
-  return text?.split(/([٠-٩()□]+(?:\s*[÷×+−=<>]\s*[٠-٩()□]+)+)/u).map((part,i)=>
-    i%2?<bdi key={i} dir="ltr" style={{unicodeBidi:'isolate-override'}}>{part}</bdi>:part)
+  return text?.split(/([٠-٩()□]+(?:\s*[÷×+−=<>^]\s*[٠-٩()□]+)+)/u).map((part,i)=>
+    i%2?<bdi key={i} dir="ltr" style={{unicodeBidi:'isolate-override'}}>{part.split(/(\^[٠-٩]+)/u).map((v,j)=>j%2?<sup key={j}><span className="powerWord">أس </span>{v.slice(1)}</sup>:v)}</bdi>:part)
 }
 
 export function ItemContent({ item }: { item: SceneItem }) {

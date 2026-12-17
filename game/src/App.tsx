@@ -30,6 +30,7 @@ import type {Save, Settings} from './store'
 import {speak,stopVoice} from './voice'
 import {consequenceVoiceId,isThemePlaying,musicLevel,playCrystalCount,playGirlVoice,playRandomCheer,playSfx,setMusicDucked,stopGirlVoice,stopMusic,stopEffects,storyVoiceId,subscribeSpeaking,subscribeTheme,syncMusic,toggleThemeSong} from './audio-director'
 import {Icon} from './Icon'
+import {Balance,Lanterns} from './ValleyGames'
 
 type Screen='home'|'map'|'play'|'family'|'school'|'schoolPlay'
 const num=(n:number)=>n.toLocaleString('ar-EG')
@@ -119,13 +120,21 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  if(!a){const s=startSession(state,lesson,day,mode);if(!s.active||!change(s))return}
  if(isSchool){nav('schoolPlay');return}
  setStageIndex(stageFor(lesson).index);chooseGrade(stageFor(lesson).grade);nav('play')}
- useEffect(()=>()=>{if(hopTimer.current)window.clearTimeout(hopTimer.current)},[])
+ const hopFrame=useRef<number>(0)
+ useEffect(()=>{
+   setHopping(false)
+   return ()=>{
+     if(hopTimer.current)window.clearTimeout(hopTimer.current)
+     if(hopFrame.current)window.cancelAnimationFrame(hopFrame.current)
+   }
+ },[screen,setting.quiet])
  function triggerHop(){
    playSfx('hero-hop',setting)
    if(setting.quiet)return
    setHopping(false)
    if(hopTimer.current)window.clearTimeout(hopTimer.current)
-   window.requestAnimationFrame(()=>{
+   if(hopFrame.current)window.cancelAnimationFrame(hopFrame.current)
+   hopFrame.current=window.requestAnimationFrame(()=>{
      setHopping(true)
      hopTimer.current=window.setTimeout(()=>setHopping(false),540)
    })
@@ -210,7 +219,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  return <div className={'app '+(setting.quiet?'quiet':'')} data-motion={setting.quiet?'reduced':undefined}><header className="top"><button className="brandBtn" onClick={()=>{playSfx('tap',setting);nav('home')}} aria-label="الرئيسية">{brand}</button><span className="brandDivider"/><span className="region">وادي الفوانيس</span><button className="familyBtn" onClick={()=>{playSfx('tap',setting);nav(screen==='family'?'home':'family')}}><Icon name={screen==='family'?'home':'person'} size={18}/>{screen==='family'?'الرئيسية':'للأسرة'}</button></header>
  <main tabIndex={-1} ref={head}>
  {problem&&<div className="alert" role="alert">{problem} <button onClick={()=>{try{download(localStorage.getItem(SAVE_KEY)??JSON.stringify(save),'takka-recovery.json')}catch{download(JSON.stringify(save),'takka-recovery.json')}}}>تنزيل نسخة للاستعادة</button><button onClick={()=>location.reload()}>إعادة فتح</button></div>}
- {screen==='home'&&<><section className="hero"><Landscape chapter={1}/><div className="heroShade"/><div className="heroText"><span className="eyebrow"><Icon name="star" size={16}/> حكايات وادي الفوانيس</span><h1>رحلة <em>الضوء</em></h1><p>رافق موجة من جسر البلّور إلى منارة الساحل. حلّ الألغاز واجمع أختام الرحلة.</p><div className="actions"><button className="primary" onClick={()=>{if(a&&l)begin(l);else map()}}>{a||done?'تابع الرحلة':'ابدأ الرحلة'} <Icon name="back"/></button>{listen(opening)}</div><div className="themeAudioRow"><button type="button" className="audioPill" aria-pressed={themeOn} disabled={setting.muted||setting.quiet||!musicLevel(setting)} onClick={handleToggleTheme}><Icon name="sound" size={16}/> {themeOn?'إيقاف أغنية تكة':'أغنية تكة'}</button><button type="button" className="audioPill" onClick={()=>{triggerHop();void playGirlVoice('welcome',setting)}}><Icon name="star" size={16}/> ترحيب موجة</button></div></div><div className="heroFriend"><button type="button" className={'takka-hoppable'+(hopping?' is-hopping':'')} aria-label="سلّم على موجة" onClick={triggerHop}><Character hero="mowja" pose={talking?'dialogue':'idle'} talking={talking}/></button></div><span className="sceneTag"><i/> الجسر عند الغروب</span></section>
+ {screen==='home'&&<><section className="hero"><Landscape chapter={1}/><div className="heroShade"/><div className="heroText"><span className="eyebrow"><Icon name="star" size={16}/> حكايات وادي الفوانيس</span><h1>رحلة <em>الضوء</em></h1><p>رافق موجة من جسر البلّور إلى منارة الساحل. حلّ الألغاز واجمع أختام الرحلة.</p><div className="actions"><button className="primary" onClick={()=>{if(a&&l)begin(l);else map()}}>{a||done?'تابع الرحلة':'ابدأ الرحلة'} <Icon name="back"/></button>{listen(opening)}</div><div className="themeAudioRow"><button type="button" className="audioPill" aria-pressed={themeOn} disabled={setting.muted||setting.quiet||!musicLevel(setting)} onClick={handleToggleTheme}><Icon name="sound" size={16}/> {themeOn?'إيقاف أغنية تكة':'أغنية تكة'}</button><button type="button" className="audioPill" onClick={()=>{triggerHop();void playGirlVoice('welcome',setting)}}><Icon name="star" size={16}/> ترحيب موجة</button></div></div><div className="heroFriend"><button type="button" className={'takka-hoppable'+(!setting.quiet&&hopping?' is-hopping':'')} aria-label="سلّم على موجة" onClick={triggerHop}><Character hero="mowja" pose={talking?'dialogue':'idle'} talking={talking}/></button></div><span className="sceneTag"><i/> الجسر عند الغروب</span></section>
  {schoolLessons.length>0&&<SchoolEntry grade={schoolGrade} state={school} lessons={schoolLessons} day={day} enter={()=>{playSfx('hero-hop',setting);nav('school')}}/>}
  <section className="panel homeBelow">
   <div className="sectionTitle"><h2>اختر صفّك</h2><span className="badge">{num(done)} من {num(lessons.length)} مستوى</span></div>
@@ -224,6 +233,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    </button>
   ))}</div>
   {daily}
+  <Balance key={profile.id} settings={setting}/>
   <button className="textButton" aria-expanded={help} aria-controls={help?"play-guide":undefined} onClick={()=>{playSfx('tap',setting);setHelp(!help)}}><Icon name="help"/> كيف نلعب؟</button>{help&&<PlayGuide/>}
  </section></>}
  {screen==='school'&&<SchoolDesk key={profile.id} profileId={profile.id} state={school} lessons={schoolLessons} grade={schoolGrade} day={day}
@@ -236,7 +246,8 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
      <AtlasSeal stage={value}/><span>{value.short}</span>
     </button>
    ))}</nav>
-   {due.length>0&&!a&&<button className="reviewCard" onClick={()=>begin(due[0],'review')}><Icon name="repeat"/> حان وقت التذكّر · {due[0].title} · {num(due.length)} متبقّية</button>}
+   <Lanterns state={state} day={day} due={due.length}/>
+   {due.length>0&&!a&&<button className="reviewCard" onClick={()=>begin(due[0],'review')}><Icon name="repeat"/> أضئ فانوسًا · {due[0].title} · {num(due.length)} متبقّية</button>}
    <Passport stage={stage} count={completed} onNext={stages[stage.index+1]?()=>selectStage(stages[stage.index+1]):undefined}/>
    <div className="atlasRoute" style={stageStyle(stage)}>
     <div className="sectionTitle"><div><span className="kicker">خريطة المغامرة</span><h2>مستويات المرحلة</h2></div><span className="badge">{num(completed)} / {num(stage.levels.length)}</span></div>
@@ -270,8 +281,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  {(screen==='play'||screen==='schoolPlay')&&l&&a&&<section className="play panel"><div className="playTop"><button className="backBtn" onClick={map}><Icon name="map"/> {isSchool?'دروس صفّي':'الخريطة'}</button><span>{isSchool?'معاينة صفّية':stageFor(l).title} · {domainNames[l.domain]}</span></div>
  {a.phase==='activity'&&scene?<><div className="progress" role="progressbar" aria-label="تقدّم المحطة" aria-valuemin={0} aria-valuemax={a.queue.length} aria-valuenow={a.index+1}><i style={{width:(a.index+1)/a.queue.length*100+'%'}}/></div>
  <div className="storySparks" role="group" aria-label="أضواء المغامرة"><div className="storySparks__dots" aria-hidden="true">{a.queue.map((id,idx)=><span key={id+'-'+idx} className={'storySparks__dot'+(idx<a.index||(idx===a.index&&a.feedback==='correct')?' lit':'')}/>)}</div>{streak>=2&&<span className="storySparks__streak">★ سلسلة {num(streak)}</span>}</div>
- <div className="teacher"><button type="button" className={'takka-hoppable'+(hopping?' is-hopping':'')} aria-label={`شجّع ${heroNames[l.hero]}`} onClick={triggerHop}><Character hero={l.hero} pose={a.feedback==='try-again'?'encouraging':a.feedback==='correct'?'celebrating':scene.role==='MODEL'?'pointing':scene.role==='INTRODUCE'?'explaining':'listening'} talking={talking}/></button><div><small>{heroNames[l.hero]} · {roles[scene.role]}</small><h1>{l.title}</h1></div>{listen(scene.prompt,...(scene.audio?[scene.audio]:[]))}</div>
- {(scene.role==='INTRODUCE'||scene.role==='MODEL')&&<div className="coachBanner"><div><strong>شرح خطوة بخطوة مع {heroNames[l.hero]}</strong><span>شاهد المثال أولاً ثم اضغط متابعة لتجرّب بنفسك.</span></div><button type="button" className="coachBtn" onClick={()=>void playGirlVoice('coach-model',setting)}><Icon name="sound" size={16}/> اشرح لي</button></div>}
+ <div className="teacher"><button type="button" className={'takka-hoppable'+(!setting.quiet&&hopping?' is-hopping':'')} aria-label={`شجّع ${heroNames[l.hero]}`} onClick={triggerHop}><Character hero={l.hero} pose={a.feedback==='try-again'?'encouraging':a.feedback==='correct'?'celebrating':scene.role==='MODEL'?'pointing':scene.role==='INTRODUCE'?'explaining':'listening'} talking={talking}/></button><div><small>{heroNames[l.hero]} · {roles[scene.role]}</small><h1>{l.title}</h1></div>{listen(scene.prompt,...(scene.audio?[scene.audio]:[]))}</div>
  {(scene.role==='INTRODUCE'||scene.role==='MODEL')&&<div className="coachBanner"><div><strong>شرح خطوة بخطوة مع {heroNames[l.hero]}</strong><span>شاهد المثال أولاً ثم اضغط متابعة لتجرّب بنفسك.</span></div><button type="button" className="coachBtn" onClick={()=>{triggerHop();void playGirlVoice('coach-model',setting)}}><Icon name="sound" size={16}/> اشرح لي</button></div>}
  <p className="prompt"><MathText text={scene.prompt}/></p>{scene.role==='MODEL'&&(isSchool&&TeachingLab?<Suspense fallback={null}><TeachingLab lesson={l} onSfx={kind=>playSfx(kind,setting)}/></Suspense>:<MathModel lessonId={l.id}/>)}<ActivityView key={a.id+'-'+a.index} scene={scene} selection={a.selection} disabled={!!a.feedback} onSelectionChange={v=>change(setSelection(state,l,v))} readChoiceText={false} onPlayAudio={id=>voice(id)} onSfx={handleActivitySfx}/>
  {scene.hint&&<aside className="hint"><MathText text={scene.hint}/> {listen(scene.hint)}</aside>}
