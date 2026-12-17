@@ -1,6 +1,6 @@
-import {useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import {Character} from './Art'
-import {playSfx} from './audio-director'
+import {playGirlVoice,playSfx,stopGirlVoice,subscribeSpeaking} from './audio-director'
 import type {Settings} from './store'
 import type {LearningState} from './engine'
 import './valley-games.css'
@@ -26,6 +26,8 @@ export function Balance({settings}:{settings:Settings}){
   const [value,setValue]=useState(guess)
   const [practice,setPractice]=useState(true)
   const [left,setLeft]=useState(target)
+  const [talking,setTalking]=useState(false)
+  useEffect(()=>subscribeSpeaking(setTalking),[])
   const fixed=practice?left:target
   const tilt=Math.max(-19,Math.min(19,(value-fixed)*6))
   const equal=value===fixed
@@ -34,22 +36,36 @@ export function Balance({settings}:{settings:Settings}){
     if(next<0||next>10)return
     if(side==='left')setLeft(next)
     else setValue(next)
-    playSfx(next===(side==='left'?value:fixed)?'correct':delta>0?'drag-drop':'drag-pick',settings)
+    const nowEqual=next===(side==='left'?value:fixed)
+    if(nowEqual){
+      playSfx('scale-balance',settings)
+      if(!settings.quiet)void playGirlVoice('balance-equal',settings)
+    }else{
+      playSfx('scale-tilt',settings)
+    }
   }
   function start(next:number,free:boolean){
     choose(next);setPractice(free);setValue(rounds[next][1]);setLeft(rounds[next][0])
     playSfx('tap',settings)
+    if(!settings.quiet)void playGirlVoice(free?'balance-free':'balance-fix',settings)
   }
   const controls=(side:'left'|'right',amount:number)=><div>
     {side==='left'&&!practice?<strong>المطلوب {n(fixed)}</strong>:[-1,1].map(d=><button type="button" key={d}
       aria-label={(d>0?'أضف بلورة':'أزل بلورة')+(side==='left'?' من اليسار':' من اليمين')}
       disabled={amount+d<0||amount+d>10} onClick={()=>adjust(side,d)}>{d>0?'+١':'−١'}</button>)}
   </div>
-  return <details className="balanceLab" onToggle={e=>{if(e.currentTarget.open)playSfx('panel-reveal',settings)}}>
+  return <details className="balanceLab" onToggle={e=>{
+    if(e.currentTarget.open){
+      playSfx('panel-reveal',settings)
+      if(!settings.quiet)void playGirlVoice(practice?'balance-free':'balance-fix',settings)
+    }else{
+      stopGirlVoice(settings)
+    }
+  }}>
     <summary>ورشة موجة · ميزان البلّورات</summary>
     <div className="labModes"><button aria-pressed={practice} onClick={()=>start(index,true)}>جرّب بحرّية</button>
     <button aria-pressed={!practice} onClick={()=>start(index,false)}>صحّح لموجة</button></div>
-    <div className="labCoach"><Character hero="mowja" pose={equal?'celebrating':'explaining'}/>
+    <div className="labCoach"><Character hero="mowja" pose={equal?'celebrating':'explaining'} talking={talking}/>
       <p>{practice?'الكفّة الأثقل تهبط. أضف بلّورات أو أزلها لتتساوى الكفّتان.':equal?'أحسنت! صار في كل كفّة '+n(target)+' من البلّورات.':'قالت موجة إنّ '+n(guess)+' تساوي '+n(target)+'. صحّح الكفّة اليمنى حتى يتوازن الميزان.'}</p>
     </div>
     <svg viewBox="0 0 300 148" aria-hidden="true">
@@ -64,8 +80,16 @@ export function Balance({settings}:{settings:Settings}){
   </details>
 }
 
-export function Lanterns({state,day,due}:{state:LearningState;day:string;due:number}){
+export function Lanterns({state,day,due,settings}:{state:LearningState;day:string;due:number;settings?:Settings}){
   const lit=new Set(state.attempts.filter(a=>a.day===day&&a.mode==='review'&&a.correct&&(a.role==='REVIEW'||a.role==='TRANSFER')).map(a=>a.lessonId)).size
+  const prevLit=useRef(lit)
+  useEffect(()=>{
+    if(settings&&lit>prevLit.current){
+      playSfx('lantern-glow',settings)
+      if(!settings.quiet)void playGirlVoice(lit%5===0?'lantern-bridge':'lantern-lit',settings)
+    }
+    prevLit.current=lit
+  },[lit,settings])
   if(!lit&&!due)return null
   const count=lit%5||(!due&&lit?5:0)
   const size=Math.min(5,count+due)

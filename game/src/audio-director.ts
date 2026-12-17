@@ -19,6 +19,9 @@ export type SfxName =
   | 'hero-hop'
   | 'unlock'
   | 'streak-up'
+  | 'scale-tilt'
+  | 'scale-balance'
+  | 'lantern-glow'
 
 export const VOICED_STORY_LESSONS = [
   // Stage 1: Crystal Bridge
@@ -93,6 +96,12 @@ export type GirlVoiceId =
   | 'cheer-chest'
   | 'coach-model'
   | 'coach-try-again'
+  | 'balance-free'
+  | 'balance-fix'
+  | 'balance-equal'
+  | 'lantern-lit'
+  | 'lantern-bridge'
+  | 'stage-two-welcome'
   | `story-${VoicedLessonId}`
   | `consequence-${VoicedLessonId}`
 

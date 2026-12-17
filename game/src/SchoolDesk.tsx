@@ -23,8 +23,8 @@ export function SchoolEntry({state,lessons,day,grade,enter}:Progress & {enter:()
   </button>
 }
 
-export function SchoolDesk({state,grade,lessons,day,profileId,changeGrade,play,home,onSfx}:Child & {
-  changeGrade:(grade:number)=>void; play:(lesson:Lesson,mode?:SessionMode)=>void; home:()=>void; onSfx?:(kind:'tap'|'hero-hop')=>void
+export function SchoolDesk({state,grade,lessons,day,profileId,changeGrade,play,home,onSfx,onStageTwo}:Child & {
+  changeGrade:(grade:number)=>void; play:(lesson:Lesson,mode?:SessionMode)=>void; home:()=>void; onSfx?:(kind:'tap'|'hero-hop')=>void; onStageTwo?:()=>void
 }){
   const [term,setTerm]=useState(1)
   const samples=samplesFor(lessons,profileId,grade,term)
@@ -56,7 +56,7 @@ export function SchoolDesk({state,grade,lessons,day,profileId,changeGrade,play,h
       {[1,2].map(t=><button key={t} aria-pressed={term===t} onClick={()=>{onSfx?.('tap');setTerm(t)}}>الفصل {gradeNames[t-1]}</button>)}
     </div>
     {samples.length>0&&<div className="schoolTerms schoolStages" role="group" aria-label="المرحلة">
-      {[1,2].map(n=><button key={n} aria-pressed={stage===n} onClick={()=>{onSfx?.('tap');setSelected(n)}}>المرحلة {n===1?'الأولى':'الثانية'}</button>)}
+      {[1,2].map(n=><button key={n} aria-pressed={stage===n} onClick={()=>{onSfx?.('tap');if(n===2&&stage!==2)onStageTwo?.();setSelected(n)}}>المرحلة {n===1?'الأولى':'الثانية'}</button>)}
     </div>}
     {samples.length>0?<div className="schoolDoors">{(['math','ar'] as const).map(subject=>{
       const route=visible.filter(l=>l.domain===subject)
