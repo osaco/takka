@@ -1,4 +1,81 @@
-/* Gems counter, Lantern Shop modal, Dynamic Quests, Loadout badges, and Valley Themes */
+/* Gems counter, Lantern Shop modal/panel, 3-Tab Home Navigation, Read-Aloud, and SVG Pet Float */
+
+.homeNavTabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px;
+  border-radius: 20px;
+  background: rgba(24, 38, 66, 0.08);
+  border: 1.5px solid rgba(24, 38, 66, 0.14);
+  margin-bottom: 14px;
+}
+
+.homeNavTabs button {
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 15px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.homeNavTabs button[aria-selected="true"] {
+  background: linear-gradient(135deg, #27385f, #1a545d);
+  color: #ffe69b;
+  box-shadow: 0 6px 16px rgba(26, 84, 93, 0.24);
+}
+
+.readAloudBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(26, 84, 93, 0.35);
+  background: rgba(123, 234, 214, 0.22);
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.readAloudBtn:hover {
+  background: rgba(123, 234, 214, 0.38);
+}
+
+.rhythmWordRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.rhythmListenBtn {
+  min-height: 42px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #f2ba63;
+  background: linear-gradient(135deg, #27385f, #1a545d);
+  color: #ffe599;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+}
 
 .gemBtn {
   display: inline-flex;
@@ -44,8 +121,9 @@
   50% { transform: translateY(-4px); }
 }
 
-.loadoutChip--pet {
-  animation: pet-bob 2.2s ease-in-out infinite;
+.loadoutChip--pet,
+.takka-character__pet {
+  animation: pet-bob 2.4s ease-in-out infinite;
 }
 
 .shopOverlay {
@@ -71,6 +149,12 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   display: grid;
   gap: 14px;
+}
+
+.shopSheet--inline {
+  width: 100%;
+  max-height: none;
+  box-shadow: 0 12px 28px rgba(15, 25, 44, 0.18);
 }
 
 .shopHeader {
@@ -251,6 +335,8 @@
 }
 
 .app.quiet .loadoutChip--pet,
-.app[data-motion="reduced"] .loadoutChip--pet {
+.app[data-motion="reduced"] .loadoutChip--pet,
+.app.quiet .takka-character__pet,
+.app[data-motion="reduced"] .takka-character__pet {
   animation: none !important;
 }

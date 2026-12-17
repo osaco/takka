@@ -54,18 +54,21 @@ export function StoryCutscene({stage,settings,reducedMotion,onClose}:{
   </div>
 }
 
-export function StageReviewGate({stage,completed,onStartReview,onReplayCutscene}:{
+export function StageReviewGate({stage,completed,focusTitle,onStartReview,onReplayCutscene}:{
   stage:Stage
   completed:number
+  focusTitle?:string
   onStartReview:()=>void
   onReplayCutscene:()=>void
 }){
   if(completed<stage.levels.length)return null
   return <section className="stageReviewGate" aria-label="بوابة مراجعة المرحلة">
     <div>
-      <small>بوابة إتقان المرحلة · +٢٥ ◆</small>
+      <small>بوابة إتقان المرحلة · مراجعة ذكية</small>
       <h3>أكملتَ «{stage.title}» بالكامل!</h3>
-      <p>اختبر مهاراتك في جولة مراجعة شاملة لتثبيت الإتقان وكسب جواهر إضافية.</p>
+      <p>{focusTitle
+        ?`اخترنا لك محطة «${focusTitle}» لتقوية المهارة وكسب جواهر مراجعة إضافية.`
+        :'اختبر مهاراتك في جولة مراجعة شاملة لتثبيت الإتقان وكسب جواهر إضافية.'}</p>
     </div>
     <div className="stageReviewGate__actions">
       <button type="button" className="primary" onClick={onStartReview}>ابدأ مراجعة المرحلة</button>

@@ -24,13 +24,13 @@ export function LoadoutBadges({equipped}:{equipped:EconomyState['equipped']}){
   </span>
 }
 
-export function TakkaShopModal({profileId,day,economy,settings,onUpdate,onClose}:{
+export function TakkaShopPanel({profileId,day,economy,settings,onUpdate,onClose}:{
   profileId:string
   day:string
   economy:EconomyState
   settings:Settings
   onUpdate:(next:EconomyState)=>void
-  onClose:()=>void
+  onClose?:()=>void
 }){
   const [tab,setTab]=useState<'quests'|'shop'>('quests')
   const [cat,setCat]=useState<ShopCategory>('skin')
@@ -74,60 +74,71 @@ export function TakkaShopModal({profileId,day,economy,settings,onUpdate,onClose}
     playSfx('tap',settings)
   }
 
-  return <div className="shopOverlay" role="dialog" aria-modal="true" aria-label="متجر تِكّة والمهام اليومية">
-    <div className="shopSheet">
-      <header className="shopHeader">
-        <div>
-          <small>جواهر الضوء بلا مال حقيقي</small>
-          <h2>متجر تِكّة والمهام</h2>
-        </div>
-        <span className="gemCounter" aria-label={`رصيدك ${n(economy.gems)} جوهرة`}>◆ {n(economy.gems)}</span>
-        <button type="button" className="shopClose" aria-label="إغلاق" onClick={()=>{playSfx('tap',settings);onClose()}}>×</button>
-      </header>
-
-      <div className="shopTabs" role="tablist">
-        <button type="button" role="tab" aria-selected={tab==='quests'} onClick={()=>{playSfx('tap',settings);setTab('quests')}}>مهام اليوم المتجددة</button>
-        <button type="button" role="tab" aria-selected={tab==='shop'} onClick={()=>{playSfx('tap',settings);setTab('shop')}}>متجر الجواهر</button>
+  return <div className={onClose?'shopSheet':'shopSheet shopSheet--inline'}>
+    <header className="shopHeader">
+      <div>
+        <small>جواهر الضوء بلا مال حقيقي</small>
+        <h2>متجر تِكّة والمهام</h2>
       </div>
+      <span className="gemCounter" aria-label={`رصيدك ${n(economy.gems)} جوهرة`}>◆ {n(economy.gems)}</span>
+      {onClose&&<button type="button" className="shopClose" aria-label="إغلاق" onClick={()=>{playSfx('tap',settings);onClose()}}>×</button>}
+    </header>
 
-      {tab==='quests'?<div className="questList">
-        {quests.map(q=>{
-          const progress=Math.min(q.target,stats[q.metric])
-          const ready=progress>=q.target
-          const done=claimed.includes(q.id)
-          return <article key={q.id} className={'questCard'+(done?' done':ready?' ready':'')}>
-            <div className="questInfo">
-              <strong>{q.title}</strong>
-              <div className="questBar"><i style={{width:`${Math.round(progress/q.target*100)}%`}}/></div>
-              <small>{n(progress)} / {n(q.target)} · المكافأة +{n(q.reward)} ◆</small>
-            </div>
-            <button type="button" className="questClaimBtn" disabled={!ready||done} onClick={()=>claimQuest(q.id,q.reward)}>
-              {done?'تم الاستلام ✓':ready?`استلم +${n(q.reward)} ◆`:'قيد التقدّم'}
+    <div className="shopTabs" role="tablist">
+      <button type="button" role="tab" aria-selected={tab==='quests'} onClick={()=>{playSfx('tap',settings);setTab('quests')}}>مهام اليوم المتجددة</button>
+      <button type="button" role="tab" aria-selected={tab==='shop'} onClick={()=>{playSfx('tap',settings);setTab('shop')}}>متجر الجواهر</button>
+    </div>
+
+    {tab==='quests'?<div className="questList">
+      {quests.map(q=>{
+        const progress=Math.min(q.target,stats[q.metric])
+        const ready=progress>=q.target
+        const done=claimed.includes(q.id)
+        return <article key={q.id} className={'questCard'+(done?' done':ready?' ready':'')}>
+          <div className="questInfo">
+            <strong>{q.title}</strong>
+            <div className="questBar"><i style={{width:`${Math.round(progress/q.target*100)}%`}}/></div>
+            <small>{n(progress)} / {n(q.target)} · المكافأة +{n(q.reward)} ◆</small>
+          </div>
+          <button type="button" className="questClaimBtn" disabled={!ready||done} onClick={()=>claimQuest(q.id,q.reward)}>
+            {done?'تم الاستلام ✓':ready?`استلم +${n(q.reward)} ◆`:'قيد التقدّم'}
+          </button>
+        </article>
+      })}
+    </div>:<div>
+      <div className="shopCats" role="group" aria-label="أقسام المتجر">
+        {(Object.keys(categoryLabels) as ShopCategory[]).map(k=>(
+          <button key={k} type="button" aria-pressed={cat===k} onClick={()=>{playSfx('tap',settings);setCat(k)}}>{categoryLabels[k]}</button>
+        ))}
+      </div>
+      <div className="shopGrid">
+        {SHOP_ITEMS.filter(x=>x.category===cat).map(item=>{
+          const owned=economy.owned.includes(item.id)
+          const equipped=economy.equipped[item.category]===item.id
+          const canBuy=economy.gems>=item.price
+          return <article key={item.id} className={'shopItem'+(equipped?' equipped':'')}>
+            <span className="shopIcon" style={{background:item.accent}} aria-hidden="true">{item.icon}</span>
+            <strong>{item.name}</strong>
+            <p>{item.description}</p>
+            <button type="button" disabled={!owned&&!canBuy} onClick={()=>buyOrEquip(item)}>
+              {equipped?'مُجهّز ✓':owned?'تجهيز':`شراء · ${n(item.price)} ◆`}
             </button>
           </article>
         })}
-      </div>:<div>
-        <div className="shopCats" role="group" aria-label="أقسام المتجر">
-          {(Object.keys(categoryLabels) as ShopCategory[]).map(k=>(
-            <button key={k} type="button" aria-pressed={cat===k} onClick={()=>{playSfx('tap',settings);setCat(k)}}>{categoryLabels[k]}</button>
-          ))}
-        </div>
-        <div className="shopGrid">
-          {SHOP_ITEMS.filter(x=>x.category===cat).map(item=>{
-            const owned=economy.owned.includes(item.id)
-            const equipped=economy.equipped[item.category]===item.id
-            const canBuy=economy.gems>=item.price
-            return <article key={item.id} className={'shopItem'+(equipped?' equipped':'')}>
-              <span className="shopIcon" style={{background:item.accent}} aria-hidden="true">{item.icon}</span>
-              <strong>{item.name}</strong>
-              <p>{item.description}</p>
-              <button type="button" disabled={!owned&&!canBuy} onClick={()=>buyOrEquip(item)}>
-                {equipped?'مُجهّز ✓':owned?'تجهيز':`شراء · ${n(item.price)} ◆`}
-              </button>
-            </article>
-          })}
-        </div>
-      </div>}
-    </div>
+      </div>
+    </div>}
+  </div>
+}
+
+export function TakkaShopModal(props:{
+  profileId:string
+  day:string
+  economy:EconomyState
+  settings:Settings
+  onUpdate:(next:EconomyState)=>void
+  onClose:()=>void
+}){
+  return <div className="shopOverlay" role="dialog" aria-modal="true" aria-label="متجر تِكّة والمهام اليومية">
+    <TakkaShopPanel {...props}/>
   </div>
 }

@@ -29,17 +29,19 @@ export type EconomyState = {
   gems: number
   owned: string[]
   equipped: EquippedLoadout
-  claimedQuests: Record<string, string[]> // day -> questIds
+  claimedQuests: Record<string, string[]>
   dayStats: Record<string, { lessons: number; correct: number; reviews: number; chests: number }>
+  rewardedLessons?: Record<string, string[]> // day -> lessonIds rewarded once per day
+  solvedRiddles?: string[] // YYYY-MM-DD days where daily riddle was solved
   seenCutscenes: string[]
 }
 
 export const SHOP_ITEMS: ShopItem[] = [
-  // Skins / accessories
+  // Skins / accessories (drawn directly as SVG layers on Character.tsx)
   { id: 'explorer-hat', category: 'skin', name: 'قبعة المستكشف', description: 'قبعة مغامرة تلمع فوق بطل الدرس.', price: 15, icon: '🧢', accent: '#f5b452' },
   { id: 'golden-scarf', category: 'skin', name: 'وشاح الفانوس', description: 'وشاح ذهبي دافئ يضيء عند الفوز.', price: 25, icon: '🧣', accent: '#ffcf70' },
   { id: 'star-crown', category: 'skin', name: 'تاج النجوم', description: 'تاج الإتقان لأبطال وادي الفوانيس.', price: 40, icon: '👑', accent: '#ffe066' },
-  // Companion pets
+  // Companion pets (drawn directly as animated SVG companions beside Character.tsx)
   { id: 'light-bird', category: 'pet', name: 'عصفور النور', description: 'عصفور مضيء يقفز فرحًا مع كل حل.', price: 20, icon: '🐦', accent: '#7bead6' },
   { id: 'crystal-butterfly', category: 'pet', name: 'فراشة البلّور', description: 'فراشة ترفرف بجانبك في المراحل.', price: 30, icon: '🦋', accent: '#8ecae6' },
   { id: 'valley-cat', category: 'pet', name: 'قطة الوادي', description: 'صديقة لطيفة تشجّعك في كل تحدٍ.', price: 45, icon: '🐱', accent: '#ffb703' },
@@ -64,34 +66,55 @@ export const QUEST_POOL: QuestDef[] = [
   { id: 'q-chest-1', title: 'افتح صندوق المفاجأة اليومي', target: 1, reward: 10, metric: 'chests' },
 ]
 
-const DEFAULT_STATE: EconomyState = {
-  gems: 15, // welcome starter gems so the child can explore the shop immediately
-  owned: ['sparks-gold', 'theme-sunset'],
-  equipped: { skin: null, pet: null, vfx: 'sparks-gold', theme: 'theme-sunset' },
-  claimedQuests: {},
-  dayStats: {},
-  seenCutscenes: [],
+export function defaultEconomy(): EconomyState {
+  return {
+    gems: 15,
+    owned: ['sparks-gold', 'theme-sunset'],
+    equipped: { skin: null, pet: null, vfx: 'sparks-gold', theme: 'theme-sunset' },
+    claimedQuests: {},
+    dayStats: {},
+    rewardedLessons: {},
+    solvedRiddles: [],
+    seenCutscenes: [],
+  }
+}
+
+export function isEconomyState(x: unknown): x is EconomyState {
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return false
+  const e = x as Record<string, unknown>
+  if (typeof e.gems !== 'number' || !Number.isFinite(e.gems) || e.gems < 0 || e.gems > 1_000_000) return false
+  if (!Array.isArray(e.owned) || e.owned.some(v => typeof v !== 'string')) return false
+  if (!e.equipped || typeof e.equipped !== 'object' || Array.isArray(e.equipped)) return false
+  return true
 }
 
 function keyFor(profileId: string) {
   return `takka:economy:v1:${profileId}`
 }
 
-export function loadEconomy(profileId: string): EconomyState {
+export function normalizeEconomy(raw?: Partial<EconomyState> | null): EconomyState {
+  const base = defaultEconomy()
+  if (!raw) return base
+  return {
+    gems: typeof raw.gems === 'number' && Number.isFinite(raw.gems) && raw.gems >= 0 ? raw.gems : base.gems,
+    owned: Array.isArray(raw.owned) ? Array.from(new Set([...base.owned, ...raw.owned])) : base.owned,
+    equipped: { ...base.equipped, ...(raw.equipped ?? {}) },
+    claimedQuests: raw.claimedQuests ?? {},
+    dayStats: raw.dayStats ?? {},
+    rewardedLessons: raw.rewardedLessons ?? {},
+    solvedRiddles: Array.isArray(raw.solvedRiddles) ? raw.solvedRiddles : [],
+    seenCutscenes: Array.isArray(raw.seenCutscenes) ? raw.seenCutscenes : [],
+  }
+}
+
+export function loadEconomy(profileId: string, embedded?: EconomyState): EconomyState {
+  if (embedded) return normalizeEconomy(embedded)
   try {
     const raw = localStorage.getItem(keyFor(profileId))
-    if (!raw) return { ...DEFAULT_STATE, owned: [...DEFAULT_STATE.owned], equipped: { ...DEFAULT_STATE.equipped } }
-    const parsed = JSON.parse(raw) as Partial<EconomyState>
-    return {
-      gems: typeof parsed.gems === 'number' && parsed.gems >= 0 ? parsed.gems : DEFAULT_STATE.gems,
-      owned: Array.isArray(parsed.owned) ? Array.from(new Set([...DEFAULT_STATE.owned, ...parsed.owned])) : [...DEFAULT_STATE.owned],
-      equipped: { ...DEFAULT_STATE.equipped, ...(parsed.equipped ?? {}) },
-      claimedQuests: parsed.claimedQuests ?? {},
-      dayStats: parsed.dayStats ?? {},
-      seenCutscenes: Array.isArray(parsed.seenCutscenes) ? parsed.seenCutscenes : [],
-    }
+    if (!raw) return defaultEconomy()
+    return normalizeEconomy(JSON.parse(raw) as Partial<EconomyState>)
   } catch {
-    return { ...DEFAULT_STATE, owned: [...DEFAULT_STATE.owned], equipped: { ...DEFAULT_STATE.equipped } }
+    return defaultEconomy()
   }
 }
 
@@ -99,7 +122,7 @@ export function saveEconomy(profileId: string, state: EconomyState): EconomyStat
   try {
     localStorage.setItem(keyFor(profileId), JSON.stringify(state))
   } catch {
-    // ignore quota errors gracefully
+    // ignore storage quota errors gracefully
   }
   return state
 }
@@ -122,11 +145,40 @@ export function recordDayMetric(
   }
 }
 
+/**
+ * Pedagogical anti-farming gem reward:
+ * - Same lesson awards completion gems at most ONCE per day (prevents grinding easy lessons).
+ * - Spaced review (+8) and no-hint mastery (+3) earn extra gems!
+ */
+export function rewardLessonCompletion(
+  state: EconomyState,
+  day: string,
+  lessonId: string,
+  opts: { isReview: boolean; stamped: boolean; noHint: boolean },
+): { next: EconomyState; awarded: number } {
+  const rewardedToday = state.rewardedLessons?.[day] ?? []
+  const alreadyRewarded = rewardedToday.includes(lessonId)
+  let awarded = 0
+  if (!alreadyRewarded) {
+    awarded += opts.isReview ? 8 : 5
+    if (opts.noHint) awarded += 3
+  }
+  if (opts.stamped) awarded += 25
+  const withMetric = recordDayMetric(state, day, 'lessons', 1, awarded)
+  const next: EconomyState = {
+    ...withMetric,
+    rewardedLessons: {
+      ...(withMetric.rewardedLessons ?? {}),
+      [day]: alreadyRewarded ? rewardedToday : [...rewardedToday, lessonId],
+    },
+  }
+  return { next, awarded }
+}
+
 export function dailyQuestsFor(profileId: string, day: string): QuestDef[] {
   let h = 0
   const seed = profileId + ':' + day
   for (let i = 0; i < seed.length; i++) h = (h * 33 + seed.charCodeAt(i)) >>> 0
-  // Pick 3 distinct quests with varied metrics
   const pool = [...QUEST_POOL]
   const picked: QuestDef[] = []
   let cursor = h

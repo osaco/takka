@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
 import {Character} from './Art'
 import {playCrystalCount,playGirlVoice,playSfx,stopGirlVoice,subscribeSpeaking} from './audio-director'
+import type {GirlVoiceId} from './audio-director'
 import type {Settings} from './store'
 import './valley-modes.css'
 
@@ -165,14 +166,14 @@ export function OliveFractionLab({settings}:{settings:Settings}){
 /* ------------------------------------------------------------------ */
 /* 2. ورشة الإيقاع والمقاطع الصوتية (تقطيع الكلمات بالنقر الإيقاعي)   */
 /* ------------------------------------------------------------------ */
-const rhythmWords=[
-  {word:'بَيْتُ',parts:['بَيْـ','تُ']},
-  {word:'قَمَرُ',parts:['قَـ','مَـ','رُ']},
-  {word:'زَيْتُونُ',parts:['زَيْـ','تُو','نُ']},
-  {word:'فَانُوسُ',parts:['فَـا','نُو','سُ']},
-  {word:'مَدْرَسَةُ',parts:['مَـدْ','رَ','سَـ','ةُ']},
-  {word:'بُرْتُقَالُ',parts:['بُـرْ','تُـ','قَـا','لُ']},
-  {word:'مِنَارَةُ',parts:['مِـ','نَـا','رَ','ةُ']},
+const rhythmWords: { word: string; parts: string[]; voiceId: GirlVoiceId }[] = [
+  {word:'بَيْتُ',parts:['بَيْـ','تُ'],voiceId:'rhythm-bayt'},
+  {word:'قَمَرُ',parts:['قَـ','مَـ','رُ'],voiceId:'rhythm-qamar'},
+  {word:'زَيْتُونُ',parts:['زَيْـ','تُو','نُ'],voiceId:'rhythm-zaytun'},
+  {word:'فَانُوسُ',parts:['فَـا','نُو','سُ'],voiceId:'rhythm-fanus'},
+  {word:'مَدْرَسَةُ',parts:['مَـدْ','رَ','سَـ','ةُ'],voiceId:'rhythm-madrasa'},
+  {word:'بُرْتُقَالُ',parts:['بُـرْ','تُـ','قَـا','لُ'],voiceId:'rhythm-burtuqal'},
+  {word:'مِنَارَةُ',parts:['مِـ','نَـا','رَ','ةُ'],voiceId:'rhythm-minara'},
 ]
 
 export function RhythmLab({settings}:{settings:Settings}){
@@ -210,11 +211,16 @@ export function RhythmLab({settings}:{settings:Settings}){
   function nextWord(i:number){
     setIdx(i);setTaps(0);setStatus('idle')
     playSfx('tap',settings)
+    if(!settings.quiet)void playGirlVoice(rhythmWords[i].voiceId,settings)
   }
 
   return <details className="valleyMode" onToggle={e=>{
-    if(e.currentTarget.open)playSfx('panel-reveal',settings)
-    else stopGirlVoice(settings)
+    if(e.currentTarget.open){
+      playSfx('panel-reveal',settings)
+      if(!settings.quiet)void playGirlVoice(item.voiceId,settings)
+    }else{
+      stopGirlVoice(settings)
+    }
   }}>
     <summary>ورشة الإيقاع · قطّع الكلمة لمقاطع صوتية</summary>
     <div className="modeBody">
@@ -224,9 +230,12 @@ export function RhythmLab({settings}:{settings:Settings}){
           ?`رائع! كلمة «${item.word}» تتكوّن من ${n(item.parts.length)} مقاطع صوتية.`
           :status==='try'
             ?`جرّب النطق ببطء مرة أخرى؛ نقرتَ ${n(taps)}، انقر مرّة لكل مقطع صوتي.`
-            :`انطق الكلمة بصوت واضح ثم انقر على طبلة الفانوس بعدد مقاطعها الصوتية.`}</p>
+            :`استمع للكلمة ثم انقر على طبلة الفانوس بعدد مقاطعها الصوتية.`}</p>
       </div>
-      <div className="rhythmWord" aria-live="polite">{item.word}</div>
+      <div className="rhythmWordRow">
+        <div className="rhythmWord" aria-live="polite">{item.word}</div>
+        <button type="button" className="rhythmListenBtn" aria-label={`استمع لكلمة ${item.word}`} onClick={()=>void playGirlVoice(item.voiceId,settings)}>🔊 استمع للكلمة</button>
+      </div>
       {status==='ok'&&<div className="syllableRow" aria-label="المقاطع الصوتية">
         {item.parts.map((p,i)=><span key={i} className="syllableChip">{p}</span>)}
       </div>}
@@ -262,17 +271,25 @@ function hashSeed(str:string){
   return h
 }
 
-export function DailyRiddle({profileId,day,settings}:{profileId:string;day:string;settings:Settings}){
+export function DailyRiddle({profileId,day,settings,solvedDays,onSolveDay}:{
+  profileId:string
+  day:string
+  settings:Settings
+  solvedDays?:string[]
+  onSolveDay?:(day:string)=>void
+}){
   const key=`takka:riddle:${profileId}:${day}`
   const riddle=riddles[hashSeed(profileId+day)%riddles.length]
-  const [solved,setSolved]=useState(()=>{try{return localStorage.getItem(key)==='1'}catch{return false}})
+  const [localSolved,setLocalSolved]=useState(()=>{try{return localStorage.getItem(key)==='1'}catch{return false}})
+  const solved=localSolved||Boolean(solvedDays?.includes(day))
   const [triedWrong,setTriedWrong]=useState(false)
 
   function pick(i:number){
     if(solved)return
     if(i===riddle.answer){
-      setSolved(true);setTriedWrong(false)
+      setLocalSolved(true);setTriedWrong(false)
       try{localStorage.setItem(key,'1')}catch{/* ignore storage quota */}
+      onSolveDay?.(day)
       playSfx('lantern-glow',settings)
       if(!settings.quiet)void playGirlVoice('mode-riddle-win',settings)
     }else{
@@ -340,13 +357,14 @@ export function StickerAlbum({openedCount,doneCount,settings}:{openedCount:numbe
   </details>
 }
 
-export function ValleyPlayHub({profileId,day,openedCount,doneCount,settings}:{
+export function ValleyPlayHub({profileId,day,openedCount,doneCount,settings,solvedRiddles,onSolveRiddle}:{
   profileId:string; day:string; openedCount:number; doneCount:number; settings:Settings
+  solvedRiddles?:string[]; onSolveRiddle?:(day:string)=>void
 }){
   return <section className="valleyHub" aria-label="أطوار اللعب التفاعلية">
     <OliveFractionLab settings={settings}/>
     <RhythmLab settings={settings}/>
-    <DailyRiddle profileId={profileId} day={day} settings={settings}/>
+    <DailyRiddle profileId={profileId} day={day} settings={settings} solvedDays={solvedRiddles} onSolveDay={onSolveRiddle}/>
     <StickerAlbum openedCount={openedCount} doneCount={doneCount} settings={settings}/>
   </section>
 }

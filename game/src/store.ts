@@ -1,9 +1,11 @@
 import { createLearningState, isLearningState } from './engine'
 import type { LearningState } from './engine'
 import type { Lesson } from './schema'
+import { isEconomyState } from './gems-store'
+import type { EconomyState } from './gems-store'
 export const SAVE_KEY = import.meta.env?.MODE === 'grades' ? 'takka2.grades.preview.v1' : 'takka2.valley.profiles.v1'
 export type Settings = {voice:number; effects:number; music?:number; quiet:boolean; muted:boolean}
-export type Profile = {id:string; name:string; learning:LearningState; opened?:string[]; school?:LearningState; schoolGrade?:number}
+export type Profile = {id:string; name:string; learning:LearningState; opened?:string[]; school?:LearningState; schoolGrade?:number; economy?:EconomyState}
 export type Save = {format:'takka-valley'; version:1; revision:number; active:string; profiles:Profile[]; settings:Settings}
 function id() {
  // Some browsers only expose randomUUID on HTTPS. LAN previews still need independent profiles.
@@ -21,6 +23,7 @@ export function valid(x:unknown,lessons:readonly Lesson[],school:readonly Lesson
  for(const p of x.profiles){
    if(record(p) && p.schoolGrade!==undefined && (typeof p.schoolGrade!=='number'||!Number.isInteger(p.schoolGrade)||p.schoolGrade<1||p.schoolGrade>6))return false
    if(record(p) && p.school!==undefined && (!school.length||!isLearningState(p.school,school)))return false
+   if(record(p) && p.economy!==undefined && !isEconomyState(p.economy))return false
    if(record(p)&&p.opened!==undefined){
      if(!Array.isArray(p.opened)||new Set(p.opened).size!==p.opened.length||
        p.opened.some(day=>typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day)||

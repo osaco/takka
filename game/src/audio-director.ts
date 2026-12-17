@@ -110,6 +110,13 @@ export type GirlVoiceId =
   | 'shop-buy'
   | 'quest-claim'
   | 'cutscene-stage-clear'
+  | 'rhythm-bayt'
+  | 'rhythm-qamar'
+  | 'rhythm-zaytun'
+  | 'rhythm-fanus'
+  | 'rhythm-madrasa'
+  | 'rhythm-burtuqal'
+  | 'rhythm-minara'
   | `story-${VoicedLessonId}`
   | `consequence-${VoicedLessonId}`
 
@@ -126,21 +133,21 @@ let ducked = false
 let speaking = false
 const speakingListeners = new Set<(active: boolean) => void>()
 
-function audioUrl(file:string) {
+function audioUrl(file: string) {
   return import.meta.env.BASE_URL + file
 }
 
 const effects = new Set<HTMLAudioElement>()
-export function stopEffects(){
-  for(const effect of effects) effect.pause()
+export function stopEffects() {
+  for (const effect of effects) effect.pause()
   effects.clear()
 }
-const themeListeners=new Set<(playing:boolean)=>void>()
-export function subscribeTheme(fn:(playing:boolean)=>void){
+const themeListeners = new Set<(playing: boolean) => void>()
+export function subscribeTheme(fn: (playing: boolean) => void) {
   themeListeners.add(fn)
-  return ()=>{themeListeners.delete(fn)}
+  return () => { themeListeners.delete(fn) }
 }
-function notifyTheme(active:boolean){for(const fn of themeListeners)fn(active)}
+function notifyTheme(active: boolean) { for (const fn of themeListeners) fn(active) }
 
 function setSpeaking(next: boolean) {
   if (speaking === next) return
@@ -221,8 +228,8 @@ export function toggleThemeSong(settings: Settings): boolean {
   if (settings.muted || settings.quiet || musicLevel(settings) <= 0) return false
   stopMusic()
   const player = new Audio(audioUrl('audio/music/theme.mp3'))
-  player.onplaying=()=>notifyTheme(true)
-  player.onerror=()=>{if(musicEl===player)stopMusic()}
+  player.onplaying = () => notifyTheme(true)
+  player.onerror = () => { if (musicEl === player) stopMusic() }
   player.loop = false
   player.onended = () => {
     if (musicEl === player) {
@@ -234,7 +241,7 @@ export function toggleThemeSong(settings: Settings): boolean {
   musicEl = player
   activeTrack = 'theme'
   applyMusicVolume({ ...settings, quiet: false })
-  player.play().catch(() => {if(musicEl===player)stopMusic()})
+  player.play().catch(() => { if (musicEl === player) stopMusic() })
   return true
 }
 
@@ -248,6 +255,9 @@ export function stopGirlVoice(settings?: Settings) {
     voiceEl.pause()
     voiceEl = null
   }
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel() } catch { /* ignore */ }
+  }
   setSpeaking(false)
   if (settings) setMusicDucked(false, settings)
 }
@@ -256,7 +266,7 @@ export async function playGirlVoice(id: GirlVoiceId, settings: Settings) {
   stopGirlVoice(settings)
   if (settings.muted || settings.quiet || settings.voice <= 0) return
   const token = voiceSerial
-  const player = new Audio(audioUrl('audio/voice/'+id+'.mp3'))
+  const player = new Audio(audioUrl('audio/voice/' + id + '.mp3'))
   player.volume = Math.min(1, Math.max(0, settings.voice))
   voiceEl = player
   setSpeaking(true)
@@ -274,6 +284,38 @@ export async function playGirlVoice(id: GirlVoiceId, settings: Settings) {
       setSpeaking(false)
       setMusicDucked(false, settings)
     }
+  }
+}
+
+export function speakArabicPrompt(text: string, settings: Settings): boolean {
+  if (!text.trim() || settings.muted || settings.voice <= 0) return false
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false
+  stopGirlVoice(settings)
+  const token = voiceSerial
+  try {
+    const utter = new SpeechSynthesisUtterance(text)
+    utter.lang = 'ar'
+    utter.rate = 0.92
+    utter.volume = Math.min(1, Math.max(0, settings.voice))
+    const voices = window.speechSynthesis.getVoices()
+    const arVoice = voices.find(v => v.lang.toLowerCase().startsWith('ar'))
+    if (arVoice) utter.voice = arVoice
+    setSpeaking(true)
+    setMusicDucked(true, settings)
+    const finish = () => {
+      if (voiceSerial === token) {
+        setSpeaking(false)
+        setMusicDucked(false, settings)
+      }
+    }
+    utter.onend = finish
+    utter.onerror = finish
+    window.speechSynthesis.speak(utter)
+    return true
+  } catch {
+    setSpeaking(false)
+    setMusicDucked(false, settings)
+    return false
   }
 }
 
@@ -303,15 +345,15 @@ export function playSfx(name: SfxName, settings: Settings) {
   if (settings.muted || settings.quiet || settings.effects <= 0) return
   let audio = sfxCache.get(name)
   if (!audio) {
-    audio = new Audio(audioUrl('audio/sfx/'+name+'.mp3'))
+    audio = new Audio(audioUrl('audio/sfx/' + name + '.mp3'))
     sfxCache.set(name, audio)
   }
   const clone = audio.cloneNode(true) as HTMLAudioElement
   clone.volume = Math.min(1, Math.max(0, settings.effects))
   effects.add(clone)
-  const release=()=>{effects.delete(clone)}
-  clone.onended=release
-  clone.onerror=release
+  const release = () => { effects.delete(clone) }
+  clone.onended = release
+  clone.onerror = release
   clone.play().catch(release)
 }
 
