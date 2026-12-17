@@ -107,6 +107,9 @@ export type GirlVoiceId =
   | 'mode-fraction-win'
   | 'mode-rhythm-win'
   | 'mode-riddle-win'
+  | 'shop-buy'
+  | 'quest-claim'
+  | 'cutscene-stage-clear'
   | `story-${VoicedLessonId}`
   | `consequence-${VoicedLessonId}`
 

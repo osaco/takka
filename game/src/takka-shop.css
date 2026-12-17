@@ -1,0 +1,256 @@
+/* Gems counter, Lantern Shop modal, Dynamic Quests, Loadout badges, and Valley Themes */
+
+.gemBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #f2ba63;
+  background: linear-gradient(135deg, #27385f, #1a545d);
+  color: #ffe391;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gemBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(242, 186, 99, 0.28);
+}
+
+.loadoutBadges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: 6px;
+}
+
+.loadoutChip {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(255, 224, 140, 0.28);
+  border: 1.5px solid #f2ba63;
+  font-size: 1rem;
+}
+
+@keyframes pet-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.loadoutChip--pet {
+  animation: pet-bob 2.2s ease-in-out infinite;
+}
+
+.shopOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(12, 18, 34, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  direction: rtl;
+}
+
+.shopSheet {
+  width: min(100%, 540px);
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  padding: 18px;
+  background: linear-gradient(155deg, #1f2c4a, #164b52);
+  color: #fff7e1;
+  border: 2px solid #e9b25c;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  display: grid;
+  gap: 14px;
+}
+
+.shopHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.shopHeader h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.shopHeader small {
+  color: #ffd98a;
+  font-size: 0.78rem;
+}
+
+.gemCounter {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 214, 112, 0.2);
+  border: 1.5px solid #ffcf70;
+  color: #ffe599;
+  font-weight: 800;
+}
+
+.shopClose {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 245, 214, 0.16);
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.shopTabs,
+.shopCats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shopTabs button,
+.shopCats button {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 218, 134, 0.35);
+  background: rgba(255, 247, 218, 0.1);
+  color: #fff7e1;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.shopTabs button[aria-selected="true"],
+.shopCats button[aria-pressed="true"] {
+  background: #ffda86;
+  color: #2b1d28;
+  border-color: #ffda86;
+}
+
+.questList {
+  display: grid;
+  gap: 10px;
+}
+
+.questCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(15, 25, 44, 0.45);
+  border: 1.5px solid rgba(255, 218, 134, 0.25);
+}
+
+.questCard.ready {
+  border-color: #7bead6;
+  background: rgba(25, 86, 86, 0.45);
+}
+
+.questCard.done {
+  opacity: 0.72;
+}
+
+.questInfo {
+  flex: 1;
+  display: grid;
+  gap: 5px;
+  text-align: start;
+}
+
+.questBar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.questBar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #7bead6, #ffda86);
+}
+
+.questClaimBtn,
+.shopItem button {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  border: 0;
+  background: #ffda86;
+  color: #2b1d28;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.questClaimBtn:disabled,
+.shopItem button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+
+.shopGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.shopItem {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  background: rgba(15, 25, 44, 0.45);
+  border: 1.5px solid rgba(255, 218, 134, 0.25);
+  text-align: center;
+}
+
+.shopItem.equipped {
+  border-color: #7bead6;
+  box-shadow: 0 0 14px rgba(123, 234, 214, 0.25);
+}
+
+.shopIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+}
+
+.shopItem p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #f6e7c4;
+  line-height: 1.45;
+}
+
+/* Valley Themes applied on .app[data-theme] */
+.app[data-theme="theme-starlight"] {
+  background: linear-gradient(180deg, #101830 0%, #1b284d 45%, #16203c 100%);
+}
+
+.app[data-theme="theme-orchard"] {
+  background: linear-gradient(180deg, #eef7ef 0%, #dcefe2 50%, #e7f3e8 100%);
+}
+
+.app.quiet .loadoutChip--pet,
+.app[data-motion="reduced"] .loadoutChip--pet {
+  animation: none !important;
+}

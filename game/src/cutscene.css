@@ -1,0 +1,157 @@
+/* Cartoon/anime-inspired StoryCutscene & StageReviewGate */
+
+@keyframes cutscene-pan {
+  0% { transform: scale(1.06) translateX(2%); }
+  100% { transform: scale(1.14) translateX(-2%); }
+}
+
+@keyframes cutscene-rays {
+  0% { opacity: 0.25; transform: rotate(0deg) scale(1); }
+  50% { opacity: 0.55; transform: rotate(12deg) scale(1.08); }
+  100% { opacity: 0.25; transform: rotate(24deg) scale(1); }
+}
+
+@keyframes cutscene-enter {
+  0% { opacity: 0; transform: translateY(14px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cutsceneOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  background: rgba(10, 15, 30, 0.84);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  direction: rtl;
+}
+
+.cutsceneFrame {
+  width: min(100%, 560px);
+  border-radius: 26px;
+  overflow: hidden;
+  background: #1b2744;
+  color: #fff8e3;
+  border: 2.5px solid #f2ba63;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.58);
+  animation: cutscene-enter 0.42s ease-out both;
+}
+
+.cutsceneStage {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  display: grid;
+  place-items: end center;
+}
+
+.cutsceneBg {
+  position: absolute;
+  inset: 0;
+  animation: cutscene-pan 7s ease-in-out alternate infinite;
+}
+
+.cutsceneBg svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cutsceneRays {
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 224, 130, 0.24) 0deg 14deg, transparent 14deg 32deg);
+  pointer-events: none;
+  animation: cutscene-rays 9s linear infinite;
+}
+
+.cutsceneCast {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+
+.castHero--main {
+  width: 118px;
+}
+
+.castHero--side {
+  width: 82px;
+}
+
+.cutsceneCaption {
+  padding: 18px 20px 20px;
+  text-align: center;
+  display: grid;
+  gap: 8px;
+}
+
+.cutsceneCaption small {
+  color: #ffd98a;
+  font-weight: 800;
+}
+
+.cutsceneCaption h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.cutsceneCaption p {
+  margin: 0;
+  line-height: 1.65;
+  color: #fff3d1;
+}
+
+.cutsceneControls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.stageReviewGate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-block: 14px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #25365d, #195b5c);
+  color: #fff7e0;
+  border: 2px solid #f2ba63;
+}
+
+.stageReviewGate small {
+  color: #ffd98a;
+  font-weight: 800;
+}
+
+.stageReviewGate h3 {
+  margin: 2px 0 4px;
+  font-size: 1.08rem;
+}
+
+.stageReviewGate p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #f9ebc6;
+}
+
+.stageReviewGate__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cutsceneOverlay.reduced .cutsceneBg,
+.cutsceneOverlay.reduced .cutsceneRays,
+.cutsceneOverlay.reduced .cutsceneFrame {
+  animation: none !important;
+}

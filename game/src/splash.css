@@ -1,0 +1,174 @@
+/* Clash Royale–inspired Takka Splash Loader */
+
+@keyframes splash-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes splash-shimmer {
+  0% { transform: translateX(120%); }
+  100% { transform: translateX(-140%); }
+}
+
+@keyframes splash-pop {
+  0% { opacity: 0; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.takkaSplash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #141c33;
+  color: #fff7e1;
+  overflow: hidden;
+  direction: rtl;
+}
+
+.takkaSplash__bg {
+  position: absolute;
+  inset: -4%;
+  opacity: 0.42;
+  filter: blur(2px) saturate(1.15);
+  pointer-events: none;
+}
+
+.takkaSplash__bg svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.takkaSplash__shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 38%, rgba(255, 206, 108, 0.18), rgba(16, 22, 42, 0.92) 72%);
+  pointer-events: none;
+}
+
+.takkaSplash__card {
+  position: relative;
+  width: min(100%, 460px);
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 26px 22px 20px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(31, 45, 79, 0.92), rgba(20, 62, 70, 0.92));
+  border: 2.5px solid #f2ba63;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), 0 0 36px rgba(245, 180, 82, 0.2);
+  animation: splash-pop 0.4s ease-out both;
+}
+
+.takkaSplash__emblem {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.takkaSplash__emblem small {
+  display: block;
+  color: #ffd98a;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.takkaSplash__emblem h1 {
+  margin: 0;
+  font-size: 2.3rem;
+  line-height: 1;
+  color: #fff6db;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+.takkaSplash__heroes {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  margin-block: 2px;
+}
+
+.takkaSplash__hero {
+  display: inline-flex;
+}
+
+.takkaSplash__hero--main {
+  width: 112px;
+  animation: splash-float 2.2s ease-in-out infinite;
+}
+
+.takkaSplash__hero--side {
+  width: 78px;
+  opacity: 0.94;
+  animation: splash-float 2.6s ease-in-out 0.35s infinite;
+}
+
+.takkaSplash__barWrap {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(11, 18, 34, 0.78);
+  border: 2px solid #e6aa52;
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.takkaSplash__barFill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e3d, #ffda75 55%, #fff2b2);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.takkaSplash__shimmer {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: splash-shimmer 1.15s linear infinite;
+}
+
+.takkaSplash__pct {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #1f1726;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.takkaSplash__tip {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #ffeec2;
+  min-height: 2.8em;
+}
+
+.takkaSplash__skip {
+  background: rgba(255, 245, 214, 0.14);
+  color: #fff6da;
+  border: 1px solid rgba(255, 218, 134, 0.45);
+  border-radius: 999px;
+  padding: 6px 18px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.takkaSplash.reduced .takkaSplash__hero,
+.takkaSplash.reduced .takkaSplash__shimmer,
+.takkaSplash.reduced .takkaSplash__card {
+  animation: none !important;
+}
