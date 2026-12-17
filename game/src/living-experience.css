@@ -1,4 +1,4 @@
-/* Living character animations, staged story comic reveals, and interactive coach UI */
+/* Living character animations, staged story comic motion, tactile gameplay micro-interactions & celebrations */
 
 @keyframes takka-breathe {
   0%, 100% { transform: translateY(0px) scaleY(1); }
@@ -17,14 +17,38 @@
   75% { transform: scaleY(0.88); }
 }
 
+@keyframes takka-hero-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  18% { transform: translateY(2px) scale(1.06, 0.92); }
+  52% { transform: translateY(-14px) scale(0.96, 1.05); }
+  80% { transform: translateY(2px) scale(1.03, 0.96); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
 @keyframes takka-panel-in {
-  0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  0% { opacity: 0; transform: translateY(12px) scale(0.96); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+@keyframes takka-vista-float {
+  0%, 100% { transform: scale(1.02) translateY(0px); }
+  50% { transform: scale(1.045) translateY(-3px); }
+}
+
+@keyframes takka-dust-twinkle {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
 @keyframes takka-spark-pop {
-  0% { transform: scale(0.6); opacity: 0.4; }
-  60% { transform: scale(1.25); opacity: 1; }
+  0% { transform: scale(0.55); opacity: 0.35; }
+  60% { transform: scale(1.28); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes takka-token-pop {
+  0% { transform: scale(0.84); opacity: 0.7; }
+  65% { transform: scale(1.06); opacity: 1; }
   100% { transform: scale(1); opacity: 1; }
 }
 
@@ -33,6 +57,30 @@
   50% { box-shadow: 0 0 0 8px rgba(246, 190, 119, 0); }
 }
 
+@keyframes takka-feedback-spark {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4) rotate(0deg); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--sx, 0px), var(--sy, -34px)) scale(1.15) rotate(140deg); }
+}
+
+@keyframes takka-warm-nudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  60% { transform: translateX(4px); }
+  85% { transform: translateX(-2px); }
+}
+
+@keyframes takka-stamp-shimmer {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 180, 82, 0.38); }
+  50% { box-shadow: 0 0 18px 4px rgba(245, 180, 82, 0.55); }
+}
+
+@keyframes takka-revisit-open {
+  0% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Living character motion */
 .takka-character .takka-character__body {
   transform-box: fill-box;
   transform-origin: center bottom;
@@ -49,21 +97,123 @@
   animation: takka-talk-mouth 0.28s ease-in-out infinite;
 }
 
+/* Interactive tap-to-hop wrapper */
+.takka-hoppable {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.heroFriend > .takka-hoppable {
+  width: 100%;
+  pointer-events: auto;
+}
+.teacher > .takka-hoppable {
+  width: clamp(57px, 11vw, 80px);
+  flex: none;
+}
+.takka-hoppable > .takka-character { width: 100%; }
+.takka-hoppable.is-hopping {
+  animation: takka-hero-hop 0.52s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+/* Staged comic panel reveals + subtle living vista parallax & fireflies */
 .story-comic[data-reveal="staged"] .story-comic__vista {
-  animation: takka-panel-in 0.48s ease-out both;
+  animation: takka-panel-in 0.5s ease-out both;
 }
 
 .story-comic[data-reveal="staged"] .story-comic__portrait {
-  animation: takka-panel-in 0.48s ease-out 0.28s both;
+  animation: takka-panel-in 0.5s ease-out 0.28s both;
 }
 
 .story-comic[data-reveal="staged"] .story-comic__action {
-  animation: takka-panel-in 0.48s ease-out 0.54s both;
+  animation: takka-panel-in 0.5s ease-out 0.54s both;
 }
 
+.story-comic[data-reveal="staged"] .story-comic__vista > svg:first-child {
+  animation: takka-vista-float 9s ease-in-out infinite;
+}
+
+.story-comic[data-reveal="staged"] .story-comic__vista-dust {
+  animation: takka-dust-twinkle 2.8s ease-in-out infinite;
+}
+
+/* Tactile activity tokens */
+.activity-token {
+  transition: transform 0.14s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.15s ease;
+}
+
+.activity-token:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.activity-placed {
+  animation: takka-token-pop 0.28s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+/* Feedback celebrations & warm try-again nudge */
+.feedback {
+  position: relative;
+  overflow: visible;
+}
+
+.feedback.good {
+  animation: takka-token-pop 0.36s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.feedback.teach {
+  animation: takka-warm-nudge 0.38s ease-in-out;
+}
+
+.feedback__burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.feedback__spark {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: var(--sl, 50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--sc, #f5b452);
+  box-shadow: 0 0 8px rgba(245, 180, 82, 0.7);
+  opacity: 0;
+  animation: takka-feedback-spark 0.85s ease-out var(--sd, 0s) forwards;
+}
+
+/* SchoolDesk 5-level completion stamp & TeachingLab Revisit card */
+.stageStamp--glow {
+  animation: takka-stamp-shimmer 2.4s ease-in-out infinite;
+}
+
+.contrastExample--open {
+  animation: takka-revisit-open 0.28s ease-out both;
+}
+
+/* Respect quiet mode & reduced motion everywhere */
 .app.quiet .takka-character .takka-character__body,
 .app.quiet .takka-character .takka-character__mouth,
+.app.quiet .takka-hoppable.is-hopping,
 .app.quiet .story-comic .story-comic__pane,
+.app.quiet .story-comic .story-comic__vista > svg:first-child,
+.app.quiet .story-comic .story-comic__vista-dust,
+.app.quiet .activity-placed,
+.app.quiet .feedback.good,
+.app.quiet .feedback.teach,
+.app.quiet .feedback__spark,
+.app.quiet .stageStamp--glow,
+.app.quiet .contrastExample--open,
 .app.quiet .coachBanner {
   animation: none !important;
 }
@@ -71,7 +221,16 @@
 @media (prefers-reduced-motion: reduce) {
   .takka-character .takka-character__body,
   .takka-character .takka-character__mouth,
+  .takka-hoppable.is-hopping,
   .story-comic .story-comic__pane,
+  .story-comic .story-comic__vista > svg:first-child,
+  .story-comic .story-comic__vista-dust,
+  .activity-placed,
+  .feedback.good,
+  .feedback.teach,
+  .feedback__spark,
+  .stageStamp--glow,
+  .contrastExample--open,
   .coachBanner {
     animation: none !important;
   }

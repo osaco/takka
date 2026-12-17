@@ -96,12 +96,12 @@ export function ActivityView({ scene, selection, onSelectionChange, disabled = f
     }
     const replace = limit === 1 && !ordered && !tray
     if (!replace && selection.length >= limit) return
-    const next = replace ? [index] : [...selection, index]
-    if (fromDrop) onSfx?.('drag-drop')
-    else if (kind === 'count') onSfx?.('count', next.length)
-    else onSfx?.('tap')
     const text = items[index].text
     if (readChoiceText && text) onPlayAudio?.(text)
+    const next = replace ? [index] : [...selection, index]
+    if (kind === 'count') onSfx?.('count', next.length)
+    else if (fromDrop || tray || ordered) onSfx?.('drag-drop')
+    else onSfx?.('tap')
     onSelectionChange(next)
   }
 

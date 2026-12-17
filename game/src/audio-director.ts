@@ -237,7 +237,7 @@ export function stopGirlVoice(settings?: Settings) {
 
 export async function playGirlVoice(id: GirlVoiceId, settings: Settings) {
   stopGirlVoice(settings)
-  if (settings.muted || settings.voice <= 0) return
+  if (settings.muted || settings.quiet || settings.voice <= 0) return
   const token = voiceSerial
   const player = new Audio(audioUrl('audio/voice/'+id+'.mp3'))
   player.volume = Math.min(1, Math.max(0, settings.voice))

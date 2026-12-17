@@ -213,6 +213,15 @@ try {
   await page.getByText('جاهز دون إنترنت', { exact: true }).waitFor()
   await audit('landing')
   await shot('01-landing-mobile')
+  await button('سلّم على موجة').click()
+  await page.locator('.heroFriend .is-hopping').waitFor()
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.locator('.app.quiet').waitFor()
+  assert(await button('أغنية تكة').isDisabled())
+  await button('سلّم على موجة').click()
+  assert.equal(await page.locator('.heroFriend .is-hopping').count(),0)
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  await page.locator('.app.quiet').waitFor({state:'detached'})
   await button('أغنية تكة').click()
   await page.waitForFunction(()=>window.playedAudio.includes('/audio/music/theme.mp3'))
   await button('إيقاف أغنية تكة').click()
@@ -283,6 +292,10 @@ try {
     if (index % 5 === 0) console.log('Playing stage',index/5+1)
     if (index) await openLesson(lesson)
     await button(index ? 'تخطّ الحكاية' : 'انطلق').click()
+    if(!index){
+      await page.locator('.teacher .takka-hoppable').click()
+      await page.locator('.teacher .is-hopping').waitFor()
+    }
     const played = await playActivities(lesson, { testErrors: true, capture: index === 0 })
     assert(played.indexOf('INTRODUCE') < played.indexOf('INDEPENDENT'))
     assert(played.indexOf('MODEL') < played.indexOf('INDEPENDENT'))
@@ -308,6 +321,8 @@ try {
     }
     if (index === 0) {
       await button('افتح الصندوق').click()
+      assert.equal(await page.locator('.daily__particle').count(),8)
+      await page.waitForFunction(()=>window.playedAudio.includes('/audio/voice/cheer-chest.mp3'))
       assert.deepEqual((await profile()).opened,['2026-12-06'])
       await shot('15-open-chest')
       await reloadAndResume()
