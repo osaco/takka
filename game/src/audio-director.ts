@@ -102,6 +102,11 @@ export type GirlVoiceId =
   | 'lantern-lit'
   | 'lantern-bridge'
   | 'stage-two-welcome'
+  | 'mode-olive-intro'
+  | 'mode-olive-win'
+  | 'mode-fraction-win'
+  | 'mode-rhythm-win'
+  | 'mode-riddle-win'
   | `story-${VoicedLessonId}`
   | `consequence-${VoicedLessonId}`
 

@@ -1,0 +1,299 @@
+/* Interactive play modes: Olive & Fraction Lab, Rhythm Lab, Daily Riddle, and Sticker Album */
+
+.valleyHub {
+  display: grid;
+  gap: 12px;
+  margin-block: 14px;
+}
+
+.valleyMode {
+  background: linear-gradient(145deg, #243150, #164e54);
+  color: #fff7da;
+  border: 2px solid #daa456;
+  border-radius: 22px;
+  padding: 12px;
+  text-align: center;
+}
+
+.valleyMode summary {
+  font-size: 1.08rem;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 7px;
+}
+
+.valleyMode summary:focus-visible,
+.valleyMode button:focus-visible {
+  outline: 3px solid #9cfce4;
+  outline-offset: 3px;
+}
+
+.modeBody {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.modeTabs,
+.modeActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.valleyMode button {
+  background: #ffda86;
+  color: #342030;
+  font: inherit;
+  font-weight: 700;
+  border-radius: 15px;
+  border: 0;
+  box-shadow: 0 3px #b67640;
+  padding: 7px 14px;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.valleyMode button[aria-pressed="false"] {
+  background: #fff7df;
+}
+
+.valleyMode button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.modeStatus {
+  margin: 0;
+  font-weight: 700;
+  color: #ffe8a3;
+}
+
+.modeHint {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 224, 158, 0.16);
+  color: #fff3c7;
+}
+
+/* Olive distribution tray & baskets */
+.oliveTray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(15, 28, 46, 0.42);
+}
+
+.oliveDots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oliveDot {
+  width: 14px;
+  height: 18px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 35% 30%, #b7e4c7, #52b788 60%, #2d6a4f);
+  border: 1.5px solid #1b4332;
+  display: inline-block;
+}
+
+.oliveDot--in {
+  width: 12px;
+  height: 15px;
+}
+
+.basketGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.basketCard {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+
+.basketCard .basketBtn {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  min-width: 92px;
+  padding: 10px;
+  background: #ffcf75;
+  border: 2px solid #9f602d;
+}
+
+.basketCard.solved .basketBtn {
+  background: #9ef0c8;
+  border-color: #1f7a5c;
+}
+
+.basketTitle {
+  font-size: 0.85rem;
+}
+
+.basketOlives {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  min-height: 20px;
+  max-width: 72px;
+}
+
+.valleyMode .miniRemove {
+  min-height: 34px;
+  padding: 2px 10px;
+  font-size: 0.85rem;
+  background: #fff2cc;
+}
+
+/* Fraction bar */
+.fractionBar {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  max-width: 420px;
+  width: 100%;
+  margin: auto;
+}
+
+.valleyMode .fractionSlice {
+  flex: 1 1 0;
+  min-width: 34px;
+  min-height: 58px;
+  border-radius: 10px;
+  background: rgba(255, 247, 218, 0.22);
+  color: #fff7da;
+  border: 2px solid #f6be77;
+  box-shadow: none;
+  font-size: 1rem;
+  transition: transform 0.14s ease, background 0.18s ease;
+}
+
+.valleyMode .fractionSlice.lit {
+  background: linear-gradient(180deg, #ffda79, #f59e42);
+  color: #2b1d28;
+  transform: translateY(-2px);
+}
+
+/* Rhythm syllable drum */
+.rhythmWord {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff6d1;
+}
+
+.syllableRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.syllableChip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #7bead6;
+  color: #15343f;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+@keyframes takka-drum-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 218, 134, 0.65); }
+  50% { transform: scale(1.07); box-shadow: 0 0 0 14px rgba(255, 218, 134, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 218, 134, 0); }
+}
+
+.valleyMode .drumBtn {
+  margin: auto;
+  min-width: 190px;
+  min-height: 56px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  background: radial-gradient(circle at 35% 30%, #fff0b8, #f5b452);
+}
+
+.valleyMode .drumBtn.pulse {
+  animation: takka-drum-pulse 0.34s ease-out;
+}
+
+/* Daily riddle */
+.riddleText {
+  margin: 0 auto;
+  max-width: 440px;
+  font-size: 1.04rem;
+  line-height: 1.65;
+}
+
+.valleyMode .riddleWin {
+  background: #7bead6;
+  color: #143642;
+}
+
+/* Sticker album */
+.stickerGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 10px;
+}
+
+.valleyMode .stickerTile {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  background: rgba(255, 247, 218, 0.12);
+  color: #fff7da;
+  border: 1.5px solid rgba(255, 218, 134, 0.45);
+  box-shadow: none;
+}
+
+.valleyMode .stickerTile.locked {
+  opacity: 0.6;
+}
+
+.stickerBadge {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  color: #1c243a;
+}
+
+@keyframes takka-sticker-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-7px) scale(1.06); }
+}
+
+.valleyMode .stickerTile.hop {
+  animation: takka-sticker-hop 0.42s ease-out;
+}
+
+.app.quiet .valleyMode .drumBtn.pulse,
+.app.quiet .valleyMode .stickerTile.hop {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valleyMode .drumBtn.pulse,
+  .valleyMode .stickerTile.hop {
+    animation: none !important;
+  }
+}

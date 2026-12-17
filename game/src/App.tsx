@@ -31,6 +31,7 @@ import {speak,stopVoice} from './voice'
 import {consequenceVoiceId,isThemePlaying,musicLevel,playCrystalCount,playGirlVoice,playRandomCheer,playSfx,setMusicDucked,stopGirlVoice,stopMusic,stopEffects,storyVoiceId,subscribeSpeaking,subscribeTheme,syncMusic,toggleThemeSong} from './audio-director'
 import {Icon} from './Icon'
 import {Balance,Lanterns} from './ValleyGames'
+import {ValleyPlayHub} from './ValleyModes'
 
 type Screen='home'|'map'|'play'|'family'|'school'|'schoolPlay'
 const num=(n:number)=>n.toLocaleString('ar-EG')
@@ -234,6 +235,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
   ))}</div>
   {daily}
   <Balance key={profile.id} settings={setting}/>
+  <ValleyPlayHub key={profile.id+'-hub'} profileId={profile.id} day={day} openedCount={(profile.opened??[]).length} doneCount={done} settings={setting}/>
   <button className="textButton" aria-expanded={help} aria-controls={help?"play-guide":undefined} onClick={()=>{playSfx('tap',setting);setHelp(!help)}}><Icon name="help"/> كيف نلعب؟</button>{help&&<PlayGuide/>}
  </section></>}
  {screen==='school'&&<SchoolDesk key={profile.id} profileId={profile.id} state={school} lessons={schoolLessons} grade={schoolGrade} day={day}
