@@ -7,7 +7,7 @@ const root=fileURLToPath(new URL('..',import.meta.url))
 const read=(path)=>readFile(resolve(root,path),'utf8')
 const resources={}
 const types={webp:'image/webp',mp3:'audio/mpeg',wav:'audio/wav',svg:'image/svg+xml'}
-for(const folder of ['audio','art','']){
+for(const folder of ['audio','audio/voice','audio/music','audio/sfx','art','']){
   for(const f of await readdir(resolve(root,'dist-grades',folder))){
     const type=types[f.split('.').at(-1)]
     if(!type)continue
@@ -20,8 +20,9 @@ const output=await build({
   jsx:'automatic',format:'iife',target:'es2020',minify:true,
   define:{'process.env.NODE_ENV':'"production"','import.meta.env':JSON.stringify({MODE:'grades',PROD:false,BASE_URL:'./',DEV:false})},
   plugins:[{name:'inline-local-assets',setup(api){
-    api.onLoad({filter:/[\\/]src[\\/](Art|App|main|voice)\.tsx?$/},async({path})=>{
+    api.onLoad({filter:/[\\/]src[\\/](Art|App|main|voice|audio-director)\.tsx?$/},async({path})=>{
       const code=(await read(path))
+        .replace("return import.meta.env.BASE_URL + file","return embedded[file]")
         .replace("base + 'art/' + file + '.webp'","embedded['art/'+file+'.webp']")
         .replace("import.meta.env.BASE_URL + 'art/' + scene.file + '.webp'","embedded['art/'+scene.file+'.webp']")
         .replace('src="./compass.svg"',"src={embedded['compass.svg']}")

@@ -5,6 +5,8 @@ import { selectionLimit } from './engine'
 import type { ActivityScene, SceneItem } from './engine'
 import './activity.css'
 
+export type ActivitySfxKind = 'tap' | 'count' | 'drag-pick' | 'drag-drop'
+
 export type ActivityViewProps = {
   scene: ActivityScene
   selection: readonly number[]
@@ -12,6 +14,7 @@ export type ActivityViewProps = {
   disabled?: boolean
   readChoiceText?: boolean
   onPlayAudio?: (id: string) => void
+  onSfx?: (kind: ActivitySfxKind, step?: number) => void
 }
 
 const arabicNumber = new Intl.NumberFormat('ar-EG', { useGrouping: false })
@@ -64,7 +67,7 @@ function ItemList({ items, className = '', onPlayAudio }: {
   </ul>
 }
 
-export function ActivityView({ scene, selection, onSelectionChange, disabled = false, readChoiceText = false, onPlayAudio }: ActivityViewProps) {
+export function ActivityView({ scene, selection, onSelectionChange, disabled = false, readChoiceText = false, onPlayAudio, onSfx }: ActivityViewProps) {
   const { kind, display, items } = scene
   const limit = selectionLimit(scene)
   const ordered = kind === 'order' || kind === 'word' || kind === 'match'
@@ -83,18 +86,23 @@ export function ActivityView({ scene, selection, onSelectionChange, disabled = f
     focusTarget.focus()
   }, [selection])
 
-  function select(index: number) {
+  function select(index: number, fromDrop = false) {
     if (disabled) return
     const slot = selection.indexOf(index)
     if (slot >= 0) {
+      onSfx?.('tap')
       onSelectionChange(kind === 'match' ? selection.slice(0, slot) : selection.filter(value => value !== index))
       return
     }
     const replace = limit === 1 && !ordered && !tray
     if (!replace && selection.length >= limit) return
+    const next = replace ? [index] : [...selection, index]
+    if (fromDrop) onSfx?.('drag-drop')
+    else if (kind === 'count') onSfx?.('count', next.length)
+    else onSfx?.('tap')
     const text = items[index].text
     if (readChoiceText && text) onPlayAudio?.(text)
-    onSelectionChange(replace ? [index] : [...selection, index])
+    onSelectionChange(next)
   }
 
   function options({ hidePlaced = false, className = '', label = 'الاختيارات' }: {
@@ -114,6 +122,7 @@ export function ActivityView({ scene, selection, onSelectionChange, disabled = f
           onDragStart={event => {
             if (!tray || disabled) return
             dragIndex.current = index
+            onSfx?.('drag-pick')
             event.dataTransfer.effectAllowed = 'move'
             event.dataTransfer.setData('text/plain', '')
           }}
@@ -186,7 +195,7 @@ export function ActivityView({ scene, selection, onSelectionChange, disabled = f
         onDrop={event => {
           if (disabled || dragIndex.current === null) return
           event.preventDefault()
-          select(dragIndex.current)
+          select(dragIndex.current, true)
           dragIndex.current = null
         }}>
         <div className="activity-tray-items">

@@ -81,7 +81,7 @@ function PanelInk({ kind }: { kind: 'portrait' | 'action' }) {
   )
 }
 
-export function StoryComic({ lesson, outcome, applied }: { lesson: Lesson; outcome: boolean; applied: boolean }) {
+export function StoryComic({ lesson, outcome, applied, quiet = false, talking = false }: { lesson: Lesson; outcome: boolean; applied: boolean; quiet?: boolean; talking?: boolean }) {
   const lit = outcome && applied
   const pose = !outcome ? 'dialogue' : lit ? 'celebrating' : 'encouraging'
   const actionArt = propsByStation[lesson.id] ?? chapterProps[lesson.chapter]
@@ -91,6 +91,7 @@ export function StoryComic({ lesson, outcome, applied }: { lesson: Lesson; outco
       className={'storyArt story-comic' + (lit ? ' lit' : '')}
       data-chapter={lesson.chapter}
       data-shot={outcome ? (lit ? 'result' : 'rest') : 'opening'}
+      data-reveal={quiet ? undefined : 'staged'}
       aria-hidden="true"
     >
       <div className="story-comic__vista story-comic__pane">
@@ -99,13 +100,13 @@ export function StoryComic({ lesson, outcome, applied }: { lesson: Lesson; outco
         <VistaInk chapter={lesson.chapter} />
         <div className="story-comic__seal"><ChapterSeal chapter={lesson.chapter} /></div>
         <div className="story-comic__traveler">
-          <Character hero={lesson.hero} pose={pose} />
+          <Character hero={lesson.hero} pose={pose} talking={talking} />
         </div>
       </div>
       <div className="story-comic__portrait story-comic__pane" data-hero={lesson.hero}>
         <PanelInk kind="portrait" />
         <div className="story-comic__closeup">
-          <Character hero={lesson.hero} pose={pose} />
+          <Character hero={lesson.hero} pose={pose} talking={talking} />
         </div>
       </div>
       <div className="story-comic__action story-comic__pane" data-effect-visible={showEffect}>

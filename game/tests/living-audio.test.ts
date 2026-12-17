@@ -1,0 +1,26 @@
+import {describe,expect,it} from 'vitest'
+import {statSync} from 'node:fs'
+import {lessons} from '../src/lessons'
+import {empty,parseBackup} from '../src/store'
+import {VOICED_STORY_LESSONS,storyVoiceId,consequenceVoiceId,musicLevel} from '../src/audio-director'
+
+describe('local voiced stories',()=>{
+  it('pairs each foundation lesson with a recorded opening and outcome',()=>{
+    expect(new Set(VOICED_STORY_LESSONS)).toEqual(new Set(lessons.map(l=>l.id)))
+    for(const {id} of lessons){
+      for(const clip of [storyVoiceId(id),consequenceVoiceId(id)]){
+        expect(statSync(new URL('../public/audio/voice/'+clip+'.mp3',import.meta.url)).size).toBeGreaterThan(0)
+      }
+    }
+    expect(storyVoiceId('ps-g01-math-t1-s01-l01')).toBeNull()
+  })
+  it('accepts older saves and rejects out-of-range music settings',()=>{
+    const save=empty()
+    delete save.settings.music
+    expect(musicLevel(parseBackup(JSON.stringify(save),lessons).settings)).toBe(.35)
+    save.settings.music=0
+    expect(musicLevel(parseBackup(JSON.stringify(save),lessons).settings)).toBe(0)
+    save.settings.music=2
+    expect(()=>parseBackup(JSON.stringify(save),lessons)).toThrow()
+  })
+})

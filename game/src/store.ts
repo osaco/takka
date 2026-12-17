@@ -2,7 +2,7 @@ import { createLearningState, isLearningState } from './engine'
 import type { LearningState } from './engine'
 import type { Lesson } from './schema'
 export const SAVE_KEY = import.meta.env?.MODE === 'grades' ? 'takka2.grades.preview.v1' : 'takka2.valley.profiles.v1'
-export type Settings = {voice:number; effects:number; quiet:boolean; muted:boolean}
+export type Settings = {voice:number; effects:number; music?:number; quiet:boolean; muted:boolean}
 export type Profile = {id:string; name:string; learning:LearningState; opened?:string[]; school?:LearningState; schoolGrade?:number}
 export type Save = {format:'takka-valley'; version:1; revision:number; active:string; profiles:Profile[]; settings:Settings}
 function id() {
@@ -11,12 +11,12 @@ function id() {
  return Array.from(crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join('')
 }
 export function newProfile(name:string):Profile {return {id:id(),name:name.trim().slice(0,32)||'مستكشف',learning:createLearningState()}}
-export function empty():Save {const p=newProfile('مستكشف');return {format:'takka-valley',version:1,revision:0,active:p.id,profiles:[p],settings:{voice:0.85,effects:0.3,quiet:false,muted:false}}}
+export function empty():Save {const p=newProfile('مستكشف');return {format:'takka-valley',version:1,revision:0,active:p.id,profiles:[p],settings:{voice:0.85,effects:0.35,music:0.35,quiet:false,muted:false}}}
 function record(x:unknown):x is Record<string,unknown> {return !!x&&typeof x==='object'&&!Array.isArray(x)}
 function unit(x:unknown){return typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=1}
 export function valid(x:unknown,lessons:readonly Lesson[],school:readonly Lesson[]=[]):x is Save {
  if(!record(x)||x.format!=='takka-valley'||x.version!==1||!Number.isSafeInteger(x.revision)||Number(x.revision)<0||!Array.isArray(x.profiles)||!x.profiles.length||x.profiles.length>64||!record(x.settings))return false
- const s=x.settings;if(!unit(s.voice)||!unit(s.effects)||typeof s.quiet!=='boolean'||typeof s.muted!=='boolean')return false
+ const s=x.settings;if(!unit(s.voice)||!unit(s.effects)||(s.music!==undefined&&!unit(s.music))||typeof s.quiet!=='boolean'||typeof s.muted!=='boolean')return false
  const ids=new Set<string>()
  for(const p of x.profiles){
    if(record(p) && p.schoolGrade!==undefined && (typeof p.schoolGrade!=='number'||!Number.isInteger(p.schoolGrade)||p.schoolGrade<1||p.schoolGrade>6))return false
