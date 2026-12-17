@@ -38,8 +38,23 @@ function CompareLab({grade,arabic}:{grade:number;arabic:boolean}){
   </section>
 }
 
-export default function TeachingLab({lesson}:{lesson:Lesson}){
+import {MathText,ItemContent} from './ActivityView'
+
+function Revisit({lesson,onSfx}:{lesson:Lesson;onSfx?:(kind:'tap'|'hint')=>void}){
+  const [open,setOpen]=useState(false)
+  const intro=lesson.activities.find(a=>a.role==='INTRODUCE')
+  if(!intro)return null
+  return <section className="gradeLab">
+    <div className="gradeLab-actions"><button aria-expanded={open} onClick={()=>{onSfx?.(open?'tap':'hint');setOpen(!open)}}>{open?'أخفِ المثال الأول':'راجع المثال الأول'}</button></div>
+    {open&&<div className="contrastExample contrastExample--open"><p><MathText text={intro.prompt}/></p>
+      {intro.items.map(({text,art,count},i)=><div key={i}><ItemContent item={{text,art,count}}/></div>)}
+    </div>}
+  </section>
+}
+
+export default function TeachingLab({lesson,onSfx}:{lesson:Lesson;onSfx?:(kind:'tap'|'hint')=>void}){
   const grade=Number(/^ps-g0([1-6])-/.exec(lesson.id)?.[1])
+  if(lesson.id.includes('-s02-')||/l0[345]$/.test(lesson.id))return <Revisit lesson={lesson} onSfx={onSfx}/>
   if(lesson.id.endsWith('l02'))return <CompareLab grade={grade} arabic={lesson.domain==='ar'}/>
   return lesson.domain==='ar'?<GradeArabicLab grade={grade}/>:<GradeMathLab grade={grade}/>
 }

@@ -65,6 +65,16 @@ try {
     if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== origin) outbound.add(url.href)
   })
   const page = await context.newPage()
+  await page.addInitScript(()=>{
+    window.playedAudio=[]
+    const NativeAudio=window.Audio
+    window.Audio=class extends NativeAudio {
+      constructor(url){
+        super(url)
+        this.addEventListener('playing',()=>window.playedAudio.push(new URL(this.src).pathname))
+      }
+    }
+  })
   page.setDefaultTimeout(25_000)
   page.on('pageerror', error => browserErrors.push(error.message))
   const button = (name, exact = true) => page.getByRole('button', { name, exact })
@@ -203,6 +213,31 @@ try {
   await page.getByText('جاهز دون إنترنت', { exact: true }).waitFor()
   await audit('landing')
   await shot('01-landing-mobile')
+  await button('سلّم على موجة').click()
+  await page.locator('.heroFriend .is-hopping').waitFor()
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.locator('.app.quiet').waitFor()
+  assert(await button('أغنية تكة').isDisabled())
+  await button('سلّم على موجة').click()
+  assert.equal(await page.locator('.heroFriend .is-hopping').count(),0)
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  await page.locator('.app.quiet').waitFor({state:'detached'})
+  await button('أغنية تكة').click()
+  await page.waitForFunction(()=>window.playedAudio.includes('/audio/music/theme.mp3'))
+  await button('إيقاف أغنية تكة').click()
+  await button('ترحيب موجة').click()
+  await page.waitForFunction(()=>window.playedAudio.includes('/audio/voice/welcome.mp3'))
+  const scale=page.locator('.balanceLab')
+  const beforePractice=await saved()
+  await scale.locator('summary').click()
+  await button('صحّح لموجة').click()
+  await button('أضف بلورة من اليمين').click()
+  await button('أضف بلورة من اليمين').click()
+  await button('جرّب مسألة أخرى').click()
+  await button('أزل بلورة من اليمين').click()
+  assert.match(await scale.getByRole('status').innerText(),/توازن الميزان/)
+  await scale.locator('summary').click()
+  assert.deepEqual(await saved(),beforePractice)
   const beforeGuide = await saved()
   await button('كيف نلعب؟').click()
   const guide = page.getByRole('region',{name:'تجربة طريقة اللعب'})
@@ -243,6 +278,12 @@ try {
   assert.equal(sound.status, 206)
   assert.equal(sound.bytes, 128)
   assert(sound.duration > 0)
+  const living=cacheUrls.filter(url=>/\/audio\/(voice|music|sfx)\/.+\.mp3$/.test(url))
+  for(const {id} of lessons)for(const kind of ['story','consequence']){
+    assert(living.includes(origin+'/audio/voice/'+kind+'-'+id+'.mp3'),kind+' '+id)
+  }
+  assert(living.filter(url=>url.includes('/sfx/')).length>=18)
+  assert(living.filter(url=>url.includes('/music/')).length>=2)
   const decoded = await page.evaluate(async files => {
     const audio = new OfflineAudioContext(1, 1, 22050)
     for (const file of files) {
@@ -252,14 +293,20 @@ try {
       if (pcm.duration < 0.08 || !pcm.getChannelData(0).some(v => Math.abs(v) > 0.002)) throw Error('Silent clip '+file)
     }
     return files.length
-  }, [...vocabulary.map(clip => './'+clip.file), './audio/chime.wav'])
+  }, [...vocabulary.map(clip => './'+clip.file), './audio/chime.wav',...living])
   console.log('Decoded non-silent local audio offline:', decoded)
+  await button('اسمع الحكاية').click()
+  await page.waitForFunction(id=>window.playedAudio.includes('/audio/voice/story-'+id+'.mp3'),lessons[0].id)
   await page.locator('.storyArt img').evaluate(image => image.decode())
 
   for (const [index, lesson] of lessons.entries()) {
     if (index % 5 === 0) console.log('Playing stage',index/5+1)
     if (index) await openLesson(lesson)
     await button(index ? 'تخطّ الحكاية' : 'انطلق').click()
+    if(!index){
+      await page.locator('.teacher .takka-hoppable').click()
+      await page.locator('.teacher .is-hopping').waitFor()
+    }
     const played = await playActivities(lesson, { testErrors: true, capture: index === 0 })
     assert(played.indexOf('INTRODUCE') < played.indexOf('INDEPENDENT'))
     assert(played.indexOf('MODEL') < played.indexOf('INDEPENDENT'))
@@ -270,7 +317,10 @@ try {
     assert.equal(learning.active.applied, index !== 1)
     assert.equal(await page.locator('.storyArt.lit').count(), index === 1 ? 0 : 1)
     assert.equal(learning.completed[lesson.id], '2026-12-06')
-    if (!index) await shot('08-consequence-mobile')
+    if (!index) {
+      await page.waitForFunction(id=>window.playedAudio.includes('/audio/voice/consequence-'+id+'.mp3'),lesson.id)
+      await shot('08-consequence-mobile')
+    }
     await button('العودة إلى الطريق').click()
     const stage = stageByLevel.get(lesson.id)
     await showStage(stage)
@@ -282,6 +332,8 @@ try {
     }
     if (index === 0) {
       await button('افتح الصندوق').click()
+      assert.equal(await page.locator('.daily__particle').count(),8)
+      await page.waitForFunction(()=>window.playedAudio.includes('/audio/voice/cheer-chest.mp3'))
       assert.deepEqual((await profile()).opened,['2026-12-06'])
       await shot('15-open-chest')
       await reloadAndResume()
@@ -312,6 +364,8 @@ try {
       assert.deepEqual(await playActivities(lesson), [expected])
     }
     assert.equal(await page.locator('.reviewCard').count(), 0)
+    assert.equal(await page.locator('.reviewLights svg').count(),5)
+    assert.equal(await page.locator('.reviewLights [fill="#ffca5e"]').count(),5)
   }
   const afterReview = await progress()
   const fresh = afterReview.attempts.filter(attempt => attempt.lessonId === lessons[0].id && attempt.eligible)

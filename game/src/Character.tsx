@@ -46,7 +46,7 @@ function Face({ face, ink = '#23243c' }: { face: Expression; ink?: string }) {
           <path d="M-11-6h.35M9-6h.35" stroke="#fff7e9" strokeWidth="1.8" />
         </>
       )}
-      <path d={face.mouth} fill={face.mouth.endsWith('Z') || face.eye === 'wide' ? ink : 'none'} />
+      <path className="takka-character__mouth" d={face.mouth} fill={face.mouth.endsWith('Z') || face.eye === 'wide' ? ink : 'none'} />
     </g>
   )
 }
@@ -147,10 +147,10 @@ function Addoud({ face }: { face: Expression }) {
 
 const rigs = { mowja: Mowja, nuqta: Nuqta, addoud: Addoud }
 
-export function Character({ hero, pose = 'idle', className = '' }: { hero: Hero; pose?: Pose; className?: string }) {
+export function Character({ hero, pose = 'idle', className = '', talking = false }: { hero: Hero; pose?: Pose; className?: string; talking?: boolean }) {
   const Rig = rigs[hero]
   return (
-    <svg aria-hidden="true" focusable="false" viewBox="0 0 136 120" className={'takka-character ' + className} data-hero={hero} data-pose={pose}>
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 136 120" className={'takka-character ' + className} data-hero={hero} data-pose={pose} data-talking={talking ? 'true' : undefined}>
       <ellipse className="takka-character__shadow" cx="70" cy="111" rx={hero === 'nuqta' ? 28 : 47} ry="5.3" fill="#24294a" opacity=".19" />
       <g className="takka-character__body"><Rig face={expressions[pose]} /></g>
       {pose === 'celebrating' && (

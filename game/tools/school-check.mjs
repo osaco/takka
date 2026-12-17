@@ -11,7 +11,7 @@ import { register } from 'tsx/esm/api'
 const unregister = register()
 const { schoolLessons: lessons } = await import('../src/school-catalog.ts')
 unregister()
-assert.equal(new Set(lessons.map(l => l.id)).size, 24)
+assert.equal(new Set(lessons.map(l => l.id)).size, 120)
 
 const dist = fileURLToPath(new URL('../dist-grades/', import.meta.url))
 const evidence = fileURLToPath(new URL('../../docs/evidence/', import.meta.url))
@@ -105,9 +105,25 @@ try {
       assert.equal(a.lessonId, lesson.id)
       const activity = lesson.activities.find(item => item.id === a.queue[a.index])
       assert(activity, 'Unknown scene ' + a.queue[a.index])
-      assert.equal((await page.locator('.prompt').innerText()).trim(), activity.prompt)
+      const prompt=await page.locator('.prompt').evaluate(el=>{
+        const copy=el.cloneNode(true)
+        for(const word of copy.querySelectorAll('.powerWord'))word.replaceWith('^')
+        return copy.textContent.trim()
+      })
+      assert.equal(prompt,activity.prompt.trim())
       const body = page.locator('.activity-body')
       assert(!/data-(?:answer|correct|family|key)\b|\b(?:id|value)="[pv]\d+"/u.test(await body.innerHTML()))
+      if(activity.role==='MODEL'&&/g06-math.*l0[345]$/.test(lesson.id)&&lesson.id.includes('s01')){
+        assert(await page.locator('.prompt bdi[dir=ltr],.activity-body bdi[dir=ltr]').count(),activity.id)
+        await inspect('operations-'+lesson.id.slice(-7))
+      }
+      if(activity.role==='MODEL'&&lesson.id.includes('g06-math-t1-s02')){
+        if(JSON.stringify(activity).includes('^'))assert(await page.locator('sup').count(),activity.id)
+        await inspect('powers-'+lesson.id.slice(-3))
+      }
+      if(activity.role==='INTRODUCE'&&/g01-(ar.*l04|math.*l05)$/.test(lesson.id)){
+        await inspect('visual-'+lesson.domain+lesson.id.slice(-7))
+      }
       roles.push(activity.role)
       if (!activity.answer.length) {
         assert.equal(await body.locator('.activity-options button').count(), 0)
@@ -129,7 +145,8 @@ try {
           assert(index >= 0, activity.id)
           const option = options.nth(index - removed.filter(n => n < index).length)
           assert(await option.getAttribute('aria-label'), activity.id)
-          await option.click()
+          if(capture)await option.click()
+          else await option.evaluate(el=>el.click())
           if (hidden.has(activity.kind)) removed.push(index)
         }
         await button('تحقّق').click()
@@ -150,17 +167,20 @@ try {
   let foundation
   for (const [index, lesson] of lessons.entries()) {
     const grade = Math.floor((index%12) / 2) + 1
-    const level = index<12?1:2
+    const level = Math.floor((index%60)/12)+1
+    const stage=index<60?1:2
     const domain = index % 2 ? 'ar' : 'math'
     assert.equal(lesson.domain, domain)
-    assert.equal(lesson.id, 'ps-g0' + grade + '-' + domain + '-t1-s01-l0'+level)
+    assert.equal(lesson.id, 'ps-g0' + grade + '-' + domain + '-t1-s0'+stage+'-l0'+level)
     await grades.nth(grade - 1).click()
     if (index === 10) {
       await page.setViewportSize({width: 360, height: 800})
       await inspect('sixth')
     }
+    await desk.locator('.schoolStages button').nth(stage-1).click()
     const cards=desk.locator('.schoolSubject[data-domain=' + domain + ']')
-    assert.equal(await cards.nth(1).isDisabled(),level===1)
+    assert.equal(await cards.count(),5)
+    if(level<5)assert(await cards.nth(level).isDisabled())
     await cards.nth(level-1).click()
     const state = await progress()
     if (!index) foundation = (await profile()).learning
@@ -185,6 +205,8 @@ try {
       await openSchool()
       assert.deepEqual(await progress(), before, 'Offline reload lost progress')
     }
+    await desk.locator('.schoolStages button').nth(stage-1).click()
+    if(level===5)assert.equal(await desk.locator('.stageStamp').count(),domain==='math'?1:2)
     console.log('Completed', lesson.id)
   }
 

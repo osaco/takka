@@ -37,6 +37,10 @@ const secondPractice = [
 ]
 
 export function homePractice(lesson:Lesson,gradeIndex:number){
+  if(lesson.id.includes('-s02-')||/l0[345]$/.test(lesson.id)){
+    const model=lesson.activities.find(a=>a.role==='MODEL')!
+    return 'راجعوا مثال «'+lesson.title+'» معًا. '+model.prompt+' ثم اطلبوا من الطفل أن يصنع مثالًا آخر ويشرح اختياره.'
+  }
   const tasks=lesson.id.endsWith('l02')?secondPractice:atHome
   return tasks[gradeIndex]?.[lesson.domain==='math'?0:1]
 }
