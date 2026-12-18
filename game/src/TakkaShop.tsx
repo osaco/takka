@@ -29,6 +29,7 @@ import {
   WEEKLY_CHEST_DAYS_TARGET,
   WEEKLY_CHEST_REWARD_GEMS,
   WEEKLY_QUESTS,
+  XP_RATES,
 } from './gems-store'
 import type {EconomyState,ItemRarity,QuestDifficulty,ShopCategory,ShopItem} from './gems-store'
 import {lessons as defaultLessons} from './lessons'
@@ -114,7 +115,7 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
   const claimedAch=economy.claimedAchievements??[]
   const totalXp=computeTotalXp(learning,economy)
   const lvl=levelFromXp(totalXp,economy.maxLevelReached??1)
-  const streakDays=computeStreakDays(learning,day)
+  const streakDays=computeStreakDays(learning,day,Boolean(economy.activeBoosts?.streakShield))
   const weekDaysActive=activeDaysInWeek(learning,day)
   const weeklyChestClaimed=(economy.claimedWeeklyChests??[]).includes(wk)
   const pendingLevels=claimableLevels(lvl.level,economy)
@@ -264,7 +265,7 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
         <div className="questInfo">
           <strong>صندوق الأسبوع الذهبي (٥ أيام من ٧)</strong>
           <div className="questBar"><i style={{width:`${Math.min(100,Math.round(weekDaysActive/WEEKLY_CHEST_DAYS_TARGET*100))}%`}}/></div>
-          <small>{n(Math.min(weekDaysActive,WEEKLY_CHEST_DAYS_TARGET))} / {n(WEEKLY_CHEST_DAYS_TARGET)} أيام نشطة هذا الأسبوع · +{n(WEEKLY_CHEST_REWARD_GEMS)} جوهرة · +٤٥ XP</small>
+          <small>{n(Math.min(weekDaysActive,WEEKLY_CHEST_DAYS_TARGET))} / {n(WEEKLY_CHEST_DAYS_TARGET)} أيام نشطة هذا الأسبوع · +{n(WEEKLY_CHEST_REWARD_GEMS)} جوهرة · +{n(XP_RATES.weeklyChest)} XP</small>
         </div>
         <button type="button" className="questClaimBtn" disabled={weeklyChestClaimed||weekDaysActive<WEEKLY_CHEST_DAYS_TARGET} onClick={handleClaimWeeklyChest}>
           {weeklyChestClaimed?'تم الاستلام ✓':weekDaysActive>=WEEKLY_CHEST_DAYS_TARGET?`افتح +${n(WEEKLY_CHEST_REWARD_GEMS)}`:'واصل التدرّب'}

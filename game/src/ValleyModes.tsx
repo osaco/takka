@@ -2,6 +2,8 @@ import {useEffect,useState} from 'react'
 import {Character} from './Art'
 import {playCrystalCount,playGirlVoice,playSfx,stopGirlVoice,subscribeSpeaking} from './audio-director'
 import type {GirlVoiceId} from './audio-director'
+import {DrawingNotebook} from './DrawingNotebook'
+import type {EconomyState} from './gems-store'
 import {ShopItemArt} from './ShopArt'
 import type {Settings} from './store'
 import './valley-modes.css'
@@ -395,7 +397,7 @@ export function StickerAlbum({openedCount,doneCount,settings}:{openedCount:numbe
   </div>
 }
 
-type ModeKey='olive'|'rhythm'|'riddle'|'sprint'|'stickers'
+type ModeKey='olive'|'rhythm'|'riddle'|'sprint'|'stickers'|'drawing'
 
 const arenaCards:{key:ModeKey;title:string;subtitle:string;art:string;accent:string}[]=[
   {key:'olive',title:'مختبر الزيتون والكسور',subtitle:'توزيع متساوٍ وتلوين كسور تفاعلي',art:'sparks-olive',accent:'#2d6a4f'},
@@ -403,11 +405,12 @@ const arenaCards:{key:ModeKey;title:string;subtitle:string;art:string;accent:str
   {key:'riddle',title:'لغز الفانوس اليومي',subtitle:'تحدّي منطقي يومي بجواهر إضافية',art:'star-crown',accent:'#7a4818'},
   {key:'sprint',title:'سباق العقل السريع',subtitle:'٥ أسئلة ذكية في الحساب والعربية',art:'xp-boost',accent:'#4a2c7a'},
   {key:'stickers',title:'ألبوم ملصقات موجة',subtitle:'اجمع أختام وملصقات رحلتك',art:'lighthouse-cape',accent:'#244b7a'},
+  {key:'drawing',title:'دفتر التلوين',subtitle:'لوّن صفحات الوادي بألوانك المفضّلة',art:'palette-classic',accent:'#6d3b8e'},
 ]
 
-export function ValleyPlayHub({profileId,day,openedCount,doneCount,settings,solvedRiddles,onSolveRiddle,onWorkshopWin}:{
+export function ValleyPlayHub({profileId,day,openedCount,doneCount,settings,economy,solvedRiddles,onSolveRiddle,onWorkshopWin,onOpenShop}:{
   profileId:string; day:string; openedCount:number; doneCount:number; settings:Settings
-  solvedRiddles?:string[]; onSolveRiddle?:(day:string)=>void; onWorkshopWin?:()=>void
+  economy?:EconomyState; solvedRiddles?:string[]; onSolveRiddle?:(day:string)=>void; onWorkshopWin?:()=>void; onOpenShop?:()=>void
 }){
   const [activeMode,setActiveMode]=useState<ModeKey>('olive')
 
@@ -438,5 +441,6 @@ export function ValleyPlayHub({profileId,day,openedCount,doneCount,settings,solv
     {activeMode==='riddle'&&<DailyRiddle profileId={profileId} day={day} settings={settings} solvedDays={solvedRiddles} onSolveDay={onSolveRiddle}/>}
     {activeMode==='sprint'&&<QuickSprint settings={settings} onWin={onWorkshopWin}/>}
     {activeMode==='stickers'&&<StickerAlbum openedCount={openedCount} doneCount={doneCount} settings={settings}/>}
+    {activeMode==='drawing'&&economy&&<DrawingNotebook profileId={profileId} economy={economy} settings={settings} onOpenShop={onOpenShop}/>}
   </section>
 }

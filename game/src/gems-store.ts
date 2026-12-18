@@ -493,13 +493,26 @@ function strArray(v: unknown): string[] {
   return Array.isArray(v) ? Array.from(new Set(v.filter((x): x is string => typeof x === 'string'))) : []
 }
 
-function recordOfStrArrays(v: unknown): Record<string, string[]> {
+function recordOfStrArrays(v: unknown, maxDays?: number): Record<string, string[]> {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return {}
+  let entries = Object.entries(v as Record<string, unknown>).filter(([, val]) => Array.isArray(val))
+  if (maxDays && entries.length > maxDays) {
+    entries = entries.sort(([a], [b]) => b.localeCompare(a)).slice(0, maxDays)
+  }
   const out: Record<string, string[]> = {}
-  for (const [k, val] of Object.entries(v as Record<string, unknown>)) {
-    if (Array.isArray(val)) out[k] = strArray(val)
+  for (const [k, val] of entries) {
+    out[k] = strArray(val)
   }
   return out
+}
+
+function pruneDayStats(raw: unknown, maxDays = 95): Record<string, DayStatRow> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
+  let entries = Object.entries(raw as Record<string, DayStatRow>)
+  if (entries.length > maxDays) {
+    entries = entries.sort(([a], [b]) => b.localeCompare(a)).slice(0, maxDays)
+  }
+  return Object.fromEntries(entries)
 }
 
 export function normalizeEconomy(raw?: Partial<EconomyState> | null): EconomyState {
@@ -529,16 +542,16 @@ export function normalizeEconomy(raw?: Partial<EconomyState> | null): EconomySta
       streakShield: Boolean(raw.activeBoosts?.streakShield),
     },
     equipped: { ...base.equipped, ...(raw.equipped ?? {}) },
-    claimedQuests: recordOfStrArrays(raw.claimedQuests),
+    claimedQuests: recordOfStrArrays(raw.claimedQuests, 14),
     claimedWeeklyQuests: recordOfStrArrays(raw.claimedWeeklyQuests),
     claimedMonthlyQuests: recordOfStrArrays(raw.claimedMonthlyQuests),
     claimedAchievements: strArray(raw.claimedAchievements),
     claimedLevelRewards: numArray(raw.claimedLevelRewards),
     claimedStreakRewards: numArray(raw.claimedStreakRewards),
     claimedWeeklyChests: strArray(raw.claimedWeeklyChests),
-    dayStats: raw.dayStats && typeof raw.dayStats === 'object' ? { ...raw.dayStats } : {},
-    rewardedLessons: recordOfStrArrays(raw.rewardedLessons),
-    firstTryRewarded: recordOfStrArrays(raw.firstTryRewarded),
+    dayStats: pruneDayStats(raw.dayStats, 95),
+    rewardedLessons: recordOfStrArrays(raw.rewardedLessons, 14),
+    firstTryRewarded: recordOfStrArrays(raw.firstTryRewarded, 14),
     perfectLessonsTotal:
       typeof raw.perfectLessonsTotal === 'number' && Number.isFinite(raw.perfectLessonsTotal) && raw.perfectLessonsTotal >= 0
         ? Math.floor(raw.perfectLessonsTotal)
@@ -733,16 +746,57 @@ function addDaysUtc(day: string, delta: number): string {
   return d.toISOString().slice(0, 10)
 }
 
-/** Computes consecutive active practice days ending today (or yesterday). */
-export function computeStreakDays(learning: LearningState, today: string): number {
+/**
+ * Computes consecutive active practice days ending today (or yesterday).
+ * When `hasStreakShield` is true, allows bridging at most 1 missed day cleanly.
+ */
+export function computeStreakDays(learning: LearningState, today: string, hasStreakShield = false): number {
   const days = new Set(learning.attempts.map(a => a.day))
+  let shieldLeft = hasStreakShield ? 1 : 0
   let cursor = days.has(today) ? today : addDaysUtc(today, -1)
+  if (!days.has(cursor) && shieldLeft > 0) {
+    const prev = addDaysUtc(cursor, -1)
+    if (days.has(prev)) {
+      shieldLeft--
+      cursor = prev
+    }
+  }
   let count = 0
-  while (days.has(cursor)) {
-    count++
-    cursor = addDaysUtc(cursor, -1)
+  while (true) {
+    if (days.has(cursor)) {
+      count++
+      cursor = addDaysUtc(cursor, -1)
+      continue
+    }
+    if (shieldLeft > 0 && count > 0) {
+      const prev = addDaysUtc(cursor, -1)
+      if (days.has(prev)) {
+        shieldLeft--
+        cursor = prev
+        continue
+      }
+    }
+    break
   }
   return count
+}
+
+/** Consumes an active streakShield when a child returns after skipping exactly 1 day. */
+export function consumeStreakShieldIfNeeded(economy: EconomyState, learning: LearningState, today: string): EconomyState {
+  if (!economy.activeBoosts?.streakShield) return economy
+  const days = new Set(learning.attempts.map(a => a.day))
+  const yesterday = addDaysUtc(today, -1)
+  const twoDaysAgo = addDaysUtc(today, -2)
+  if (!days.has(yesterday) && days.has(twoDaysAgo)) {
+    return {
+      ...economy,
+      activeBoosts: {
+        xpCharges: economy.activeBoosts.xpCharges ?? 0,
+        streakShield: false,
+      },
+    }
+  }
+  return economy
 }
 
 /** Counts distinct active days in the same ISO week as `day`. */

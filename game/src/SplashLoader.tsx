@@ -19,7 +19,7 @@ function stageCaption(pct:number){
 
 export function SplashLoader({onDone,reducedMotion=false}:{onDone:()=>void;reducedMotion?:boolean}){
   const [pct,setPct]=useState(reducedMotion?100:10)
-  const [tipIndex]=useState(()=>Math.floor(Math.random()*tips.length))
+  const [tipIndex]=useState(()=>new Date().getDate()%tips.length)
 
   useEffect(()=>{
     if(reducedMotion){

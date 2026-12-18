@@ -300,3 +300,11 @@
   .atlasRoute .nodeSeal { width: 44px; height: 44px; }
   .atlasThread { left: 27px; width: calc(100% - 54px); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

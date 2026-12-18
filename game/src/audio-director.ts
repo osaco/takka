@@ -319,9 +319,10 @@ export function speakArabicPrompt(text: string, settings: Settings): boolean {
   }
 }
 
+let cheerToggle = 0
 export function playRandomCheer(settings: Settings) {
   if (settings.muted || settings.quiet || settings.voice <= 0) return
-  const id: GirlVoiceId = Math.random() < 0.5 ? 'cheer-1' : 'cheer-2'
+  cheerToggle = (cheerToggle + 1) % 2; const id: GirlVoiceId = cheerToggle === 0 ? 'cheer-1' : 'cheer-2'
   void playGirlVoice(id, settings)
 }
 
