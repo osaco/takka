@@ -891,3 +891,25 @@
   border-radius: 999px;
   border: 1.5px solid rgba(255, 255, 255, 0.8);
 }
+
+.goldCounter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(246, 185, 59, 0.18);
+  border: 1px solid rgba(246, 185, 59, 0.5);
+  color: #ffe082;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.sideShopDock__gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ffe082;
+}

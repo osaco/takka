@@ -1,0 +1,627 @@
+.roomScreen {
+  min-height: 100vh;
+  padding: 16px clamp(12px, 3vw, 28px) 36px;
+  color: #fff9ef;
+  background: radial-gradient(circle at 50% 18%, #3c2a56 0%, #1d1a36 58%, #121226 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.roomScreen--theme-sunset {
+  background: radial-gradient(circle at 50% 18%, #6d3a4b 0%, #2b1e3f 56%, #18142b 100%);
+}
+.roomScreen--theme-starlight {
+  background: radial-gradient(circle at 50% 18%, #253b6e 0%, #131d3d 60%, #0b1024 100%);
+}
+.roomScreen--theme-orchard {
+  background: radial-gradient(circle at 50% 18%, #2c614c 0%, #1a3a35 58%, #102424 100%);
+}
+.roomScreen--theme-royal {
+  background: radial-gradient(circle at 50% 18%, #542d7c 0%, #261646 58%, #140d29 100%);
+}
+
+.roomTopBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.roomTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.roomTitleGroup h1 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+}
+
+.roomMoodPill {
+  background: rgba(255, 224, 130, 0.18);
+  border: 1px solid rgba(255, 224, 130, 0.4);
+  color: #ffe8a3;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.roomWallet {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.roomCurrency {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: rgba(15, 22, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.roomCurrency--gold {
+  color: #ffe082;
+  border-color: rgba(246, 185, 59, 0.45);
+}
+
+.roomCurrency--gem {
+  color: #8ce9f5;
+  border-color: rgba(56, 198, 217, 0.45);
+}
+
+.roomNavBtn {
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.roomNavBtn--shop {
+  background: linear-gradient(135deg, #f6b93b, #e58e26);
+  color: #261408;
+  border-color: #fff0b3;
+}
+
+.roomMeters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  background: rgba(16, 22, 44, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 12px 16px;
+}
+
+.roomMeter__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.roomMeter__heartLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.roomMeter__track {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.roomMeter__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.roomMeter__fill--fullness {
+  background: linear-gradient(90deg, #52b788, #95d5b2);
+}
+
+.roomMeter__fill--joy {
+  background: linear-gradient(90deg, #f6b93b, #ff7eb3);
+}
+
+.roomStage {
+  position: relative;
+  min-height: 290px;
+  border-radius: 26px;
+  padding: 20px 16px 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 20, 42, 0.42) 66%, rgba(88, 56, 42, 0.45) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.roomDecorLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.roomDecorItem {
+  position: absolute;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+}
+
+.roomDecorItem--slot-1 { bottom: 18px; right: 10%; }
+.roomDecorItem--slot-2 { top: 20px; left: 10%; }
+.roomDecorItem--slot-3 { bottom: 20px; left: 12%; }
+.roomDecorItem--slot-4 { top: 20px; right: 12%; }
+.roomDecorItem--slot-5 { top: 44%; left: 6%; }
+.roomDecorItem--slot-6 { top: 44%; right: 6%; }
+
+.roomBubble {
+  position: relative;
+  z-index: 2;
+  max-width: 460px;
+  background: rgba(255, 250, 238, 0.96);
+  color: #241d35;
+  padding: 10px 16px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.roomBubble p {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.roomSpeakBtn {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #d4a373;
+  background: #fff3d6;
+  color: #5c3518;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.roomBurst {
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(135deg, #ffe082, #f6b93b);
+  color: #261408;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 14px rgba(246, 185, 59, 0.45);
+}
+
+.roomHeroBtn {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 16px;
+  transition: transform 0.2s ease;
+}
+
+.roomHeroBtn:active {
+  transform: scale(0.95);
+}
+
+.roomHeroSvg {
+  width: clamp(160px, 32vw, 220px);
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.32));
+}
+
+.roomHeroHint {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: rgba(255, 245, 224, 0.8);
+  font-weight: 700;
+}
+
+.roomAdventureBanner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(82, 183, 136, 0.22);
+  border: 1px solid rgba(149, 213, 178, 0.45);
+  padding: 10px 16px;
+  border-radius: 16px;
+  font-weight: 700;
+}
+
+.roomActions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .roomActions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.roomActionBtn {
+  min-height: 78px;
+  padding: 10px 8px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(22, 30, 56, 0.72);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.roomActionBtn.is-active {
+  border-color: #f6b93b;
+  background: rgba(246, 185, 59, 0.18);
+}
+
+.roomActionBtn small {
+  color: rgba(255, 244, 214, 0.78);
+  font-size: 0.78rem;
+}
+
+.roomDrawer {
+  background: rgba(16, 22, 44, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  padding: 16px;
+}
+
+.roomDrawer__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.roomDrawer__head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.roomDrawer__head small {
+  color: rgba(255, 244, 214, 0.75);
+}
+
+.roomGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 10px;
+}
+
+.roomCard {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.roomCard.is-locked {
+  opacity: 0.72;
+}
+
+.roomCard.is-placed {
+  border-color: #7bead6;
+  background: rgba(123, 234, 214, 0.12);
+}
+
+.roomCard__meta {
+  font-size: 0.78rem;
+  color: rgba(255, 244, 214, 0.78);
+}
+
+.roomLockNote {
+  font-size: 0.75rem;
+  color: #ffd166;
+  line-height: 1.35;
+}
+
+.roomCard__btns {
+  width: 100%;
+  margin-top: auto;
+}
+
+.roomActionPrimary,
+.roomGoldBuyBtn,
+.roomPillBtn {
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 13px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+}
+
+.roomActionPrimary {
+  width: 100%;
+  background: linear-gradient(135deg, #52b788, #2d936c);
+  color: #fff;
+}
+
+.roomActionPrimary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.roomGoldBuyBtn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #f6b93b, #d98218);
+  color: #261408;
+}
+
+.roomGoldBuyBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.roomPillBtn {
+  min-height: 42px;
+  background: rgba(246, 185, 59, 0.22);
+  color: #ffe8a3;
+  border: 1px solid rgba(246, 185, 59, 0.45);
+}
+
+.roomPillBtn--ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.roomEmptyBox {
+  text-align: center;
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.roomEmptyBox .roomActionPrimary {
+  width: auto;
+  min-width: 200px;
+}
+
+.roomQuickCard__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.roomQuickCard__head h3 {
+  margin: 4px 0 0;
+  font-size: 1.15rem;
+}
+
+.roomQuickCard__headBtns {
+  display: flex;
+  gap: 8px;
+}
+
+.roomQuickCard__display {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+}
+
+.roomQuickCard__displayItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.15rem;
+}
+
+.roomQuickCard__art {
+  width: 44px;
+  height: 44px;
+}
+
+.roomQuickCard__choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.roomChoiceBtn {
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.roomChoiceBtn--ok {
+  border-color: #68d391;
+  background: rgba(82, 183, 136, 0.35);
+}
+
+.roomChoiceBtn--retry {
+  border-color: #f6c453;
+  background: rgba(246, 196, 83, 0.22);
+}
+
+.roomQuickCard__feedback {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+
+.roomQuickCard__feedback--hint {
+  background: rgba(246, 196, 83, 0.16);
+  border: 1px solid rgba(246, 196, 83, 0.45);
+}
+
+.roomQuickCard__feedback--ok {
+  background: rgba(82, 183, 136, 0.2);
+  border: 1px solid rgba(104, 211, 145, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.roomQuickCard__winRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.roomGoldBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(246, 185, 59, 0.22);
+  color: #ffe082;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.roomGoals {
+  background: rgba(16, 22, 44, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+
+.roomGoals__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.roomGoals__head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.roomGoals__head small {
+  color: rgba(255, 244, 214, 0.72);
+}
+
+.roomGoals__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.roomGoalChip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.roomGoalChip.is-done {
+  border-color: rgba(104, 211, 145, 0.55);
+  background: rgba(82, 183, 136, 0.2);
+  color: #d8f3dc;
+}
+
+/* Home Mowja subtle room attention dot */
+.mowjaRoomDot {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f6b93b;
+  border: 2px solid #fff8dc;
+  box-shadow: 0 0 10px rgba(246, 185, 59, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roomMeter__fill,
+  .roomHeroBtn,
+  .roomActionBtn {
+    transition: none;
+  }
+}

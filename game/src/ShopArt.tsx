@@ -22,6 +22,23 @@ export function GemIcon({ size = 18 }: { size?: number }) {
   )
 }
 
+export function GoldCoinIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="takka-gold-g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#fff3a1" />
+          <stop offset="50%" stopColor="#f6b93b" />
+          <stop offset="100%" stopColor="#c97b14" />
+        </linearGradient>
+      </defs>
+      <circle cx="14" cy="14" r="11.5" fill="url(#takka-gold-g)" stroke="#fff6cc" strokeWidth="1.6" />
+      <circle cx="14" cy="14" r="8" fill="none" stroke="#9e5a08" strokeWidth="1.3" opacity=".55" />
+      <polygon points="14,7.5 15.8,11.6 20.2,12 16.8,14.9 17.8,19.2 14,16.9 10.2,19.2 11.2,14.9 7.8,12 12.2,11.6" fill="#fff7cc" />
+    </svg>
+  )
+}
+
 export function HeartIcon({ filled = true, size = 22 }: { filled?: boolean; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden="true" focusable="false">
@@ -310,6 +327,179 @@ export function ShopItemArt({ id, size = 54 }: { id: string; size?: number }) {
           </g>
         )
       })()}
+
+      {/* Mowja's Room Foods (11 Palestinian/coastal foods) */}
+      {id === 'food-taboon' && (
+        <g>
+          <ellipse cx="32" cy="36" rx="22" ry="15" fill="#e9b872" stroke="#7c4a1d" strokeWidth="2.2" />
+          <ellipse cx="32" cy="34" rx="16" ry="10" fill="#f4cf91" />
+          <circle cx="23" cy="32" r="2.2" fill="#b87333" /><circle cx="34" cy="29" r="2.4" fill="#b87333" />
+          <circle cx="41" cy="36" r="2.1" fill="#b87333" /><circle cx="29" cy="39" r="2" fill="#b87333" />
+        </g>
+      )}
+      {id === 'food-lettuce' && (
+        <g>
+          <path d="M16 42 Q12 24 26 20 Q32 10 40 20 Q54 24 48 42 Q32 52 16 42 Z" fill="#52b788" stroke="#1b4332" strokeWidth="2.2" />
+          <path d="M22 40 Q24 26 32 22 Q40 26 42 40" fill="#95d5b2" opacity=".75" />
+          <path d="M32 45 V24 M32 34 L24 29 M32 36 L40 31" stroke="#d8f3dc" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      )}
+      {id === 'food-olives' && (
+        <g>
+          <path d="M16 44 Q32 36 48 20" fill="none" stroke="#3c6e47" strokeWidth="2.8" strokeLinecap="round" />
+          <ellipse cx="26" cy="36" rx="8" ry="10" transform="rotate(-20 26 36)" fill="#74c69d" stroke="#1b4332" strokeWidth="2" />
+          <ellipse cx="40" cy="34" rx="8" ry="10" transform="rotate(15 40 34)" fill="#52b788" stroke="#1b4332" strokeWidth="2" />
+          <circle cx="23" cy="32" r="2" fill="#d8f3dc" /><circle cx="38" cy="30" r="2" fill="#d8f3dc" />
+        </g>
+      )}
+      {id === 'food-dates' && (
+        <g>
+          <ellipse cx="25" cy="36" rx="9" ry="13" transform="rotate(-25 25 36)" fill="#a45a2a" stroke="#532812" strokeWidth="2" />
+          <ellipse cx="40" cy="35" rx="9" ry="13" transform="rotate(22 40 35)" fill="#c07a44" stroke="#532812" strokeWidth="2" />
+          <path d="M22 29 Q25 35 28 41 M38 28 Q41 35 43 41" stroke="#e9b872" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+        </g>
+      )}
+      {id === 'food-watermelon' && (
+        <g>
+          <path d="M10 38 A22 22 0 0 0 54 38 Z" fill="#2d6a4f" stroke="#1b4332" strokeWidth="2.2" />
+          <path d="M14 38 A18 18 0 0 0 50 38 Z" fill="#ff5d73" />
+          <circle cx="24" cy="44" r="1.8" fill="#1e2438" /><circle cx="32" cy="47" r="1.8" fill="#1e2438" /><circle cx="40" cy="44" r="1.8" fill="#1e2438" />
+        </g>
+      )}
+      {id === 'food-orange' && (
+        <g>
+          <circle cx="32" cy="36" r="17" fill="#ffa94d" stroke="#8a440c" strokeWidth="2.2" />
+          <ellipse cx="37" cy="17" rx="7" ry="3.5" transform="rotate(-20 37 17)" fill="#52b788" stroke="#1b4332" strokeWidth="1.6" />
+          <circle cx="25" cy="30" r="3" fill="#fff3c4" opacity=".6" />
+        </g>
+      )}
+      {id === 'food-figs' && (
+        <g>
+          <path d="M26 20 Q16 32 18 42 A11 11 0 0 0 36 42 Q38 32 28 20 Z" fill="#7b4b94" stroke="#3b1d52" strokeWidth="2" />
+          <path d="M40 23 Q32 34 34 44 A10 10 0 0 0 50 44 Q52 34 42 23 Z" fill="#9c6ade" stroke="#3b1d52" strokeWidth="2" />
+          <circle cx="42" cy="41" r="4" fill="#ff8fab" opacity=".8" />
+        </g>
+      )}
+      {id === 'food-falafel' && (
+        <g>
+          <circle cx="24" cy="38" r="11" fill="#c98532" stroke="#5e3711" strokeWidth="2" />
+          <circle cx="40" cy="38" r="11" fill="#d99b43" stroke="#5e3711" strokeWidth="2" />
+          <circle cx="32" cy="27" r="11" fill="#e3ab52" stroke="#5e3711" strokeWidth="2" />
+          <circle cx="29" cy="25" r="1.6" fill="#fff4d1" /><circle cx="35" cy="28" r="1.6" fill="#fff4d1" />
+        </g>
+      )}
+      {id === 'food-zaatar' && (
+        <g>
+          <circle cx="32" cy="34" r="20" fill="#e9b872" stroke="#7c4a1d" strokeWidth="2.2" />
+          <circle cx="32" cy="34" r="15" fill="#407a49" />
+          <circle cx="26" cy="30" r="1.8" fill="#e9c46a" /><circle cx="36" cy="29" r="1.8" fill="#e9c46a" />
+          <circle cx="31" cy="38" r="1.8" fill="#e9c46a" /><circle cx="39" cy="37" r="1.5" fill="#e9c46a" />
+        </g>
+      )}
+      {id === 'food-sardine' && (
+        <g>
+          <path d="M12 34 Q28 20 48 34 Q28 48 12 34 Z" fill="#63b3ed" stroke="#1e486e" strokeWidth="2.2" />
+          <polygon points="46,34 56,25 56,43" fill="#4299e1" stroke="#1e486e" strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="21" cy="32" r="2.2" fill="#1a202c" /><path d="M27 29 Q33 34 27 39" fill="none" stroke="#bee3f8" strokeWidth="1.8" />
+        </g>
+      )}
+      {id === 'food-maamoul' && (
+        <g>
+          <circle cx="32" cy="34" r="18" fill="#f6c453" stroke="#855217" strokeWidth="2.2" />
+          <circle cx="32" cy="34" r="12" fill="none" stroke="#c98524" strokeWidth="1.8" strokeDasharray="3 3" />
+          <path d="M32 22 V46 M20 34 H44" stroke="#c98524" strokeWidth="1.6" opacity=".65" />
+          <circle cx="32" cy="34" r="4" fill="#a45a2a" />
+        </g>
+      )}
+
+      {/* Mowja's Room Decor (11 Gold room items) */}
+      {id === 'room-rug' && (
+        <g>
+          <rect x="8" y="20" width="48" height="26" rx="5" fill="#e07a5f" stroke="#6b2d21" strokeWidth="2.2" />
+          <rect x="14" y="25" width="36" height="16" rx="2" fill="#f4d58d" stroke="#9e3d2a" strokeWidth="1.8" />
+          <polygon points="32,27 38,33 32,39 26,33" fill="#2a9d8f" />
+        </g>
+      )}
+      {id === 'room-lantern' && (
+        <g>
+          <path d="M26 16 H38 L42 24 V44 L36 50 H28 L22 44 V24 Z" fill="#f6c453" stroke="#6d3c14" strokeWidth="2.2" />
+          <rect x="27" y="26" width="10" height="16" rx="3" fill="#fff7c2" />
+          <path d="M28 16 Q32 9 36 16" fill="none" stroke="#6d3c14" strokeWidth="2.2" />
+        </g>
+      )}
+      {id === 'room-olive-plant' && (
+        <g>
+          <path d="M22 40 H42 L39 54 H25 Z" fill="#c97b4b" stroke="#66341a" strokeWidth="2" />
+          <path d="M32 40 V22 M32 32 L22 24 M32 30 L42 22" stroke="#2d6a4f" strokeWidth="2.6" strokeLinecap="round" />
+          <ellipse cx="22" cy="23" rx="6" ry="3.5" transform="rotate(-25 22 23)" fill="#52b788" />
+          <ellipse cx="42" cy="21" rx="6" ry="3.5" transform="rotate(25 42 21)" fill="#74c69d" />
+          <ellipse cx="32" cy="18" rx="5" ry="3.5" fill="#52b788" />
+        </g>
+      )}
+      {id === 'room-cushion' && (
+        <g>
+          <rect x="12" y="20" width="40" height="28" rx="12" fill="#a78bfa" stroke="#4c1d95" strokeWidth="2.2" />
+          <path d="M35 27 A7 7 0 1 0 41 39 A5.5 5.5 0 1 1 35 27 Z" fill="#fde047" />
+        </g>
+      )}
+      {id === 'room-bookshelf' && (
+        <g>
+          <rect x="12" y="16" width="40" height="34" rx="4" fill="#c68b59" stroke="#5c3518" strokeWidth="2.2" />
+          <line x1="12" y1="33" x2="52" y2="33" stroke="#5c3518" strokeWidth="2.2" />
+          <rect x="16" y="20" width="6" height="11" fill="#ef476f" /><rect x="24" y="21" width="6" height="10" fill="#118ab2" />
+          <rect x="32" y="19" width="6" height="12" fill="#06d6a0" /><rect x="18" y="36" width="7" height="11" fill="#ffd166" />
+          <rect x="28" y="37" width="7" height="10" fill="#a78bfa" />
+        </g>
+      )}
+      {id === 'room-clock' && (
+        <g>
+          <circle cx="32" cy="34" r="18" fill="#fff7e6" stroke="#854d1b" strokeWidth="3.5" />
+          <path d="M32 34 V23 M32 34 L40 38" stroke="#3b2210" strokeWidth="2.6" strokeLinecap="round" />
+          <circle cx="32" cy="34" r="2.5" fill="#e76f51" />
+        </g>
+      )}
+      {id === 'room-sea-window' && (
+        <g>
+          <rect x="12" y="14" width="40" height="36" rx="8" fill="#60a5fa" stroke="#5c3b1e" strokeWidth="3" />
+          <circle cx="42" cy="23" r="4.5" fill="#fde047" />
+          <path d="M14 38 Q24 33 32 38 T50 38 V48 H14 Z" fill="#2563eb" />
+          <line x1="32" y1="14" x2="32" y2="50" stroke="#5c3b1e" strokeWidth="2.2" />
+        </g>
+      )}
+      {id === 'room-painting' && (
+        <g>
+          <rect x="10" y="16" width="44" height="32" rx="4" fill="#1e3a5f" stroke="#d99b43" strokeWidth="3.5" />
+          <path d="M14 40 Q32 24 50 40" fill="none" stroke="#7bead6" strokeWidth="3" />
+          <circle cx="32" cy="25" r="4" fill="#ffe587" />
+        </g>
+      )}
+      {id === 'room-tea-tray' && (
+        <g>
+          <ellipse cx="32" cy="44" rx="22" ry="7" fill="#d4a373" stroke="#663c18" strokeWidth="2" />
+          <rect x="20" y="28" width="12" height="14" rx="3" fill="#fff7e6" stroke="#663c18" strokeWidth="1.8" />
+          <rect x="22" y="32" width="8" height="8" fill="#81c784" />
+          <circle cx="40" cy="37" r="5" fill="#f6c453" stroke="#663c18" strokeWidth="1.8" />
+        </g>
+      )}
+      {id === 'room-hammock' && (
+        <g>
+          <path d="M10 22 Q32 50 54 22" fill="none" stroke="#60a5fa" strokeWidth="6" strokeLinecap="round" />
+          <path d="M14 26 Q32 45 50 26" fill="none" stroke="#dbeafe" strokeWidth="2.5" strokeDasharray="4 4" />
+          <line x1="10" y1="22" x2="10" y2="12" stroke="#7c4a1d" strokeWidth="2" />
+          <line x1="54" y1="22" x2="54" y2="12" stroke="#7c4a1d" strokeWidth="2" />
+        </g>
+      )}
+      {id === 'room-star-mobile' && (
+        <g>
+          <path d="M16 16 Q32 22 48 16" fill="none" stroke="#d99b43" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="20" y1="18" x2="20" y2="34" stroke="#cbd5e1" strokeWidth="1.5" />
+          <line x1="32" y1="20" x2="32" y2="42" stroke="#cbd5e1" strokeWidth="1.5" />
+          <line x1="44" y1="18" x2="44" y2="32" stroke="#cbd5e1" strokeWidth="1.5" />
+          <polygon points="20,30 22,35 27,35 23,38 24,43 20,40 16,43 17,38 13,35 18,35" fill="#fde047" />
+          <polygon points="32,38 34,43 39,43 35,46 36,51 32,48 28,51 29,46 25,43 30,43" fill="#7bead6" />
+          <polygon points="44,28 46,33 51,33 47,36 48,41 44,38 40,41 41,36 37,33 42,33" fill="#fde047" />
+        </g>
+      )}
     </svg>
   )
 }

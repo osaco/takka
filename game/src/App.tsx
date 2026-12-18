@@ -34,6 +34,8 @@ import {Icon} from './Icon'
 import {Balance,Lanterns} from './ValleyGames'
 import {ValleyPlayHub} from './ValleyModes'
 import {SplashLoader} from './SplashLoader'
+import {awardGoldWithKey,GOLD_RATES,hasPendingRoomAttention} from './care-store'
+import {RoomScreen} from './RoomScreen'
 import {LoadoutBadges,SideShopDock,TakkaShopModal,TakkaShopPanel} from './TakkaShop'
 import {StageReviewGate,StoryCutscene} from './StoryCutscene'
 import {ChestModal} from './ChestModal'
@@ -68,9 +70,9 @@ import {
   WEEKLY_QUESTS,
   XP_RATES,
 } from './gems-store'
-import type {EconomyState} from './gems-store'
+import type {EconomyState,ShopCategory} from './gems-store'
 
-type Screen='home'|'map'|'play'|'family'|'school'|'schoolPlay'
+type Screen='home'|'map'|'play'|'family'|'school'|'schoolPlay'|'room'
 type HomeTab='journey'|'workshops'|'schoolPortal'|'shop'
 const num=(n:number)=>n.toLocaleString('ar-EG')
 function download(content:string,name:string){const u=URL.createObjectURL(new Blob([content],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
@@ -86,7 +88,8 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  const [talking,setTalking]=useState(false),[themeOn,setThemeOn]=useState(false),[streak,setStreak]=useState(0),[hopping,setHopping]=useState(false)
  const [hearts,setHearts]=useState(3)
  const [splashing,setSplashing]=useState(()=>{try{return sessionStorage.getItem('takka:splashed')!=='1'}catch{return true}})
- const [shopOpen,setShopOpen]=useState(false),[cutsceneStage,setCutsceneStage]=useState<Stage|null>(null)
+ const [shopOpen,setShopOpen]=useState(false)
+ const [shopInitialCat,setShopInitialCat]=useState<ShopCategory|undefined>(undefined),[cutsceneStage,setCutsceneStage]=useState<Stage|null>(null)
  const [chestPopup,setChestPopup]=useState<{title:string;rewards:ChestRewardCard[]}|null>(null)
  const [stageReview,setStageReview]=useState<StageReviewRound|null>(null)
  const file=useRef<HTMLInputElement>(null), head=useRef<HTMLElement>(null), hopTimer=useRef<number|null>(null)
@@ -269,13 +272,15 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
      const stamped=!state.completed[l.id]&&route.length===5&&route.every(x=>s.completed[x.id])
      const nowMastered=lessonStatus(s,l).mastered
      playSfx(stamped?'stage-stamp':'lesson-complete',setting)
-     const {next:nextEco}=rewardLessonCompletion(economy,day,l.id,{
+     let {next:nextEco}=rewardLessonCompletion(economy,day,l.id,{
        isReview:a.mode==='review',
        stamped,
        noHint:!usedHintRef.current,
        perfect:!usedHintRef.current&&!hadMistakeRef.current,
        newlyMastered:!wasMastered&&nowMastered,
      })
+     nextEco=awardGoldWithKey(nextEco,day,`lesson:${l.id}`,GOLD_RATES.lessonComplete).next
+     if(stamped)nextEco=awardGoldWithKey(nextEco,day,`stamp:${l.id}`,GOLD_RATES.stageStamp).next
      updateEconomy(nextEco,isSchool?profile.learning:s)
      if(stamped&&!isSchool)setCutsceneStage(stageFor(l))
    }
@@ -324,7 +329,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  function openChest(){
    if(day!==localDay()){setDay(localDay());return}
    if(profile.opened?.includes(day)) return
-   const nextEco=recordDayMetric(economy,day,'chests',1,15,XP_RATES.dailyChest)
+   const nextEco=recordDayMetric(economy,day,'chests',1,15,XP_RATES.dailyChest,Math.round(15*GOLD_RATES.gemRewardMultiplier))
    if(updateProfile({opened:[...(profile.opened??[]),day],economy:saveEconomy(profile.id,nextEco)})){
      setChestPopup({
        title:'صندوق الكنز اليومي',
@@ -339,11 +344,11 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  function handleSolveRiddle(riddleDay:string){
    const cur=economy.solvedRiddles??[]
    if(cur.includes(riddleDay))return
-   const nextEco=recordDayMetric({...economy,solvedRiddles:[...cur,riddleDay]},day,'workshops',1,8,XP_RATES.riddle)
+   const nextEco=recordDayMetric({...economy,solvedRiddles:[...cur,riddleDay]},day,'workshops',1,8,XP_RATES.riddle,Math.round(8*GOLD_RATES.gemRewardMultiplier))
    updateEconomy(nextEco)
  }
  function handleWorkshopWin(){
-   const nextEco=recordDayMetric(economy,day,'workshops',1,4,XP_RATES.workshop)
+   const nextEco=recordDayMetric(economy,day,'workshops',1,4,XP_RATES.workshop,Math.round(4*GOLD_RATES.gemRewardMultiplier))
    updateEconomy(nextEco)
  }
  function handleActivitySfx(kind:ActivitySfxKind,stepNum?:number){
@@ -360,7 +365,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  return <div className={'app '+(setting.quiet?'quiet':'')} data-motion={reducedMotion?'reduced':undefined} data-theme={economy.equipped.theme}>{splashing&&<SplashLoader reducedMotion={reducedMotion} onDone={()=>{try{sessionStorage.setItem('takka:splashed','1')}catch{/* ignore */}setSplashing(false)}}/>}<header className="top"><button className="brandBtn" onClick={()=>{playSfx('tap',setting);nav('home')}} aria-label="الرئيسية">{brand}</button><span className="brandDivider"/><span className="region">وادي الفوانيس</span><button type="button" className="gemBtn" aria-label={`المتجر والمهام، رصيدك ${num(economy.gems)} جوهرة`} onClick={()=>{playSfx('tap',setting);setShopOpen(true)}}><GemIcon size={16}/> {num(economy.gems)}</button><button className="familyBtn" onClick={()=>{playSfx('tap',setting);nav(screen==='family'?'home':'family')}}><Icon name={screen==='family'?'home':'person'} size={18}/>{screen==='family'?'الرئيسية':'للأسرة'}</button></header>
  <main tabIndex={-1} ref={head}>
  {problem&&<div className="alert" role="alert">{problem} <button onClick={()=>{try{download(localStorage.getItem(SAVE_KEY)??JSON.stringify(save),'takka-recovery.json')}catch{download(JSON.stringify(save),'takka-recovery.json')}}}>تنزيل نسخة للاستعادة</button><button onClick={()=>location.reload()}>إعادة فتح</button></div>}
- {screen==='home'&&<><section className="hero"><Landscape chapter={1}/><div className="heroShade"/><div className="heroText"><span className="eyebrow"><Icon name="star" size={16}/> حكايات وادي الفوانيس</span><h1>رحلة <em>الضوء</em></h1><p>رافق موجة من جسر البلّور إلى منارة الساحل. حلّ الألغاز واجمع أختام الرحلة ونقاط الخبرة.</p><div className="actions"><button className="primary" onClick={()=>{if(a&&l)begin(l);else map()}}>{a||done?'تابع الرحلة':'ابدأ الرحلة'} <Icon name="back"/></button>{listen(opening)}</div><div className="themeAudioRow"><button type="button" className="audioPill" aria-pressed={themeOn} disabled={setting.muted||setting.quiet||!musicLevel(setting)} onClick={handleToggleTheme}><Icon name="sound" size={16}/> {themeOn?'إيقاف أغنية تكة':'أغنية تكة'}</button><button type="button" className="audioPill" onClick={()=>{triggerHop();void playGirlVoice('welcome',setting)}}><Icon name="star" size={16}/> ترحيب موجة</button></div></div><div className="heroFriend"><button type="button" className={'takka-hoppable'+(!reducedMotion&&hopping?' is-hopping':'')} aria-label="سلّم على موجة" onClick={triggerHop}><Character hero="mowja" pose={talking?'dialogue':'idle'} talking={talking} skin={economy.equipped.skin} pet={economy.equipped.pet}/></button><LoadoutBadges equipped={economy.equipped}/></div><span className="sceneTag"><i/> الجسر عند الغروب</span></section>
+ {screen==='home'&&<><section className="hero"><Landscape chapter={1}/><div className="heroShade"/><div className="heroText"><span className="eyebrow"><Icon name="star" size={16}/> حكايات وادي الفوانيس</span><h1>رحلة <em>الضوء</em></h1><p>رافق موجة من جسر البلّور إلى منارة الساحل. حلّ الألغاز واجمع أختام الرحلة ونقاط الخبرة.</p><div className="actions"><button className="primary" onClick={()=>{if(a&&l)begin(l);else map()}}>{a||done?'تابع الرحلة':'ابدأ الرحلة'} <Icon name="back"/></button>{listen(opening)}</div><div className="themeAudioRow"><button type="button" className="audioPill" aria-pressed={themeOn} disabled={setting.muted||setting.quiet||!musicLevel(setting)} onClick={handleToggleTheme}><Icon name="sound" size={16}/> {themeOn?'إيقاف أغنية تكة':'أغنية تكة'}</button><button type="button" className="audioPill" onClick={()=>{triggerHop();void playGirlVoice('welcome',setting)}}><Icon name="star" size={16}/> ترحيب موجة</button></div></div><div className="heroFriend"><button type="button" style={{position:'relative'}} className={'takka-hoppable'+(!reducedMotion&&hopping?' is-hopping':'')} aria-label="افتح غرفة موجة" onClick={()=>{triggerHop();playSfx('panel-reveal',setting);nav('room')}}><Character hero="mowja" pose={talking?'dialogue':'idle'} talking={talking} skin={economy.equipped.skin} pet={economy.equipped.pet}/>{hasPendingRoomAttention(economy,profile.id,day)&&<span className="mowjaRoomDot" aria-hidden="true"/>}</button><LoadoutBadges equipped={economy.equipped}/></div><span className="sceneTag"><i/> الجسر عند الغروب</span></section>
  {schoolLessons.length>0&&<SchoolEntry grade={schoolGrade} state={school} lessons={schoolLessons} day={day} enter={()=>{playSfx('hero-hop',setting);nav('school')}}/>}
  <section className="panel homeBelow">
   <div className="xpStrip" aria-label={`المستوى ${num(xpInfo.level)} — ${xpInfo.title}`}>
@@ -456,7 +461,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  <p className="prompt"><MathText text={scene.prompt}/>{!scene.audio?.startsWith('en.')&&readAloud(scene.prompt,'اقرأ لي')}</p>{scene.role==='MODEL'&&(isSchool&&TeachingLab?<Suspense fallback={null}><TeachingLab lesson={l} onSfx={kind=>playSfx(kind,setting)}/></Suspense>:<MathModel lessonId={l.id}/>)}<ActivityView key={a.id+'-'+a.index} scene={scene} selection={a.selection} disabled={!!a.feedback} onSelectionChange={v=>change(setSelection(state,l,v))} readChoiceText={false} onPlayAudio={id=>voice(id)} onSfx={handleActivitySfx}/>
  {scene.hint&&<aside className="hint"><MathText text={scene.hint}/> {listen(scene.hint)}{readAloud(scene.hint,'اقرأ التلميح')}</aside>}
  {a.feedback&&<aside role="status" className={'feedback '+(a.feedback==='correct'?'good':'teach')}>{a.feedback==='correct'&&!setting.quiet&&<span className="feedback__burst" aria-hidden="true">{activeSparks.map((sp,idx)=><i key={idx} className="feedback__spark" style={{'--sl':sp.sl,'--sx':sp.sx,'--sy':sp.sy,'--sc':sp.sc,'--sd':sp.sd} as CSSProperties}/>)}</span>}<strong>{a.feedback==='correct'?'أحسنت!':'لنتعلّم معًا'}</strong><p><MathText text={scene.explanation}/></p>{scene.explanation&&listen(scene.explanation)}</aside>}
- <div className="controls">{a.feedback||!scene.hasAnswer?<button className="primary" onClick={step}>متابعة <Icon name="back"/></button>:<><button className="primary" disabled={!a.selection.length} onClick={()=>{let s=submitAnswer(state,l,day);const fb=s.active?.feedback;if(fb==='try-again'){const sc=currentScene(s,l);if(sc?.hasHint&&!sc.hint){s=useHint(s,l);usedHintRef.current=true}}if(change(s)){if(fb==='correct'){const nextStreak=streak+1;setStreak(nextStreak);playSfx(a.mode==='review'?'lantern-glow':nextStreak>=3?'streak-up':'correct',setting);let eco=recordDayMetric(economy,day,'correct',1,nextStreak>=3?2:0);eco=recordDayMetric(eco,day,domainToQuestMetric(l.domain),1);if(!scene.hint){noHintRunRef.current+=1;eco=recordDayMetric(eco,day,'noHintStreak',noHintRunRef.current)}else{noHintRunRef.current=0}if(!hadMistakeOnActivityRef.current&&!scene.hint){eco=rewardFirstTryCorrect(eco,day,`${l.id}:${a.queue[a.index]}`).next}if(hadMistakeOnActivityRef.current){eco={...eco,comebacksTotal:(eco.comebacksTotal??0)+1}}if(a.mode==='review')eco=recordDayMetric(eco,day,'reviews',1,3);updateEconomy(eco,isSchool?profile.learning:s);playRandomCheer(setting)}else if(fb==='try-again'){hadMistakeRef.current=true;hadMistakeOnActivityRef.current=true;noHintRunRef.current=0;setStreak(0);setHearts(h=>Math.max(0,h-1));playSfx('try-again',setting);if(!setting.quiet)void playGirlVoice('coach-try-again',setting)}}}}>تحقّق <Icon name="check"/></button>{scene.hasHint&&!scene.hint&&<button className="lightBtn" onClick={()=>{usedHintRef.current=true;noHintRunRef.current=0;const s=useHint(state,l);if(change(s)){playSfx('hint',setting);const h=currentScene(s,l)?.hint;if(h)voice(h)}}}>ساعدني <Icon name="help"/></button>}</>}</div></>:<><StoryComic lesson={l} outcome={a.phase==='consequence'} applied={a.applied} quiet={setting.quiet} talking={talking}/><div className="storyBody"><span className="kicker">{a.phase==='story'?'من دفتر موجة':a.applied?'أثر مغامرتك':'استراحة تدريب'}</span><h1>{l.title}</h1><p>{line}</p><div className="actions"><button className="primary" onClick={step}>{a.phase==='story'?'انطلق':'العودة إلى الطريق'} <Icon name="back"/></button>{a.phase==='story'&&storyVoiceId(l.id)&&<button type="button" className="listen" onClick={()=>void playGirlVoice(storyVoiceId(l.id)!,setting)}><Icon name="sound" size={19}/> اسمع الحكاية</button>}{a.phase==='consequence'&&a.applied&&consequenceVoiceId(l.id)&&<button type="button" className="listen" onClick={()=>void playGirlVoice(consequenceVoiceId(l.id)!,setting)}><Icon name="sound" size={19}/> اسمع النتيجة</button>}{line&&listen(line)}{a.phase==='story'&&<button className="textButton" onClick={step}>تخطّ الحكاية</button>}</div></div></>}
+ <div className="controls">{a.feedback||!scene.hasAnswer?<button className="primary" onClick={step}>متابعة <Icon name="back"/></button>:<><button className="primary" disabled={!a.selection.length} onClick={()=>{let s=submitAnswer(state,l,day);const fb=s.active?.feedback;if(fb==='try-again'){const sc=currentScene(s,l);if(sc?.hasHint&&!sc.hint){s=useHint(s,l);usedHintRef.current=true}}if(change(s)){if(fb==='correct'){const nextStreak=streak+1;setStreak(nextStreak);playSfx(a.mode==='review'?'lantern-glow':nextStreak>=3?'streak-up':'correct',setting);let eco=recordDayMetric(economy,day,'correct',1,nextStreak>=3?2:0);eco=recordDayMetric(eco,day,domainToQuestMetric(l.domain),1);if(!scene.hint){noHintRunRef.current+=1;eco=recordDayMetric(eco,day,'noHintStreak',noHintRunRef.current)}else{noHintRunRef.current=0}if(!hadMistakeOnActivityRef.current&&!scene.hint){eco=rewardFirstTryCorrect(eco,day,`${l.id}:${a.queue[a.index]}`).next}if(hadMistakeOnActivityRef.current){eco={...eco,comebacksTotal:(eco.comebacksTotal??0)+1}}if(a.mode==='review')eco=recordDayMetric(eco,day,'reviews',1,3);eco=awardGoldWithKey(eco,day,`ans:${l.id}:${a.queue[a.index]}`,a.mode==='review'?GOLD_RATES.reviewCorrect:GOLD_RATES.correct).next;updateEconomy(eco,isSchool?profile.learning:s);playRandomCheer(setting)}else if(fb==='try-again'){hadMistakeRef.current=true;hadMistakeOnActivityRef.current=true;noHintRunRef.current=0;setStreak(0);setHearts(h=>Math.max(0,h-1));playSfx('try-again',setting);if(!setting.quiet)void playGirlVoice('coach-try-again',setting)}}}}>تحقّق <Icon name="check"/></button>{scene.hasHint&&!scene.hint&&<button className="lightBtn" onClick={()=>{usedHintRef.current=true;noHintRunRef.current=0;const s=useHint(state,l);if(change(s)){playSfx('hint',setting);const h=currentScene(s,l)?.hint;if(h)voice(h)}}}>ساعدني <Icon name="help"/></button>}</>}</div></>:<><StoryComic lesson={l} outcome={a.phase==='consequence'} applied={a.applied} quiet={setting.quiet} talking={talking}/><div className="storyBody"><span className="kicker">{a.phase==='story'?'من دفتر موجة':a.applied?'أثر مغامرتك':'استراحة تدريب'}</span><h1>{l.title}</h1><p>{line}</p><div className="actions"><button className="primary" onClick={step}>{a.phase==='story'?'انطلق':'العودة إلى الطريق'} <Icon name="back"/></button>{a.phase==='story'&&storyVoiceId(l.id)&&<button type="button" className="listen" onClick={()=>void playGirlVoice(storyVoiceId(l.id)!,setting)}><Icon name="sound" size={19}/> اسمع الحكاية</button>}{a.phase==='consequence'&&a.applied&&consequenceVoiceId(l.id)&&<button type="button" className="listen" onClick={()=>void playGirlVoice(consequenceVoiceId(l.id)!,setting)}><Icon name="sound" size={19}/> اسمع النتيجة</button>}{line&&listen(line)}{a.phase==='story'&&<button className="textButton" onClick={step}>تخطّ الحكاية</button>}</div></div></>}
  </section>}
  {screen==='family'&&<section className="panel family"><span className="kicker">دفتر الأسرة</span><h1>رحلة {profile.name}</h1><p>تبقى ملفات الأطفال على هذا الجهاز. لا نرسل أسماء أو نتائج إلى خادم.</p>
  <label>ملف الطفل <select value={profile.id} onChange={e=>{persist({...save,active:e.target.value});chooseGrade(null);msg('')}}>{save.profiles.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><form onSubmit={e=>{e.preventDefault();if(save.profiles.length>=64)return msg('امتلأت قائمة الملفات.');const p=newProfile(pname);if(persist({...save,active:p.id,profiles:[...save.profiles,p]})){chooseGrade(null);name('');msg('أُضيف ملف مستقل.')}}}><label>اسم مستعار <input maxLength={32} value={pname} onChange={e=>name(e.target.value)} required/></label><button className="lightBtn">إضافة طفل</button></form>
@@ -468,13 +473,14 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  <h2>النسخة الاحتياطية</h2><p>الاستعادة تضيف ملفات منفصلة وتُبقي الملفات الحالية، وتشمل الجواهر والخبرة والمقتنيات والمهام. خزّن النسخة في مكان خاص.</p><div className="actions"><button className="lightBtn" onClick={()=>download(JSON.stringify(save),'takka-valley-backup.json')}>تنزيل نسخة</button><button className="lightBtn" onClick={()=>file.current?.click()}>استعادة نسخة</button><input type="file" ref={file} hidden accept=".json,application/json" onChange={async e=>{const input=e.currentTarget, f=input.files?.[0];if(!f)return;try{if(f.size>MAX_BACKUP_BYTES)throw Error();const data=parseBackup(await f.text(),lessons,schoolLessons);if(persist(importCopies(save,data))){chooseGrade(null);msg('أضيفت الملفات المستعادة مع الجواهر والخبرة والمقتنيات.')}}catch{msg('تعذّرت الاستعادة. لم تتغيّر الملفات الحالية.')}input.value=''}}/></div><button className="primary" onClick={map}>إلى الرحلة <Icon name="back"/></button></section>}
  {message&&<div role="status" className="notice">{message}<button onClick={()=>msg('')} aria-label="إغلاق">×</button></div>}
  </main>
- {(screen==='home'||screen==='map'||screen==='school')&&<SideShopDock gems={economy.gems} readyCount={readyBadgeCount} onOpen={()=>{playSfx('panel-reveal',setting);setShopOpen(true)}}/>}
- {shopOpen&&<TakkaShopModal profileId={profile.id} day={day} learning={profile.learning} openedChestsCount={openedCount} economy={economy} settings={setting} lessonsList={lessons} onUpdate={updateEconomy} onClose={()=>setShopOpen(false)}/>}
+ {screen==='room'&&<RoomScreen profileId={profile.id} day={day} learning={profile.learning} lessonsList={lessons} economy={economy} settings={setting} onUpdateEconomy={next=>updateEconomy(next)} onBackHome={()=>nav('home')} onGoMap={map} onOpenShop={initialCat=>{setShopInitialCat(initialCat);setShopOpen(true)}}/>}
+ {(screen==='home'||screen==='map'||screen==='school')&&<SideShopDock gems={economy.gems} gold={economy.gold??0} readyCount={readyBadgeCount} onOpen={()=>{playSfx('panel-reveal',setting);setShopInitialCat(undefined);setShopOpen(true)}}/>}
+ {shopOpen&&<TakkaShopModal profileId={profile.id} day={day} learning={profile.learning} openedChestsCount={openedCount} economy={economy} settings={setting} lessonsList={lessons} initialCategory={shopInitialCat} onUpdate={updateEconomy} onClose={()=>{setShopOpen(false);setShopInitialCat(undefined)}}/>}
  {cutsceneStage&&<StoryCutscene stage={cutsceneStage} settings={setting} reducedMotion={reducedMotion} onClose={()=>setCutsceneStage(null)}/>}
  {chestPopup&&<ChestModal title={chestPopup.title} rewards={chestPopup.rewards} settings={setting} reducedMotion={reducedMotion} onClose={()=>setChestPopup(null)}/>}
  {stageReview&&<StageReviewModal round={stageReview} settings={setting} skin={economy.equipped.skin} pet={economy.equipped.pet} extraHearts={extraHearts} onUseExtraHeart={()=>{consumeExtraHeart()}} onComplete={()=>{
    const doneStages=Array.from(new Set([...(economy.stageReviewsDone??[]),stageReview.stageIndex]))
-   const nextEco=recordDayMetric({...economy,stageReviewsDone:doneStages},day,'reviews',1,25,XP_RATES.stageReview)
+   const nextEco=recordDayMetric({...economy,stageReviewsDone:doneStages},day,'reviews',1,25,XP_RATES.stageReview,Math.round(25*GOLD_RATES.gemRewardMultiplier))
    updateEconomy(nextEco)
    setStageReview(null)
    setChestPopup({

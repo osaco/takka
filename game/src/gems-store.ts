@@ -1,6 +1,16 @@
 import type { LearningState } from './engine'
 import { lessonStatus } from './engine'
 import type { Lesson } from './schema'
+import {
+  defaultCareState,
+  GOLD_RATES,
+  normalizeCareState,
+  normalizeFoodInventory,
+  normalizeRoomDecor,
+  pruneGoldSources,
+} from './care-store'
+import type { CareState, RoomDecorState } from './care-store'
+import { FOOD_CATALOG, ROOM_DECOR_CATALOG } from './food-catalog'
 
 export const XP_MODEL_VERSION = 2
 
@@ -24,7 +34,7 @@ export const PERFECT_LESSON_BONUS_GEMS = 5
 export const WEEKLY_CHEST_DAYS_TARGET = 5
 export const WEEKLY_CHEST_REWARD_GEMS = 35
 
-export type ShopCategory = 'skin' | 'pet' | 'boost' | 'vfx' | 'theme' | 'palette' | 'decor' | 'drawing'
+export type ShopCategory = 'skin' | 'pet' | 'boost' | 'vfx' | 'theme' | 'palette' | 'decor' | 'drawing' | 'food' | 'roomDecor'
 export type ItemRarity = 'common' | 'rare' | 'epic' | 'legendary'
 
 export type ShopItem = {
@@ -34,6 +44,7 @@ export type ShopItem = {
   name: string
   description: string
   price: number
+  currency?: 'gem' | 'gold'
   accent: string
   consumable?: boolean
   colors?: string[]
@@ -147,7 +158,12 @@ export type EconomyState = {
   xpModelVersion?: number
   maxLevelReached?: number
   gems: number
+  gold?: number
   bonusXp?: number
+  care?: CareState
+  food?: Record<string, number>
+  decor?: RoomDecorState
+  goldSources?: Record<string, string[]>
   owned: string[]
   inventory?: Record<string, number>
   activeBoosts?: { xpCharges: number; streakShield: boolean }
@@ -216,6 +232,31 @@ export const SHOP_ITEMS: ShopItem[] = [
   { id: 'draw-nuqta-library', category: 'drawing', rarity: 'rare', name: 'لوحة مكتبة الفوانيس', description: 'صفحة تلوين لنقطة بين الكتب والفوانيس الطائرة.', price: 220, accent: '#a78bfa' },
   { id: 'draw-addoud-garden', category: 'drawing', rarity: 'epic', name: 'لوحة بستان السحاب', description: 'صفحة تلوين لعدّود في بستان الزيتون والسحاب.', price: 400, accent: '#34d399' },
   { id: 'draw-coastal-lighthouse', category: 'drawing', rarity: 'legendary', name: 'لوحة منارة الساحل', description: 'لوحة بانورامية نادرة للثلاثي أمام منارة الساحل.', price: 590, accent: '#fbbf24' },
+
+  // Mowja's Room Food (Gold currency — consumable)
+  ...FOOD_CATALOG.map<ShopItem>(f => ({
+    id: f.id,
+    category: 'food',
+    rarity: f.isTreat ? 'rare' : 'common',
+    name: f.name,
+    description: f.description,
+    price: f.price,
+    currency: 'gold',
+    accent: f.accent,
+    consumable: true,
+  })),
+
+  // Mowja's Room Decor (Gold currency — permanent room furniture)
+  ...ROOM_DECOR_CATALOG.map<ShopItem>(d => ({
+    id: d.id,
+    category: 'roomDecor',
+    rarity: d.price >= 1000 ? 'epic' : d.price >= 700 ? 'rare' : 'common',
+    name: d.name,
+    description: d.description,
+    price: d.price,
+    currency: 'gold',
+    accent: d.accent,
+  })),
 ]
 
 /**
@@ -393,7 +434,12 @@ export function defaultEconomy(): EconomyState {
     xpModelVersion: XP_MODEL_VERSION,
     maxLevelReached: 1,
     gems: 20,
+    gold: 30,
     bonusXp: 0,
+    care: defaultCareState(),
+    food: { 'food-taboon': 1, 'food-lettuce': 1 },
+    decor: { owned: [], placed: [] },
+    goldSources: {},
     owned: ['sparks-gold', 'theme-sunset', 'palette-classic'],
     inventory: { 'extra-heart': 1 },
     activeBoosts: { xpCharges: 0, streakShield: false },
@@ -427,6 +473,7 @@ export function isEconomyState(x: unknown): x is EconomyState {
   if (!x || typeof x !== 'object' || Array.isArray(x)) return false
   const e = x as Record<string, unknown>
   if (typeof e.gems !== 'number' || !Number.isFinite(e.gems) || e.gems < 0 || e.gems > 1_000_000) return false
+  if (e.gold !== undefined && (typeof e.gold !== 'number' || !Number.isFinite(e.gold) || e.gold < 0 || e.gold > 10_000_000)) return false
   if (!Array.isArray(e.owned) || e.owned.some(v => typeof v !== 'string')) return false
   if (!e.equipped || typeof e.equipped !== 'object' || Array.isArray(e.equipped)) return false
   return true
@@ -467,7 +514,12 @@ export function normalizeEconomy(raw?: Partial<EconomyState> | null): EconomySta
         ? Math.floor(raw.maxLevelReached)
         : 1,
     gems: typeof raw.gems === 'number' && Number.isFinite(raw.gems) && raw.gems >= 0 ? raw.gems : base.gems,
+    gold: typeof raw.gold === 'number' && Number.isFinite(raw.gold) && raw.gold >= 0 ? Math.floor(raw.gold) : (base.gold ?? 30),
     bonusXp: typeof raw.bonusXp === 'number' && Number.isFinite(raw.bonusXp) && raw.bonusXp >= 0 ? raw.bonusXp : 0,
+    care: normalizeCareState(raw.care),
+    food: normalizeFoodInventory(raw.food),
+    decor: normalizeRoomDecor(raw.decor),
+    goldSources: pruneGoldSources(raw.goldSources),
     owned: Array.isArray(raw.owned) ? Array.from(new Set([...base.owned, ...raw.owned])) : base.owned,
     inventory: raw.inventory && typeof raw.inventory === 'object' ? { ...raw.inventory } : { 'extra-heart': 1 },
     activeBoosts: {
@@ -729,34 +781,44 @@ export function levelRewardGems(level: number): number {
   return Math.max(0, Math.floor(level) * 5)
 }
 
-export function claimLevelReward(economy: EconomyState, level: number, currentLevel: number): { next: EconomyState; gems: number } {
+function parallelGoldForGems(gems: number): number {
+  return Math.max(0, Math.round(gems * GOLD_RATES.gemRewardMultiplier))
+}
+
+export function claimLevelReward(economy: EconomyState, level: number, currentLevel: number): { next: EconomyState; gems: number; gold: number } {
   const claimed = economy.claimedLevelRewards ?? []
   if (level < 2 || level > currentLevel || claimed.includes(level)) {
-    return { next: economy, gems: 0 }
+    return { next: economy, gems: 0, gold: 0 }
   }
   const gems = levelRewardGems(level)
+  const gold = parallelGoldForGems(gems)
   return {
     gems,
+    gold,
     next: {
       ...economy,
       gems: economy.gems + gems,
+      gold: Math.max(0, economy.gold ?? 0) + gold,
       claimedLevelRewards: [...claimed, level],
     },
   }
 }
 
-export function claimStreakReward(economy: EconomyState, milestoneDays: number, currentStreak: number): { next: EconomyState; gems: number; xp: number } {
+export function claimStreakReward(economy: EconomyState, milestoneDays: number, currentStreak: number): { next: EconomyState; gems: number; xp: number; gold: number } {
   const milestone = STREAK_MILESTONES.find(m => m.days === milestoneDays)
   const claimed = economy.claimedStreakRewards ?? []
   if (!milestone || currentStreak < milestone.days || claimed.includes(milestone.days)) {
-    return { next: economy, gems: 0, xp: 0 }
+    return { next: economy, gems: 0, xp: 0, gold: 0 }
   }
+  const gold = parallelGoldForGems(milestone.gems)
   return {
     gems: milestone.gems,
     xp: milestone.xp,
+    gold,
     next: {
       ...economy,
       gems: economy.gems + milestone.gems,
+      gold: Math.max(0, economy.gold ?? 0) + gold,
       bonusXp: (economy.bonusXp ?? 0) + milestone.xp,
       claimedStreakRewards: [...claimed, milestone.days],
     },
@@ -767,20 +829,23 @@ export function claimWeeklyChest(
   economy: EconomyState,
   learning: LearningState,
   day: string,
-): { next: EconomyState; gems: number; xp: number; week: string } {
+): { next: EconomyState; gems: number; xp: number; gold: number; week: string } {
   const week = isoWeekKey(day)
   const claimed = economy.claimedWeeklyChests ?? []
   const daysActive = activeDaysInWeek(learning, day)
   if (daysActive < WEEKLY_CHEST_DAYS_TARGET || claimed.includes(week)) {
-    return { next: economy, gems: 0, xp: 0, week }
+    return { next: economy, gems: 0, xp: 0, gold: 0, week }
   }
+  const gold = parallelGoldForGems(WEEKLY_CHEST_REWARD_GEMS)
   return {
     week,
     gems: WEEKLY_CHEST_REWARD_GEMS,
     xp: XP_RATES.weeklyChest,
+    gold,
     next: {
       ...economy,
       gems: economy.gems + WEEKLY_CHEST_REWARD_GEMS,
+      gold: Math.max(0, economy.gold ?? 0) + gold,
       bonusXp: (economy.bonusXp ?? 0) + XP_RATES.weeklyChest,
       claimedWeeklyChests: [...claimed, week],
     },
@@ -897,6 +962,7 @@ export function recordDayMetric(
   delta: number,
   gemBonus = 0,
   xpBonus = 0,
+  goldBonus = 0,
 ): EconomyState {
   const cur = state.dayStats[day] ?? { lessons: 0, correct: 0, reviews: 0, chests: 0, workshops: 0 }
   const nextVal = metric === 'noHintStreak'
@@ -905,6 +971,7 @@ export function recordDayMetric(
   return {
     ...state,
     gems: state.gems + Math.max(0, gemBonus),
+    gold: Math.max(0, state.gold ?? 0) + Math.max(0, goldBonus),
     bonusXp: (state.bonusXp ?? 0) + Math.max(0, xpBonus),
     dayStats: {
       ...state.dayStats,
@@ -1018,6 +1085,7 @@ export function claimDailyQuest(economy: EconomyState, day: string, quest: Quest
     next: {
       ...economy,
       gems: economy.gems + quest.reward,
+      gold: Math.max(0, economy.gold ?? 0) + parallelGoldForGems(quest.reward),
       bonusXp: (economy.bonusXp ?? 0) + quest.xpReward,
       claimedQuests: { ...economy.claimedQuests, [day]: [...claimedToday, quest.id] },
     },
@@ -1035,6 +1103,7 @@ export function claimWeeklyQuest(economy: EconomyState, day: string, quest: Ques
     next: {
       ...economy,
       gems: economy.gems + quest.reward,
+      gold: Math.max(0, economy.gold ?? 0) + parallelGoldForGems(quest.reward),
       bonusXp: (economy.bonusXp ?? 0) + quest.xpReward,
       claimedWeeklyQuests: { ...(economy.claimedWeeklyQuests ?? {}), [wk]: [...claimedWk, quest.id] },
     },
@@ -1052,6 +1121,7 @@ export function claimMonthlyChallenge(economy: EconomyState, day: string, quest:
     next: {
       ...economy,
       gems: economy.gems + quest.reward,
+      gold: Math.max(0, economy.gold ?? 0) + parallelGoldForGems(quest.reward),
       bonusXp: (economy.bonusXp ?? 0) + quest.xpReward,
       claimedMonthlyQuests: { ...(economy.claimedMonthlyQuests ?? {}), [mk]: [...claimedMk, quest.id] },
     },
@@ -1072,6 +1142,7 @@ export function claimAchievementReward(
     next: {
       ...economy,
       gems: economy.gems + ach.gemReward,
+      gold: Math.max(0, economy.gold ?? 0) + parallelGoldForGems(ach.gemReward),
       bonusXp: (economy.bonusXp ?? 0) + ach.xpReward,
       claimedAchievements: [...claimed, ach.id],
     },

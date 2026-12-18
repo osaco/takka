@@ -33,7 +33,9 @@ import {
 import type {EconomyState,ItemRarity,QuestDifficulty,ShopCategory,ShopItem} from './gems-store'
 import {lessons as defaultLessons} from './lessons'
 import type {Lesson} from './schema'
-import {AchievementArt,GemIcon,ShopItemArt,XpShieldIcon} from './ShopArt'
+import {purchaseShopItem,toggleRoomDecor} from './care-store'
+import {findFood,isFoodUnlocked} from './food-catalog'
+import {AchievementArt,GemIcon,GoldCoinIcon,ShopItemArt,XpShieldIcon} from './ShopArt'
 import type {Settings} from './store'
 import './takka-shop.css'
 
@@ -48,6 +50,8 @@ const categoryLabels:Record<ShopCategory,string>={
   palette:'ألوان الوادي',
   decor:'زينة',
   drawing:'صفحات رسم',
+  food:'طعام موجة',
+  roomDecor:'ديكور الغرفة',
 }
 
 const rarityLabels:Record<ItemRarity,string>={
@@ -75,16 +79,17 @@ export function LoadoutBadges({equipped}:{equipped:EconomyState['equipped']}){
   </span>
 }
 
-export function SideShopDock({gems,readyCount,onOpen}:{gems:number;readyCount:number;onOpen:()=>void}){
-  return <button type="button" className="sideShopDock" aria-label={`فتح المتجر والمهام، رصيدك ${n(gems)} جوهرة`} onClick={onOpen}>
+export function SideShopDock({gems,gold,readyCount,onOpen}:{gems:number;gold?:number;readyCount:number;onOpen:()=>void}){
+  return <button type="button" className="sideShopDock" aria-label={`فتح المتجر والمهام، رصيدك ${n(gems)} جوهرة و${n(gold??0)} ذهب`} onClick={onOpen}>
     <span className="sideShopDock__art"><ShopItemArt id="star-crown" size={32}/></span>
     <span className="sideShopDock__label">المتجر</span>
     <span className="sideShopDock__gems"><GemIcon size={14}/> {n(gems)}</span>
+    {gold!==undefined&&<span className="sideShopDock__gold"><GoldCoinIcon size={13}/> {n(gold)}</span>}
     {readyCount>0&&<span className="sideShopDock__badge" aria-label={`${n(readyCount)} مكافآت جاهزة`}>{n(readyCount)}</span>}
   </button>
 }
 
-export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy,settings,lessonsList,onUpdate,onClose}:{
+export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy,settings,lessonsList,initialCategory,onUpdate,onClose}:{
   profileId:string
   day:string
   learning:LearningState
@@ -92,11 +97,12 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
   economy:EconomyState
   settings:Settings
   lessonsList?:Lesson[]
+  initialCategory?:ShopCategory
   onUpdate:(next:EconomyState)=>void
   onClose?:()=>void
 }){
   const [tab,setTab]=useState<'quests'|'achievements'|'shop'>('shop')
-  const [cat,setCat]=useState<ShopCategory>('skin')
+  const [cat,setCat]=useState<ShopCategory>(initialCategory??'skin')
   const activeLessons=lessonsList??defaultLessons
   const quests=dailyQuestsFor(profileId,day)
   const stats=economy.dayStats[day]??{lessons:0,correct:0,reviews:0,chests:0,workshops:0}
@@ -171,47 +177,39 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
   }
 
   function buyOrEquip(item:ShopItem){
-    if(item.consumable){
-      if(economy.gems<item.price){
-        playSfx('try-again',settings)
+    if(item.category==='roomDecor'){
+      const ownedDecor=(economy.decor?.owned??[]).includes(item.id)
+      if(!ownedDecor){
+        const res=purchaseShopItem(economy,item)
+        if(!res.ok){playSfx('try-again',settings);return}
+        onUpdate(res.next)
+        playSfx('unlock',settings)
+        if(!settings.quiet)void playGirlVoice('shop-buy',settings)
         return
       }
-      const inv={...(economy.inventory??{})}
-      const boosts={xpCharges:economy.activeBoosts?.xpCharges??0,streakShield:Boolean(economy.activeBoosts?.streakShield)}
-      if(item.id==='extra-heart') inv['extra-heart']=(inv['extra-heart']??0)+1
-      if(item.id==='xp-boost') boosts.xpCharges+=3
-      if(item.id==='streak-shield') boosts.streakShield=true
-      onUpdate({
-        ...economy,
-        gems:economy.gems-item.price,
-        inventory:inv,
-        activeBoosts:boosts,
-      })
+      const toggled=toggleRoomDecor(economy,item.id,day,profileId)
+      onUpdate(toggled.next)
+      playSfx('tap',settings)
+      return
+    }
+    if(item.consumable){
+      const res=purchaseShopItem(economy,item)
+      if(!res.ok){playSfx('try-again',settings);return}
+      onUpdate(res.next)
       playSfx('unlock',settings)
       if(!settings.quiet)void playGirlVoice('shop-buy',settings)
       return
     }
     const owned=economy.owned.includes(item.id)
     if(!owned){
-      if(economy.gems<item.price){
-        playSfx('try-again',settings)
-        return
-      }
-      const nextEquipped={...economy.equipped}
-      if(item.category==='skin'||item.category==='pet'||item.category==='vfx'||item.category==='theme'||item.category==='palette'||item.category==='decor'){
-        nextEquipped[item.category]=item.id
-      }
-      onUpdate({
-        ...economy,
-        gems:economy.gems-item.price,
-        owned:[...economy.owned,item.id],
-        equipped:nextEquipped,
-      })
+      const res=purchaseShopItem(economy,item)
+      if(!res.ok){playSfx('try-again',settings);return}
+      onUpdate(res.next)
       playSfx('unlock',settings)
       if(!settings.quiet)void playGirlVoice('shop-buy',settings)
       return
     }
-    if(item.category==='boost'||item.category==='drawing')return
+    if(item.category==='boost'||item.category==='drawing'||item.category==='food')return
     const slot=item.category
     const isEquipped=economy.equipped[slot]===item.id
     const nextVal=isEquipped&&(slot==='skin'||slot==='pet'||slot==='decor')?null:item.id
@@ -226,6 +224,7 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
         <h2>كنوز الوادي والمهام</h2>
       </div>
       <div className="shopHeaderStats">
+        <span className="goldCounter" aria-label={`رصيدك ${n(economy.gold??0)} ذهب`}><GoldCoinIcon size={17}/> {n(economy.gold??0)}</span>
         <span className="gemCounter" aria-label={`رصيدك ${n(economy.gems)} جوهرة`}><GemIcon size={17}/> {n(economy.gems)}</span>
         {onClose&&<button type="button" className="shopClose" aria-label="إغلاق" onClick={()=>{playSfx('tap',settings);onClose()}}>×</button>}
       </div>
@@ -395,13 +394,21 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
       </div>
       <div className="shopGrid">
         {SHOP_ITEMS.filter(x=>x.category===cat).map(item=>{
-          const owned=!item.consumable&&economy.owned.includes(item.id)
-          const equipped=
-            item.category!=='boost'&&
-            item.category!=='drawing'&&
-            economy.equipped[item.category]===item.id
-          const canBuy=economy.gems>=item.price
-          const qty=item.id==='extra-heart'?(economy.inventory?.['extra-heart']??0):item.id==='xp-boost'?(economy.activeBoosts?.xpCharges??0):0
+          const isGold=item.currency==='gold'
+          const isRoomDecor=item.category==='roomDecor'
+          const isFood=item.category==='food'
+          const foodDef=isFood?findFood(item.id):undefined
+          const foodLock=foodDef?isFoodUnlocked(foodDef,learning,activeLessons):{unlocked:true,current:0,required:0,label:''}
+          const owned=isRoomDecor?(economy.decor?.owned??[]).includes(item.id):(!item.consumable&&economy.owned.includes(item.id))
+          const equipped=isRoomDecor
+            ?(economy.decor?.placed??[]).includes(item.id)
+            :(item.category!=='boost'&&item.category!=='drawing'&&item.category!=='food'&&item.category!=='roomDecor'&&economy.equipped[item.category]===item.id)
+          const balance=isGold?(economy.gold??0):economy.gems
+          const canBuy=balance>=item.price&&foodLock.unlocked
+          const qty=isFood
+            ?(economy.food?.[item.id]??0)
+            :item.id==='extra-heart'?(economy.inventory?.['extra-heart']??0)
+            :item.id==='xp-boost'?(economy.activeBoosts?.xpCharges??0):0
           return <article key={item.id} className={'shopItem rarity--'+item.rarity+(equipped?' equipped':'')}>
             <span className={'rarityTag rarityTag--'+item.rarity}>{rarityLabels[item.rarity]}</span>
             <span className="shopIcon" style={{background:`radial-gradient(circle, ${item.accent}44, rgba(16,25,46,0.65))`}}>
@@ -410,9 +417,10 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
             <strong>{item.name}</strong>
             <p>{item.description}</p>
             {item.colors&&<div className="paletteSwatches" aria-hidden="true">{item.colors.map(c=><i key={c} style={{background:c}}/>)}</div>}
+            {!foodLock.unlocked&&<small className="itemQty">{foodLock.label}</small>}
             {item.consumable&&qty>0&&<small className="itemQty">لديك الآن: {n(qty)}</small>}
             <button type="button" disabled={(!owned&&!canBuy)||(owned&&item.category==='drawing')} onClick={()=>buyOrEquip(item)}>
-              {item.category==='drawing'&&owned?'مفتوحة ✓':equipped?'مُجهّز ✓':owned?'تجهيز':<span className="priceBtnInner"><GemIcon size={14}/> {n(item.price)}</span>}
+              {item.category==='drawing'&&owned?'مفتوحة ✓':isRoomDecor&&equipped?'في الغرفة ✓':isRoomDecor&&owned?'ضع في الغرفة':equipped?'مُجهّز ✓':owned?'تجهيز':<span className="priceBtnInner">{isGold?<GoldCoinIcon size={14}/>:<GemIcon size={14}/>} {n(item.price)}</span>}
             </button>
           </article>
         })}
@@ -429,6 +437,7 @@ export function TakkaShopModal(props:{
   economy:EconomyState
   settings:Settings
   lessonsList?:Lesson[]
+  initialCategory?:ShopCategory
   onUpdate:(next:EconomyState)=>void
   onClose:()=>void
 }){

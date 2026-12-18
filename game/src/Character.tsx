@@ -5,6 +5,7 @@ export type Hero = Lesson['hero']
 export const characterPoses = [
   'idle', 'walk', 'thinking', 'explaining', 'pointing', 'celebrating',
   'encouraging', 'listening', 'surprised', 'dialogue',
+  'eating', 'sleepy', 'happy', 'curious',
 ] as const
 
 export type Pose = typeof characterPoses[number]
@@ -28,6 +29,10 @@ const expressions: Record<Pose, Expression> = {
   listening:   { left: 3, right: 3, tilt: 10, eye: 'looking', mouth: 'M-3 7Q0 9 3 7' },
   surprised:   { left: 21, right: -22, tilt: -4, eye: 'wide', mouth: 'M-4 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0' },
   dialogue:    { left: 15, right: -24, tilt: 3, eye: 'open', mouth: 'M-5 5Q0 8 5 5Q4 13 0 13Q-4 13-5 5Z' },
+  eating:      { left: 18, right: -34, tilt: 4, eye: 'soft', mouth: 'M-5 5Q0 14 5 5Q4 12 0 12Q-4 12-5 5Z' },
+  sleepy:      { left: -4, right: 6, tilt: -6, eye: 'soft', mouth: 'M-3 8Q0 9 3 8' },
+  happy:       { left: 28, right: -32, tilt: -4, eye: 'soft', mouth: 'M-6 5Q0 13 6 5' },
+  curious:     { left: 8, right: -18, tilt: 9, eye: 'wide', mouth: 'M-3 7Q0 10 3 7' },
 }
 
 function Face({ face, ink = '#23243c' }: { face: Expression; ink?: string }) {
