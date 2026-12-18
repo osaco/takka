@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react'
 import {Character} from './Art'
 import {playCrystalCount,playGirlVoice,playSfx,stopGirlVoice,subscribeSpeaking} from './audio-director'
 import type {GirlVoiceId} from './audio-director'
+import {ShopItemArt} from './ShopArt'
 import type {Settings} from './store'
 import './valley-modes.css'
 
@@ -28,12 +29,11 @@ const fractionRounds=[
   {num:3,den:8,label:'ثلاثة أثمان (٣/٨)'},
 ]
 
-export function OliveFractionLab({settings}:{settings:Settings}){
+export function OliveFractionLab({settings,onWin}:{settings:Settings;onWin?:()=>void}){
   const [tab,setTab]=useState<'olive'|'fraction'>('olive')
   const [talking,setTalking]=useState(false)
   useEffect(()=>subscribeSpeaking(setTalking),[])
 
-  // Olive distribution state
   const [oIdx,setOIdx]=useState(0)
   const oRound=oliveRounds[oIdx]
   const [counts,setCounts]=useState<number[]>(()=>Array(oRound.baskets).fill(0))
@@ -58,6 +58,7 @@ export function OliveFractionLab({settings}:{settings:Settings}){
     const solved=nextRem===expectedRem && next.every(c=>c===expectedPerBasket)
     if(solved){
       playSfx('scale-balance',settings)
+      onWin?.()
       if(!settings.quiet)void playGirlVoice('mode-olive-win',settings)
     }else{
       playSfx('drag-drop',settings)
@@ -70,7 +71,6 @@ export function OliveFractionLab({settings}:{settings:Settings}){
     playSfx('drag-pick',settings)
   }
 
-  // Fraction coloring state
   const [fIdx,setFIdx]=useState(0)
   const fRound=fractionRounds[fIdx]
   const [shaded,setShaded]=useState<boolean[]>(()=>Array(fRound.den).fill(false))
@@ -90,6 +90,7 @@ export function OliveFractionLab({settings}:{settings:Settings}){
     const total=next.filter(Boolean).length
     if(total===fRound.num){
       playSfx('correct',settings)
+      onWin?.()
       if(!settings.quiet)void playGirlVoice('mode-fraction-win',settings)
     }else if(next[idx]){
       playCrystalCount(total,settings)
@@ -98,15 +99,7 @@ export function OliveFractionLab({settings}:{settings:Settings}){
     }
   }
 
-  return <details className="valleyMode" onToggle={e=>{
-    if(e.currentTarget.open){
-      playSfx('panel-reveal',settings)
-      if(!settings.quiet)void playGirlVoice('mode-olive-intro',settings)
-    }else{
-      stopGirlVoice(settings)
-    }
-  }}>
-    <summary>مختبر الزيتون والكسور · التوزيع والتلوين</summary>
+  return <div className="arenaStage">
     <div className="modeTabs" role="group" aria-label="اختر النشاط">
       <button type="button" aria-pressed={tab==='olive'} onClick={()=>{playSfx('tap',settings);setTab('olive')}}>توزيع الزيتون</button>
       <button type="button" aria-pressed={tab==='fraction'} onClick={()=>{playSfx('tap',settings);setTab('fraction')}}>تلوين الكسور</button>
@@ -160,11 +153,11 @@ export function OliveFractionLab({settings}:{settings:Settings}){
         <button type="button" className="primary" onClick={()=>loadFraction((fIdx+1)%fractionRounds.length)}>كسر آخر</button>
       </div>
     </div>}
-  </details>
+  </div>
 }
 
 /* ------------------------------------------------------------------ */
-/* 2. ورشة الإيقاع والمقاطع الصوتية (تقطيع الكلمات بالنقر الإيقاعي)   */
+/* 2. ورشة الإيقاع والمقاطع الصوتية                                   */
 /* ------------------------------------------------------------------ */
 const rhythmWords: { word: string; parts: string[]; voiceId: GirlVoiceId }[] = [
   {word:'بَيْتُ',parts:['بَيْـ','تُ'],voiceId:'rhythm-bayt'},
@@ -176,7 +169,7 @@ const rhythmWords: { word: string; parts: string[]; voiceId: GirlVoiceId }[] = [
   {word:'مِنَارَةُ',parts:['مِـ','نَـا','رَ','ةُ'],voiceId:'rhythm-minara'},
 ]
 
-export function RhythmLab({settings}:{settings:Settings}){
+export function RhythmLab({settings,onWin}:{settings:Settings;onWin?:()=>void}){
   const [idx,setIdx]=useState(0)
   const [taps,setTaps]=useState(0)
   const [status,setStatus]=useState<'idle'|'ok'|'try'>('idle')
@@ -201,6 +194,7 @@ export function RhythmLab({settings}:{settings:Settings}){
     if(taps===item.parts.length){
       setStatus('ok')
       playSfx('correct',settings)
+      onWin?.()
       if(!settings.quiet)void playGirlVoice('mode-rhythm-win',settings)
     }else{
       setStatus('try')
@@ -214,15 +208,7 @@ export function RhythmLab({settings}:{settings:Settings}){
     if(!settings.quiet)void playGirlVoice(rhythmWords[i].voiceId,settings)
   }
 
-  return <details className="valleyMode" onToggle={e=>{
-    if(e.currentTarget.open){
-      playSfx('panel-reveal',settings)
-      if(!settings.quiet)void playGirlVoice(item.voiceId,settings)
-    }else{
-      stopGirlVoice(settings)
-    }
-  }}>
-    <summary>ورشة الإيقاع · قطّع الكلمة لمقاطع صوتية</summary>
+  return <div className="arenaStage">
     <div className="modeBody">
       <div className="labCoach">
         <Character hero="mowja" pose={status==='ok'?'celebrating':status==='try'?'encouraging':'listening'} talking={talking}/>
@@ -234,7 +220,7 @@ export function RhythmLab({settings}:{settings:Settings}){
       </div>
       <div className="rhythmWordRow">
         <div className="rhythmWord" aria-live="polite">{item.word}</div>
-        <button type="button" className="rhythmListenBtn" aria-label={`استمع لكلمة ${item.word}`} onClick={()=>void playGirlVoice(item.voiceId,settings)}>🔊 استمع للكلمة</button>
+        <button type="button" className="rhythmListenBtn" aria-label={`استمع لكلمة ${item.word}`} onClick={()=>void playGirlVoice(item.voiceId,settings)}>استمع للكلمة</button>
       </div>
       {status==='ok'&&<div className="syllableRow" aria-label="المقاطع الصوتية">
         {item.parts.map((p,i)=><span key={i} className="syllableChip">{p}</span>)}
@@ -248,11 +234,11 @@ export function RhythmLab({settings}:{settings:Settings}){
         <button type="button" onClick={()=>nextWord((idx+1)%rhythmWords.length)}>كلمة أخرى</button>
       </div>
     </div>
-  </details>
+  </div>
 }
 
 /* ------------------------------------------------------------------ */
-/* 3. لغز الفانوس اليومي (لغز منطقي يومي ثابت للتاريخ بدون عقوبة)      */
+/* 3. لغز الفانوس اليومي                                              */
 /* ------------------------------------------------------------------ */
 const riddles=[
   {q:'في الجسر ٣ فوانيس زرقاء وفانوسان ذهبيان. إذا أضفنا فانوسًا ذهبيًا واحدًا، كم يصبح مجموع الفوانيس؟',options:['٥','٦','٧'],answer:1,hint:'اجمع ٣ + ٢ + ١.'},
@@ -272,11 +258,7 @@ function hashSeed(str:string){
 }
 
 export function DailyRiddle({profileId,day,settings,solvedDays,onSolveDay}:{
-  profileId:string
-  day:string
-  settings:Settings
-  solvedDays?:string[]
-  onSolveDay?:(day:string)=>void
+  profileId:string; day:string; settings:Settings; solvedDays?:string[]; onSolveDay?:(day:string)=>void
 }){
   const key=`takka:riddle:${profileId}:${day}`
   const riddle=riddles[hashSeed(profileId+day)%riddles.length]
@@ -298,8 +280,7 @@ export function DailyRiddle({profileId,day,settings,solvedDays,onSolveDay}:{
     }
   }
 
-  return <details className="valleyMode" onToggle={e=>{if(e.currentTarget.open)playSfx('panel-reveal',settings)}}>
-    <summary>لغز الفانوس اليومي {solved?'★ أُضيء اليوم':'· تحدّي منطقي'}</summary>
+  return <div className="arenaStage">
     <div className="modeBody">
       <p className="riddleText">{riddle.q}</p>
       <div className="modeTabs" role="group" aria-label="خيارات اللغز">
@@ -310,31 +291,88 @@ export function DailyRiddle({profileId,day,settings,solvedDays,onSolveDay}:{
       {triedWrong&&!solved&&<p className="modeHint" role="status">تلميح لطيف: {riddle.hint}</p>}
       {solved&&<p className="modeStatus" role="status">★ أضأتَ فانوس لغز اليوم! نلتقي غدًا بلُغز جديد.</p>}
     </div>
-  </details>
+  </div>
 }
 
 /* ------------------------------------------------------------------ */
-/* 4. ألبوم ملصقات دفتر موجة (مكافآت الصندوق اليومي والمراحل)          */
+/* 4. تحدّي الذاكرة والسرعة الذهنية (جديد — ٥ أسئلة سريعة متنوعة)      */
+/* ------------------------------------------------------------------ */
+const sprintQuestions=[
+  {q:'كم يساوي ٤ + ٥ ؟',options:['٨','٩','١٠'],answer:1},
+  {q:'ما الحرف الذي تبدأ به كلمة «زيتون»؟',options:['ر','ز','ذ'],answer:1},
+  {q:'كم ضلعًا للمثلث؟',options:['٣','٤','٥'],answer:0},
+  {q:'كم يساوي ١٢ − ٥ ؟',options:['٦','٧','٨'],answer:1},
+  {q:'أيّ كلمة جمعها «فوانيس»؟',options:['فانوس','منارة','نجم'],answer:0},
+]
+
+function QuickSprint({settings,onWin}:{settings:Settings;onWin?:()=>void}){
+  const [idx,setIdx]=useState(0)
+  const [score,setScore]=useState(0)
+  const [finished,setFinished]=useState(false)
+  const q=sprintQuestions[idx]
+
+  function choose(i:number){
+    const ok=i===q.answer
+    if(ok){
+      playSfx('correct',settings)
+      setScore(s=>s+1)
+    }else{
+      playSfx('try-again',settings)
+    }
+    if(idx+1>=sprintQuestions.length){
+      setFinished(true)
+      playSfx('stage-stamp',settings)
+      onWin?.()
+    }else{
+      setIdx(idx+1)
+    }
+  }
+
+  function reset(){
+    playSfx('tap',settings)
+    setIdx(0);setScore(0);setFinished(false)
+  }
+
+  return <div className="arenaStage">
+    <div className="modeBody">
+      {finished?<>
+        <div className="labCoach">
+          <Character hero="addoud" pose="celebrating"/>
+          <p>ممتاز! أنهيتَ سباق العقل وحصلتَ على {n(score)} من {n(sprintQuestions.length)} إجابات صحيحة!</p>
+        </div>
+        <div className="modeActions"><button type="button" className="primary" onClick={reset}>العب جولة جديدة</button></div>
+      </>:<>
+        <p className="modeStatus">سؤال {n(idx+1)} من {n(sprintQuestions.length)} · النقاط: {n(score)}</p>
+        <p className="riddleText">{q.q}</p>
+        <div className="modeTabs" role="group" aria-label="خيارات السباق">
+          {q.options.map((opt,i)=><button key={opt} type="button" onClick={()=>choose(i)}>{opt}</button>)}
+        </div>
+      </>}
+    </div>
+  </div>
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. ألبوم ملصقات دفتر موجة                                          */
 /* ------------------------------------------------------------------ */
 const stickers=[
-  {id:'crystal',title:'بلّورة الجسر',note:'تضيء الطريق عند أوّل خطوة.',color:'#7bead6',icon:'◆'},
-  {id:'lantern',title:'فانوس المكتبة',note:'يحفظ حكايات الحروف الجميلة.',color:'#ffca5e',icon:'✦'},
-  {id:'seedling',title:'شتلة السماء',note:'تنمو بالماء واللطف كل يوم.',color:'#7de08b',icon:'✿'},
-  {id:'gear',title:'ترس الورشة',note:'يبني الجسور بالقياس والنظام.',color:'#f4a261',icon:'⚙'},
-  {id:'star',title:'نجمة المرصد',note:'تلمع كلما راجعتَ دروسك.',color:'#ffe28a',icon:'★'},
-  {id:'olive',title:'غصن الزيتون',note:'رمز الخير والتوزيع العادل.',color:'#95d5b2',icon:'❀'},
-  {id:'orange',title:'برتقالة البستان',note:'حلوة مثل صفوف الضرب المتساوية.',color:'#ff9f43',icon:'◉'},
-  {id:'lighthouse',title:'منارة الساحل',note:'تهدي السفن بنور الإتقان.',color:'#8ecae6',icon:'▲'},
+  {id:'crystal',title:'بلّورة الجسر',note:'تضيء الطريق عند أوّل خطوة.',art:'sparks-bubbles'},
+  {id:'lantern',title:'فانوس المكتبة',note:'يحفظ حكايات الحروف الجميلة.',art:'sparks-gold'},
+  {id:'seedling',title:'شتلة السماء',note:'تنمو بالماء واللطف كل يوم.',art:'sparks-olive'},
+  {id:'gear',title:'ترس الورشة',note:'يبني الجسور بالقياس والنظام.',art:'explorer-hat'},
+  {id:'star',title:'نجمة المرصد',note:'تلمع كلما راجعتَ دروسك.',art:'star-crown'},
+  {id:'olive',title:'غصن الزيتون',note:'رمز الخير والتوزيع العادل.',art:'theme-orchard'},
+  {id:'orange',title:'برتقالة البستان',note:'حلوة مثل صفوف الضرب المتساوية.',art:'theme-sunset'},
+  {id:'lighthouse',title:'منارة الساحل',note:'تهدي السفن بنور الإتقان.',art:'lighthouse-cape'},
 ]
 
 export function StickerAlbum({openedCount,doneCount,settings}:{openedCount:number;doneCount:number;settings:Settings}){
   const unlocked=Math.min(stickers.length,1+openedCount+Math.floor(doneCount/5))
   const [active,setActive]=useState<string|null>(null)
 
-  return <details className="valleyMode" onToggle={e=>{if(e.currentTarget.open)playSfx('panel-reveal',settings)}}>
-    <summary>ألبوم ملصقات دفتر موجة ({n(unlocked)} / {n(stickers.length)})</summary>
+  return <div className="arenaStage">
     <div className="modeBody">
-      <p>افتح الصندوق اليومي أو أكمل ٥ مستويات لفتح ملصق جديد في دفترك.</p>
+      <p>افتح الصندوق اليومي أو أكمل ٥ مستويات لفتح ملصق جديد في دفترك ({n(unlocked)} / {n(stickers.length)}).</p>
       <div className="stickerGrid">
         {stickers.map((s,i)=>{
           const open=i<unlocked
@@ -347,24 +385,58 @@ export function StickerAlbum({openedCount,doneCount,settings}:{openedCount:numbe
               playSfx('hero-hop',settings)
               setActive(s.id)
             }}>
-            <span className="stickerBadge" style={{background:open?s.color:'#31415f'}} aria-hidden="true">{open?s.icon:'؟'}</span>
+            <span className="stickerBadge" aria-hidden="true">{open?<ShopItemArt id={s.art} size={36}/>:'؟'}</span>
             <strong>{open?s.title:'ملصق سرّي'}</strong>
           </button>
         })}
       </div>
       {active&&<p className="modeStatus" role="status">{stickers.find(s=>s.id===active)?.title} — {stickers.find(s=>s.id===active)?.note}</p>}
     </div>
-  </details>
+  </div>
 }
 
-export function ValleyPlayHub({profileId,day,openedCount,doneCount,settings,solvedRiddles,onSolveRiddle}:{
+type ModeKey='olive'|'rhythm'|'riddle'|'sprint'|'stickers'
+
+const arenaCards:{key:ModeKey;title:string;subtitle:string;art:string;accent:string}[]=[
+  {key:'olive',title:'مختبر الزيتون والكسور',subtitle:'توزيع متساوٍ وتلوين كسور تفاعلي',art:'sparks-olive',accent:'#2d6a4f'},
+  {key:'rhythm',title:'ورشة الإيقاع الصوتي',subtitle:'استمع لصوت موجة وقطّع الكلمات',art:'light-bird',accent:'#1b5c6e'},
+  {key:'riddle',title:'لغز الفانوس اليومي',subtitle:'تحدّي منطقي يومي بجواهر إضافية',art:'star-crown',accent:'#7a4818'},
+  {key:'sprint',title:'سباق العقل السريع',subtitle:'٥ أسئلة ذكية في الحساب والعربية',art:'xp-boost',accent:'#4a2c7a'},
+  {key:'stickers',title:'ألبوم ملصقات موجة',subtitle:'اجمع أختام وملصقات رحلتك',art:'lighthouse-cape',accent:'#244b7a'},
+]
+
+export function ValleyPlayHub({profileId,day,openedCount,doneCount,settings,solvedRiddles,onSolveRiddle,onWorkshopWin}:{
   profileId:string; day:string; openedCount:number; doneCount:number; settings:Settings
-  solvedRiddles?:string[]; onSolveRiddle?:(day:string)=>void
+  solvedRiddles?:string[]; onSolveRiddle?:(day:string)=>void; onWorkshopWin?:()=>void
 }){
-  return <section className="valleyHub" aria-label="أطوار اللعب التفاعلية">
-    <OliveFractionLab settings={settings}/>
-    <RhythmLab settings={settings}/>
-    <DailyRiddle profileId={profileId} day={day} settings={settings} solvedDays={solvedRiddles} onSolveDay={onSolveRiddle}/>
-    <StickerAlbum openedCount={openedCount} doneCount={doneCount} settings={settings}/>
+  const [activeMode,setActiveMode]=useState<ModeKey>('olive')
+
+  function openMode(k:ModeKey){
+    stopGirlVoice(settings)
+    playSfx('panel-reveal',settings)
+    setActiveMode(k)
+  }
+
+  return <section className="valleyHub" aria-label="ساحة أطوار اللعب التفاعلية">
+    <div className="arenaGrid" role="tablist" aria-label="اختر طور اللعب">
+      {arenaCards.map(card=>(
+        <button key={card.key} type="button" role="tab" aria-selected={activeMode===card.key}
+          className={'arenaCard'+(activeMode===card.key?' is-active':'')}
+          style={{'--card-accent':card.accent} as React.CSSProperties}
+          onClick={()=>openMode(card.key)}>
+          <span className="arenaCard__art"><ShopItemArt id={card.art} size={50}/></span>
+          <span className="arenaCard__text">
+            <strong>{card.title}</strong>
+            <small>{card.subtitle}</small>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    {activeMode==='olive'&&<OliveFractionLab settings={settings} onWin={onWorkshopWin}/>}
+    {activeMode==='rhythm'&&<RhythmLab settings={settings} onWin={onWorkshopWin}/>}
+    {activeMode==='riddle'&&<DailyRiddle profileId={profileId} day={day} settings={settings} solvedDays={solvedRiddles} onSolveDay={onSolveRiddle}/>}
+    {activeMode==='sprint'&&<QuickSprint settings={settings} onWin={onWorkshopWin}/>}
+    {activeMode==='stickers'&&<StickerAlbum openedCount={openedCount} doneCount={doneCount} settings={settings}/>}
   </section>
 }

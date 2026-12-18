@@ -1,14 +1,14 @@
-/* Gems counter, Lantern Shop modal/panel, 3-Tab Home Navigation, Read-Aloud, and SVG Pet Float */
+/* Flagship Takka Shop, Side Dock, XP Bar, 3-Hearts, Chest Modal, Stage Review & Responsive Rules */
 
 .homeNavTabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   padding: 6px;
   border-radius: 20px;
   background: rgba(24, 38, 66, 0.08);
   border: 1.5px solid rgba(24, 38, 66, 0.14);
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .homeNavTabs button {
@@ -19,7 +19,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
@@ -33,6 +33,121 @@
   background: linear-gradient(135deg, #27385f, #1a545d);
   color: #ffe69b;
   box-shadow: 0 6px 16px rgba(26, 84, 93, 0.24);
+}
+
+/* XP Progress Strip in Home / Hero */
+.xpStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(24, 38, 66, 0.92), rgba(22, 68, 76, 0.92));
+  color: #fff6df;
+  border: 1.5px solid rgba(245, 194, 98, 0.55);
+  margin-bottom: 14px;
+}
+
+.xpStrip__info {
+  flex: 1 1 180px;
+  display: grid;
+  gap: 4px;
+}
+
+.xpStrip__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+/* Floating Side Shop Button */
+.sideShopDock {
+  position: fixed;
+  inset-inline-end: 14px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 8200;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 22px;
+  border: 2px solid #f7c768;
+  background: linear-gradient(155deg, #23355c, #174f59);
+  color: #fff5d6;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 14px 32px rgba(10, 18, 36, 0.42);
+  transition: transform 0.16s ease;
+}
+
+.sideShopDock:hover {
+  transform: translateY(-3px);
+}
+
+.sideShopDock__label {
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.sideShopDock__gems {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #9bf6e6;
+}
+
+.sideShopDock__badge {
+  position: absolute;
+  top: -6px;
+  inset-inline-start: -6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ff4d6d;
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+}
+
+/* 3-Hearts Bar inside Play & Stage Review */
+.heartsRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(20, 31, 56, 0.12);
+}
+
+.outOfHeartsCard {
+  padding: 24px 18px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #23345a, #194854);
+  color: #fff6df;
+  border: 2px solid #ff7a90;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.outOfHeartsCard h2 {
+  margin: 0;
+}
+
+.outOfHeartsCard p {
+  margin: 0;
+  max-width: 42ch;
+  line-height: 1.6;
 }
 
 .readAloudBtn {
@@ -52,10 +167,6 @@
   vertical-align: middle;
 }
 
-.readAloudBtn:hover {
-  background: rgba(123, 234, 214, 0.38);
-}
-
 .rhythmWordRow {
   display: flex;
   flex-wrap: wrap;
@@ -65,14 +176,14 @@
 }
 
 .rhythmListenBtn {
-  min-height: 42px;
-  padding: 6px 14px;
+  min-height: 44px;
+  padding: 6px 16px;
   border-radius: 999px;
   border: 1.5px solid #f2ba63;
   background: linear-gradient(135deg, #27385f, #1a545d);
   color: #ffe599;
   font: inherit;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 800;
   cursor: pointer;
 }
@@ -80,7 +191,7 @@
 .gemBtn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
   border: 1.5px solid #f2ba63;
@@ -93,11 +204,6 @@
   white-space: nowrap;
 }
 
-.gemBtn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(242, 186, 99, 0.28);
-}
-
 .loadoutBadges {
   display: inline-flex;
   align-items: center;
@@ -108,12 +214,11 @@
 .loadoutChip {
   display: inline-grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 999px;
-  background: rgba(255, 224, 140, 0.28);
+  background: rgba(255, 224, 140, 0.24);
   border: 1.5px solid #f2ba63;
-  font-size: 1rem;
 }
 
 @keyframes pet-bob {
@@ -126,29 +231,44 @@
   animation: pet-bob 2.4s ease-in-out infinite;
 }
 
+/* Shop Overlay & Drawer */
 .shopOverlay {
   position: fixed;
   inset: 0;
   z-index: 9500;
-  background: rgba(12, 18, 34, 0.72);
+  background: rgba(10, 16, 32, 0.76);
   display: grid;
   place-items: center;
-  padding: 16px;
+  padding: 14px;
   direction: rtl;
 }
 
+.shopOverlay--drawer {
+  place-items: stretch end;
+  padding: 0;
+}
+
 .shopSheet {
-  width: min(100%, 540px);
-  max-height: 88vh;
+  width: min(100%, 620px);
+  max-height: 92vh;
   overflow-y: auto;
-  border-radius: 24px;
+  border-radius: 26px;
   padding: 18px;
-  background: linear-gradient(155deg, #1f2c4a, #164b52);
+  background: linear-gradient(155deg, #1b2847, #14444e);
   color: #fff7e1;
   border: 2px solid #e9b25c;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
   display: grid;
   gap: 14px;
+  align-content: start;
+}
+
+.shopSheet--drawer {
+  width: min(100%, 520px);
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 0 24px 24px 0;
+  border-inline-end: 0;
 }
 
 .shopSheet--inline {
@@ -164,6 +284,12 @@
   gap: 10px;
 }
 
+.shopHeaderStats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .shopHeader h2 {
   margin: 0;
   font-size: 1.25rem;
@@ -175,23 +301,90 @@
 }
 
 .gemCounter {
-  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 214, 112, 0.2);
-  border: 1.5px solid #ffcf70;
-  color: #ffe599;
+  background: rgba(155, 246, 230, 0.16);
+  border: 1.5px solid #7bead6;
+  color: #d9fff8;
+  font-weight: 800;
+}
+
+.xpBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 218, 128, 0.2);
+  border: 1.5px solid #ffd56b;
+  color: #ffe8a3;
   font-weight: 800;
 }
 
 .shopClose {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
   border: 0;
-  background: rgba(255, 245, 214, 0.16);
+  background: rgba(255, 245, 214, 0.18);
   color: #fff;
-  font-size: 1.4rem;
+  font-size: 1.45rem;
   cursor: pointer;
+}
+
+.shopHeroPreview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: rgba(11, 20, 38, 0.45);
+  border: 1.5px solid rgba(255, 218, 134, 0.3);
+}
+
+.shopHeroPreview__stage {
+  width: 86px;
+  flex: 0 0 auto;
+}
+
+.shopHeroPreview__meta {
+  flex: 1 1 200px;
+  display: grid;
+  gap: 8px;
+}
+
+.shopHeroPreview__lvl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.shopHeroPreview__lvl small {
+  display: block;
+  color: #f4dfae;
+  font-size: 0.8rem;
+}
+
+.shopBoostPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.shopBoostPills span {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.shopBoostPills .boostActive {
+  background: rgba(123, 234, 214, 0.24);
+  color: #b7fff5;
+  font-weight: 800;
 }
 
 .shopTabs,
@@ -204,14 +397,15 @@
 .shopTabs button,
 .shopCats button {
   flex: 1 1 auto;
-  min-height: 40px;
+  min-height: 42px;
   padding: 6px 12px;
   border-radius: 12px;
-  border: 1.5px solid rgba(255, 218, 134, 0.35);
-  background: rgba(255, 247, 218, 0.1);
+  border: 1.5px solid rgba(255, 218, 134, 0.32);
+  background: rgba(255, 247, 218, 0.08);
   color: #fff7e1;
   font: inherit;
-  font-weight: 700;
+  font-size: 0.88rem;
+  font-weight: 800;
   cursor: pointer;
 }
 
@@ -234,7 +428,7 @@
   gap: 12px;
   padding: 12px;
   border-radius: 16px;
-  background: rgba(15, 25, 44, 0.45);
+  background: rgba(15, 25, 44, 0.48);
   border: 1.5px solid rgba(255, 218, 134, 0.25);
 }
 
@@ -247,6 +441,15 @@
   opacity: 0.72;
 }
 
+.achArt {
+  flex: 0 0 auto;
+}
+
+.achDesc {
+  font-size: 0.82rem;
+  color: #f3e4be;
+}
+
 .questInfo {
   flex: 1;
   display: grid;
@@ -255,9 +458,9 @@
 }
 
 .questBar {
-  height: 8px;
+  height: 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.16);
   overflow: hidden;
 }
 
@@ -269,53 +472,87 @@
 
 .questClaimBtn,
 .shopItem button {
-  min-height: 40px;
+  min-height: 42px;
   padding: 6px 14px;
   border-radius: 12px;
   border: 0;
-  background: #ffda86;
+  background: linear-gradient(135deg, #ffe28a, #f2b44b);
   color: #2b1d28;
   font: inherit;
-  font-weight: 800;
+  font-weight: 900;
   cursor: pointer;
+}
+
+.priceBtnInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .questClaimBtn:disabled,
 .shopItem button:disabled {
-  opacity: 0.52;
+  opacity: 0.5;
   cursor: default;
 }
 
 .shopGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
   margin-top: 10px;
 }
 
 .shopItem {
+  position: relative;
   display: grid;
   justify-items: center;
-  gap: 6px;
-  padding: 12px 10px;
-  border-radius: 16px;
-  background: rgba(15, 25, 44, 0.45);
+  gap: 7px;
+  padding: 14px 10px 12px;
+  border-radius: 18px;
+  background: rgba(15, 25, 44, 0.55);
   border: 1.5px solid rgba(255, 218, 134, 0.25);
   text-align: center;
 }
 
+.shopItem.rarity--rare {
+  border-color: rgba(114, 181, 247, 0.65);
+}
+
+.shopItem.rarity--epic {
+  border-color: rgba(255, 213, 79, 0.85);
+  background: linear-gradient(160deg, rgba(46, 30, 82, 0.72), rgba(18, 36, 66, 0.75));
+}
+
 .shopItem.equipped {
   border-color: #7bead6;
-  box-shadow: 0 0 14px rgba(123, 234, 214, 0.25);
+  box-shadow: 0 0 18px rgba(123, 234, 214, 0.28);
+}
+
+.rarityTag {
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.rarityTag--rare {
+  background: rgba(114, 181, 247, 0.24);
+  color: #bfe0ff;
+}
+
+.rarityTag--epic {
+  background: rgba(255, 213, 79, 0.25);
+  color: #ffe98f;
 }
 
 .shopIcon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
   display: grid;
   place-items: center;
-  font-size: 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .shopItem p {
@@ -323,6 +560,198 @@
   font-size: 0.8rem;
   color: #f6e7c4;
   line-height: 1.45;
+}
+
+.itemQty {
+  color: #7bead6;
+  font-weight: 800;
+}
+
+/* Clash Royale Chest Modal */
+@keyframes chest-rumble {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-6deg) scale(1.06); }
+  40% { transform: rotate(6deg) scale(1.08); }
+  60% { transform: rotate(-5deg) scale(1.06); }
+  80% { transform: rotate(4deg) scale(1.04); }
+}
+
+@keyframes card-reveal {
+  0% { opacity: 0; transform: scale(0.75) translateY(16px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.chestOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9700;
+  background: rgba(8, 13, 28, 0.86);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  direction: rtl;
+}
+
+.chestModal {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 460px);
+  padding: 26px 20px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #25365f, #184958);
+  border: 2.5px solid #ffd56b;
+  color: #fff6df;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 14px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.58);
+}
+
+.chestRays {
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 224, 128, 0.16) 0deg 12deg, transparent 12deg 24deg);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.chestRays.is-open {
+  opacity: 1;
+}
+
+.chestKicker {
+  position: relative;
+  color: #ffd989;
+  font-weight: 800;
+}
+
+.chestModal h2 {
+  position: relative;
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.chestVisual {
+  position: relative;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.chestVisual.is-shaking {
+  animation: chest-rumble 0.45s ease-in-out infinite;
+}
+
+.chestVisual.is-opened .chestLidGroup {
+  transform: translateY(-18px) rotate(-14deg);
+  transform-origin: 35px 65px;
+}
+
+.chestRewardsGrid {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.chestRewardCard {
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: rgba(11, 20, 40, 0.65);
+  border: 1.5px solid #ffd56b;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  animation: card-reveal 0.32s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.chestRewardCard strong {
+  font-size: 1.05rem;
+  color: #ffe89e;
+}
+
+.chestRewardCard span {
+  font-size: 0.78rem;
+}
+
+.chestActionBtn {
+  position: relative;
+  min-height: 48px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(135deg, #ffe28a, #f2a93b);
+  color: #2b1a12;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* Stage Review Modal */
+.stageReviewSheet {
+  width: min(100%, 660px);
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 26px;
+  padding: 18px;
+  background: #fbf7ed;
+  color: #1e2a45;
+  border: 2.5px solid #f0bc63;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  display: grid;
+  gap: 14px;
+}
+
+.stageReviewHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stageReviewHead h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.stageReviewMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.prevStageTag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.16);
+  color: #4c1d95;
+  font-size: 0.8rem;
+}
+
+.stageReviewResult {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+.stageReviewBadges,
+.stageReviewActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 
 /* Valley Themes applied on .app[data-theme] */
@@ -334,9 +763,30 @@
   background: linear-gradient(180deg, #eef7ef 0%, #dcefe2 50%, #e7f3e8 100%);
 }
 
+.app[data-theme="theme-royal"] {
+  background: linear-gradient(180deg, #1f1438 0%, #2d1d54 50%, #1c1738 100%);
+}
+
+/* Responsive polish for Mobile, iPad/Tablet, and Laptop */
+@media (max-width: 720px) {
+  .homeNavTabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shopSheet--drawer {
+    width: 100%;
+    border-radius: 0;
+  }
+  .sideShopDock {
+    padding: 8px 10px;
+    border-radius: 18px;
+  }
+}
+
 .app.quiet .loadoutChip--pet,
 .app[data-motion="reduced"] .loadoutChip--pet,
 .app.quiet .takka-character__pet,
-.app[data-motion="reduced"] .takka-character__pet {
+.app[data-motion="reduced"] .takka-character__pet,
+.chestOverlay.reduced .chestVisual,
+.chestOverlay.reduced .chestRewardCard {
   animation: none !important;
 }

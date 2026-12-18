@@ -18,7 +18,7 @@ export function StoryCutscene({stage,settings,reducedMotion,onClose}:{
   const beats=[
     {kicker:'مشهد ١ · نور يتّسع',text:`أكملتَ كل محطات «${stage.title}»! انظر كيف بدأ الوادي يضيء بنور تعلّمك.`},
     {kicker:'مشهد ٢ · أبطال الوادي يحتفلون',text:`موجة وعدّود ونقطة يرفعون ختم المرحلة عاليًا — لقد أتقنتَ مغامرة رائعة!`},
-    {kicker:'مشهد ٣ · ختم المرحلة الذهبي',text:`حصلتَ على مكافأة +٢٥ ◆ جوهرة ضوء، وبوابة المراجعة الشاملة جاهزة لك متى شئت.`},
+    {kicker:'مشهد ٣ · ختم المرحلة الذهبي',text:`حصلتَ على مكافأة +٢٥ جوهرة ضوء و+٦٠ XP خبرة، وجولة المراجعة الشاملة مفتوحة لك الآن!`},
   ]
 
   useEffect(()=>{
@@ -54,24 +54,24 @@ export function StoryCutscene({stage,settings,reducedMotion,onClose}:{
   </div>
 }
 
-export function StageReviewGate({stage,completed,focusTitle,onStartReview,onReplayCutscene}:{
+export function StageReviewGate({stage,completed,includesPrevious,onStartReview,onReplayCutscene}:{
   stage:Stage
   completed:number
-  focusTitle?:string
+  includesPrevious?:boolean
   onStartReview:()=>void
   onReplayCutscene:()=>void
 }){
   if(completed<stage.levels.length)return null
-  return <section className="stageReviewGate" aria-label="بوابة مراجعة المرحلة">
+  return <section className="stageReviewGate" aria-label="بوابة المراجعة الشاملة للمرحلة">
     <div>
-      <small>بوابة إتقان المرحلة · مراجعة ذكية</small>
+      <small>{includesPrevious?'جولة شاملة · ٥ مستويات + تثبيت من المرحلة السابقة':'جولة شاملة · تغطّي مستويات المرحلة الخمسة'}</small>
       <h3>أكملتَ «{stage.title}» بالكامل!</h3>
-      <p>{focusTitle
-        ?`اخترنا لك محطة «${focusTitle}» لتقوية المهارة وكسب جواهر مراجعة إضافية.`
-        :'اختبر مهاراتك في جولة مراجعة شاملة لتثبيت الإتقان وكسب جواهر إضافية.'}</p>
+      <p>{includesPrevious
+        ?'اختبر إتقانك في جولة تجمع المستويات الخمسة مع أسئلة من المرحلة السابقة لكسب +٢٥ جوهرة و+٨٠ XP!'
+        :'اختبر إتقانك في جولة تغطّي المستويات الخمسة كاملة لكسب +٢٥ جوهرة و+٨٠ XP في أي وقت.'}</p>
     </div>
     <div className="stageReviewGate__actions">
-      <button type="button" className="primary" onClick={onStartReview}>ابدأ مراجعة المرحلة</button>
+      <button type="button" className="primary" onClick={onStartReview}>ابدأ المراجعة الشاملة</button>
       <button type="button" className="lightBtn" onClick={onReplayCutscene}>شاهد لقطة الختم</button>
     </div>
   </section>

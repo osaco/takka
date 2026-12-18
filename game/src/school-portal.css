@@ -1,0 +1,191 @@
+/* Locked School Portal ("المدرسة") — Palestinian Curriculum Preview */
+
+.schoolPortal {
+  display: grid;
+  gap: 18px;
+}
+
+.schoolPortal__hero {
+  padding: 20px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #1b2a4e, #1a4959);
+  color: #fff6df;
+  border: 2px solid #f0bc63;
+  box-shadow: 0 14px 32px rgba(15, 25, 44, 0.22);
+  display: grid;
+  gap: 10px;
+}
+
+.schoolPortal__hero h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+}
+
+.schoolPortal__hero p {
+  margin: 0;
+  line-height: 1.65;
+  color: #f3e4c2;
+}
+
+.schoolPortal__lockBadge {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 214, 112, 0.2);
+  border: 1.5px solid #ffd475;
+  color: #ffe59c;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.schoolPortal__section {
+  display: grid;
+  gap: 12px;
+}
+
+.schoolPortal__section h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.schoolPortal__grades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.schoolPortal__grades button {
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(28, 43, 74, 0.2);
+  background: rgba(255, 255, 255, 0.72);
+  color: #1f2d4a;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.schoolPortal__grades button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #27385f, #1a545d);
+  color: #ffe69c;
+  border-color: #f0bc63;
+}
+
+.schoolPortal__gradePreview {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 252, 244, 0.92);
+  border: 1.5px solid rgba(28, 43, 74, 0.16);
+  display: grid;
+  gap: 10px;
+}
+
+.schoolPortal__gradeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.schoolPortal__soonTag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(235, 148, 72, 0.16);
+  color: #964918;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.schoolPortal__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.schoolPortal__list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(26, 84, 93, 0.07);
+  font-weight: 700;
+}
+
+.schoolPortal__plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.schoolPortal__planCard {
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #1f2e4f, #173d4c);
+  color: #fff7e2;
+  border: 1.5px solid rgba(242, 186, 99, 0.45);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.schoolPortal__planBadge {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 218, 128, 0.22);
+  color: #ffe391;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.schoolPortal__planCard h4 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.schoolPortal__planCard p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #efe1bf;
+  line-height: 1.5;
+}
+
+.schoolPortal__planCard ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 0.86rem;
+}
+
+.schoolPortal__lockedBtn {
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(255, 218, 134, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffe7ac;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: not-allowed;
+}

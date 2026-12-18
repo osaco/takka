@@ -177,6 +177,15 @@ function SkinOverlay({ hero, skin }: { hero: Hero; skin?: string | null }) {
       </g>
     )
   }
+  if (skin === 'lighthouse-cape') {
+    return (
+      <g className="takka-character__skin" transform={neck}>
+        <path d="M-16 0 L16 0 L24 34 Q0 40 -24 34 Z" fill="#2c6eb5" fillOpacity=".88" stroke="#152b4d" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M-16 1 Q0 8 16 1" fill="none" stroke="#ffd86b" strokeWidth="3.2" strokeLinecap="round" />
+        <polygon points="0,10 2.5,16 8,16.8 4,20.5 5,26 0,23 -5,26 -4,20.5 -8,16.8 -2.5,16" fill="#ffe98f" />
+      </g>
+    )
+  }
   return null
 }
 
@@ -209,6 +218,18 @@ function PetOverlay({ pet }: { pet?: string | null }) {
         <circle cx="-3" cy="0" r="1.4" fill="#2b1d28" />
         <circle cx="3" cy="0" r="1.4" fill="#2b1d28" />
         <path d="M-1.5 3 Q0 5 1.5 3" fill="none" stroke="#693e23" strokeWidth="1.3" strokeLinecap="round" />
+      </g>
+    )
+  }
+  if (pet === 'wisdom-owl') {
+    return (
+      <g className="takka-character__pet" transform="translate(18 24)">
+        <ellipse cx="0" cy="2" rx="9" ry="10" fill="#8b5cf6" stroke="#2d1a52" strokeWidth="1.6" />
+        <circle cx="-3.5" cy="-1" r="3.4" fill="#fff" stroke="#2d1a52" strokeWidth="1.3" />
+        <circle cx="3.5" cy="-1" r="3.4" fill="#fff" stroke="#2d1a52" strokeWidth="1.3" />
+        <circle cx="-3.5" cy="-1" r="1.4" fill="#1e1b4b" />
+        <circle cx="3.5" cy="-1" r="1.4" fill="#1e1b4b" />
+        <polygon points="0,1 -2,4.5 2,4.5" fill="#fbbf24" />
       </g>
     )
   }
