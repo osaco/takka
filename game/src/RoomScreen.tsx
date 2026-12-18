@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { playRandomCheer, playSfx, speakArabicPrompt } from './audio-director'
+import { playRandomCheer, playSfx } from './audio-director'
 import {
   careStatusInfo,
   dailyCareGoalsFor,
@@ -157,7 +157,7 @@ export function RoomScreen({
   const themeClass = `roomScreen--${economy.equipped.theme || 'theme-sunset'}`
 
   return (
-    <main className={`roomScreen ${themeClass}`} dir="rtl" aria-label="غرفة موجة">
+    <section className={`roomScreen ${themeClass}`} dir="rtl" aria-label="غرفة موجة">
       <header className="roomTopBar">
         <button
           type="button"
@@ -228,20 +228,9 @@ export function RoomScreen({
           ))}
         </div>
 
-        {/* Speech Bubble + Read Aloud */}
+        {/* Speech Bubble (plain text — no read-aloud button on character chatter) */}
         <div className="roomBubble" role="status" aria-live="polite">
           <p>{bubble}</p>
-          <button
-            type="button"
-            className="roomSpeakBtn"
-            aria-label="اقرأ كلام موجة"
-            onClick={() => {
-              playSfx('tap', settings)
-              speakArabicPrompt(bubble, settings)
-            }}
-          >
-            اقرأ لي
-          </button>
         </div>
 
         {burstText && <div className="roomBurst" aria-live="polite">{burstText}</div>}
@@ -484,6 +473,6 @@ export function RoomScreen({
           })}
         </div>
       </section>
-    </main>
+    </section>
   )
 }

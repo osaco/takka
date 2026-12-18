@@ -1,13 +1,17 @@
 .roomScreen {
-  min-height: 100vh;
-  padding: 16px clamp(12px, 3vw, 28px) 36px;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(14px, 2.5vw, 24px);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 42px rgba(6, 10, 26, 0.45);
   color: #fff9ef;
   background: radial-gradient(circle at 50% 18%, #3c2a56 0%, #1d1a36 58%, #121226 100%);
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  max-width: 960px;
-  margin: 0 auto;
+  gap: clamp(10px, 1.8vw, 16px);
+  box-sizing: border-box;
 }
 
 .roomScreen--theme-sunset {
@@ -147,7 +151,7 @@
 
 .roomStage {
   position: relative;
-  min-height: 290px;
+  min-height: clamp(230px, 34vh, 330px);
   border-radius: 26px;
   padding: 20px 16px 22px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 20, 42, 0.42) 66%, rgba(88, 56, 42, 0.45) 100%);
@@ -616,6 +620,39 @@
   background: #f6b93b;
   border: 2px solid #fff8dc;
   box-shadow: 0 0 10px rgba(246, 185, 59, 0.85);
+}
+
+
+@media (max-width: 640px) {
+  .roomScreen {
+    border-radius: 18px;
+    padding: 12px;
+  }
+  .roomTopBar {
+    justify-content: space-between;
+  }
+  .roomTitleGroup {
+    order: -1;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .roomWallet {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .roomNavBtn {
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+  .roomDecorItem svg {
+    width: 42px;
+    height: 42px;
+  }
+  .roomBubble {
+    padding: 9px 14px;
+    font-size: 0.92rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
