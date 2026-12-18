@@ -403,8 +403,9 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
           const equipped=isRoomDecor
             ?(economy.decor?.placed??[]).includes(item.id)
             :(item.category!=='boost'&&item.category!=='drawing'&&item.category!=='food'&&item.category!=='roomDecor'&&economy.equipped[item.category]===item.id)
-          const balance=isGold?(economy.gold??0):economy.gems
-          const canBuy=balance>=item.price&&foodLock.unlocked
+          const goldNeed=isGold?item.price:0
+          const gemNeed=isGold?(item.gemPrice??0):item.price
+          const canBuy=(economy.gold??0)>=goldNeed&&economy.gems>=gemNeed&&foodLock.unlocked
           const qty=isFood
             ?(economy.food?.[item.id]??0)
             :item.id==='extra-heart'?(economy.inventory?.['extra-heart']??0)
@@ -420,7 +421,7 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
             {!foodLock.unlocked&&<small className="itemQty">{foodLock.label}</small>}
             {item.consumable&&qty>0&&<small className="itemQty">لديك الآن: {n(qty)}</small>}
             <button type="button" disabled={(!owned&&!canBuy)||(owned&&item.category==='drawing')} onClick={()=>buyOrEquip(item)}>
-              {item.category==='drawing'&&owned?'مفتوحة ✓':isRoomDecor&&equipped?'في الغرفة ✓':isRoomDecor&&owned?'ضع في الغرفة':equipped?'مُجهّز ✓':owned?'تجهيز':<span className="priceBtnInner">{isGold?<GoldCoinIcon size={14}/>:<GemIcon size={14}/>} {n(item.price)}</span>}
+              {item.category==='drawing'&&owned?'مفتوحة ✓':isRoomDecor&&equipped?'في الغرفة ✓':isRoomDecor&&owned?'ضع في الغرفة':equipped?'مُجهّز ✓':owned?'تجهيز':<span className="priceBtnInner">{isGold?<><GoldCoinIcon size={14}/> {n(item.price)}{item.gemPrice?<><span style={{margin:'0 3px'}}>+</span><GemIcon size={13}/> {n(item.gemPrice)}</>:null}</>:<><GemIcon size={14}/> {n(item.price)}</>}</span>}
             </button>
           </article>
         })}

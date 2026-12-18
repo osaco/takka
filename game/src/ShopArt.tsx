@@ -500,6 +500,46 @@ export function ShopItemArt({ id, size = 54 }: { id: string; size?: number }) {
           <polygon points="44,28 46,33 51,33 47,36 48,41 44,38 40,41 41,36 37,33 42,33" fill="#fde047" />
         </g>
       )}
+      {id === 'room-kitchen-table' && (
+        <g>
+          <rect x="10" y="24" width="44" height="9" rx="3" fill="#d99b43" stroke="#663c18" strokeWidth="2.2" />
+          <rect x="15" y="33" width="6" height="19" rx="2" fill="#a86a28" stroke="#663c18" strokeWidth="1.8" />
+          <rect x="43" y="33" width="6" height="19" rx="2" fill="#a86a28" stroke="#663c18" strokeWidth="1.8" />
+          <circle cx="32" cy="21" r="4" fill="#ff6b81" /><rect x="27" y="23" width="10" height="3" rx="1" fill="#fff7e6" />
+        </g>
+      )}
+      {id === 'room-cozy-bed' && (
+        <g>
+          <rect x="10" y="28" width="44" height="18" rx="5" fill="#818cf8" stroke="#312e81" strokeWidth="2.2" />
+          <rect x="10" y="18" width="10" height="28" rx="3" fill="#a86a28" stroke="#5c3518" strokeWidth="2" />
+          <rect x="20" y="24" width="12" height="7" rx="3" fill="#fff7e6" />
+          <path d="M22 36 Q38 32 52 36" fill="none" stroke="#c7d2fe" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      )}
+      {id === 'room-bubble-tub' && (
+        <g>
+          <path d="M10 30 H54 V40 A12 12 0 0 1 42 52 H22 A12 12 0 0 1 10 40 Z" fill="#e0f2fe" stroke="#0369a1" strokeWidth="2.2" />
+          <circle cx="22" cy="25" r="5" fill="#7dd3fc" stroke="#fff" strokeWidth="1.5" />
+          <circle cx="33" cy="22" r="6" fill="#bae6fd" stroke="#fff" strokeWidth="1.5" />
+          <circle cx="44" cy="26" r="4.5" fill="#7dd3fc" stroke="#fff" strokeWidth="1.5" />
+        </g>
+      )}
+      {id === 'room-velvet-sofa' && (
+        <g>
+          <rect x="12" y="22" width="40" height="16" rx="6" fill="#f472b6" stroke="#831843" strokeWidth="2.2" />
+          <rect x="8" y="32" width="48" height="14" rx="5" fill="#ec4899" stroke="#831843" strokeWidth="2.2" />
+          <rect x="14" y="46" width="5" height="6" rx="1.5" fill="#7c4a1d" /><rect x="45" y="46" width="5" height="6" rx="1.5" fill="#7c4a1d" />
+        </g>
+      )}
+      {id === 'room-golden-chandelier' && (
+        <g>
+          <line x1="32" y1="8" x2="32" y2="26" stroke="#fbbf24" strokeWidth="3" />
+          <path d="M14 26 Q32 36 50 26" fill="none" stroke="#d97706" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="16" cy="24" r="4.5" fill="#fef08a" stroke="#b45309" strokeWidth="1.5" />
+          <circle cx="32" cy="29" r="5.5" fill="#fef08a" stroke="#b45309" strokeWidth="1.5" />
+          <circle cx="48" cy="24" r="4.5" fill="#fef08a" stroke="#b45309" strokeWidth="1.5" />
+        </g>
+      )}
     </svg>
   )
 }

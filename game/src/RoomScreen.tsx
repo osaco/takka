@@ -1,15 +1,20 @@
 import { useEffect, useState } from 'react'
-import { playRandomCheer, playSfx } from './audio-director'
+import { playSfx } from './audio-director'
+import { playCareSfx } from './care-audio'
 import {
+  bathMowja,
   careStatusInfo,
   dailyCareGoalsFor,
   defaultQuickQuestionProvider,
   feedMowja,
   GOLD_RATES,
+  MAX_BATHS_PER_DAY,
   MAX_FEEDS_PER_DAY,
+  MAX_NAPS_PER_DAY,
   MAX_PLACED_DECOR,
   MAX_QUICK_QUESTIONS_PER_DAY,
   MAX_TAPS_PER_DAY,
+  napMowja,
   petMowja,
   purchaseShopItem,
   recordQuickQuestionWin,
@@ -19,7 +24,8 @@ import {
 import { Character } from './Character'
 import type { Pose } from './Character'
 import type { LearningState } from './engine'
-import { FOOD_CATALOG, isFoodUnlocked, ROOM_DECOR_CATALOG } from './food-catalog'
+import { findRoomDecor, FOOD_CATALOG, isFoodUnlocked, ROOM_DECOR_CATALOG } from './food-catalog'
+import type { HouseRoomId } from './food-catalog'
 import { SHOP_ITEMS } from './gems-store'
 import type { EconomyState, ShopCategory } from './gems-store'
 import { QuickQuestion } from './QuickQuestion'
@@ -31,6 +37,13 @@ import './room.css'
 const n = (i: number) => i.toLocaleString('ar-EG')
 
 const DECOR_SLOTS = ['slot-1', 'slot-2', 'slot-3', 'slot-4', 'slot-5', 'slot-6'] as const
+
+const HOUSE_ROOMS: { id: HouseRoomId; label: string; iconId: string; welcome: string }[] = [
+  { id: 'living', label: 'الصالون', iconId: 'room-velvet-sofa', welcome: 'أهلًا بك في صالون موجة الدافئ! المسني لنلعب معًا.' },
+  { id: 'kitchen', label: 'المطبخ', iconId: 'food-taboon', welcome: 'مرحبًا في مطبخ موجة! ماذا سنأكل اليوم؟' },
+  { id: 'bath', label: 'الحمّام', iconId: 'room-bubble-tub', welcome: 'وقت الفقاعات المنعشة في حمّام الساحل!' },
+  { id: 'bedroom', label: 'غرفة النوم', iconId: 'room-cozy-bed', welcome: 'غرفة نوم هادئة تحت نجوم وادي الفوانيس.' },
+]
 
 export function RoomScreen({
   profileId,
@@ -61,13 +74,14 @@ export function RoomScreen({
   const foodInv = economy.food ?? {}
   const decor = economy.decor ?? { owned: [], placed: [] }
 
+  const [activeRoom, setActiveRoom] = useState<HouseRoomId>('living')
   const [drawer, setDrawer] = useState<'none' | 'food' | 'decor' | 'quick'>('none')
   const [pose, setPose] = useState<Pose>(status.mood)
   const [bubble, setBubble] = useState<string>(status.subtitle)
   const [burstText, setBurstText] = useState<string | null>(null)
   const [hopTick, setHopTick] = useState(0)
+  const [roomFx, setRoomFx] = useState<'none' | 'eat' | 'bubbles' | 'sleep'>('none')
 
-  // Sync care state on mount/day change if needed
   useEffect(() => {
     if (!economy.care || economy.care.lastCareDay !== care.lastCareDay || economy.care.fedDay !== care.fedDay) {
       onUpdateEconomy({ ...economy, care })
@@ -80,13 +94,33 @@ export function RoomScreen({
     window.setTimeout(() => setBurstText(cur => (cur === msg ? null : cur)), 1700)
   }
 
+  function triggerFx(fx: 'eat' | 'bubbles' | 'sleep', ms = 1800) {
+    setRoomFx(fx)
+    if (fx !== 'sleep') {
+      window.setTimeout(() => setRoomFx(cur => (cur === fx ? 'none' : cur)), ms)
+    }
+  }
+
+  function switchRoom(roomId: HouseRoomId) {
+    playSfx('tap', settings)
+    setActiveRoom(roomId)
+    setRoomFx('none')
+    const meta = HOUSE_ROOMS.find(r => r.id === roomId)!
+    setBubble(meta.welcome)
+    setPose(roomId === 'bedroom' ? 'sleepy' : status.mood)
+    if (roomId === 'kitchen') setDrawer('food')
+    else setDrawer('none')
+  }
+
   function handlePet() {
     const res = petMowja(economy, day, profileId)
     onUpdateEconomy(res.next)
     setPose(res.pose)
     setBubble(res.line)
     setHopTick(t => t + 1)
-    playSfx(res.reaction === 'hop' ? 'hero-hop' : 'tap', settings)
+    setRoomFx('none')
+    if (res.reaction === 'hop') playSfx('hero-hop', settings)
+    else playCareSfx('giggle', settings)
     if (res.joyGained > 0 || res.goalGold > 0) {
       const parts: string[] = []
       if (res.joyGained > 0) parts.push(`+${n(res.joyGained)} سعادة`)
@@ -106,11 +140,38 @@ export function RoomScreen({
     }
     onUpdateEconomy(res.next)
     setHopTick(t => t + 1)
-    playSfx('correct', settings)
-    if (!settings.quiet) playRandomCheer(settings)
+    playCareSfx('chomp', settings)
+    triggerFx('eat', 1600)
     const parts = [`+${n(res.bonusXp)} XP`]
     if (res.goalGold > 0) parts.push(`+${n(res.goalGold)} ذهب`)
     showBurst(parts.join(' · '))
+  }
+
+  function handleBath() {
+    const res = bathMowja(economy, day)
+    onUpdateEconomy(res.next)
+    setPose('happy')
+    setBubble(res.line)
+    playCareSfx('bubbles', settings)
+    triggerFx('bubbles', 2000)
+    if (res.joyGained > 0) showBurst(`+${n(res.joyGained)} سعادة`)
+  }
+
+  function handleNap() {
+    if (roomFx === 'sleep') {
+      setRoomFx('none')
+      setPose('happy')
+      setBubble('صباح النشاط! موجة مستعدّة للّعب والتعلّم!')
+      playCareSfx('giggle', settings)
+      return
+    }
+    const res = napMowja(economy, day)
+    onUpdateEconomy(res.next)
+    setPose('sleepy')
+    setBubble(res.line)
+    playCareSfx('lullaby', settings)
+    triggerFx('sleep')
+    if (res.joyGained > 0) showBurst(`+${n(res.joyGained)} راحة وسعادة`)
   }
 
   function handleQuickBuyFood(foodId: string) {
@@ -134,7 +195,7 @@ export function RoomScreen({
   function handleToggleDecor(decorId: string) {
     const res = toggleRoomDecor(economy, decorId, day, profileId)
     onUpdateEconomy(res.next)
-    playSfx(res.placed ? 'lantern-glow' : 'tap', settings)
+    playCareSfx('place-decor', settings)
     setPose(res.placed ? 'happy' : 'curious')
     setBubble(res.placed ? 'يا سلام! الغرفة أصبحت أجمل وأدفأ!' : 'أعدنا القطعة إلى الصندوق بهدوء.')
     if (res.goalGold > 0) showBurst(`+${n(res.goalGold)} ذهب`)
@@ -144,7 +205,7 @@ export function RoomScreen({
     const res = recordQuickQuestionWin(economy, day, profileId)
     onUpdateEconomy(res.next)
     setPose('celebrating')
-    setBubble('إجابة رائعة! حصلت على ذهب جديد لغرفتي!')
+    setBubble('إجابة رائعة! حصلت على ذهب جديد لبيتي!')
     const totalG = res.goldAwarded + res.goalGold
     if (totalG > 0) showBurst(`+${n(totalG)} ذهب`)
   }
@@ -154,10 +215,18 @@ export function RoomScreen({
       ? defaultQuickQuestionProvider.getQuestion(profileId, day, care.quickToday, learning, lessonsList)
       : null
 
+  const roomPlacedDecor = decor.placed
+    .filter(id => findRoomDecor(id)?.room === activeRoom)
+    .slice(0, 6)
+
+  const currentRoomCatalog = ROOM_DECOR_CATALOG.filter(d => d.room === activeRoom)
+  const ownedInRoom = currentRoomCatalog.filter(d => decor.owned.includes(d.id))
+
   const themeClass = `roomScreen--${economy.equipped.theme || 'theme-sunset'}`
+  const currentRoomLabel = HOUSE_ROOMS.find(r => r.id === activeRoom)?.label ?? 'بيت موجة'
 
   return (
-    <section className={`roomScreen ${themeClass}`} dir="rtl" aria-label="غرفة موجة">
+    <section className={`roomScreen ${themeClass}`} dir="rtl" aria-label="بيت موجة">
       <header className="roomTopBar">
         <button
           type="button"
@@ -171,7 +240,7 @@ export function RoomScreen({
         </button>
 
         <div className="roomTitleGroup">
-          <h1>غرفة موجة</h1>
+          <h1>بيت موجة · {currentRoomLabel}</h1>
           <span className="roomMoodPill">{status.label}</span>
         </div>
 
@@ -187,13 +256,30 @@ export function RoomScreen({
             className="roomNavBtn roomNavBtn--shop"
             onClick={() => {
               playSfx('panel-reveal', settings)
-              onOpenShop('food')
+              onOpenShop('roomDecor')
             }}
           >
-            المتجر
+            متجر الأثاث
           </button>
         </div>
       </header>
+
+      {/* 4-Room House Switcher (Talking-Tom style in Takka's cozy identity) */}
+      <nav className="houseRoomTabs" role="tablist" aria-label="غرف بيت موجة">
+        {HOUSE_ROOMS.map(rm => (
+          <button
+            key={rm.id}
+            type="button"
+            role="tab"
+            aria-selected={activeRoom === rm.id}
+            className={'houseRoomTab' + (activeRoom === rm.id ? ' is-active' : '')}
+            onClick={() => switchRoom(rm.id)}
+          >
+            <ShopItemArt id={rm.iconId} size={28} />
+            <span>{rm.label}</span>
+          </button>
+        ))}
+      </nav>
 
       {/* Friendly Care Meters (Hard floor 30 — zero punishment) */}
       <section className="roomMeters" aria-label="حالة موجة">
@@ -217,18 +303,40 @@ export function RoomScreen({
         </div>
       </section>
 
-      {/* Main Cozy Room Stage */}
-      <section className="roomStage">
-        {/* Placed Room Decor SVG Layer */}
+      {/* Main Cozy House Stage with room-specific architecture */}
+      <section className={`roomStage roomStage--${activeRoom}${roomFx === 'sleep' ? ' is-night' : ''}`}>
+        <div className="roomBackdrop" aria-hidden="true">
+          <div className="roomBackdrop__wall" />
+          <div className="roomBackdrop__floor" />
+        </div>
+
+        {/* Placed Room Furniture Layer for active room */}
         <div className="roomDecorLayer" aria-hidden="true">
-          {decor.placed.slice(0, MAX_PLACED_DECOR).map((decorId, idx) => (
+          {roomPlacedDecor.map((decorId, idx) => (
             <span key={decorId} className={`roomDecorItem roomDecorItem--${DECOR_SLOTS[idx]}`}>
-              <ShopItemArt id={decorId} size={58} />
+              <ShopItemArt id={decorId} size={62} />
             </span>
           ))}
         </div>
 
-        {/* Speech Bubble (plain text — no read-aloud button on character chatter) */}
+        {/* Visual FX overlays (bubbles in bath, zZz in bedroom, yum sparkles in kitchen) */}
+        {roomFx === 'bubbles' && (
+          <div className="roomFxOverlay roomFxOverlay--bubbles" aria-hidden="true">
+            <span /><span /><span /><span /><span />
+          </div>
+        )}
+        {roomFx === 'sleep' && (
+          <div className="roomFxOverlay roomFxOverlay--sleep" aria-hidden="true">
+            <b>z</b><b>Z</b><b>z</b>
+          </div>
+        )}
+        {roomFx === 'eat' && (
+          <div className="roomFxOverlay roomFxOverlay--eat" aria-hidden="true">
+            <span>همم!</span>
+          </div>
+        )}
+
+        {/* Plain Speech Bubble — NO read-aloud button on character chatter */}
         <div className="roomBubble" role="status" aria-live="polite">
           <p>{bubble}</p>
         </div>
@@ -253,7 +361,6 @@ export function RoomScreen({
           <span className="roomHeroHint">المسني للّعب!</span>
         </button>
 
-        {/* Full-for-today gentle jump back to learning map */}
         {care.fedToday >= MAX_FEEDS_PER_DAY && (
           <div className="roomAdventureBanner">
             <span>موجة شبعانة ومرتاحة الآن ومستعدّة لمغامرة جديدة!</span>
@@ -271,30 +378,74 @@ export function RoomScreen({
         )}
       </section>
 
-      {/* 4 Primary Action Buttons (>= 48px touch targets) */}
-      <nav className="roomActions" aria-label="أنشطة غرفة موجة">
-        <button
-          type="button"
-          className={'roomActionBtn' + (drawer === 'food' ? ' is-active' : '')}
-          onClick={() => {
-            playSfx('panel-reveal', settings)
-            setDrawer(d => (d === 'food' ? 'none' : 'food'))
-          }}
-        >
-          <ShopItemArt id="food-taboon" size={34} />
-          <strong>أطعمني</strong>
-          <small>{n(care.fedToday)} / {n(MAX_FEEDS_PER_DAY)} وجبات</small>
-        </button>
+      {/* Room-Aware Action Bar (>= 48px touch targets) */}
+      <nav className="roomActions" aria-label="أنشطة الغرفة">
+        {activeRoom === 'kitchen' && (
+          <button
+            type="button"
+            className={'roomActionBtn' + (drawer === 'food' ? ' is-active' : '')}
+            onClick={() => {
+              playSfx('panel-reveal', settings)
+              setDrawer(d => (d === 'food' ? 'none' : 'food'))
+            }}
+          >
+            <ShopItemArt id="food-taboon" size={34} />
+            <strong>سلة الطعام</strong>
+            <small>{n(care.fedToday)} / {n(MAX_FEEDS_PER_DAY)} وجبات</small>
+          </button>
+        )}
 
-        <button
-          type="button"
-          className="roomActionBtn"
-          onClick={handlePet}
-        >
-          <ShopItemArt id="sparks-gold" size={34} />
-          <strong>العب معي</strong>
-          <small>{n(care.tapsToday)} / {n(MAX_TAPS_PER_DAY)} لمسات</small>
-        </button>
+        {activeRoom === 'bath' && (
+          <button
+            type="button"
+            className="roomActionBtn"
+            onClick={handleBath}
+          >
+            <ShopItemArt id="room-bubble-tub" size={34} />
+            <strong>حمّام الفقاعات</strong>
+            <small>{n(care.bathsToday ?? 0)} / {n(MAX_BATHS_PER_DAY)} اليوم</small>
+          </button>
+        )}
+
+        {activeRoom === 'bedroom' && (
+          <button
+            type="button"
+            className={'roomActionBtn' + (roomFx === 'sleep' ? ' is-active' : '')}
+            onClick={handleNap}
+          >
+            <ShopItemArt id="room-cozy-bed" size={34} />
+            <strong>{roomFx === 'sleep' ? 'أيقظ موجة' : 'قيلولة هادئة'}</strong>
+            <small>{n(care.napsToday ?? 0)} / {n(MAX_NAPS_PER_DAY)} اليوم</small>
+          </button>
+        )}
+
+        {activeRoom === 'living' && (
+          <button
+            type="button"
+            className="roomActionBtn"
+            onClick={handlePet}
+          >
+            <ShopItemArt id="sparks-gold" size={34} />
+            <strong>العب معي</strong>
+            <small>{n(care.tapsToday)} / {n(MAX_TAPS_PER_DAY)} لمسات</small>
+          </button>
+        )}
+
+        {activeRoom !== 'kitchen' && (
+          <button
+            type="button"
+            className={'roomActionBtn' + (drawer === 'food' ? ' is-active' : '')}
+            onClick={() => {
+              playSfx('panel-reveal', settings)
+              setActiveRoom('kitchen')
+              setDrawer('food')
+            }}
+          >
+            <ShopItemArt id="food-taboon" size={34} />
+            <strong>أطعمني</strong>
+            <small>{n(care.fedToday)} / {n(MAX_FEEDS_PER_DAY)} وجبات</small>
+          </button>
+        )}
 
         <button
           type="button"
@@ -305,8 +456,8 @@ export function RoomScreen({
           }}
         >
           <ShopItemArt id="room-lantern" size={34} />
-          <strong>زيّن الغرفة</strong>
-          <small>{n(decor.placed.length)} / {n(MAX_PLACED_DECOR)} قطع</small>
+          <strong>أثاث {currentRoomLabel}</strong>
+          <small>{n(roomPlacedDecor.length)} / {n(currentRoomCatalog.length)} قطع</small>
         </button>
 
         <button
@@ -328,7 +479,7 @@ export function RoomScreen({
         <section className="roomDrawer" aria-label="سلة طعام موجة">
           <div className="roomDrawer__head">
             <div>
-              <h3>سلة طعام موجة</h3>
+              <h3>سلة طعام المطبخ</h3>
               <small>اختر وجبة طيّبة ({n(care.fedToday)}/{n(MAX_FEEDS_PER_DAY)} اليوم) — أو اشترِ بالذهب مباشرة</small>
             </div>
             <button type="button" className="roomPillBtn roomPillBtn--ghost" onClick={() => setDrawer('none')}>إغلاق</button>
@@ -375,13 +526,13 @@ export function RoomScreen({
         </section>
       )}
 
-      {/* Decor Drawer */}
+      {/* Room Furniture Drawer (filtered to active room + quick link to Furniture Shop) */}
       {drawer === 'decor' && (
-        <section className="roomDrawer" aria-label="ديكور غرفة موجة">
+        <section className="roomDrawer" aria-label={`أثاث ${currentRoomLabel}`}>
           <div className="roomDrawer__head">
             <div>
-              <h3>ديكور غرفة موجة ({n(decor.owned.length)} / {n(ROOM_DECOR_CATALOG.length)})</h3>
-              <small>ضع حتى {n(MAX_PLACED_DECOR)} قطع معًا داخل الغرفة</small>
+              <h3>أثاث {currentRoomLabel} ({n(ownedInRoom.length)} / {n(currentRoomCatalog.length)})</h3>
+              <small>يمكنك شراء الأثاث بالذهب أو بالذهب + الجواهر من المتجر (حدّ البيت {n(MAX_PLACED_DECOR)} قطعة)</small>
             </div>
             <div className="roomQuickCard__headBtns">
               <button
@@ -392,21 +543,21 @@ export function RoomScreen({
                   onOpenShop('roomDecor')
                 }}
               >
-                متجر الديكور
+                متجر الأثاث
               </button>
               <button type="button" className="roomPillBtn roomPillBtn--ghost" onClick={() => setDrawer('none')}>إغلاق</button>
             </div>
           </div>
-          {decor.owned.length === 0 ? (
+          {ownedInRoom.length === 0 ? (
             <div className="roomEmptyBox">
-              <p>لم تشترِ قطع ديكور بعد! اجمع الذهب من الدروس والأسئلة السريعة وزيّن غرفة موجة.</p>
+              <p>لم تشترِ أثاثًا لغرفة «{currentRoomLabel}» بعد! تصفّح المتجر واختر ما يعجبك بالذهب والجواهر.</p>
               <button type="button" className="roomActionPrimary" onClick={() => onOpenShop('roomDecor')}>
-                تصفّح ديكور الغرفة بالذهب
+                تصفّح متجر الأثاث
               </button>
             </div>
           ) : (
             <div className="roomGrid">
-              {ROOM_DECOR_CATALOG.filter(d => decor.owned.includes(d.id)).map(d => {
+              {ownedInRoom.map(d => {
                 const isPlaced = decor.placed.includes(d.id)
                 return (
                   <article key={d.id} className={'roomCard' + (isPlaced ? ' is-placed' : '')}>

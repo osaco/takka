@@ -24,11 +24,15 @@ export type FoodDef = {
   unlockRule?: FoodUnlockRule
 }
 
+export type HouseRoomId = 'living' | 'kitchen' | 'bath' | 'bedroom'
+
 export type RoomDecorDef = {
   id: string
   name: string
   description: string
   price: number
+  gemPrice?: number
+  room: HouseRoomId
   accent: string
   slotLabel: string
 }
@@ -173,17 +177,25 @@ export const FOOD_CATALOG: FoodDef[] = [
  * Total cost = 9,500 gold (~50 days for a diligent child after daily food spend).
  */
 export const ROOM_DECOR_CATALOG: RoomDecorDef[] = [
-  { id: 'room-rug', name: 'سجادة الوادي المنسوجة', description: 'سجادة دافئة بألوان فلسطينية تفرش أرضية الغرفة.', price: 450, accent: '#e07a5f', slotLabel: 'الأرضية' },
-  { id: 'room-lantern', name: 'فانوس القراءة الدافئ', description: 'فانوس لطيف ينشر نورًا ذهبيًا هادئًا بجانب موجة.', price: 540, accent: '#f6c453', slotLabel: 'الإضاءة' },
-  { id: 'room-olive-plant', name: 'شتلة زيتون صغيرة', description: 'نبتة زيتون خضراء تزيّن زاوية الغرفة بالحياة.', price: 620, accent: '#52b788', slotLabel: 'الزاوية' },
-  { id: 'room-cushion', name: 'وسادة القمر المريحة', description: 'وسادة ناعمة ترتاح عليها موجة بعد اللعب.', price: 700, accent: '#a78bfa', slotLabel: 'الراحة' },
-  { id: 'room-bookshelf', name: 'رفّ حكايات موجة', description: 'رفّ خشبي مرتّب يحمل كتب المغامرات والقصص.', price: 780, accent: '#d4a373', slotLabel: 'الحائط' },
-  { id: 'room-clock', name: 'ساعة عدّود الخشبية', description: 'ساعة ظريفة أهداها عدّود لغرفة موجة.', price: 840, accent: '#f4a261', slotLabel: 'الحائط' },
-  { id: 'room-sea-window', name: 'نافذة تطلّ على البحر', description: 'نافذة مشرقة تكشف أمواج الساحل ومنارته.', price: 920, accent: '#60a5fa', slotLabel: 'النافذة' },
-  { id: 'room-painting', name: 'لوحة جسر البلّور', description: 'لوحة فنية مؤطّرة لأول فصل في رحلتك.', price: 980, accent: '#7bead6', slotLabel: 'الحائط' },
-  { id: 'room-tea-tray', name: 'صينية الميرمية الدافئة', description: 'صينية ضيافة عربية لطيفة لاستقبال نقطة وعدّود.', price: 1080, accent: '#81c784', slotLabel: 'الطاولة' },
-  { id: 'room-hammock', name: 'أرجوحة السحاب', description: 'أرجوحة معلّقة هادئة تحبّها موجة وقت الاسترخاء.', price: 1240, accent: '#93c5fd', slotLabel: 'السقف' },
-  { id: 'room-star-mobile', name: 'نجوم السقف المضيئة', description: 'نجوم معلّقة تتلألأ بلطف فوق غرفة موجة.', price: 1350, accent: '#fde047', slotLabel: 'السقف' },
+  // 11 Standard Gold room decor items (Total = 9,500 gold)
+  { id: 'room-rug', name: 'سجادة الوادي المنسوجة', description: 'سجادة دافئة بألوان فلسطينية تفرش أرضية الصالون.', price: 450, room: 'living', accent: '#e07a5f', slotLabel: 'الصالون' },
+  { id: 'room-lantern', name: 'فانوس القراءة الدافئ', description: 'فانوس لطيف ينشر نورًا ذهبيًا هادئًا بجانب موجة.', price: 540, room: 'bedroom', accent: '#f6c453', slotLabel: 'غرفة النوم' },
+  { id: 'room-olive-plant', name: 'شتلة زيتون صغيرة', description: 'نبتة زيتون خضراء تزيّن زاوية الصالون بالحياة.', price: 620, room: 'living', accent: '#52b788', slotLabel: 'الصالون' },
+  { id: 'room-cushion', name: 'وسادة القمر المريحة', description: 'وسادة ناعمة ترتاح عليها موجة وقت القيلولة.', price: 700, room: 'bedroom', accent: '#a78bfa', slotLabel: 'غرفة النوم' },
+  { id: 'room-bookshelf', name: 'رفّ حكايات موجة', description: 'رفّ خشبي مرتّب يحمل كتب المغامرات والقصص.', price: 780, room: 'living', accent: '#d4a373', slotLabel: 'الصالون' },
+  { id: 'room-clock', name: 'ساعة عدّود الخشبية', description: 'ساعة ظريفة أهداها عدّود لمطبخ موجة.', price: 840, room: 'kitchen', accent: '#f4a261', slotLabel: 'المطبخ' },
+  { id: 'room-sea-window', name: 'نافذة تطلّ على البحر', description: 'نافذة مشرقة تكشف أمواج الساحل ومنارته.', price: 920, room: 'bath', accent: '#60a5fa', slotLabel: 'الحمّام' },
+  { id: 'room-painting', name: 'لوحة جسر البلّور', description: 'لوحة فنية مؤطّرة لأول فصل في رحلتك.', price: 980, room: 'living', accent: '#7bead6', slotLabel: 'الصالون' },
+  { id: 'room-tea-tray', name: 'صينية الميرمية الدافئة', description: 'صينية ضيافة عربية لطيفة في المطبخ.', price: 1080, room: 'kitchen', accent: '#81c784', slotLabel: 'المطبخ' },
+  { id: 'room-hammock', name: 'أرجوحة السحاب', description: 'أرجوحة معلّقة هادئة تحبّها موجة وقت الاسترخاء.', price: 1240, room: 'bedroom', accent: '#93c5fd', slotLabel: 'غرفة النوم' },
+  { id: 'room-star-mobile', name: 'نجوم السقف المضيئة', description: 'نجوم معلّقة تتلألأ بلطف فوق سرير موجة.', price: 1350, room: 'bedroom', accent: '#fde047', slotLabel: 'غرفة النوم' },
+
+  // 5 Special Luxury Furniture Items (Dual-currency: Gold + Gems)
+  { id: 'room-kitchen-table', name: 'طاولة المطبخ الدافئة', description: 'طاولة خشبية جميلة لتقديم وجبات موجة اللذيذة.', price: 280, gemPrice: 40, room: 'kitchen', accent: '#d99b43', slotLabel: 'المطبخ' },
+  { id: 'room-cozy-bed', name: 'سرير القمر الخشبي', description: 'سرير مريح بغطاء ناعم وألوان الساحل الهادئة.', price: 300, gemPrice: 50, room: 'bedroom', accent: '#818cf8', slotLabel: 'غرفة النوم' },
+  { id: 'room-bubble-tub', name: 'حوض فقاعات الساحل', description: 'حوض دافئ مليء بفقاعات الصابون الملوّنة.', price: 320, gemPrice: 55, room: 'bath', accent: '#38bdf8', slotLabel: 'الحمّام' },
+  { id: 'room-velvet-sofa', name: 'أريكة الصالون المريحة', description: 'أريكة ناعمة لاستقبال نقطة وعدّود في الصالون.', price: 350, gemPrice: 60, room: 'living', accent: '#f472b6', slotLabel: 'الصالون' },
+  { id: 'room-golden-chandelier', name: 'ثريا الفوانيس الملكية', description: 'ثريا فاخرة تنير بيت موجة بوهج الفوانيس الذهبي.', price: 450, gemPrice: 80, room: 'living', accent: '#fbbf24', slotLabel: 'الصالون' },
 ]
 
 export function findFood(id: string): FoodDef | undefined {

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   awardGoldWithKey,
+  bathMowja,
+  napMowja,
   CARE_FLOOR,
   careStatusInfo,
   dailyCareGoalsFor,
@@ -274,7 +276,8 @@ describe('Mowja Room: Care, Gold Currency, Food Mastery Unlocks & Guardrails', (
 
   it('guards 90-day Gold & Mowja Room ratios (2-3x gems, 20-25% food cost, 45-60d decor, <=5% care XP)', () => {
     expect(FOOD_CATALOG.length).toBe(11)
-    expect(ROOM_DECOR_CATALOG.length).toBe(11)
+    expect(ROOM_DECOR_CATALOG.filter(d => !d.gemPrice).length).toBe(11)
+    expect(ROOM_DECOR_CATALOG.filter(d => Boolean(d.gemPrice)).length).toBeGreaterThanOrEqual(5)
 
     const sim = runEconomySimulation(90)
     expect(sim.goldToGemRatio).toBeGreaterThanOrEqual(2.0)
@@ -287,5 +290,41 @@ describe('Mowja Room: Care, Gold Currency, Food Mastery Unlocks & Guardrails', (
     expect(sim.daysToBuyAllRoomDecor).toBeLessThanOrEqual(60)
 
     expect(sim.careXpShare).toBeLessThanOrEqual(0.05)
+  })
+  it('supports dual-currency (Gold + Gems) furniture atomically and daily bath/nap actions', () => {
+    const bed = SHOP_ITEMS.find(i => i.id === 'room-cozy-bed')!
+    expect(bed.price).toBe(300)
+    expect(bed.gemPrice).toBe(50)
+
+    // Short on gems -> atomic failure, zero deduction
+    const noGems = purchaseShopItem({ ...defaultEconomy(), gold: 500, gems: 10 }, bed)
+    expect(noGems.ok).toBe(false)
+    expect(noGems.next.gold).toBe(500)
+    expect(noGems.next.gems).toBe(10)
+
+    // Short on gold -> atomic failure, zero deduction
+    const noGold = purchaseShopItem({ ...defaultEconomy(), gold: 100, gems: 100 }, bed)
+    expect(noGold.ok).toBe(false)
+    expect(noGold.next.gold).toBe(100)
+    expect(noGold.next.gems).toBe(100)
+
+    // Enough of both -> atomic deduction of both Gold and Gems
+    const okBuy = purchaseShopItem({ ...defaultEconomy(), gold: 500, gems: 80 }, bed)
+    expect(okBuy.ok).toBe(true)
+    expect(okBuy.next.gold).toBe(200)
+    expect(okBuy.next.gems).toBe(30)
+    expect(okBuy.next.decor?.owned).toContain('room-cozy-bed')
+
+    // Bath (2/day cap) & Nap (1/day cap)
+    const day = '2026-06-12'
+    const b1 = bathMowja(okBuy.next, day)
+    expect(b1.ok).toBe(true)
+    const b2 = bathMowja(b1.next, day)
+    expect(b2.ok).toBe(true)
+    expect(bathMowja(b2.next, day).ok).toBe(false)
+
+    const n1 = napMowja(b2.next, day)
+    expect(n1.ok).toBe(true)
+    expect(napMowja(n1.next, day).ok).toBe(false)
   })
 })

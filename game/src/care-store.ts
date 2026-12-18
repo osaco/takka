@@ -20,7 +20,9 @@ export const TAP_JOY_BONUS = 6
 
 export const MAX_QUICK_QUESTIONS_PER_DAY = 3
 export const FOOD_INVENTORY_CAP = 20
-export const MAX_PLACED_DECOR = 6
+export const MAX_PLACED_DECOR = 12
+export const MAX_BATHS_PER_DAY = 2
+export const MAX_NAPS_PER_DAY = 1
 export const GOLD_SOURCES_KEEP_DAYS = 7
 
 export const GOLD_RATES = {
@@ -49,6 +51,10 @@ export type CareState = {
   goalsDay: string
   goalsDone: string[]
   goalsBonusClaimed?: boolean
+  bathDay?: string
+  bathsToday?: number
+  napDay?: string
+  napsToday?: number
 }
 
 export type RoomDecorState = {
@@ -87,6 +93,10 @@ export function defaultCareState(day = '2026-01-01'): CareState {
     goalsDay: day,
     goalsDone: [],
     goalsBonusClaimed: false,
+    bathDay: day,
+    bathsToday: 0,
+    napDay: day,
+    napsToday: 0,
   }
 }
 
@@ -120,6 +130,10 @@ export function normalizeCareState(raw?: Partial<CareState> | null, fallbackDay 
       ? Array.from(new Set(raw.goalsDone.filter((x): x is string => typeof x === 'string')))
       : [],
     goalsBonusClaimed: Boolean(raw.goalsBonusClaimed),
+    bathDay: safeDay(raw.bathDay, lastCareDay),
+    bathsToday: safeClampInt(raw.bathsToday, 0, MAX_BATHS_PER_DAY, 0),
+    napDay: safeDay(raw.napDay, lastCareDay),
+    napsToday: safeClampInt(raw.napsToday, 0, MAX_NAPS_PER_DAY, 0),
   }
 }
 
@@ -198,6 +212,10 @@ export function syncCareForDay(care: CareState | undefined, day: string): CareSt
     goalsDay: day,
     goalsDone: cur.goalsDay === day ? cur.goalsDone : [],
     goalsBonusClaimed: cur.goalsDay === day ? Boolean(cur.goalsBonusClaimed) : false,
+    bathDay: day,
+    bathsToday: cur.bathDay === day ? (cur.bathsToday ?? 0) : 0,
+    napDay: day,
+    napsToday: cur.napDay === day ? (cur.napsToday ?? 0) : 0,
   }
 }
 
@@ -561,15 +579,82 @@ export function recordQuickQuestionWin(
  * - Prevents double purchase of permanent items (including roomDecor)
  * - Caps food inventory at FOOD_INVENTORY_CAP (20)
  */
+export function bathMowja(
+  economy: EconomyState,
+  day: string,
+): { next: EconomyState; ok: boolean; joyGained: number; line: string } {
+  const care = syncCareForDay(economy.care, day)
+  const done = care.bathsToday ?? 0
+  if (done >= MAX_BATHS_PER_DAY) {
+    return {
+      next: { ...economy, care },
+      ok: false,
+      joyGained: 0,
+      line: 'موجة نظيفة ومنتعشة جدًا اليوم! رائحة الصابون رائعة!',
+    }
+  }
+  const joyGained = 8
+  return {
+    ok: true,
+    joyGained,
+    line: 'فقاعات منعشة! يا سلام على حمّام الساحل الدافئ!',
+    next: {
+      ...economy,
+      care: {
+        ...care,
+        joy: Math.min(CARE_MAX, care.joy + joyGained),
+        bathDay: day,
+        bathsToday: done + 1,
+      },
+    },
+  }
+}
+
+export function napMowja(
+  economy: EconomyState,
+  day: string,
+): { next: EconomyState; ok: boolean; joyGained: number; line: string } {
+  const care = syncCareForDay(economy.care, day)
+  const done = care.napsToday ?? 0
+  if (done >= MAX_NAPS_PER_DAY) {
+    return {
+      next: { ...economy, care },
+      ok: false,
+      joyGained: 0,
+      line: 'موجة أخذت قيلولتها الهادئة وهي نشيطة ومرتاحة الآن!',
+    }
+  }
+  const joyGained = 6
+  return {
+    ok: true,
+    joyGained,
+    line: 'قيلولة دافئة تحت نجوم الوادي... تصبحين على خير يا موجة!',
+    next: {
+      ...economy,
+      care: {
+        ...care,
+        joy: Math.min(CARE_MAX, care.joy + joyGained),
+        napDay: day,
+        napsToday: done + 1,
+      },
+    },
+  }
+}
+
 export function purchaseShopItem(
   economy: EconomyState,
   item: ShopItem,
 ): { next: EconomyState; ok: boolean; reason?: 'insufficient-funds' | 'already-owned' | 'inventory-full' } {
   const currency = item.currency ?? 'gem'
-  const balance = currency === 'gold' ? Math.max(0, economy.gold ?? 0) : Math.max(0, economy.gems)
-  if (balance < item.price) {
+  const goldCost = currency === 'gold' ? item.price : 0
+  const gemCost = currency === 'gem' ? item.price : Math.max(0, item.gemPrice ?? 0)
+  const curGold = Math.max(0, economy.gold ?? 0)
+  const curGems = Math.max(0, economy.gems)
+  if (curGold < goldCost || curGems < gemCost) {
     return { next: economy, ok: false, reason: 'insufficient-funds' }
   }
+  const nextGold = curGold - goldCost
+  const nextGems = curGems - gemCost
 
   if (item.category === 'food') {
     const inv = normalizeFoodInventory(economy.food)
@@ -581,8 +666,8 @@ export function purchaseShopItem(
       ok: true,
       next: {
         ...economy,
-        gold: currency === 'gold' ? balance - item.price : economy.gold,
-        gems: currency === 'gem' ? balance - item.price : economy.gems,
+        gold: nextGold,
+        gems: nextGems,
         food: { ...inv, [item.id]: curQty + 1 },
       },
     }
@@ -598,8 +683,8 @@ export function purchaseShopItem(
       ok: true,
       next: {
         ...economy,
-        gold: currency === 'gold' ? balance - item.price : economy.gold,
-        gems: currency === 'gem' ? balance - item.price : economy.gems,
+        gold: nextGold,
+        gems: nextGems,
         decor: {
           owned: [...decor.owned, item.id],
           placed: nextPlaced,
@@ -621,8 +706,8 @@ export function purchaseShopItem(
       ok: true,
       next: {
         ...economy,
-        gems: currency === 'gem' ? balance - item.price : economy.gems,
-        gold: currency === 'gold' ? balance - item.price : economy.gold,
+        gems: nextGems,
+        gold: nextGold,
         inventory: inv,
         activeBoosts: boosts,
       },
@@ -649,8 +734,8 @@ export function purchaseShopItem(
     ok: true,
     next: {
       ...economy,
-      gems: currency === 'gem' ? balance - item.price : economy.gems,
-      gold: currency === 'gold' ? balance - item.price : economy.gold,
+      gems: nextGems,
+      gold: nextGold,
       owned: [...economy.owned, item.id],
       equipped: nextEquipped,
     },

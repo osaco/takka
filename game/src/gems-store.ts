@@ -44,6 +44,7 @@ export type ShopItem = {
   name: string
   description: string
   price: number
+  gemPrice?: number
   currency?: 'gem' | 'gold'
   accent: string
   consumable?: boolean
@@ -250,10 +251,11 @@ export const SHOP_ITEMS: ShopItem[] = [
   ...ROOM_DECOR_CATALOG.map<ShopItem>(d => ({
     id: d.id,
     category: 'roomDecor',
-    rarity: d.price >= 1000 ? 'epic' : d.price >= 700 ? 'rare' : 'common',
+    rarity: d.gemPrice ? 'legendary' : d.price >= 1000 ? 'epic' : d.price >= 700 ? 'rare' : 'common',
     name: d.name,
     description: d.description,
     price: d.price,
+    gemPrice: d.gemPrice,
     currency: 'gold',
     accent: d.accent,
   })),

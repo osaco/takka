@@ -347,7 +347,8 @@ export function runEconomySimulation(days = 90, profileId = 'sim-diligent-child'
   const goldToGemRatio = avgGemsPerDay > 0 ? avgGoldPerDay / avgGemsPerDay : 0
   const avgFoodCostPerDay = totalFoodCost / days
   const foodCostShareOfGold = totalGoldEarned > 0 ? totalFoodCost / totalGoldEarned : 0
-  const roomDecorTotalCost = ROOM_DECOR_CATALOG.reduce((sum, d) => sum + d.price, 0)
+  const goldOnlyDecor = ROOM_DECOR_CATALOG.filter(d => !d.gemPrice)
+  const roomDecorTotalCost = goldOnlyDecor.reduce((sum, d) => sum + d.price, 0)
   const netGoldPerDayForDecor = Math.max(1, avgGoldPerDay - avgFoodCostPerDay)
   const daysToBuyAllRoomDecor = roomDecorTotalCost / netGoldPerDayForDecor
   const careXpShare = totalXp > 0 ? careXp / totalXp : 0
@@ -374,7 +375,7 @@ export function runEconomySimulation(days = 90, profileId = 'sim-diligent-child'
     avgFoodCostPerDay,
     foodCostShareOfGold,
     roomDecorTotalCost,
-    roomDecorItemCount: ROOM_DECOR_CATALOG.length,
+    roomDecorItemCount: goldOnlyDecor.length,
     daysToBuyAllRoomDecor,
     careXp,
     careXpShare,

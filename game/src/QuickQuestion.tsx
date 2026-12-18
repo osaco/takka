@@ -1,11 +1,27 @@
 import { useEffect, useState } from 'react'
 import { playRandomCheer, playSfx, speakArabicPrompt } from './audio-director'
 import { ObjectArt } from './ObjectArt'
-import type { Activity } from './schema'
+import type { Activity, Item } from './schema'
 import { GoldCoinIcon } from './ShopArt'
 import type { Settings } from './store'
 
 const n = (i: number) => i.toLocaleString('ar-EG')
+
+function ItemVisual({ item }: { item: Item }) {
+  const count = item.count && item.count > 1 ? Math.min(20, Math.floor(item.count)) : 1
+  return (
+    <>
+      {item.art && (
+        <span className="roomQuickCard__artGroup">
+          {Array.from({ length: count }).map((_, idx) => (
+            <ObjectArt key={idx} art={item.art} className="roomQuickCard__art" />
+          ))}
+        </span>
+      )}
+      {item.text && <span>{item.text}</span>}
+    </>
+  )
+}
 
 export function QuickQuestion({
   activity,
@@ -83,8 +99,7 @@ export function QuickQuestion({
         <div className="roomQuickCard__display">
           {activity.display.map(d => (
             <span key={d.id} className="roomQuickCard__displayItem">
-              {d.art && <ObjectArt art={d.art} className="roomQuickCard__art" />}
-              {d.text && <strong>{d.text}</strong>}
+              <ItemVisual item={d} />
             </span>
           ))}
         </div>
@@ -107,8 +122,7 @@ export function QuickQuestion({
               disabled={status === 'solved'}
               onClick={() => choose(item.id)}
             >
-              {item.art && <ObjectArt art={item.art} className="roomQuickCard__art" />}
-              {item.text && <span>{item.text}</span>}
+              <ItemVisual item={item} />
             </button>
           )
         })}
@@ -138,7 +152,7 @@ export function QuickQuestion({
               onSkip()
             }}
           >
-            العودة إلى غرفة موجة
+            العودة إلى بيت موجة
           </button>
         </div>
       )}
