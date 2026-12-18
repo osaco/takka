@@ -10,6 +10,7 @@ import {Daily} from './Daily'
 import {MathModel} from './MathModel'
 import './journey.css'
 import './living-experience.css'
+import './ui-polish.css'
 import {PlayGuide} from './PlayGuide'
 import {StoryComic} from './StoryComic'
 import {AtlasSeal,Passport,stageStyle} from './Atlas'
@@ -432,7 +433,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  <h2>النسخة الاحتياطية</h2><p>الاستعادة تضيف ملفات منفصلة وتُبقي الملفات الحالية، وتشمل الجواهر والخبرة والمقتنيات والمهام. خزّن النسخة في مكان خاص.</p><div className="actions"><button className="lightBtn" onClick={()=>download(JSON.stringify(save),'takka-valley-backup.json')}>تنزيل نسخة</button><button className="lightBtn" onClick={()=>file.current?.click()}>استعادة نسخة</button><input type="file" ref={file} hidden accept=".json,application/json" onChange={async e=>{const input=e.currentTarget, f=input.files?.[0];if(!f)return;try{if(f.size>MAX_BACKUP_BYTES)throw Error();const data=parseBackup(await f.text(),lessons,schoolLessons);if(persist(importCopies(save,data))){chooseGrade(null);msg('أضيفت الملفات المستعادة مع الجواهر والخبرة والمقتنيات.')}}catch{msg('تعذّرت الاستعادة. لم تتغيّر الملفات الحالية.')}input.value=''}}/></div><button className="primary" onClick={map}>إلى الرحلة <Icon name="back"/></button></section>}
  {message&&<div role="status" className="notice">{message}<button onClick={()=>msg('')} aria-label="إغلاق">×</button></div>}
  </main>
- {screen!=='family'&&<SideShopDock gems={economy.gems} readyCount={readyBadgeCount} onOpen={()=>{playSfx('panel-reveal',setting);setShopOpen(true)}}/>}
+ {(screen==='home'||screen==='map'||screen==='school')&&<SideShopDock gems={economy.gems} readyCount={readyBadgeCount} onOpen={()=>{playSfx('panel-reveal',setting);setShopOpen(true)}}/>}
  {shopOpen&&<TakkaShopModal profileId={profile.id} day={day} learning={profile.learning} openedChestsCount={openedCount} economy={economy} settings={setting} onUpdate={updateEconomy} onClose={()=>setShopOpen(false)}/>}
  {cutsceneStage&&<StoryCutscene stage={cutsceneStage} settings={setting} reducedMotion={reducedMotion} onClose={()=>setCutsceneStage(null)}/>}
  {chestPopup&&<ChestModal title={chestPopup.title} rewards={chestPopup.rewards} settings={setting} reducedMotion={reducedMotion} onClose={()=>setChestPopup(null)}/>}
