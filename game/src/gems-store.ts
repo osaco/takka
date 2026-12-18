@@ -5,18 +5,18 @@ import type { Lesson } from './schema'
 export const XP_MODEL_VERSION = 2
 
 export const XP_RATES = {
-  lessonComplete: 18,
-  firstDailyCorrect: 3,
-  reviewCorrect: 5,
-  lessonBonusNormal: 10,
-  lessonBonusReview: 15,
-  lessonBonusPerfect: 6,
-  stageStampBonus: 25,
-  dailyChest: 20,
-  weeklyChest: 45,
-  stageReview: 35,
-  riddle: 10,
-  workshop: 6,
+  lessonComplete: 10,
+  firstDailyCorrect: 2,
+  reviewCorrect: 4,
+  lessonBonusNormal: 6,
+  lessonBonusReview: 10,
+  lessonBonusPerfect: 5,
+  stageStampBonus: 15,
+  dailyChest: 10,
+  weeklyChest: 25,
+  stageReview: 25,
+  riddle: 8,
+  workshop: 4,
 } as const
 
 export const FIRST_TRY_DAILY_GEM_CAP = 10
@@ -171,16 +171,16 @@ export type EconomyState = {
 
 export const SHOP_ITEMS: ShopItem[] = [
   // Skins / Hero Accessories
-  { id: 'explorer-hat', category: 'skin', rarity: 'common', name: 'قبعة المستكشف', description: 'قبعة مغامرة ذهبية تلمع فوق بطل الدرس.', price: 18, accent: '#f5b452' },
-  { id: 'golden-scarf', category: 'skin', rarity: 'rare', name: 'وشاح الفانوس', description: 'وشاح دافئ منسوج بخيوط النور.', price: 32, accent: '#ffcf70' },
-  { id: 'star-crown', category: 'skin', rarity: 'epic', name: 'تاج النجوم', description: 'تاج الإتقان الملكي لأبطال وادي الفوانيس.', price: 65, accent: '#ffe066' },
-  { id: 'lighthouse-cape', category: 'skin', rarity: 'legendary', name: 'عباءة المنارة', description: 'عباءة الساحل الأسطورية لفرسان المعرفة.', price: 110, accent: '#72b5f7' },
+  { id: 'explorer-hat', category: 'skin', rarity: 'common', name: 'قبعة المستكشف', description: 'قبعة مغامرة ذهبية تلمع فوق بطل الدرس.', price: 70, accent: '#f5b452' },
+  { id: 'golden-scarf', category: 'skin', rarity: 'rare', name: 'وشاح الفانوس', description: 'وشاح دافئ منسوج بخيوط النور.', price: 180, accent: '#ffcf70' },
+  { id: 'star-crown', category: 'skin', rarity: 'epic', name: 'تاج النجوم', description: 'تاج الإتقان الملكي لأبطال وادي الفوانيس.', price: 380, accent: '#ffe066' },
+  { id: 'lighthouse-cape', category: 'skin', rarity: 'legendary', name: 'عباءة المنارة', description: 'عباءة الساحل الأسطورية لفرسان المعرفة.', price: 570, accent: '#72b5f7' },
 
   // Companion Pets
-  { id: 'light-bird', category: 'pet', rarity: 'common', name: 'عصفور النور', description: 'عصفور مضيء يقفز فرحًا مع كل حل صحيح.', price: 22, accent: '#7bead6' },
-  { id: 'crystal-butterfly', category: 'pet', rarity: 'rare', name: 'فراشة البلّور', description: 'فراشة ترفرف بأجنحة بلورية بجانبك.', price: 38, accent: '#8ecae6' },
-  { id: 'valley-cat', category: 'pet', rarity: 'epic', name: 'قطة الوادي', description: 'صديقة لطيفة تشجّعك في كل تحدٍ.', price: 68, accent: '#ffb703' },
-  { id: 'wisdom-owl', category: 'pet', rarity: 'legendary', name: 'بومة الحكمة', description: 'حارسة مكتبة الفوانيس ورفيقة المتفوّقين.', price: 115, accent: '#c77dff' },
+  { id: 'light-bird', category: 'pet', rarity: 'common', name: 'عصفور النور', description: 'عصفور مضيء يقفز فرحًا مع كل حل صحيح.', price: 90, accent: '#7bead6' },
+  { id: 'crystal-butterfly', category: 'pet', rarity: 'rare', name: 'فراشة البلّور', description: 'فراشة ترفرف بأجنحة بلورية بجانبك.', price: 210, accent: '#8ecae6' },
+  { id: 'valley-cat', category: 'pet', rarity: 'epic', name: 'قطة الوادي', description: 'صديقة لطيفة تشجّعك في كل تحدٍ.', price: 400, accent: '#ffb703' },
+  { id: 'wisdom-owl', category: 'pet', rarity: 'legendary', name: 'بومة الحكمة', description: 'حارسة مكتبة الفوانيس ورفيقة المتفوّقين.', price: 540, accent: '#c77dff' },
 
   // Power-ups & Gameplay Boosts
   { id: 'extra-heart', category: 'boost', rarity: 'common', name: 'قلب احتياطي', description: 'ينقذك داخل المحطة إذا نفدت القلوب الثلاثة دون إعادة.', price: 18, accent: '#ff5d73', consumable: true },
@@ -189,33 +189,33 @@ export const SHOP_ITEMS: ShopItem[] = [
 
   // Celebration VFX
   { id: 'sparks-gold', category: 'vfx', rarity: 'common', name: 'نجوم ذهبية', description: 'شرارات ذهبية متألقة عند الفوز.', price: 0, accent: '#f5b452' },
-  { id: 'sparks-olive', category: 'vfx', rarity: 'common', name: 'أوراق الزيتون', description: 'أوراق خضراء دافئة من بستان الوادي.', price: 24, accent: '#52b788' },
-  { id: 'sparks-bubbles', category: 'vfx', rarity: 'rare', name: 'فقاعات قوس قزح', description: 'فقاعات ملونة مرحة عند الإجابة الصح.', price: 40, accent: '#72b5f7' },
-  { id: 'sparks-aurora', category: 'vfx', rarity: 'epic', name: 'شلال الشفق', description: 'أضواء شفق سحرية تملأ الشاشة عند الفوز.', price: 78, accent: '#c77dff' },
+  { id: 'sparks-olive', category: 'vfx', rarity: 'common', name: 'أوراق الزيتون', description: 'أوراق خضراء دافئة من بستان الوادي.', price: 95, accent: '#52b788' },
+  { id: 'sparks-bubbles', category: 'vfx', rarity: 'rare', name: 'فقاعات قوس قزح', description: 'فقاعات ملونة مرحة عند الإجابة الصح.', price: 220, accent: '#72b5f7' },
+  { id: 'sparks-aurora', category: 'vfx', rarity: 'epic', name: 'شلال الشفق', description: 'أضواء شفق سحرية تملأ الشاشة عند الفوز.', price: 420, accent: '#c77dff' },
 
   // Valley Themes
   { id: 'theme-sunset', category: 'theme', rarity: 'common', name: 'غروب الجسر', description: 'الألوان الدافئة الأصلية لوادي الفوانيس.', price: 0, accent: '#e99050' },
-  { id: 'theme-starlight', category: 'theme', rarity: 'rare', name: 'ليلة النجوم', description: 'سماء ليلية هادئة بنجوم متلألئة.', price: 34, accent: '#6c8cff' },
-  { id: 'theme-orchard', category: 'theme', rarity: 'rare', name: 'بستان الزيتون', description: 'أجواء خضراء مشرقة ومريحة للعين.', price: 45, accent: '#48b795' },
-  { id: 'theme-royal', category: 'theme', rarity: 'legendary', name: 'قصر السحاب', description: 'سمة ملكية ذهبية وأرجوانية لأبطال الوادي.', price: 95, accent: '#b07cff' },
+  { id: 'theme-starlight', category: 'theme', rarity: 'rare', name: 'ليلة النجوم', description: 'سماء ليلية هادئة بنجوم متلألئة.', price: 200, accent: '#6c8cff' },
+  { id: 'theme-orchard', category: 'theme', rarity: 'rare', name: 'بستان الزيتون', description: 'أجواء خضراء مشرقة ومريحة للعين.', price: 240, accent: '#48b795' },
+  { id: 'theme-royal', category: 'theme', rarity: 'legendary', name: 'قصر السحاب', description: 'سمة ملكية ذهبية وأرجوانية لأبطال الوادي.', price: 530, accent: '#b07cff' },
 
   // Valley Coloring Palettes (ألوان الوادي — ready for Drawing Notebook!)
   { id: 'palette-classic', category: 'palette', rarity: 'common', name: 'ألوان الفجر', description: 'علبة الألوان الأساسية للوادي في دفتر الرسوم.', price: 0, accent: '#f59e0b', colors: ['#f59e0b', '#10b981', '#3b82f6', '#ef4444', '#8b5cf6'] },
-  { id: 'palette-olive-grove', category: 'palette', rarity: 'rare', name: 'ألوان الزيتون والتين', description: 'درجات البستان الفلسطيني الدافئة لتلوين المشاهد.', price: 36, accent: '#52b788', colors: ['#2d6a4f', '#52b788', '#95d5b2', '#d4a373', '#bc6c25'] },
-  { id: 'palette-sea-breeze', category: 'palette', rarity: 'epic', name: 'ألوان شاطئ المنارة', description: 'تدرّجات البحر الساحلي والمرجان الذهبي.', price: 64, accent: '#06b6d4', colors: ['#0284c7', '#38bdf8', '#2dd4bf', '#fb7185', '#fde047'] },
-  { id: 'palette-aurora-gold', category: 'palette', rarity: 'legendary', name: 'ألوان الشفق الملكي', description: 'لوحة ألوان أسطورية متلألئة للفنانين المبدعين.', price: 105, accent: '#c084fc', colors: ['#7c3aed', '#c084fc', '#f472b6', '#fbbf24', '#34d399'] },
+  { id: 'palette-olive-grove', category: 'palette', rarity: 'rare', name: 'ألوان الزيتون والتين', description: 'درجات البستان الفلسطيني الدافئة لتلوين المشاهد.', price: 210, accent: '#52b788', colors: ['#2d6a4f', '#52b788', '#95d5b2', '#d4a373', '#bc6c25'] },
+  { id: 'palette-sea-breeze', category: 'palette', rarity: 'epic', name: 'ألوان شاطئ المنارة', description: 'تدرّجات البحر الساحلي والمرجان الذهبي.', price: 390, accent: '#06b6d4', colors: ['#0284c7', '#38bdf8', '#2dd4bf', '#fb7185', '#fde047'] },
+  { id: 'palette-aurora-gold', category: 'palette', rarity: 'legendary', name: 'ألوان الشفق الملكي', description: 'لوحة ألوان أسطورية متلألئة للفنانين المبدعين.', price: 550, accent: '#c084fc', colors: ['#7c3aed', '#c084fc', '#f472b6', '#fbbf24', '#34d399'] },
 
   // Decorations (زينة)
-  { id: 'decor-lantern-garland', category: 'decor', rarity: 'common', name: 'سلسلة فوانيس', description: 'زينة فوانيس مضيئة تزيّن ركنك في الوادي.', price: 25, accent: '#fbbf24' },
-  { id: 'decor-olive-wreath', category: 'decor', rarity: 'rare', name: 'إكليل الزيتون', description: 'إكليل سلام أخضر يحيط ببطاقتك.', price: 42, accent: '#4ade80' },
-  { id: 'decor-crystal-chime', category: 'decor', rarity: 'epic', name: 'أجراس البلّور', description: 'بلّورات معلّقة تعكس أضواء الجسر.', price: 72, accent: '#60a5fa' },
-  { id: 'decor-golden-arch', category: 'decor', rarity: 'legendary', name: 'قوس المنارة الذهبي', description: 'أفخر زينة معمارية لأبطال وادي الفوانيس.', price: 120, accent: '#facc15' },
+  { id: 'decor-lantern-garland', category: 'decor', rarity: 'common', name: 'سلسلة فوانيس', description: 'زينة فوانيس مضيئة تزيّن ركنك في الوادي.', price: 100, accent: '#fbbf24' },
+  { id: 'decor-olive-wreath', category: 'decor', rarity: 'rare', name: 'إكليل الزيتون', description: 'إكليل سلام أخضر يحيط ببطاقتك.', price: 230, accent: '#4ade80' },
+  { id: 'decor-crystal-chime', category: 'decor', rarity: 'epic', name: 'أجراس البلّور', description: 'بلّورات معلّقة تعكس أضواء الجسر.', price: 410, accent: '#60a5fa' },
+  { id: 'decor-golden-arch', category: 'decor', rarity: 'legendary', name: 'قوس المنارة الذهبي', description: 'أفخر زينة معمارية لأبطال وادي الفوانيس.', price: 600, accent: '#facc15' },
 
   // Drawing Pages (صفحات رسم — unlockable coloring pages!)
-  { id: 'draw-mowja-bridge', category: 'drawing', rarity: 'common', name: 'لوحة جسر البلّور', description: 'صفحة تلوين لموجة فوق جسر البلّور المضيء.', price: 20, accent: '#38bdf8' },
-  { id: 'draw-nuqta-library', category: 'drawing', rarity: 'rare', name: 'لوحة مكتبة الفوانيس', description: 'صفحة تلوين لنقطة بين الكتب والفوانيس الطائرة.', price: 38, accent: '#a78bfa' },
-  { id: 'draw-addoud-garden', category: 'drawing', rarity: 'epic', name: 'لوحة بستان السحاب', description: 'صفحة تلوين لعدّود في بستان الزيتون والسحاب.', price: 66, accent: '#34d399' },
-  { id: 'draw-coastal-lighthouse', category: 'drawing', rarity: 'legendary', name: 'لوحة منارة الساحل', description: 'لوحة بانورامية نادرة للثلاثي أمام منارة الساحل.', price: 98, accent: '#fbbf24' },
+  { id: 'draw-mowja-bridge', category: 'drawing', rarity: 'common', name: 'لوحة جسر البلّور', description: 'صفحة تلوين لموجة فوق جسر البلّور المضيء.', price: 85, accent: '#38bdf8' },
+  { id: 'draw-nuqta-library', category: 'drawing', rarity: 'rare', name: 'لوحة مكتبة الفوانيس', description: 'صفحة تلوين لنقطة بين الكتب والفوانيس الطائرة.', price: 220, accent: '#a78bfa' },
+  { id: 'draw-addoud-garden', category: 'drawing', rarity: 'epic', name: 'لوحة بستان السحاب', description: 'صفحة تلوين لعدّود في بستان الزيتون والسحاب.', price: 400, accent: '#34d399' },
+  { id: 'draw-coastal-lighthouse', category: 'drawing', rarity: 'legendary', name: 'لوحة منارة الساحل', description: 'لوحة بانورامية نادرة للثلاثي أمام منارة الساحل.', price: 590, accent: '#fbbf24' },
 ]
 
 /**
@@ -223,61 +223,57 @@ export const SHOP_ITEMS: ShopItem[] = [
  * Deterministic daily selector picks 2 easy + 2 medium + 1 hard = 5 quests/day.
  */
 export const QUEST_POOL: QuestDef[] = [
-  // Easy (11)
-  { id: 'q-e-lesson-1', title: 'أكمل محطة واحدة اليوم', target: 1, reward: 6, xpReward: 12, metric: 'lessons', difficulty: 'easy' },
-  { id: 'q-e-correct-5', title: 'أجب ٥ إجابات صحيحة اليوم', target: 5, reward: 6, xpReward: 12, metric: 'correct', difficulty: 'easy' },
-  { id: 'q-e-review-1', title: 'أضئ فانوس مراجعة واحد', target: 1, reward: 7, xpReward: 14, metric: 'reviews', difficulty: 'easy' },
-  { id: 'q-e-chest-1', title: 'افتح صندوق الكنز اليومي', target: 1, reward: 5, xpReward: 10, metric: 'chests', difficulty: 'easy' },
-  { id: 'q-e-workshop-1', title: 'أنجز تحدّيًا في الورش التفاعلية', target: 1, reward: 6, xpReward: 12, metric: 'workshops', difficulty: 'easy' },
-  { id: 'q-e-nohint-3', title: 'أجب ٣ إجابات متتالية بلا تلميح', target: 3, reward: 8, xpReward: 15, metric: 'noHintStreak', difficulty: 'easy' },
-  { id: 'q-e-math-3', title: 'حلّ ٣ أسئلة في الرياضيات', target: 3, reward: 7, xpReward: 14, metric: 'domainMath', difficulty: 'easy' },
-  { id: 'q-e-ar-3', title: 'حلّ ٣ أسئلة في اللغة العربية', target: 3, reward: 7, xpReward: 14, metric: 'domainAr', difficulty: 'easy' },
-  { id: 'q-e-sci-3', title: 'حلّ ٣ أسئلة في العلوم', target: 3, reward: 7, xpReward: 14, metric: 'domainScience', difficulty: 'easy' },
-  { id: 'q-e-en-2', title: 'حلّ سؤالين في اللغة الإنجليزية', target: 2, reward: 7, xpReward: 14, metric: 'domainEn', difficulty: 'easy' },
-  { id: 'q-e-islam-2', title: 'حلّ سؤالين في التربية الإسلامية', target: 2, reward: 7, xpReward: 14, metric: 'domainIslam', difficulty: 'easy' },
+  // Easy (11) — ~quarter of Hard (2–3 ◆, 4–6 XP)
+  { id: 'q-e-lesson-1', title: 'أكمل محطة واحدة اليوم', target: 1, reward: 2, xpReward: 5, metric: 'lessons', difficulty: 'easy' },
+  { id: 'q-e-correct-5', title: 'أجب ٦ إجابات صحيحة اليوم', target: 6, reward: 3, xpReward: 5, metric: 'correct', difficulty: 'easy' },
+  { id: 'q-e-review-1', title: 'أضئ فانوس مراجعة واحد', target: 1, reward: 3, xpReward: 6, metric: 'reviews', difficulty: 'easy' },
+  { id: 'q-e-chest-1', title: 'افتح صندوق الكنز اليومي', target: 1, reward: 2, xpReward: 4, metric: 'chests', difficulty: 'easy' },
+  { id: 'q-e-workshop-1', title: 'أنجز تحدّيًا في الورش التفاعلية', target: 1, reward: 2, xpReward: 5, metric: 'workshops', difficulty: 'easy' },
+  { id: 'q-e-nohint-3', title: 'أجب ٣ إجابات متتالية بلا تلميح', target: 3, reward: 3, xpReward: 6, metric: 'noHintStreak', difficulty: 'easy' },
+  { id: 'q-e-math-3', title: 'حلّ ٣ أسئلة في الرياضيات', target: 3, reward: 3, xpReward: 5, metric: 'domainMath', difficulty: 'easy' },
+  { id: 'q-e-ar-3', title: 'حلّ ٣ أسئلة في اللغة العربية', target: 3, reward: 3, xpReward: 5, metric: 'domainAr', difficulty: 'easy' },
+  { id: 'q-e-sci-3', title: 'حلّ ٣ أسئلة في العلوم', target: 3, reward: 3, xpReward: 5, metric: 'domainScience', difficulty: 'easy' },
+  { id: 'q-e-en-2', title: 'حلّ ٣ أسئلة في اللغة الإنجليزية', target: 3, reward: 3, xpReward: 5, metric: 'domainEn', difficulty: 'easy' },
+  { id: 'q-e-islam-2', title: 'حلّ ٣ أسئلة في التربية الإسلامية', target: 3, reward: 3, xpReward: 5, metric: 'domainIslam', difficulty: 'easy' },
 
-  // Medium (11)
-  { id: 'q-m-lesson-2', title: 'أكمل محطّتين في رحلتك اليوم', target: 2, reward: 12, xpReward: 22, metric: 'lessons', difficulty: 'medium' },
-  { id: 'q-m-correct-12', title: 'اجمع ١٢ إجابة صحيحة اليوم', target: 12, reward: 13, xpReward: 24, metric: 'correct', difficulty: 'medium' },
-  { id: 'q-m-correct-15', title: 'اجمع ١٥ إجابة صحيحة اليوم', target: 15, reward: 15, xpReward: 26, metric: 'correct', difficulty: 'medium' },
-  { id: 'q-m-review-2', title: 'أتمّ مراجعتين متباعدتين اليوم', target: 2, reward: 14, xpReward: 24, metric: 'reviews', difficulty: 'medium' },
-  { id: 'q-m-workshop-2', title: 'أنجز تحدّيين في الورش والألعاب', target: 2, reward: 12, xpReward: 22, metric: 'workshops', difficulty: 'medium' },
-  { id: 'q-m-nohint-5', title: 'أجب ٥ إجابات متتالية بلا تلميح', target: 5, reward: 15, xpReward: 28, metric: 'noHintStreak', difficulty: 'medium' },
-  { id: 'q-m-perfect-1', title: 'أنهِ درسًا كاملًا بلا أخطاء ولا تلميحات', target: 1, reward: 16, xpReward: 30, metric: 'perfectLessons', difficulty: 'medium' },
-  { id: 'q-m-math-6', title: 'أجب ٦ أسئلة صحيحة في الرياضيات', target: 6, reward: 13, xpReward: 24, metric: 'domainMath', difficulty: 'medium' },
-  { id: 'q-m-ar-6', title: 'أجب ٦ أسئلة صحيحة في اللغة العربية', target: 6, reward: 13, xpReward: 24, metric: 'domainAr', difficulty: 'medium' },
-  { id: 'q-m-sci-5', title: 'أجب ٥ أسئلة صحيحة في العلوم', target: 5, reward: 13, xpReward: 24, metric: 'domainScience', difficulty: 'medium' },
-  { id: 'q-m-master-1', title: 'أتقن مهارة واحدة بشكل كامل', target: 1, reward: 16, xpReward: 28, metric: 'masteredSkills', difficulty: 'medium' },
+  // Medium (11) — ~half of Hard (5–6 ◆, 8–11 XP)
+  { id: 'q-m-lesson-2', title: 'أكمل محطّتين في رحلتك اليوم', target: 2, reward: 5, xpReward: 9, metric: 'lessons', difficulty: 'medium' },
+  { id: 'q-m-correct-12', title: 'اجمع ١٢ إجابة صحيحة اليوم', target: 12, reward: 5, xpReward: 9, metric: 'correct', difficulty: 'medium' },
+  { id: 'q-m-correct-15', title: 'اجمع ١٥ إجابة صحيحة اليوم', target: 15, reward: 6, xpReward: 10, metric: 'correct', difficulty: 'medium' },
+  { id: 'q-m-review-2', title: 'أتمّ مراجعتين متباعدتين اليوم', target: 2, reward: 6, xpReward: 10, metric: 'reviews', difficulty: 'medium' },
+  { id: 'q-m-workshop-2', title: 'أنجز تحدّيين في الورش والألعاب', target: 2, reward: 5, xpReward: 9, metric: 'workshops', difficulty: 'medium' },
+  { id: 'q-m-nohint-5', title: 'أجب ٥ إجابات متتالية بلا تلميح', target: 5, reward: 6, xpReward: 10, metric: 'noHintStreak', difficulty: 'medium' },
+  { id: 'q-m-perfect-1', title: 'أنهِ درسًا كاملًا بلا أخطاء ولا تلميحات', target: 1, reward: 6, xpReward: 11, metric: 'perfectLessons', difficulty: 'medium' },
+  { id: 'q-m-math-6', title: 'أجب ٦ أسئلة صحيحة في الرياضيات', target: 6, reward: 5, xpReward: 9, metric: 'domainMath', difficulty: 'medium' },
+  { id: 'q-m-ar-6', title: 'أجب ٦ أسئلة صحيحة في اللغة العربية', target: 6, reward: 5, xpReward: 9, metric: 'domainAr', difficulty: 'medium' },
+  { id: 'q-m-sci-5', title: 'أجب ٦ أسئلة صحيحة في العلوم', target: 6, reward: 5, xpReward: 9, metric: 'domainScience', difficulty: 'medium' },
+  { id: 'q-m-master-1', title: 'أتقن مهارة واحدة بشكل كامل', target: 1, reward: 6, xpReward: 11, metric: 'masteredSkills', difficulty: 'medium' },
 
-  // Hard (10)
-  { id: 'q-h-lesson-3', title: 'أكمل ٣ محطات كاملة اليوم', target: 3, reward: 22, xpReward: 40, metric: 'lessons', difficulty: 'hard' },
-  { id: 'q-h-correct-20', title: 'اجمع ٢٠ إجابة صحيحة في يوم واحد', target: 20, reward: 22, xpReward: 40, metric: 'correct', difficulty: 'hard' },
-  { id: 'q-h-correct-25', title: 'اجمع ٢٥ إجابة صحيحة في يوم واحد', target: 25, reward: 26, xpReward: 45, metric: 'correct', difficulty: 'hard' },
-  { id: 'q-h-review-3', title: 'أنجز ٣ مراجعات متباعدة اليوم', target: 3, reward: 22, xpReward: 38, metric: 'reviews', difficulty: 'hard' },
-  { id: 'q-h-workshop-3', title: 'أنجز ٣ تحديات في الورش التفاعلية', target: 3, reward: 20, xpReward: 36, metric: 'workshops', difficulty: 'hard' },
-  { id: 'q-h-nohint-8', title: 'أجب ٨ إجابات متتالية بلا تلميح', target: 8, reward: 25, xpReward: 44, metric: 'noHintStreak', difficulty: 'hard' },
-  { id: 'q-h-perfect-2', title: 'احصل على ختمَين ذهبيّين (درسان بلا أخطاء)', target: 2, reward: 28, xpReward: 48, metric: 'perfectLessons', difficulty: 'hard' },
-  { id: 'q-h-math-10', title: 'أجب ١٠ أسئلة صحيحة في الرياضيات', target: 10, reward: 22, xpReward: 38, metric: 'domainMath', difficulty: 'hard' },
-  { id: 'q-h-ar-10', title: 'أجب ١٠ أسئلة صحيحة في اللغة العربية', target: 10, reward: 22, xpReward: 38, metric: 'domainAr', difficulty: 'hard' },
-  { id: 'q-h-master-2', title: 'أتقن مهارتين جديدتين اليوم', target: 2, reward: 28, xpReward: 48, metric: 'masteredSkills', difficulty: 'hard' },
+  // Hard (10) — genuinely challenging (9–12 ◆, 14–18 XP)
+  { id: 'q-h-lesson-3', title: 'أكمل ٣ محطات كاملة اليوم', target: 3, reward: 10, xpReward: 15, metric: 'lessons', difficulty: 'hard' },
+  { id: 'q-h-correct-20', title: 'اجمع ٢٥ إجابة صحيحة في يوم واحد', target: 25, reward: 10, xpReward: 16, metric: 'correct', difficulty: 'hard' },
+  { id: 'q-h-correct-25', title: 'اجمع ٣٠ إجابة صحيحة في يوم واحد', target: 30, reward: 12, xpReward: 18, metric: 'correct', difficulty: 'hard' },
+  { id: 'q-h-review-3', title: 'أنجز ٣ مراجعات متباعدة اليوم', target: 3, reward: 10, xpReward: 15, metric: 'reviews', difficulty: 'hard' },
+  { id: 'q-h-workshop-3', title: 'أنجز ٤ تحديات في الورش التفاعلية', target: 4, reward: 9, xpReward: 14, metric: 'workshops', difficulty: 'hard' },
+  { id: 'q-h-nohint-8', title: 'أجب ٨ إجابات متتالية بلا تلميح', target: 8, reward: 11, xpReward: 16, metric: 'noHintStreak', difficulty: 'hard' },
+  { id: 'q-h-perfect-2', title: 'احصل على ختمَين ذهبيّين (درسان بلا أخطاء)', target: 2, reward: 12, xpReward: 18, metric: 'perfectLessons', difficulty: 'hard' },
+  { id: 'q-h-math-10', title: 'أجب ١٢ سؤالًا صحيحًا في الرياضيات', target: 12, reward: 10, xpReward: 15, metric: 'domainMath', difficulty: 'hard' },
+  { id: 'q-h-ar-10', title: 'أجب ١٢ سؤالًا صحيحًا في اللغة العربية', target: 12, reward: 10, xpReward: 15, metric: 'domainAr', difficulty: 'hard' },
+  { id: 'q-h-master-2', title: 'أتقن مهارتين جديدتين اليوم', target: 2, reward: 12, xpReward: 18, metric: 'masteredSkills', difficulty: 'hard' },
 ]
 
 export const WEEKLY_QUESTS: QuestDef[] = [
-  { id: 'wq-lessons-8', title: 'أكمل ٨ محطات خلال هذا الأسبوع', target: 8, reward: 30, xpReward: 55, metric: 'lessons', difficulty: 'medium', cadence: 'weekly' },
-  { id: 'wq-correct-60', title: 'اجمع ٦٠ إجابة صحيحة هذا الأسبوع', target: 60, reward: 35, xpReward: 65, metric: 'correct', difficulty: 'medium', cadence: 'weekly' },
-  { id: 'wq-reviews-6', title: 'أتمّ ٦ مراجعات متباعدة هذا الأسبوع', target: 6, reward: 32, xpReward: 60, metric: 'reviews', difficulty: 'hard', cadence: 'weekly' },
-  { id: 'wq-perfect-3', title: 'حقق ٣ دروس مثالية بلا أخطاء هذا الأسبوع', target: 3, reward: 40, xpReward: 70, metric: 'perfectLessons', difficulty: 'hard', cadence: 'weekly' },
+  { id: 'wq-lessons-8', title: 'أكمل ١٠ محطات خلال هذا الأسبوع', target: 10, reward: 14, xpReward: 22, metric: 'lessons', difficulty: 'medium', cadence: 'weekly' },
+  { id: 'wq-correct-60', title: 'اجمع ٨٠ إجابة صحيحة هذا الأسبوع', target: 80, reward: 15, xpReward: 25, metric: 'correct', difficulty: 'medium', cadence: 'weekly' },
+  { id: 'wq-reviews-6', title: 'أتمّ ٨ مراجعات متباعدة هذا الأسبوع', target: 8, reward: 16, xpReward: 25, metric: 'reviews', difficulty: 'hard', cadence: 'weekly' },
+  { id: 'wq-perfect-3', title: 'حقق ٤ دروس مثالية بلا أخطاء هذا الأسبوع', target: 4, reward: 18, xpReward: 28, metric: 'perfectLessons', difficulty: 'hard', cadence: 'weekly' },
 ]
 
 export const MONTHLY_CHALLENGES: QuestDef[] = [
-  { id: 'mq-lessons-25', title: 'تحدّي الشهر: أكمل ٢٥ محطة خلال الشهر', target: 25, reward: 75, xpReward: 130, metric: 'lessons', difficulty: 'hard', cadence: 'monthly' },
-  { id: 'mq-correct-200', title: 'تحدّي الشهر: اجمع ٢٠٠ إجابة صحيحة خلال الشهر', target: 200, reward: 85, xpReward: 150, metric: 'correct', difficulty: 'hard', cadence: 'monthly' },
+  { id: 'mq-lessons-25', title: 'تحدّي الشهر: أكمل ٣٠ محطة خلال الشهر', target: 30, reward: 28, xpReward: 50, metric: 'lessons', difficulty: 'hard', cadence: 'monthly' },
+  { id: 'mq-correct-200', title: 'تحدّي الشهر: اجمع ٢٥٠ إجابة صحيحة خلال الشهر', target: 250, reward: 32, xpReward: 60, metric: 'correct', difficulty: 'hard', cadence: 'monthly' },
 ]
 
-/**
- * 36 Permanent Achievements (original 10 preserved + 26 new across streaks,
- * subjects, perfect seals, reviews, perseverance, collecting, and levels).
- */
 export const ACHIEVEMENTS: AchievementDef[] = [
   // Original 10 (IDs preserved for backward compatibility)
   { id: 'ach-first-step', title: 'الخطوة الأولى', description: 'أكمل أول محطة في وادي الفوانيس.', tier: 'bronze', target: 1, gemReward: 12, xpReward: 20, kind: 'completed' },
@@ -504,7 +500,7 @@ export function normalizeEconomy(raw?: Partial<EconomyState> | null): EconomySta
 }
 
 /** Legacy v1 XP curve (used only once during v1 -> v2 migration so children never lose a level). */
-function computeLegacyV1Xp(learning: LearningState, economy: EconomyState): number {
+export function computeLegacyV1Xp(learning: LearningState, economy: EconomyState): number {
   const completedXp = Object.keys(learning.completed).length * 40
   const seenDailyQuestion = new Set<string>()
   let attemptXp = 0
@@ -518,7 +514,7 @@ function computeLegacyV1Xp(learning: LearningState, economy: EconomyState): numb
   return completedXp + attemptXp + (economy.bonusXp ?? 0)
 }
 
-function legacyV1LevelFromXp(xp: number): number {
+export function legacyV1LevelFromXp(xp: number): number {
   let level = 1
   let threshold = 100
   let consumed = 0
