@@ -790,3 +790,104 @@
 .chestOverlay.reduced .chestRewardCard {
   animation: none !important;
 }
+
+/* Phase 1 Economy Additions: Difficulty Tags, Milestones, Legendary Rarity, Palette Swatches */
+.questSubheading {
+  margin: 8px 0 2px;
+  font-size: 0.92rem;
+  color: #ffe299;
+  font-weight: 900;
+}
+
+.questTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.diffTag {
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.diffTag--easy {
+  background: rgba(74, 222, 128, 0.2);
+  color: #bbf7d0;
+}
+
+.diffTag--medium {
+  background: rgba(251, 191, 36, 0.22);
+  color: #fde68a;
+}
+
+.diffTag--hard {
+  background: rgba(244, 114, 182, 0.24);
+  color: #fbcfe8;
+}
+
+.milestoneGroup {
+  display: grid;
+  gap: 8px;
+}
+
+.streakGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 8px;
+}
+
+.streakPill {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(15, 25, 44, 0.55);
+  border: 1.5px solid rgba(255, 218, 134, 0.24);
+  text-align: center;
+}
+
+.streakPill.ready {
+  border-color: #7bead6;
+  background: rgba(25, 86, 86, 0.5);
+}
+
+.streakPill.done {
+  opacity: 0.72;
+}
+
+.streakPill strong {
+  font-size: 0.85rem;
+}
+
+.streakPill small {
+  font-size: 0.74rem;
+  color: #f3e4be;
+}
+
+.shopItem.rarity--legendary {
+  border-color: #facc15;
+  background: linear-gradient(155deg, rgba(88, 28, 135, 0.72), rgba(146, 64, 14, 0.62));
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.24);
+}
+
+.rarityTag--legendary {
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  color: #2b1808;
+}
+
+.paletteSwatches {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.paletteSwatches i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+}

@@ -5,12 +5,34 @@ import type {LearningState} from './engine'
 import {
   ACHIEVEMENTS,
   achievementValue,
+  activeDaysInWeek,
+  aggregateMetricForPeriod,
+  claimAchievementReward,
+  claimDailyQuest,
+  claimLevelReward,
+  claimMonthlyChallenge,
+  claimStreakReward,
+  claimWeeklyChest,
+  claimWeeklyQuest,
+  claimableLevels,
+  computeStreakDays,
   computeTotalXp,
   dailyQuestsFor,
+  FIRST_TRY_DAILY_GEM_CAP,
+  isoWeekKey,
   levelFromXp,
+  levelRewardGems,
+  MONTHLY_CHALLENGES,
+  monthKey,
   SHOP_ITEMS,
+  STREAK_MILESTONES,
+  WEEKLY_CHEST_DAYS_TARGET,
+  WEEKLY_CHEST_REWARD_GEMS,
+  WEEKLY_QUESTS,
 } from './gems-store'
-import type {EconomyState,ItemRarity,ShopCategory,ShopItem} from './gems-store'
+import type {EconomyState,ItemRarity,QuestDifficulty,ShopCategory,ShopItem} from './gems-store'
+import {lessons as defaultLessons} from './lessons'
+import type {Lesson} from './schema'
 import {AchievementArt,GemIcon,ShopItemArt,XpShieldIcon} from './ShopArt'
 import type {Settings} from './store'
 import './takka-shop.css'
@@ -22,22 +44,34 @@ const categoryLabels:Record<ShopCategory,string>={
   pet:'المرافقون',
   boost:'أدوات مساعدة',
   vfx:'مؤثرات الفوز',
-  theme:'ألوان الوادي',
+  theme:'سمات الوادي',
+  palette:'ألوان الوادي',
+  decor:'زينة',
+  drawing:'صفحات رسم',
 }
 
 const rarityLabels:Record<ItemRarity,string>={
   common:'عادي',
   rare:'نادر',
   epic:'أسطوري',
+  legendary:'خرافي',
+}
+
+const difficultyLabels:Record<QuestDifficulty,string>={
+  easy:'سهل',
+  medium:'متوسط',
+  hard:'صعب',
 }
 
 export function LoadoutBadges({equipped}:{equipped:EconomyState['equipped']}){
   const skin=SHOP_ITEMS.find(x=>x.id===equipped.skin)
   const pet=SHOP_ITEMS.find(x=>x.id===equipped.pet)
-  if(!skin&&!pet)return null
+  const decor=SHOP_ITEMS.find(x=>x.id===equipped.decor)
+  if(!skin&&!pet&&!decor)return null
   return <span className="loadoutBadges" aria-label="المقتنيات المجهّزة">
     {skin&&<span className="loadoutChip" title={skin.name}><ShopItemArt id={skin.id} size={22}/></span>}
     {pet&&<span className="loadoutChip loadoutChip--pet" title={pet.name}><ShopItemArt id={pet.id} size={22}/></span>}
+    {decor&&<span className="loadoutChip" title={decor.name}><ShopItemArt id={decor.id} size={22}/></span>}
   </span>
 }
 
@@ -50,47 +84,88 @@ export function SideShopDock({gems,readyCount,onOpen}:{gems:number;readyCount:nu
   </button>
 }
 
-export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy,settings,onUpdate,onClose}:{
+export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy,settings,lessonsList,onUpdate,onClose}:{
   profileId:string
   day:string
   learning:LearningState
   openedChestsCount:number
   economy:EconomyState
   settings:Settings
+  lessonsList?:Lesson[]
   onUpdate:(next:EconomyState)=>void
   onClose?:()=>void
 }){
   const [tab,setTab]=useState<'quests'|'achievements'|'shop'>('shop')
   const [cat,setCat]=useState<ShopCategory>('skin')
+  const activeLessons=lessonsList??defaultLessons
   const quests=dailyQuestsFor(profileId,day)
   const stats=economy.dayStats[day]??{lessons:0,correct:0,reviews:0,chests:0,workshops:0}
   const claimedQuests=economy.claimedQuests[day]??[]
+  const wk=isoWeekKey(day)
+  const mk=monthKey(day)
+  const claimedWk=economy.claimedWeeklyQuests?.[wk]??[]
+  const claimedMk=economy.claimedMonthlyQuests?.[mk]??[]
   const claimedAch=economy.claimedAchievements??[]
   const totalXp=computeTotalXp(learning,economy)
-  const lvl=levelFromXp(totalXp)
+  const lvl=levelFromXp(totalXp,economy.maxLevelReached??1)
+  const streakDays=computeStreakDays(learning,day)
+  const weekDaysActive=activeDaysInWeek(learning,day)
+  const weeklyChestClaimed=(economy.claimedWeeklyChests??[]).includes(wk)
+  const pendingLevels=claimableLevels(lvl.level,economy)
+  const claimedStreaks=economy.claimedStreakRewards??[]
 
-  function claimQuest(qId:string,reward:number,xpReward:number){
-    if(claimedQuests.includes(qId))return
-    const next:EconomyState={
-      ...economy,
-      gems:economy.gems+reward,
-      bonusXp:(economy.bonusXp??0)+xpReward,
-      claimedQuests:{...economy.claimedQuests,[day]:[...claimedQuests,qId]},
-    }
-    onUpdate(next)
+  function handleClaimDaily(q:typeof quests[number]){
+    const res=claimDailyQuest(economy,day,q)
+    if(!res.claimed)return
+    onUpdate(res.next)
     playSfx('chest-open',settings)
     if(!settings.quiet)void playGirlVoice('quest-claim',settings)
   }
 
-  function claimAchievement(aId:string,gemReward:number,xpReward:number){
-    if(claimedAch.includes(aId))return
-    const next:EconomyState={
-      ...economy,
-      gems:economy.gems+gemReward,
-      bonusXp:(economy.bonusXp??0)+xpReward,
-      claimedAchievements:[...claimedAch,aId],
-    }
-    onUpdate(next)
+  function handleClaimWeekly(q:typeof WEEKLY_QUESTS[number]){
+    const res=claimWeeklyQuest(economy,day,q)
+    if(!res.claimed)return
+    onUpdate(res.next)
+    playSfx('chest-open',settings)
+    if(!settings.quiet)void playGirlVoice('quest-claim',settings)
+  }
+
+  function handleClaimMonthly(q:typeof MONTHLY_CHALLENGES[number]){
+    const res=claimMonthlyChallenge(economy,day,q)
+    if(!res.claimed)return
+    onUpdate(res.next)
+    playSfx('stage-stamp',settings)
+    if(!settings.quiet)void playGirlVoice('quest-claim',settings)
+  }
+
+  function handleClaimAchievement(ach:typeof ACHIEVEMENTS[number],val:number){
+    const res=claimAchievementReward(economy,ach,val)
+    if(!res.claimed)return
+    onUpdate(res.next)
+    playSfx('stage-stamp',settings)
+    if(!settings.quiet)void playGirlVoice('quest-claim',settings)
+  }
+
+  function handleClaimLevel(targetLevel:number){
+    const res=claimLevelReward(economy,targetLevel,lvl.level)
+    if(res.gems<=0)return
+    onUpdate(res.next)
+    playSfx('stage-stamp',settings)
+    if(!settings.quiet)void playGirlVoice('quest-claim',settings)
+  }
+
+  function handleClaimStreak(days:number){
+    const res=claimStreakReward(economy,days,streakDays)
+    if(res.gems<=0)return
+    onUpdate(res.next)
+    playSfx('chest-open',settings)
+    if(!settings.quiet)void playGirlVoice('quest-claim',settings)
+  }
+
+  function handleClaimWeeklyChest(){
+    const res=claimWeeklyChest(economy,learning,day)
+    if(res.gems<=0)return
+    onUpdate(res.next)
     playSfx('stage-stamp',settings)
     if(!settings.quiet)void playGirlVoice('quest-claim',settings)
   }
@@ -122,21 +197,24 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
         playSfx('try-again',settings)
         return
       }
-      const next:EconomyState={
+      const nextEquipped={...economy.equipped}
+      if(item.category==='skin'||item.category==='pet'||item.category==='vfx'||item.category==='theme'||item.category==='palette'||item.category==='decor'){
+        nextEquipped[item.category]=item.id
+      }
+      onUpdate({
         ...economy,
         gems:economy.gems-item.price,
         owned:[...economy.owned,item.id],
-        equipped:{...economy.equipped,[item.category]:item.id},
-      }
-      onUpdate(next)
+        equipped:nextEquipped,
+      })
       playSfx('unlock',settings)
       if(!settings.quiet)void playGirlVoice('shop-buy',settings)
       return
     }
-    if(item.category==='boost')return
+    if(item.category==='boost'||item.category==='drawing')return
     const slot=item.category
     const isEquipped=economy.equipped[slot]===item.id
-    const nextVal=isEquipped&&(slot==='skin'||slot==='pet')?null:item.id
+    const nextVal=isEquipped&&(slot==='skin'||slot==='pet'||slot==='decor')?null:item.id
     onUpdate({...economy,equipped:{...economy.equipped,[slot]:nextVal}})
     playSfx('tap',settings)
   }
@@ -159,15 +237,16 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
       </div>
       <div className="shopHeroPreview__meta">
         <div className="shopHeroPreview__lvl">
-          <XpShieldIcon level={lvl.level} size={36}/>
+          <XpShieldIcon level={lvl.level} size={40}/>
           <div>
             <strong>المستوى {n(lvl.level)} · {lvl.title}</strong>
-            <small>{n(lvl.currentXp)} / {n(lvl.nextLevelXp)} XP (الإجمالي {n(lvl.totalXp)} XP)</small>
+            <small>{lvl.badgeTierLabel} · {n(lvl.currentXp)} / {n(lvl.nextLevelXp)} XP (الإجمالي {n(lvl.totalXp)} XP)</small>
           </div>
         </div>
         <div className="questBar"><i style={{width:`${lvl.progressPct}%`}}/></div>
         <div className="shopBoostPills">
           <span>قلوب احتياطية: <b>{n(economy.inventory?.['extra-heart']??0)}</b></span>
+          <span>جواهر المحاولة الأولى اليوم: <b>{n(stats.firstTryGems??0)}/{n(FIRST_TRY_DAILY_GEM_CAP)}</b></span>
           {(economy.activeBoosts?.xpCharges??0)>0&&<span className="boostActive">مضاعف XP ×٢ ({n(economy.activeBoosts!.xpCharges)})</span>}
           {economy.activeBoosts?.streakShield&&<span className="boostActive">درع السلسلة مفعّل</span>}
         </div>
@@ -176,23 +255,112 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
 
     <div className="shopTabs" role="tablist">
       <button type="button" role="tab" aria-selected={tab==='shop'} onClick={()=>{playSfx('tap',settings);setTab('shop')}}>المتجر الذهبي</button>
-      <button type="button" role="tab" aria-selected={tab==='quests'} onClick={()=>{playSfx('tap',settings);setTab('quests')}}>مهام اليوم ({n(quests.length)})</button>
+      <button type="button" role="tab" aria-selected={tab==='quests'} onClick={()=>{playSfx('tap',settings);setTab('quests')}}>المهام والمكافآت</button>
       <button type="button" role="tab" aria-selected={tab==='achievements'} onClick={()=>{playSfx('tap',settings);setTab('achievements')}}>سجل الإنجازات ({n(claimedAch.length)}/{n(ACHIEVEMENTS.length)})</button>
     </div>
 
     {tab==='quests'&&<div className="questList">
+      {/* Weekly Chest Card (5 of 7 days) */}
+      <article className={'questCard milestoneCard'+(weeklyChestClaimed?' done':weekDaysActive>=WEEKLY_CHEST_DAYS_TARGET?' ready':'')}>
+        <div className="questInfo">
+          <strong>صندوق الأسبوع الذهبي (٥ أيام من ٧)</strong>
+          <div className="questBar"><i style={{width:`${Math.min(100,Math.round(weekDaysActive/WEEKLY_CHEST_DAYS_TARGET*100))}%`}}/></div>
+          <small>{n(Math.min(weekDaysActive,WEEKLY_CHEST_DAYS_TARGET))} / {n(WEEKLY_CHEST_DAYS_TARGET)} أيام نشطة هذا الأسبوع · +{n(WEEKLY_CHEST_REWARD_GEMS)} جوهرة · +٤٥ XP</small>
+        </div>
+        <button type="button" className="questClaimBtn" disabled={weeklyChestClaimed||weekDaysActive<WEEKLY_CHEST_DAYS_TARGET} onClick={handleClaimWeeklyChest}>
+          {weeklyChestClaimed?'تم الاستلام ✓':weekDaysActive>=WEEKLY_CHEST_DAYS_TARGET?`افتح +${n(WEEKLY_CHEST_REWARD_GEMS)}`:'واصل التدرّب'}
+        </button>
+      </article>
+
+      {/* Level-up Rewards (level * 5 gems) */}
+      {pendingLevels.length>0&&<div className="milestoneGroup">
+        <h3 className="questSubheading">مكافآت ترقية المستوى</h3>
+        {pendingLevels.map(targetLvl=>(
+          <article key={`lvl-${targetLvl}`} className="questCard ready">
+            <div className="questInfo">
+              <strong>مكافأة بلوغ المستوى {n(targetLvl)}</strong>
+              <small>المكافأة: +{n(levelRewardGems(targetLvl))} جوهرة</small>
+            </div>
+            <button type="button" className="questClaimBtn" onClick={()=>handleClaimLevel(targetLvl)}>
+              استلم +{n(levelRewardGems(targetLvl))}
+            </button>
+          </article>
+        ))}
+      </div>}
+
+      {/* Streak Milestones (3 / 7 / 14 / 30 days) */}
+      <div className="milestoneGroup">
+        <h3 className="questSubheading">مكافآت السلسلة المتتالية (سلسلتك الحالية: {n(streakDays)} يوم)</h3>
+        <div className="streakGrid">
+          {STREAK_MILESTONES.map(ms=>{
+            const done=claimedStreaks.includes(ms.days)
+            const ready=!done&&streakDays>=ms.days
+            return <article key={ms.days} className={'streakPill'+(done?' done':ready?' ready':'')}>
+              <strong>{ms.title}</strong>
+              <small>+{n(ms.gems)} جوهرة · +{n(ms.xp)} XP</small>
+              <button type="button" className="questClaimBtn" disabled={!ready||done} onClick={()=>handleClaimStreak(ms.days)}>
+                {done?'تم ✓':ready?`استلم +${n(ms.gems)}`:`${n(Math.min(streakDays,ms.days))}/${n(ms.days)}`}
+              </button>
+            </article>
+          })}
+        </div>
+      </div>
+
+      {/* Daily Quests (2 easy, 2 medium, 1 hard) */}
+      <h3 className="questSubheading">مهام اليوم ({n(quests.length)} مهام متدرّجة)</h3>
       {quests.map(q=>{
         const progress=Math.min(q.target,stats[q.metric]??0)
         const ready=progress>=q.target
         const done=claimedQuests.includes(q.id)
         return <article key={q.id} className={'questCard'+(done?' done':ready?' ready':'')}>
           <div className="questInfo">
-            <strong>{q.title}</strong>
+            <div className="questTitleRow">
+              <strong>{q.title}</strong>
+              <span className={'diffTag diffTag--'+q.difficulty}>{difficultyLabels[q.difficulty]}</span>
+            </div>
             <div className="questBar"><i style={{width:`${Math.round(progress/q.target*100)}%`}}/></div>
             <small>{n(progress)} / {n(q.target)} · المكافأة +{n(q.reward)} جوهرة · +{n(q.xpReward)} XP</small>
           </div>
-          <button type="button" className="questClaimBtn" disabled={!ready||done} onClick={()=>claimQuest(q.id,q.reward,q.xpReward)}>
+          <button type="button" className="questClaimBtn" disabled={!ready||done} onClick={()=>handleClaimDaily(q)}>
             {done?'تم الاستلام ✓':ready?`استلم +${n(q.reward)}`:'قيد التقدّم'}
+          </button>
+        </article>
+      })}
+
+      {/* Weekly Quests */}
+      <h3 className="questSubheading">المهام الأسبوعية</h3>
+      {WEEKLY_QUESTS.map(q=>{
+        const rawVal=aggregateMetricForPeriod(economy,q.metric,d=>isoWeekKey(d)===wk)
+        const progress=Math.min(q.target,rawVal)
+        const ready=progress>=q.target
+        const done=claimedWk.includes(q.id)
+        return <article key={q.id} className={'questCard'+(done?' done':ready?' ready':'')}>
+          <div className="questInfo">
+            <strong>{q.title}</strong>
+            <div className="questBar"><i style={{width:`${Math.round(progress/q.target*100)}%`}}/></div>
+            <small>{n(progress)} / {n(q.target)} · +{n(q.reward)} جوهرة · +{n(q.xpReward)} XP</small>
+          </div>
+          <button type="button" className="questClaimBtn" disabled={!ready||done} onClick={()=>handleClaimWeekly(q)}>
+            {done?'تم الاستلام ✓':ready?`استلم +${n(q.reward)}`:'أسبوعي'}
+          </button>
+        </article>
+      })}
+
+      {/* Monthly Challenges */}
+      <h3 className="questSubheading">التحدّيات الشهرية</h3>
+      {MONTHLY_CHALLENGES.map(q=>{
+        const rawVal=aggregateMetricForPeriod(economy,q.metric,d=>monthKey(d)===mk)
+        const progress=Math.min(q.target,rawVal)
+        const ready=progress>=q.target
+        const done=claimedMk.includes(q.id)
+        return <article key={q.id} className={'questCard'+(done?' done':ready?' ready':'')}>
+          <div className="questInfo">
+            <strong>{q.title}</strong>
+            <div className="questBar"><i style={{width:`${Math.round(progress/q.target*100)}%`}}/></div>
+            <small>{n(progress)} / {n(q.target)} · +{n(q.reward)} جوهرة · +{n(q.xpReward)} XP</small>
+          </div>
+          <button type="button" className="questClaimBtn" disabled={!ready||done} onClick={()=>handleClaimMonthly(q)}>
+            {done?'تم الاستلام ✓':ready?`استلم +${n(q.reward)}`:'شهري'}
           </button>
         </article>
       })}
@@ -200,7 +368,7 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
 
     {tab==='achievements'&&<div className="questList">
       {ACHIEVEMENTS.map(ach=>{
-        const val=achievementValue(ach.kind,learning,economy,openedChestsCount,lvl.level)
+        const val=achievementValue(ach.kind,learning,economy,openedChestsCount,lvl.level,{today:day,lessonsList:activeLessons})
         const progress=Math.min(ach.target,val)
         const ready=progress>=ach.target
         const done=claimedAch.includes(ach.id)
@@ -212,8 +380,8 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
             <div className="questBar"><i style={{width:`${Math.round(progress/ach.target*100)}%`}}/></div>
             <small>{n(progress)} / {n(ach.target)} · +{n(ach.gemReward)} جوهرة · +{n(ach.xpReward)} XP</small>
           </div>
-          <button type="button" className="questClaimBtn" disabled={!ready||done} onClick={()=>claimAchievement(ach.id,ach.gemReward,ach.xpReward)}>
-            {done?'مُنجز ✓':ready?'استلم ★':'مقفل'}
+          <button type="button" className="questClaimBtn" disabled={!ready||done} onClick={()=>handleClaimAchievement(ach,val)}>
+            {done?'مُنجز ✓':ready?'استلم ★':'قيد التقدّم'}
           </button>
         </article>
       })}
@@ -228,7 +396,10 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
       <div className="shopGrid">
         {SHOP_ITEMS.filter(x=>x.category===cat).map(item=>{
           const owned=!item.consumable&&economy.owned.includes(item.id)
-          const equipped=item.category!=='boost'&&economy.equipped[item.category]===item.id
+          const equipped=
+            item.category!=='boost'&&
+            item.category!=='drawing'&&
+            economy.equipped[item.category]===item.id
           const canBuy=economy.gems>=item.price
           const qty=item.id==='extra-heart'?(economy.inventory?.['extra-heart']??0):item.id==='xp-boost'?(economy.activeBoosts?.xpCharges??0):0
           return <article key={item.id} className={'shopItem rarity--'+item.rarity+(equipped?' equipped':'')}>
@@ -238,9 +409,10 @@ export function TakkaShopPanel({profileId,day,learning,openedChestsCount,economy
             </span>
             <strong>{item.name}</strong>
             <p>{item.description}</p>
+            {item.colors&&<div className="paletteSwatches" aria-hidden="true">{item.colors.map(c=><i key={c} style={{background:c}}/>)}</div>}
             {item.consumable&&qty>0&&<small className="itemQty">لديك الآن: {n(qty)}</small>}
-            <button type="button" disabled={!owned&&!canBuy} onClick={()=>buyOrEquip(item)}>
-              {equipped?'مُجهّز ✓':owned?'تجهيز':<span className="priceBtnInner"><GemIcon size={14}/> {n(item.price)}</span>}
+            <button type="button" disabled={(!owned&&!canBuy)||(owned&&item.category==='drawing')} onClick={()=>buyOrEquip(item)}>
+              {item.category==='drawing'&&owned?'مفتوحة ✓':equipped?'مُجهّز ✓':owned?'تجهيز':<span className="priceBtnInner"><GemIcon size={14}/> {n(item.price)}</span>}
             </button>
           </article>
         })}
@@ -256,6 +428,7 @@ export function TakkaShopModal(props:{
   openedChestsCount:number
   economy:EconomyState
   settings:Settings
+  lessonsList?:Lesson[]
   onUpdate:(next:EconomyState)=>void
   onClose:()=>void
 }){

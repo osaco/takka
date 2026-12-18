@@ -46,14 +46,27 @@ import {GemIcon,HeartIcon,XpShieldIcon} from './ShopArt'
 import {
   ACHIEVEMENTS,
   achievementValue,
+  activeDaysInWeek,
+  aggregateMetricForPeriod,
+  claimableLevels,
+  computeStreakDays,
   computeTotalXp,
   dailyQuestsFor,
+  domainToQuestMetric,
+  isoWeekKey,
   levelFromXp,
   loadEconomy,
+  MONTHLY_CHALLENGES,
+  monthKey,
   recordDayMetric,
+  rewardFirstTryCorrect,
   rewardLessonCompletion,
   saveEconomy,
   sparksPaletteFor,
+  STREAK_MILESTONES,
+  WEEKLY_CHEST_DAYS_TARGET,
+  WEEKLY_QUESTS,
+  XP_RATES,
 } from './gems-store'
 import type {EconomyState} from './gems-store'
 
@@ -76,7 +89,8 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  const [shopOpen,setShopOpen]=useState(false),[cutsceneStage,setCutsceneStage]=useState<Stage|null>(null)
  const [chestPopup,setChestPopup]=useState<{title:string;rewards:ChestRewardCard[]}|null>(null)
  const [stageReview,setStageReview]=useState<StageReviewRound|null>(null)
- const file=useRef<HTMLInputElement>(null), head=useRef<HTMLElement>(null), hopTimer=useRef<number|null>(null), usedHintRef=useRef(false)
+ const file=useRef<HTMLInputElement>(null), head=useRef<HTMLElement>(null), hopTimer=useRef<number|null>(null)
+ const usedHintRef=useRef(false), hadMistakeRef=useRef(false), hadMistakeOnActivityRef=useRef(false), noHintRunRef=useRef(0)
  const profile=save.profiles.find(p=>p.id===save.active)!
  const isSchool=screen==='schoolPlay'||screen==='school'
  const school=profile.school??createLearningState(), schoolGrade=profile.schoolGrade??1
@@ -111,20 +125,27 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    return ()=>media.removeEventListener('change',update)
  },[])
  const setting=save.settings, reducedMotion=reduced||setting.quiet, stage=stages[stageIndex], completed=stageCount(stage,state.completed)
- const economy=loadEconomy(profile.id,profile.economy)
+ const economy=loadEconomy(profile.id,profile.economy,profile.learning)
  const activeSparks=sparksPaletteFor(economy.equipped.vfx)
  const openedCount=(profile.opened??[]).length
  const totalXp=computeTotalXp(profile.learning,economy)
- const xpInfo=levelFromXp(totalXp)
+ const xpInfo=levelFromXp(totalXp,economy.maxLevelReached??1)
  const extraHearts=economy.inventory?.['extra-heart']??0
 
- // Count claimable quests & achievements for SideShopDock badge
+ // Count all claimable rewards (daily/weekly/monthly quests, achievements, level-ups, streaks, weekly chest)
  const todayQuests=dailyQuestsFor(profile.id,day)
  const todayStats=economy.dayStats[day]??{lessons:0,correct:0,reviews:0,chests:0,workshops:0}
  const claimedQuestsToday=economy.claimedQuests[day]??[]
- const readyQuestsCount=todayQuests.filter(q=>!claimedQuestsToday.includes(q.id)&&(todayStats[q.metric]??0)>=q.target).length
- const readyAchCount=ACHIEVEMENTS.filter(ach=>!(economy.claimedAchievements??[]).includes(ach.id)&&achievementValue(ach.kind,profile.learning,economy,openedCount,xpInfo.level)>=ach.target).length
- const readyBadgeCount=readyQuestsCount+readyAchCount
+ const wk=isoWeekKey(day), mk=monthKey(day)
+ const readyDailyCount=todayQuests.filter(q=>!claimedQuestsToday.includes(q.id)&&(todayStats[q.metric]??0)>=q.target).length
+ const readyWeeklyCount=WEEKLY_QUESTS.filter(q=>!(economy.claimedWeeklyQuests?.[wk]??[]).includes(q.id)&&aggregateMetricForPeriod(economy,q.metric,d=>isoWeekKey(d)===wk)>=q.target).length
+ const readyMonthlyCount=MONTHLY_CHALLENGES.filter(q=>!(economy.claimedMonthlyQuests?.[mk]??[]).includes(q.id)&&aggregateMetricForPeriod(economy,q.metric,d=>monthKey(d)===mk)>=q.target).length
+ const readyAchCount=ACHIEVEMENTS.filter(ach=>!(economy.claimedAchievements??[]).includes(ach.id)&&achievementValue(ach.kind,profile.learning,economy,openedCount,xpInfo.level,{today:day,lessonsList:lessons})>=ach.target).length
+ const readyLevelCount=claimableLevels(xpInfo.level,economy).length
+ const streakDays=computeStreakDays(profile.learning,day)
+ const readyStreakCount=STREAK_MILESTONES.filter(m=>streakDays>=m.days&&!(economy.claimedStreakRewards??[]).includes(m.days)).length
+ const readyWeeklyChestCount=!(economy.claimedWeeklyChests??[]).includes(wk)&&activeDaysInWeek(profile.learning,day)>=WEEKLY_CHEST_DAYS_TARGET?1:0
+ const readyBadgeCount=readyDailyCount+readyWeeklyCount+readyMonthlyCount+readyAchCount+readyLevelCount+readyStreakCount+readyWeeklyChestCount
 
  useEffect(()=>{
    if(setting.quiet||setting.muted){stopVoice();stopGirlVoice();stopEffects();stopMusic()}
@@ -145,8 +166,11 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    const cur=saveRef.current
    return persist({...cur,profiles:cur.profiles.map(p=>p.id===cur.active?{...p,...fields}:p)})
  }
- function updateEconomy(next:EconomyState){
-   const saved=saveEconomy(profile.id,next)
+ function updateEconomy(next:EconomyState,learningOverride?:LearningState){
+   const targetLearning=learningOverride??profile.learning
+   const nextLvl=levelFromXp(computeTotalXp(targetLearning,next),next.maxLevelReached??1).level
+   const withFloor:EconomyState={...next,maxLevelReached:Math.max(next.maxLevelReached??1,nextLvl)}
+   const saved=saveEconomy(profile.id,withFloor)
    updateProfile({economy:saved})
  }
  function consumeExtraHeart(){
@@ -187,6 +211,9 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  setStreak(0)
  setHearts(3)
  usedHintRef.current=false
+ hadMistakeRef.current=false
+ hadMistakeOnActivityRef.current=false
+ noHintRunRef.current=0
  if(!a){const s=startSession(state,lesson,day,mode);if(!s.active||!change(s))return}
  if(isSchool){nav('schoolPlay');return}
  setStageIndex(stageFor(lesson).index);chooseGrade(stageFor(lesson).grade);nav('play')}
@@ -199,6 +226,9 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
      setHearts(3)
      setStreak(0)
      usedHintRef.current=false
+     hadMistakeRef.current=false
+     hadMistakeOnActivityRef.current=false
+     noHintRunRef.current=0
      playSfx('hero-hop',setting)
    }
  }
@@ -223,7 +253,9 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  }
  function step(){
    if(!l||!a)return
+   hadMistakeOnActivityRef.current=false
    playSfx(a.phase==='consequence'&&a.applied&&a.mode==='lesson'?'unlock':'tap',setting)
+   const wasMastered=lessonStatus(state,l).mastered
    let s=advanceSession(state,l,day)
    if(s.active?.phase==='finished'){
      s=dismissSession(s)
@@ -235,13 +267,16 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    if(change(s)&&s.active?.phase==='consequence'&&s.active.applied){
      const route=isSchool?schoolLessons.filter(x=>x.id.slice(0,-1)===l.id.slice(0,-1)):stageFor(l).levels
      const stamped=!state.completed[l.id]&&route.length===5&&route.every(x=>s.completed[x.id])
+     const nowMastered=lessonStatus(s,l).mastered
      playSfx(stamped?'stage-stamp':'lesson-complete',setting)
      const {next:nextEco}=rewardLessonCompletion(economy,day,l.id,{
        isReview:a.mode==='review',
        stamped,
        noHint:!usedHintRef.current,
+       perfect:!usedHintRef.current&&!hadMistakeRef.current,
+       newlyMastered:!wasMastered&&nowMastered,
      })
-     updateEconomy(nextEco)
+     updateEconomy(nextEco,isSchool?profile.learning:s)
      if(stamped&&!isSchool)setCutsceneStage(stageFor(l))
    }
  }
@@ -289,13 +324,13 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  function openChest(){
    if(day!==localDay()){setDay(localDay());return}
    if(profile.opened?.includes(day)) return
-   const nextEco=recordDayMetric(economy,day,'chests',1,15,40)
+   const nextEco=recordDayMetric(economy,day,'chests',1,15,XP_RATES.dailyChest)
    if(updateProfile({opened:[...(profile.opened??[]),day],economy:saveEconomy(profile.id,nextEco)})){
      setChestPopup({
        title:'صندوق الكنز اليومي',
        rewards:[
          {kind:'gems',amount:'+١٥',title:'جواهر ضوء'},
-         {kind:'xp',amount:'+٤٠ XP',title:'نقاط خبرة'},
+         {kind:'xp',amount:`+${num(XP_RATES.dailyChest)} XP`,title:'نقاط خبرة'},
          {kind:'star',amount:'+١ ★',title:'نجمة جديدة'},
        ],
      })
@@ -304,11 +339,11 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  function handleSolveRiddle(riddleDay:string){
    const cur=economy.solvedRiddles??[]
    if(cur.includes(riddleDay))return
-   const nextEco=recordDayMetric({...economy,solvedRiddles:[...cur,riddleDay]},day,'workshops',1,8,20)
+   const nextEco=recordDayMetric({...economy,solvedRiddles:[...cur,riddleDay]},day,'workshops',1,8,XP_RATES.riddle)
    updateEconomy(nextEco)
  }
  function handleWorkshopWin(){
-   const nextEco=recordDayMetric(economy,day,'workshops',1,4,12)
+   const nextEco=recordDayMetric(economy,day,'workshops',1,4,XP_RATES.workshop)
    updateEconomy(nextEco)
  }
  function handleActivitySfx(kind:ActivitySfxKind,stepNum?:number){
@@ -360,7 +395,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    <ValleyPlayHub key={profile.id+'-hub'} profileId={profile.id} day={day} openedCount={openedCount} doneCount={done} settings={setting} solvedRiddles={economy.solvedRiddles} onSolveRiddle={handleSolveRiddle} onWorkshopWin={handleWorkshopWin}/>
   </>}
   {homeTab==='schoolPortal'&&<SchoolPortal settings={setting}/>}
-  {homeTab==='shop'&&<TakkaShopPanel profileId={profile.id} day={day} learning={profile.learning} openedChestsCount={openedCount} economy={economy} settings={setting} onUpdate={updateEconomy}/>}
+  {homeTab==='shop'&&<TakkaShopPanel profileId={profile.id} day={day} learning={profile.learning} openedChestsCount={openedCount} economy={economy} settings={setting} lessonsList={lessons} onUpdate={updateEconomy}/>}
  </section></>}
  {screen==='school'&&<SchoolDesk key={profile.id} profileId={profile.id} state={school} lessons={schoolLessons} grade={schoolGrade} day={day}
    changeGrade={value=>updateProfile({schoolGrade:value})} play={begin} home={()=>nav('home')} onSfx={kind=>playSfx(kind,setting)} onStageTwo={()=>{if(!setting.quiet)void playGirlVoice('stage-two-welcome',setting)}}/>}
@@ -421,7 +456,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  <p className="prompt"><MathText text={scene.prompt}/>{!scene.audio?.startsWith('en.')&&readAloud(scene.prompt,'اقرأ لي')}</p>{scene.role==='MODEL'&&(isSchool&&TeachingLab?<Suspense fallback={null}><TeachingLab lesson={l} onSfx={kind=>playSfx(kind,setting)}/></Suspense>:<MathModel lessonId={l.id}/>)}<ActivityView key={a.id+'-'+a.index} scene={scene} selection={a.selection} disabled={!!a.feedback} onSelectionChange={v=>change(setSelection(state,l,v))} readChoiceText={false} onPlayAudio={id=>voice(id)} onSfx={handleActivitySfx}/>
  {scene.hint&&<aside className="hint"><MathText text={scene.hint}/> {listen(scene.hint)}{readAloud(scene.hint,'اقرأ التلميح')}</aside>}
  {a.feedback&&<aside role="status" className={'feedback '+(a.feedback==='correct'?'good':'teach')}>{a.feedback==='correct'&&!setting.quiet&&<span className="feedback__burst" aria-hidden="true">{activeSparks.map((sp,idx)=><i key={idx} className="feedback__spark" style={{'--sl':sp.sl,'--sx':sp.sx,'--sy':sp.sy,'--sc':sp.sc,'--sd':sp.sd} as CSSProperties}/>)}</span>}<strong>{a.feedback==='correct'?'أحسنت!':'لنتعلّم معًا'}</strong><p><MathText text={scene.explanation}/></p>{scene.explanation&&listen(scene.explanation)}</aside>}
- <div className="controls">{a.feedback||!scene.hasAnswer?<button className="primary" onClick={step}>متابعة <Icon name="back"/></button>:<><button className="primary" disabled={!a.selection.length} onClick={()=>{let s=submitAnswer(state,l,day);const fb=s.active?.feedback;if(fb==='try-again'){const sc=currentScene(s,l);if(sc?.hasHint&&!sc.hint){s=useHint(s,l);usedHintRef.current=true}}if(change(s)){if(fb==='correct'){const nextStreak=streak+1;setStreak(nextStreak);playSfx(a.mode==='review'?'lantern-glow':nextStreak>=3?'streak-up':'correct',setting);let eco=recordDayMetric(economy,day,'correct',1,nextStreak>=3?2:0);if(a.mode==='review')eco=recordDayMetric(eco,day,'reviews',1,3);updateEconomy(eco);playRandomCheer(setting)}else if(fb==='try-again'){setStreak(0);setHearts(h=>Math.max(0,h-1));playSfx('try-again',setting);if(!setting.quiet)void playGirlVoice('coach-try-again',setting)}}}}>تحقّق <Icon name="check"/></button>{scene.hasHint&&!scene.hint&&<button className="lightBtn" onClick={()=>{usedHintRef.current=true;const s=useHint(state,l);if(change(s)){playSfx('hint',setting);const h=currentScene(s,l)?.hint;if(h)voice(h)}}}>ساعدني <Icon name="help"/></button>}</>}</div></>:<><StoryComic lesson={l} outcome={a.phase==='consequence'} applied={a.applied} quiet={setting.quiet} talking={talking}/><div className="storyBody"><span className="kicker">{a.phase==='story'?'من دفتر موجة':a.applied?'أثر مغامرتك':'استراحة تدريب'}</span><h1>{l.title}</h1><p>{line}</p><div className="actions"><button className="primary" onClick={step}>{a.phase==='story'?'انطلق':'العودة إلى الطريق'} <Icon name="back"/></button>{a.phase==='story'&&storyVoiceId(l.id)&&<button type="button" className="listen" onClick={()=>void playGirlVoice(storyVoiceId(l.id)!,setting)}><Icon name="sound" size={19}/> اسمع الحكاية</button>}{a.phase==='consequence'&&a.applied&&consequenceVoiceId(l.id)&&<button type="button" className="listen" onClick={()=>void playGirlVoice(consequenceVoiceId(l.id)!,setting)}><Icon name="sound" size={19}/> اسمع النتيجة</button>}{line&&listen(line)}{a.phase==='story'&&<button className="textButton" onClick={step}>تخطّ الحكاية</button>}</div></div></>}
+ <div className="controls">{a.feedback||!scene.hasAnswer?<button className="primary" onClick={step}>متابعة <Icon name="back"/></button>:<><button className="primary" disabled={!a.selection.length} onClick={()=>{let s=submitAnswer(state,l,day);const fb=s.active?.feedback;if(fb==='try-again'){const sc=currentScene(s,l);if(sc?.hasHint&&!sc.hint){s=useHint(s,l);usedHintRef.current=true}}if(change(s)){if(fb==='correct'){const nextStreak=streak+1;setStreak(nextStreak);playSfx(a.mode==='review'?'lantern-glow':nextStreak>=3?'streak-up':'correct',setting);let eco=recordDayMetric(economy,day,'correct',1,nextStreak>=3?2:0);eco=recordDayMetric(eco,day,domainToQuestMetric(l.domain),1);if(!scene.hint){noHintRunRef.current+=1;eco=recordDayMetric(eco,day,'noHintStreak',noHintRunRef.current)}else{noHintRunRef.current=0}if(!hadMistakeOnActivityRef.current&&!scene.hint){eco=rewardFirstTryCorrect(eco,day,`${l.id}:${a.queue[a.index]}`).next}if(hadMistakeOnActivityRef.current){eco={...eco,comebacksTotal:(eco.comebacksTotal??0)+1}}if(a.mode==='review')eco=recordDayMetric(eco,day,'reviews',1,3);updateEconomy(eco,isSchool?profile.learning:s);playRandomCheer(setting)}else if(fb==='try-again'){hadMistakeRef.current=true;hadMistakeOnActivityRef.current=true;noHintRunRef.current=0;setStreak(0);setHearts(h=>Math.max(0,h-1));playSfx('try-again',setting);if(!setting.quiet)void playGirlVoice('coach-try-again',setting)}}}}>تحقّق <Icon name="check"/></button>{scene.hasHint&&!scene.hint&&<button className="lightBtn" onClick={()=>{usedHintRef.current=true;noHintRunRef.current=0;const s=useHint(state,l);if(change(s)){playSfx('hint',setting);const h=currentScene(s,l)?.hint;if(h)voice(h)}}}>ساعدني <Icon name="help"/></button>}</>}</div></>:<><StoryComic lesson={l} outcome={a.phase==='consequence'} applied={a.applied} quiet={setting.quiet} talking={talking}/><div className="storyBody"><span className="kicker">{a.phase==='story'?'من دفتر موجة':a.applied?'أثر مغامرتك':'استراحة تدريب'}</span><h1>{l.title}</h1><p>{line}</p><div className="actions"><button className="primary" onClick={step}>{a.phase==='story'?'انطلق':'العودة إلى الطريق'} <Icon name="back"/></button>{a.phase==='story'&&storyVoiceId(l.id)&&<button type="button" className="listen" onClick={()=>void playGirlVoice(storyVoiceId(l.id)!,setting)}><Icon name="sound" size={19}/> اسمع الحكاية</button>}{a.phase==='consequence'&&a.applied&&consequenceVoiceId(l.id)&&<button type="button" className="listen" onClick={()=>void playGirlVoice(consequenceVoiceId(l.id)!,setting)}><Icon name="sound" size={19}/> اسمع النتيجة</button>}{line&&listen(line)}{a.phase==='story'&&<button className="textButton" onClick={step}>تخطّ الحكاية</button>}</div></div></>}
  </section>}
  {screen==='family'&&<section className="panel family"><span className="kicker">دفتر الأسرة</span><h1>رحلة {profile.name}</h1><p>تبقى ملفات الأطفال على هذا الجهاز. لا نرسل أسماء أو نتائج إلى خادم.</p>
  <label>ملف الطفل <select value={profile.id} onChange={e=>{persist({...save,active:e.target.value});chooseGrade(null);msg('')}}>{save.profiles.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><form onSubmit={e=>{e.preventDefault();if(save.profiles.length>=64)return msg('امتلأت قائمة الملفات.');const p=newProfile(pname);if(persist({...save,active:p.id,profiles:[...save.profiles,p]})){chooseGrade(null);name('');msg('أُضيف ملف مستقل.')}}}><label>اسم مستعار <input maxLength={32} value={pname} onChange={e=>name(e.target.value)} required/></label><button className="lightBtn">إضافة طفل</button></form>
@@ -434,19 +469,19 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  {message&&<div role="status" className="notice">{message}<button onClick={()=>msg('')} aria-label="إغلاق">×</button></div>}
  </main>
  {(screen==='home'||screen==='map'||screen==='school')&&<SideShopDock gems={economy.gems} readyCount={readyBadgeCount} onOpen={()=>{playSfx('panel-reveal',setting);setShopOpen(true)}}/>}
- {shopOpen&&<TakkaShopModal profileId={profile.id} day={day} learning={profile.learning} openedChestsCount={openedCount} economy={economy} settings={setting} onUpdate={updateEconomy} onClose={()=>setShopOpen(false)}/>}
+ {shopOpen&&<TakkaShopModal profileId={profile.id} day={day} learning={profile.learning} openedChestsCount={openedCount} economy={economy} settings={setting} lessonsList={lessons} onUpdate={updateEconomy} onClose={()=>setShopOpen(false)}/>}
  {cutsceneStage&&<StoryCutscene stage={cutsceneStage} settings={setting} reducedMotion={reducedMotion} onClose={()=>setCutsceneStage(null)}/>}
  {chestPopup&&<ChestModal title={chestPopup.title} rewards={chestPopup.rewards} settings={setting} reducedMotion={reducedMotion} onClose={()=>setChestPopup(null)}/>}
  {stageReview&&<StageReviewModal round={stageReview} settings={setting} skin={economy.equipped.skin} pet={economy.equipped.pet} extraHearts={extraHearts} onUseExtraHeart={()=>{consumeExtraHeart()}} onComplete={()=>{
    const doneStages=Array.from(new Set([...(economy.stageReviewsDone??[]),stageReview.stageIndex]))
-   const nextEco=recordDayMetric({...economy,stageReviewsDone:doneStages},day,'reviews',1,25,80)
+   const nextEco=recordDayMetric({...economy,stageReviewsDone:doneStages},day,'reviews',1,25,XP_RATES.stageReview)
    updateEconomy(nextEco)
    setStageReview(null)
    setChestPopup({
      title:`كنز إتقان ${stageReview.stageTitle}`,
      rewards:[
        {kind:'gems',amount:'+٢٥',title:'جواهر المراجعة'},
-       {kind:'xp',amount:'+٨٠ XP',title:'خبرة الإتقان'},
+       {kind:'xp',amount:`+${num(XP_RATES.stageReview)} XP`,title:'خبرة الإتقان'},
        {kind:'star',amount:'★',title:'ختم مراجعة المرحلة'},
      ],
    })

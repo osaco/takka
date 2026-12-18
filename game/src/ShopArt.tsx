@@ -1,7 +1,9 @@
 /**
  * Custom illustrated SVG artwork for Takka Shop items, achievements, hearts,
- * gems, XP crests, and play-mode icons — zero raw emojis!
+ * gems, 6-tier XP crests (every 5 levels up to 30), and play-mode icons — zero raw emojis!
  */
+import { badgeTierForLevel } from './gems-store'
+import type { RankBadgeTier } from './gems-store'
 
 export function GemIcon({ size = 18 }: { size?: number }) {
   return (
@@ -35,17 +37,34 @@ export function HeartIcon({ filled = true, size = 22 }: { filled?: boolean; size
   )
 }
 
+const TIER_COLORS: Record<RankBadgeTier, { top: string; bot: string; stroke: string; text: string }> = {
+  seedling: { top: '#f7c986', bot: '#c97b36', stroke: '#fff0d1', text: '#2c1810' },
+  lantern: { top: '#80f0de', bot: '#1e9a98', stroke: '#e0fffa', text: '#0d2b2e' },
+  crystal: { top: '#93c5fd', bot: '#2563eb', stroke: '#e0f2fe', text: '#0f172a' },
+  orchard: { top: '#86efac', bot: '#15803d', stroke: '#dcfce7', text: '#052e16' },
+  star: { top: '#d8b4fe', bot: '#7e22ce', stroke: '#f3e8ff', text: '#ffffff' },
+  legend: { top: '#fef08a', bot: '#d97706', stroke: '#fffbeb', text: '#2e1608' },
+}
+
 export function XpShieldIcon({ level, size = 34 }: { level: number; size?: number }) {
+  const tier = badgeTierForLevel(level)
+  const pal = TIER_COLORS[tier]
+  const gradId = `xp-sh-g-${tier}`
   return (
     <svg width={size} height={size} viewBox="0 0 38 38" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="xp-sh-g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ffe587" />
-          <stop offset="100%" stopColor="#e58c28" />
+        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={pal.top} />
+          <stop offset="100%" stopColor={pal.bot} />
         </linearGradient>
       </defs>
-      <path d="M19 3 L33 9 V19 C33 27 26.5 32.5 19 35.5 C11.5 32.5 5 27 5 19 V9 Z" fill="url(#xp-sh-g)" stroke="#fff4cc" strokeWidth="2" />
-      <text x="19" y="23.5" textAnchor="middle" fill="#2c1a16" fontSize="14" fontWeight="900" fontFamily="Tahoma, Arial, sans-serif">
+      {tier === 'legend' && (
+        <polygon points="11,7 15,2 19,6 23,2 27,7" fill="#fde047" stroke="#92400e" strokeWidth="1.2" strokeLinejoin="round" />
+      )}
+      <path d="M19 4 L33 10 V19.5 C33 27.2 26.5 32.8 19 35.8 C11.5 32.8 5 27.2 5 19.5 V10 Z" fill={`url(#${gradId})`} stroke={pal.stroke} strokeWidth="2" />
+      {tier === 'star' && <circle cx="19" cy="8.5" r="2" fill="#fef08a" />}
+      {tier === 'crystal' && <polygon points="19,6 22,9.5 19,12 16,9.5" fill="#e0f2fe" opacity=".85" />}
+      <text x="19" y="24" textAnchor="middle" fill={pal.text} fontSize={level >= 10 ? '12.5' : '14'} fontWeight="900" fontFamily="Tahoma, Arial, sans-serif">
         {level.toLocaleString('ar-EG')}
       </text>
     </svg>
@@ -213,6 +232,84 @@ export function ShopItemArt({ id, size = 54 }: { id: string; size?: number }) {
           <circle cx="32" cy="21" r="3" fill="#7bead6" />
         </g>
       )}
+
+      {/* Valley Coloring Palettes (ألوان الوادي) */}
+      {(id === 'palette-classic' || id === 'palette-olive-grove' || id === 'palette-sea-breeze' || id === 'palette-aurora-gold') && (() => {
+        const swatches =
+          id === 'palette-olive-grove' ? ['#2d6a4f', '#52b788', '#95d5b2', '#d4a373', '#bc6c25'] :
+          id === 'palette-sea-breeze' ? ['#0284c7', '#38bdf8', '#2dd4bf', '#fb7185', '#fde047'] :
+          id === 'palette-aurora-gold' ? ['#7c3aed', '#c084fc', '#f472b6', '#fbbf24', '#34d399'] :
+          ['#f59e0b', '#10b981', '#3b82f6', '#ef4444', '#8b5cf6']
+        return (
+          <g>
+            <path d="M32 10 C17 10 8 20 8 33 C8 46 18 54 31 54 C37 54 40 50 40 46 C40 43 38 41 41 39 C44 37 56 38 56 27 C56 17 45 10 32 10 Z" fill="#f7e8cc" stroke="#6d4526" strokeWidth="2.2" />
+            <circle cx="21" cy="26" r="4.5" fill={swatches[0]} />
+            <circle cx="31" cy="20" r="4.5" fill={swatches[1]} />
+            <circle cx="43" cy="22" r="4.5" fill={swatches[2]} />
+            <circle cx="20" cy="39" r="4.5" fill={swatches[3]} />
+            <circle cx="31" cy="44" r="4.5" fill={swatches[4]} />
+            <circle cx="46" cy="32" r="3.5" fill="#1b2847" />
+          </g>
+        )
+      })()}
+
+      {/* Valley Decorations (زينة) */}
+      {id === 'decor-lantern-garland' && (
+        <g>
+          <path d="M8 18 Q32 28 56 18" fill="none" stroke="#ffd86b" strokeWidth="2.5" strokeLinecap="round" />
+          <rect x="13" y="23" width="10" height="15" rx="4" fill="#fbbf24" stroke="#78350f" strokeWidth="1.8" />
+          <rect x="27" y="26" width="10" height="16" rx="4" fill="#38bdf8" stroke="#1e3a8a" strokeWidth="1.8" />
+          <rect x="41" y="23" width="10" height="15" rx="4" fill="#f472b6" stroke="#831843" strokeWidth="1.8" />
+          <circle cx="18" cy="30" r="2.2" fill="#fffbeb" />
+          <circle cx="32" cy="34" r="2.4" fill="#fffbeb" />
+          <circle cx="46" cy="30" r="2.2" fill="#fffbeb" />
+        </g>
+      )}
+      {id === 'decor-olive-wreath' && (
+        <g>
+          <circle cx="32" cy="32" r="19" fill="none" stroke="#3c6e47" strokeWidth="3.5" strokeDasharray="3 2" />
+          <ellipse cx="16" cy="24" rx="7" ry="3.5" transform="rotate(-40 16 24)" fill="#52b788" stroke="#1b4332" strokeWidth="1.5" />
+          <ellipse cx="48" cy="24" rx="7" ry="3.5" transform="rotate(40 48 24)" fill="#52b788" stroke="#1b4332" strokeWidth="1.5" />
+          <ellipse cx="16" cy="40" rx="7" ry="3.5" transform="rotate(40 16 40)" fill="#74c69d" stroke="#1b4332" strokeWidth="1.5" />
+          <ellipse cx="48" cy="40" rx="7" ry="3.5" transform="rotate(-40 48 40)" fill="#74c69d" stroke="#1b4332" strokeWidth="1.5" />
+          <polygon points="32,12 34.5,17 40,17.5 36,21 37,26 32,23.5 27,26 28,21 24,17.5 29.5,17" fill="#ffd54f" />
+        </g>
+      )}
+      {id === 'decor-crystal-chime' && (
+        <g>
+          <rect x="14" y="12" width="36" height="5" rx="2.5" fill="#93c5fd" stroke="#1e3a8a" strokeWidth="1.8" />
+          <line x1="21" y1="17" x2="21" y2="30" stroke="#e0f2fe" strokeWidth="2" />
+          <line x1="32" y1="17" x2="32" y2="35" stroke="#e0f2fe" strokeWidth="2" />
+          <line x1="43" y1="17" x2="43" y2="28" stroke="#e0f2fe" strokeWidth="2" />
+          <polygon points="21,28 26,36 21,44 16,36" fill="#60a5fa" stroke="#eff6ff" strokeWidth="1.6" />
+          <polygon points="32,33 38,43 32,53 26,43" fill="#7bead6" stroke="#eff6ff" strokeWidth="1.6" />
+          <polygon points="43,26 48,34 43,42 38,34" fill="#c084fc" stroke="#eff6ff" strokeWidth="1.6" />
+        </g>
+      )}
+      {id === 'decor-golden-arch' && (
+        <g>
+          <path d="M12 52 V30 A20 20 0 0 1 52 30 V52" fill="none" stroke="#facc15" strokeWidth="7" strokeLinecap="round" />
+          <path d="M12 52 V30 A20 20 0 0 1 52 30 V52" fill="none" stroke="#fef08a" strokeWidth="2.5" strokeDasharray="5 5" />
+          <polygon points="32,8 35,14 41,15 36.5,19 37.5,25 32,22 26.5,25 27.5,19 23,15 29,14" fill="#7bead6" stroke="#164e63" strokeWidth="1.5" />
+        </g>
+      )}
+
+      {/* Drawing Pages (صفحات رسم) */}
+      {(id === 'draw-mowja-bridge' || id === 'draw-nuqta-library' || id === 'draw-addoud-garden' || id === 'draw-coastal-lighthouse') && (() => {
+        const frameColor =
+          id === 'draw-mowja-bridge' ? '#38bdf8' :
+          id === 'draw-nuqta-library' ? '#a78bfa' :
+          id === 'draw-addoud-garden' ? '#34d399' : '#fbbf24'
+        return (
+          <g>
+            <rect x="12" y="8" width="40" height="48" rx="6" fill="#fffdf7" stroke={frameColor} strokeWidth="3" />
+            <path d="M18 42 Q32 28 46 42" fill="none" stroke="#334155" strokeWidth="2.2" strokeLinecap="round" />
+            <circle cx="32" cy="24" r="6" fill="none" stroke={frameColor} strokeWidth="2.2" />
+            <path d="M22 48 H42" stroke="#cbd5e1" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M40 16 L54 30 L49 35 L35 21 Z" fill="#f59e0b" stroke="#78350f" strokeWidth="1.6" strokeLinejoin="round" />
+          </g>
+        )
+      })()}
     </svg>
   )
 }
