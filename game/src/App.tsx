@@ -48,6 +48,7 @@ import type {ChestRewardCard} from './ChestModal'
 import './playful-theme.css'
 import './playful-theme-screens.css'
 import './forest-theme.css'
+import './shop-chest-refresh.css'
 const SchoolPortal = lazy(() => import('./SchoolPortal').then(m => ({default: m.SchoolPortal})))
 import {StageReviewModal} from './StageReviewModal'
 import {buildStageReviewRound} from './stage-review'
@@ -99,7 +100,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  const [splashing,setSplashing]=useState(()=>{try{return sessionStorage.getItem('takka:splashed')!=='1'}catch{return true}})
  const [shopOpen,setShopOpen]=useState(false)
  const [shopInitialCat,setShopInitialCat]=useState<ShopCategory|undefined>(undefined),[cutsceneStage,setCutsceneStage]=useState<Stage|null>(null)
- const [chestPopup,setChestPopup]=useState<{title:string;rewards:ChestRewardCard[]}|null>(null)
+ const [chestPopup,setChestPopup]=useState<{title:string;rarityLabel?:string;variant?:'daily'|'weekly';rewards:ChestRewardCard[]}|null>(null)
  const [stageReview,setStageReview]=useState<StageReviewRound|null>(null)
  const file=useRef<HTMLInputElement>(null), head=useRef<HTMLElement>(null), hopTimer=useRef<number|null>(null)
  const usedHintRef=useRef(false), hadMistakeRef=useRef(false), hadMistakeOnActivityRef=useRef(false), noHintRunRef=useRef(0)
@@ -347,6 +348,8 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    if(updateProfile({opened:[...(profile.opened??[]),day],economy:saveEconomy(profile.id,nextEco)})){
      setChestPopup({
        title:'صندوق الكنز اليومي',
+       rarityLabel:'نادر',
+       variant:'daily',
        rewards:[
          {kind:'gems',amount:'+١٥',title:'جواهر ضوء'},
          {kind:'xp',amount:`+${num(XP_RATES.dailyChest)} XP`,title:'نقاط خبرة'},
@@ -375,8 +378,8 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    setThemeOn(playingNow)
  }
  const daily=<Daily key={profile.id+day} learning={state} day={day} opened={profile.opened??[]} onOpen={openChest}/>
- const brand=<span className="brand"><img src="./compass.svg" alt=""/><b>تِكّة</b></span>
- return <div className={'app '+(setting.quiet?'quiet':'')} data-motion={reducedMotion?'reduced':undefined} data-theme={economy.equipped.theme}>{splashing&&<SplashLoader reducedMotion={reducedMotion} onDone={()=>{try{sessionStorage.setItem('takka:splashed','1')}catch{/* ignore */}setSplashing(false)}}/>}<header className="top"><button className="brandBtn" onClick={()=>{playSfx('tap',setting);nav('home')}} aria-label="الرئيسية">{brand}</button><span className="brandDivider"/><span className="region">وادي الفوانيس</span><button type="button" className="gemBtn" aria-label={`المتجر والمهام، رصيدك ${num(economy.gems)} جوهرة`} onClick={()=>{playSfx('tap',setting);setShopOpen(true)}}><GemIcon size={16}/> {num(economy.gems)}</button><button type="button" className="goldHeaderBtn" aria-label={`بيت موجة، رصيدك ${num(economy.gold??0)} ذهب`} onClick={()=>{playSfx('panel-reveal',setting);nav('room')}}><GoldCoinIcon size={16}/> {num(economy.gold??0)}</button><button className="familyBtn" onClick={()=>{playSfx('tap',setting);nav(screen==='family'?'home':'family')}}><Icon name={screen==='family'?'home':'person'} size={18}/>{screen==='family'?'الرئيسية':'للأسرة'}</button></header>
+ const brand=<span className="brand"><img src="./icons/compass.png" alt=""/><b>تِكّة</b></span>
+ return <div className={'app '+(setting.quiet?'quiet':'')} data-motion={reducedMotion?'reduced':undefined} data-theme={economy.equipped.theme}>{splashing&&<SplashLoader reducedMotion={reducedMotion} onDone={()=>{try{sessionStorage.setItem('takka:splashed','1')}catch{/* ignore */}setSplashing(false)}}/>}<header className="top"><button className="brandBtn" onClick={()=>{playSfx('tap',setting);nav('home')}} aria-label="الرئيسية">{brand}</button><span className="brandDivider"/><span className="region">وادي الفوانيس</span><button type="button" className="gemBtn" aria-label={`المتجر والمهام، رصيدك ${num(economy.gems)} جوهرة`} onClick={()=>{playSfx('shop-open',setting);setShopOpen(true)}}><GemIcon size={18}/> {num(economy.gems)}</button><button type="button" className="goldHeaderBtn" aria-label={`بيت موجة، رصيدك ${num(economy.gold??0)} ذهب`} onClick={()=>{playSfx('coin-collect',setting);nav('room')}}><GoldCoinIcon size={18}/> {num(economy.gold??0)}</button><button className="familyBtn" onClick={()=>{playSfx('tap',setting);nav(screen==='family'?'home':'family')}}><Icon name={screen==='family'?'home':'person'} size={18}/>{screen==='family'?'الرئيسية':'للأسرة'}</button></header>
  <main tabIndex={-1} ref={head}>
  {problem&&<div className="alert" role="alert">{problem} <button onClick={()=>{try{download(localStorage.getItem(SAVE_KEY)??JSON.stringify(save),'takka-recovery.json')}catch{download(JSON.stringify(save),'takka-recovery.json')}}}>تنزيل نسخة للاستعادة</button><button onClick={()=>location.reload()}>إعادة فتح</button></div>}
  {screen==='home'&&<><section className="hero"><Landscape chapter={1}/><div className="heroShade"/><div className="heroText"><span className="eyebrow"><Icon name="star" size={16}/> حكايات وادي الفوانيس</span><h1>رحلة <em>الضوء</em></h1><p>رافق موجة من جسر البلّور إلى منارة الساحل. حلّ الألغاز واجمع أختام الرحلة ونقاط الخبرة.</p><div className="actions"><button className="primary" onClick={()=>{if(a&&l)begin(l);else map()}}>{a||done?'تابع الرحلة':'ابدأ الرحلة'} <Icon name="back"/></button>{listen(opening)}</div><div className="themeAudioRow"><button type="button" className="audioPill" aria-pressed={themeOn} disabled={setting.muted||setting.quiet||!musicLevel(setting)} onClick={handleToggleTheme}><Icon name="sound" size={16}/> {themeOn?'إيقاف أغنية تكة':'أغنية تكة'}</button><button type="button" className="audioPill" onClick={()=>{triggerHop();void playGirlVoice('welcome',setting)}}><Icon name="star" size={16}/> ترحيب موجة</button></div></div><div className="heroFriend"><button type="button" style={{position:'relative'}} className={'takka-hoppable'+(!reducedMotion&&hopping?' is-hopping':'')} aria-label="افتح غرفة موجة" onClick={()=>{triggerHop();playSfx('panel-reveal',setting);nav('room')}}><Character hero="mowja" pose={talking?'dialogue':'idle'} talking={talking} skin={economy.equipped.skin} pet={economy.equipped.pet}/>{hasPendingRoomAttention(economy,profile.id,day)&&<span className="mowjaRoomDot" aria-hidden="true"/>}</button><button type="button" className="mowjaHouseCta" onClick={()=>{triggerHop();playSfx('panel-reveal',setting);nav('room')}}>ادخل بيت موجة</button><LoadoutBadges equipped={economy.equipped}/></div><span className="sceneTag"><i/> الجسر عند الغروب</span></section>
@@ -469,7 +472,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  </>}
  {(screen==='play'||screen==='schoolPlay')&&l&&a&&<section className="play panel"><div className="playTop"><button className="backBtn" onClick={map}><Icon name="map"/> {isSchool?'دروس صفّي':'الخريطة'}</button><span>{isSchool?'معاينة صفّية':stageFor(l).title} · {domainNames[l.domain]}</span><div className="playTopTools"><div className="heartsRow" role="img" aria-label={`قلوب التشجيع المضيئة ${num(hearts)} من ٣`}>{[0,1,2].map(i=><HeartIcon key={i} filled={i<hearts} size={22}/>)}</div><button type="button" className="playMuteBtn" aria-pressed={setting.muted} aria-label={setting.muted?'تفعيل الصوت':'كتم الصوت'} onClick={()=>settings({muted:!setting.muted})}><Icon name="sound" size={16}/>{setting.muted?'صامت':'صوت'}</button></div></div>
  {a.phase==='activity'&&scene?<>
- {hearts<=0&&<div className="shieldNotice" role="status"><span>درع التعلّم الهادئ نشط — تواصل المحطة مع موجة دون إعادة أو خسارة!</span>{extraHearts>0&&<button type="button" className="lightBtn" onClick={()=>{if(consumeExtraHeart()){setHearts(3);playSfx('unlock',setting)}}}>جدّد قلوب التشجيع ({num(extraHearts)})</button>}</div>}
+ {hearts<=0&&<div className="shieldNotice" role="status"><span>درع التعلّم الهادئ نشط — تواصل المحطة مع موجة دون إعادة أو خسارة!</span>{extraHearts>0&&<button type="button" className="lightBtn" onClick={()=>{if(consumeExtraHeart()){setHearts(3);playSfx('heart-restore',setting)}}}>جدّد قلوب التشجيع ({num(extraHearts)})</button>}</div>}
  <div className="progress" role="progressbar" aria-label="تقدّم المحطة" aria-valuemin={0} aria-valuemax={a.queue.length} aria-valuenow={a.index+1}><i style={{width:(a.index+1)/a.queue.length*100+'%'}}/></div>
  <div className="storySparks" role="group" aria-label="أضواء المغامرة"><div className="storySparks__dots" aria-hidden="true">{a.queue.map((id,idx)=><span key={id+'-'+idx} className={'storySparks__dot'+(idx<a.index||(idx===a.index&&a.feedback==='correct')?' lit':'')}/>)}</div>{streak>=2&&<span className="storySparks__streak">★ سلسلة {num(streak)}</span>}</div>
  <div className="teacher"><button type="button" className={'takka-hoppable'+(!reducedMotion&&hopping?' is-hopping':'')} aria-label={`شجّع ${heroNames[l.hero]}`} onClick={triggerHop}><Character hero={l.hero} pose={a.feedback==='try-again'?'encouraging':a.feedback==='correct'?'celebrating':scene.role==='MODEL'?'pointing':scene.role==='INTRODUCE'?'explaining':'listening'} talking={talking} skin={economy.equipped.skin} pet={economy.equipped.pet}/></button><div><small>{heroNames[l.hero]} · {roles[scene.role]}<LoadoutBadges equipped={economy.equipped}/></small><h1>{l.title}</h1></div>{listen(scene.prompt,...(scene.audio?[scene.audio]:[]))}</div>
@@ -491,17 +494,19 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  {message&&<div role="status" className="notice">{message}<button onClick={()=>msg('')} aria-label="إغلاق">×</button></div>}
  {screen==='room'&&<Suspense fallback={<div className="panel" style={{padding:'28px',textAlign:'center'}}>جارٍ فتح بيت موجة...</div>}><RoomScreen profileId={profile.id} day={day} learning={profile.learning} lessonsList={lessons} economy={economy} settings={setting} onUpdateEconomy={next=>updateEconomy(next)} onBackHome={()=>nav('home')} onGoMap={map} onOpenShop={initialCat=>{setShopInitialCat(initialCat);setShopOpen(true)}}/></Suspense>}
  </main>
- {(screen==='home'||screen==='map'||screen==='school')&&<SideShopDock gems={economy.gems} gold={economy.gold??0} readyCount={readyBadgeCount} onOpen={()=>{playSfx('panel-reveal',setting);setShopInitialCat(undefined);setShopOpen(true)}}/>}
+ {(screen==='home'||screen==='map'||screen==='school')&&<SideShopDock gems={economy.gems} gold={economy.gold??0} readyCount={readyBadgeCount} onOpen={()=>{playSfx('shop-open',setting);setShopInitialCat(undefined);setShopOpen(true)}}/>}
  {shopOpen&&<TakkaShopModal profileId={profile.id} day={day} learning={profile.learning} openedChestsCount={openedCount} economy={economy} settings={setting} lessonsList={lessons} initialCategory={shopInitialCat} onUpdate={updateEconomy} onClose={()=>{setShopOpen(false);setShopInitialCat(undefined)}}/>}
  {cutsceneStage&&<StoryCutscene stage={cutsceneStage} settings={setting} reducedMotion={reducedMotion} onClose={()=>setCutsceneStage(null)}/>}
- {chestPopup&&<ChestModal title={chestPopup.title} rewards={chestPopup.rewards} settings={setting} reducedMotion={reducedMotion} onClose={()=>setChestPopup(null)}/>}
- {stageReview&&<StageReviewModal round={stageReview} settings={setting} skin={economy.equipped.skin} pet={economy.equipped.pet} extraHearts={extraHearts} onUseExtraHeart={()=>{consumeExtraHeart()}} onComplete={()=>{
+ {chestPopup&&<ChestModal title={chestPopup.title} rarityLabel={chestPopup.rarityLabel} variant={chestPopup.variant} rewards={chestPopup.rewards} settings={setting} reducedMotion={reducedMotion} onClose={()=>setChestPopup(null)}/>}
+ {stageReview&&<StageReviewModal round={stageReview} settings={setting} skin={economy.equipped.skin} pet={economy.equipped.pet} extraHearts={extraHearts} onUseExtraHeart={()=>{consumeExtraHeart();playSfx('heart-restore',setting)}} onComplete={()=>{
    const doneStages=Array.from(new Set([...(economy.stageReviewsDone??[]),stageReview.stageIndex]))
    const nextEco=recordDayMetric({...economy,stageReviewsDone:doneStages},day,'reviews',1,25,XP_RATES.stageReview,Math.round(25*GOLD_RATES.gemRewardMultiplier))
    updateEconomy(nextEco)
    setStageReview(null)
    setChestPopup({
      title:`كنز إتقان ${stageReview.stageTitle}`,
+     rarityLabel:'أسطوري',
+     variant:'weekly',
      rewards:[
        {kind:'gems',amount:'+٢٥',title:'جواهر المراجعة'},
        {kind:'xp',amount:`+${num(XP_RATES.stageReview)} XP`,title:'خبرة الإتقان'},

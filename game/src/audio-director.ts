@@ -30,6 +30,22 @@ export type SfxName =
   | 'scale-tilt'
   | 'scale-balance'
   | 'lantern-glow'
+  | 'coin-collect'
+  | 'gem-sparkle'
+  | 'chest-shake'
+  | 'chest-burst'
+  | 'reward-pop'
+  | 'shop-open'
+  | 'shop-buy'
+  | 'shop-equip'
+  | 'shop-denied'
+  | 'tab-switch'
+  | 'quest-claim'
+  | 'achievement-fanfare'
+  | 'level-up'
+  | 'streak-milestone'
+  | 'heart-restore'
+  | 'modal-close'
 
 export const VOICED_STORY_LESSONS = [
   // Stage 1: Crystal Bridge
@@ -132,10 +148,15 @@ export type MusicTrack = 'theme' | 'valley' | 'none'
 
 const VOICED_SET = new Set<string>(VOICED_STORY_LESSONS)
 const FEEDBACK_SFX = new Set<SfxName>([
-  'correct', 'try-again', 'chest-open', 'stage-stamp',
+  'correct', 'try-again', 'chest-open', 'chest-burst', 'stage-stamp',
   'lesson-complete', 'unlock', 'streak-up', 'scale-balance', 'lantern-glow',
+  'coin-collect', 'gem-sparkle', 'shop-buy', 'shop-denied',
+  'quest-claim', 'achievement-fanfare', 'level-up', 'streak-milestone', 'heart-restore',
 ])
-const VARIED_SFX = new Set<SfxName>(['tap', 'drag-pick', 'drag-drop', 'scale-tilt', 'hero-hop', 'panel-reveal'])
+const VARIED_SFX = new Set<SfxName>([
+  'tap', 'drag-pick', 'drag-drop', 'scale-tilt', 'hero-hop', 'panel-reveal',
+  'tab-switch', 'reward-pop', 'modal-close', 'shop-equip', 'chest-shake',
+])
 const CRYSTAL_NOTES_HZ = [523.25, 587.33, 659.25, 783.99, 880.0] as const
 
 const sfxCache = new Map<SfxName, HTMLAudioElement>()
@@ -576,6 +597,10 @@ function playSfxSweetener(name: SfxName, baseVol: number, streak = 1) {
     const idx = Math.max(1, Math.min(5, Number(name.slice('crystal-'.length)) || 1)) - 1
     const hz = CRYSTAL_NOTES_HZ[idx]
     playLayeredTone(0.0, 0.16, hz, hz * 1.005, 'sine', v * 0.9)
+  } else if (name === 'gem-sparkle' || name === 'coin-collect') {
+    playLayeredTone(0.02, 0.16, 1318.51, 1567.98, 'sine', v * 0.45)
+  } else if (name === 'level-up' || name === 'achievement-fanfare') {
+    playLayeredTone(0.0, 0.25, 523.25, 1046.5, 'sine', v * 0.4)
   }
 }
 
