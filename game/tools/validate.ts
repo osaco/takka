@@ -4,6 +4,8 @@ import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { lessons } from '../src/lessons'
 import { objectArtKeys } from '../src/ObjectArt'
+import { validateDialogueSystem } from '../src/dialogue-engine'
+import { DIALOGUE_CHAINS } from '../src/dialogue-scripts'
 import { audit, validatePack, type Pack, type Source } from './content-validator'
 
 const authoring = fileURLToPath(new URL('../../content/authoring/', import.meta.url))
@@ -67,6 +69,8 @@ try {
   } else if ((!action || action === '--audit' || action === '--export') && !filename) {
     const result = validatePack(starter, { art })
     if (!result.pack) throw new Error(result.errors.join('\n'))
+    const dialogueErrors = validateDialogueSystem(DIALOGUE_CHAINS)
+    if (dialogueErrors.length) throw new Error(dialogueErrors.join('\n'))
     const report = audit(result.pack)
     if (action === '--audit') console.log(json(report))
     else if (action === '--export') console.log(json(result.pack))

@@ -13,7 +13,7 @@ const burstParticles = [
   { tx: '18px', ty: '-80px', rot: '30deg', color: '#f9a8d4', delay: '0.06s', size: '8px' },
   { tx: '46px', ty: '-68px', rot: '-40deg', color: '#ffe58d', delay: '0.09s', size: '9px' },
   { tx: '68px', ty: '-46px', rot: '45deg', color: '#81dfb5', delay: '0.11s', size: '7px' },
-  { tx: '-54px', ty: '-22px', rot: '15deg', color: '#c4b5fd', delay: '0.12s', size: '7px' },
+  { tx: '-54px', ty: '-22px', rot: '15deg', color: '#ffd98a', delay: '0.12s', size: '7px' },
   { tx: '58px', ty: '-18px', rot: '-25deg', color: '#ffc35f', delay: '0.10s', size: '8px' },
 ]
 

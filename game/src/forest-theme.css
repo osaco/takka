@@ -1,0 +1,576 @@
+/* ==========================================================================
+   Takka · Lantern Valley finish coat
+   Loaded last. Builds the green "sunlit forest" look:
+   warm paper panels, chunky toy-like 3D buttons, 2D scene shapes,
+   pixel-art ornaments and the local rounded Arabic font (no remote requests).
+   ========================================================================== */
+
+/* ---------- Local fonts (OFL, bundled offline) ---------- */
+@font-face {
+  font-family: 'Takka Baloo';
+  src: url('./fonts/baloo-arabic.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Takka Baloo';
+  src: url('./fonts/baloo-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Takka Pixel';
+  src: url('./fonts/pixelify-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+:root {
+  --pa-blue: #3f9e3c;
+  --pa-blue-strong: #63b657;
+  --pa-blue-dark: #24632a;
+  --pa-blue-soft: #eef4da;
+  --pa-blue-line: #c3dfa1;
+  --pa-mint: #7fb32c;
+  --pa-mint-dark: #5b8614;
+  --pa-mint-ink: #3a560c;
+  --pa-mint-soft: #eef6dc;
+  --pa-mint-line: #c9dfa1;
+  --pa-purple: #e9893c;
+  --pa-purple-dark: #c9641f;
+  --pa-purple-ink: #8c3f0f;
+  --pa-purple-soft: #fff1df;
+  --pa-purple-line: #ffcf9e;
+  --pa-gold: #ffc83d;
+  --pa-gold-dark: #d99a12;
+  --pa-gold-ink: #7a5200;
+  --pa-gold-soft: #fff4d1;
+  --pa-gold-line: #ffd98a;
+  --pa-coral: #f0674b;
+  --pa-coral-dark: #c94a2f;
+  --pa-coral-ink: #7e2813;
+  --pa-coral-soft: #ffefe9;
+  --pa-coral-line: #ffc7b6;
+  --pa-bg: #f4f2dd;
+  --pa-card: #fffdf4;
+  --pa-ink: #2b3320;
+  --pa-muted: #6c7359;
+  --pa-line: #e4e8cd;
+  --pa-line-strong: #cfd8b1;
+  --tk-font: 'Takka Baloo', Tahoma, 'Segoe UI', sans-serif;
+  --tk-pixel: 'Takka Pixel', 'Takka Baloo', Tahoma, sans-serif;
+  --tk-paper: #fffdf3;
+  --tk-paper-edge: #dedab8;
+  --tk-lip: #c9c5a0;
+  --tk-lip-dark: #a9a67f;
+  --tk-deep: #24632a;
+  --tk-sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFD766' d='M4 0h1v3h3v1h1v1H8v1H5v3H4V5H1V4H0V3h3V0z'/%3E%3Cpath fill='%23FFF6CC' d='M4 3h1v3H4z'/%3E%3C/svg%3E");
+}
+
+/* ---------- Canvas: warm paper meadow with soft 2D hills ---------- */
+html { background: #ecead0; }
+body {
+  font-family: var(--tk-font);
+  color: var(--pa-ink);
+  background:
+    radial-gradient(680px 460px at 6% -6%, #e3efbd 0%, transparent 62%),
+    radial-gradient(620px 420px at 100% 0%, #fbe6b8 0%, transparent 60%),
+    radial-gradient(760px 520px at 90% 104%, #dceab6 0%, transparent 62%),
+    radial-gradient(520px 380px at 4% 96%, #f6e6c4 0%, transparent 64%),
+    linear-gradient(180deg, #f7f5e1 0%, #f2f0d5 56%, #eaf0cc 100%);
+  background-attachment: fixed;
+}
+.app[data-theme],
+.app[data-theme] :is(button, input, select, summary, textarea) { font-family: var(--tk-font); }
+.app[data-theme] :is(h1, h2, h3, .brand b, .primary, .listen, .lightBtn, .backBtn) { letter-spacing: 0; }
+.app[data-theme] :is(button, input, select, summary, textarea):focus-visible { outline: 3px solid #1f5a26; outline-offset: 3px; }
+
+/* Pixel-font accents for short status labels that mix Latin letters or digits */
+.app[data-theme] .badge,
+.app[data-theme] .xpStrip__row span,
+.app[data-theme] .storySparks__streak,
+.app[data-theme] .nodeBeat { font-family: var(--tk-pixel); letter-spacing: .01em; }
+
+/* ---------- Top bar: chunky toy HUD chips ---------- */
+.app[data-theme] .brand b {
+  color: #23602a;
+  font-weight: 800;
+  text-shadow: 0 2px 0 #fffdf2, 0 4px 0 rgba(60, 84, 38, .28);
+}
+.app[data-theme] .brand img { filter: drop-shadow(0 3px 0 rgba(60, 84, 38, .25)); }
+.app[data-theme] .brandDivider { border-inline-start: 2px dashed #c9c5a0; }
+.app[data-theme] .region { color: #4f6a3a; font-weight: 800; }
+.app[data-theme] .familyBtn {
+  margin-inline-start: auto;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #6dbb5d 0%, #46a03a 55%, #3a8c31 100%);
+  border: 2px solid #246327;
+  border-bottom-width: 5px;
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow: 0 1px 0 rgba(18, 58, 18, .45);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .38), 0 5px 12px rgba(36, 99, 42, .22);
+}
+.app[data-theme] .familyBtn:hover { background: linear-gradient(180deg, #7dc86b 0%, #4eab40 55%, #3f9536 100%); }
+.app[data-theme] .familyBtn:active { transform: translateY(2px); border-bottom-width: 3px; }
+.app[data-theme] .gemBtn,
+.app[data-theme] .goldHeaderBtn {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffdf2 0%, #f7f2d8 100%);
+  border: 2px solid #d7b055;
+  border-bottom-width: 4px;
+  border-bottom-color: #bf8f2a;
+  color: #6b4300;
+  font-weight: 800;
+  box-shadow: inset 0 2px 0 #ffffff, 0 4px 10px rgba(120, 90, 20, .14);
+}
+.app[data-theme] .goldHeaderBtn { border-color: #e0a12a; border-bottom-color: #b98524; }
+.app[data-theme] .gemBtn:hover,
+.app[data-theme] .goldHeaderBtn:hover { background: linear-gradient(180deg, #fffbe4 0%, #fff0c4 100%); }
+.app[data-theme] .gemBtn:active,
+.app[data-theme] .goldHeaderBtn:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+/* ---------- Hero: framed diorama with pixel sparkle ---------- */
+.app[data-theme] .hero {
+  background: #2f6b34;
+  border: 5px solid #fffdf2;
+  border-radius: 30px;
+  box-shadow: 0 9px 0 #c3cd9e, 0 24px 36px rgba(55, 74, 32, .24);
+}
+.app[data-theme] .hero h1 {
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-shadow: 0 3px 0 rgba(20, 60, 24, .55), 0 10px 18px rgba(10, 40, 14, .35);
+}
+.app[data-theme] .hero h1 em { color: #ffd766; }
+.app[data-theme] .hero p { color: #f2f8e3; font-weight: 600; }
+.app[data-theme] .eyebrow { color: #ffe08a; font-weight: 800; }
+.app[data-theme] .hero::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 14px;
+  width: 34px;
+  height: 34px;
+  background: var(--tk-sparkle) center / contain no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 3px 0 rgba(20, 60, 20, .35));
+}
+.app[data-theme] .hero .listen {
+  border-radius: 999px;
+  background: rgba(255, 253, 242, .2);
+  border: 2px solid rgba(255, 253, 242, .72);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .25);
+}
+.app[data-theme] .hero .listen:hover { background: rgba(255, 253, 242, .34); }
+.app[data-theme] .sceneTag {
+  border-radius: 999px;
+  background: rgba(23, 58, 26, .78);
+  border: 1.5px solid rgba(255, 253, 242, .35);
+  font-weight: 700;
+}
+.app[data-theme] .audioPill {
+  border-radius: 999px;
+  background: rgba(23, 58, 26, .5);
+  border: 1.5px solid rgba(255, 253, 242, .6);
+  color: #fffdf2;
+  font-weight: 800;
+}
+.app[data-theme] .audioPill:hover { background: rgba(23, 58, 26, .72); }
+.app[data-theme] .mowjaHouseCta {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffdf3, #f6f0d4);
+  border: 2px solid #ffffff;
+  border-bottom-width: 4px;
+  border-bottom-color: #cdc7a2;
+  color: #24632a;
+  font-weight: 800;
+}
+
+/* ---------- Panels: layered paper cards with a thick lower lip ---------- */
+.app[data-theme] .panel {
+  background: linear-gradient(180deg, #fffef7 0%, #fbf8e8 100%);
+  border: 2px solid var(--tk-paper-edge);
+  border-radius: 26px;
+  box-shadow: inset 0 2px 0 #ffffff, 0 8px 0 #d6d2ad, 0 22px 32px rgba(63, 73, 35, .12);
+}
+
+/* ---------- 3D toy buttons ---------- */
+.app[data-theme] .primary {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #86c94a 0%, #5fae38 48%, #4a9a2f 100%);
+  border: 2px solid var(--tk-deep);
+  border-bottom-width: 6px;
+  border-bottom-color: #1b4f20;
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow: 0 2px 0 rgba(20, 62, 18, .45);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .42), inset 0 -8px 0 rgba(20, 70, 18, .16), 0 8px 16px rgba(37, 88, 29, .25);
+  transition: transform .12s ease, box-shadow .12s ease, border-bottom-width .12s ease, background .12s ease;
+}
+.app[data-theme] .primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #95d458 0%, #6cbd44 48%, #55a737 100%);
+}
+.app[data-theme] .primary:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 3px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), 0 3px 6px rgba(37, 88, 29, .22);
+}
+.app[data-theme] .primary:disabled {
+  background: #e5e3d0;
+  border-color: #cdcaae;
+  color: #8d8f79;
+  text-shadow: none;
+  box-shadow: none;
+}
+.app[data-theme] :is(.listen, .lightBtn, .backBtn, .readAloudBtn, .storyLink, .reviewCard) {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffef7 0%, #f5f0d6 100%);
+  border: 2px solid var(--tk-lip);
+  border-bottom-width: 4px;
+  border-bottom-color: var(--tk-lip-dark);
+  color: #33531f;
+  font-weight: 800;
+  box-shadow: inset 0 2px 0 #ffffff, 0 4px 8px rgba(70, 76, 36, .12);
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+.app[data-theme] :is(.listen, .lightBtn, .backBtn, .readAloudBtn, .storyLink, .reviewCard):hover {
+  background: linear-gradient(180deg, #fffef2 0%, #edf4d8 100%);
+  border-color: #9fc47a;
+}
+.app[data-theme] :is(.listen, .lightBtn, .backBtn, .readAloudBtn):active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* ---------- Pills, rails and tabs ---------- */
+.app[data-theme] :is(.homeNavTabs, .tabs, .shopTabs, .modeTabs) {
+  background: #ece9cf;
+  border: 2px solid #d9d5b3;
+  border-radius: 999px;
+  box-shadow: inset 0 2px 0 #fffdf2, inset 0 -3px 0 #d9d5b3;
+}
+.app[data-theme] :is(.homeNavTabs button, .tabs button, .shopTabs button, .modeTabs button) {
+  border-radius: 999px;
+  font-weight: 800;
+  color: #5a6242;
+}
+.app[data-theme] :is(.homeNavTabs button, .tabs button, .shopTabs button, .modeTabs button):hover:not([aria-selected="true"]):not([aria-current]):not([aria-pressed="true"]) {
+  background: #f8f6e6;
+  color: #33531f;
+}
+.app[data-theme] .homeNavTabs button[aria-selected="true"],
+.app[data-theme] .tabs button[aria-current],
+.app[data-theme] .shopTabs button[aria-selected="true"],
+.app[data-theme] .modeTabs button[aria-pressed="true"],
+.app[data-theme] .gradeRail button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #7ac24b 0%, #4c9e33 100%);
+  border: 2px solid var(--tk-deep);
+  border-bottom-width: 4px;
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(18, 58, 18, .42);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4), 0 4px 8px rgba(36, 99, 42, .22);
+}
+.app[data-theme] .tabs.atlasTabs button[aria-current] {
+  background: var(--stage-light);
+  border: 2px solid var(--stage-ink);
+  border-bottom-width: 4px;
+  color: var(--stage-ink);
+  text-shadow: none;
+}
+.app[data-theme] .gradeRail button {
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffef7, #f6f1d8);
+  border: 2px solid var(--tk-lip);
+  border-bottom-width: 4px;
+  border-bottom-color: var(--tk-lip-dark);
+  color: #46532d;
+  font-weight: 800;
+}
+.app[data-theme] .gradeRail button:hover { background: linear-gradient(180deg, #fffef2, #edf4d8); border-color: #9fc47a; }
+
+/* ---------- Home: chapter cards, XP strip, daily mission ---------- */
+.app[data-theme] .chapterCard {
+  background: linear-gradient(180deg, #fffef7 0%, #f8f4df 100%);
+  border: 2px solid var(--tk-paper-edge);
+  border-bottom-width: 5px;
+  border-bottom-color: var(--tk-lip);
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(63, 73, 35, .08);
+}
+.app[data-theme] .chapterCard:hover {
+  transform: translateY(-2px);
+  border-color: #9fc47a;
+  box-shadow: 0 8px 16px rgba(63, 73, 35, .14);
+}
+.app[data-theme] .thumbnail { border-radius: 14px; border: 2px solid #fffdf2; box-shadow: 0 3px 0 rgba(63, 73, 35, .16); }
+.app[data-theme] .xpStrip {
+  background: linear-gradient(180deg, #fffdf3 0%, #f2f7e0 100%);
+  border: 2px solid #cfe0b0;
+  border-radius: 22px;
+  box-shadow: inset 0 2px 0 #fff, 0 4px 0 #c2d5a0, 0 10px 18px rgba(80, 102, 50, .1);
+}
+.app[data-theme] .xpStrip .questBar { background: #e3e6c8; border-radius: 999px; box-shadow: inset 0 2px 0 rgba(120, 110, 60, .12); }
+.app[data-theme] .xpStrip .questBar i { background: linear-gradient(180deg, #a5d95a, #5fae38); border-radius: 999px; }
+.app[data-theme] .badge {
+  background: #edf4d9;
+  border: 1.5px solid #c3dfa1;
+  color: #33531f;
+  font-weight: 700;
+}
+.app[data-theme] .daily {
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, .26), transparent 42%),
+    linear-gradient(135deg, #f6a13f 0%, #ec8432 55%, #d96f24 100%);
+  border: 2px solid #c25e1e;
+  border-bottom-width: 6px;
+  box-shadow: 0 10px 0 #b9571b, 0 20px 30px rgba(160, 84, 20, .26);
+}
+.app[data-theme] .daily__open {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe08a 0%, #ffc83d 100%);
+  border: 2px solid #c88a08;
+  border-bottom-width: 5px;
+  color: #4a3200;
+  font-weight: 800;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .55), 0 6px 12px rgba(90, 50, 10, .22);
+}
+.app[data-theme] .daily__open:active { transform: translateY(2px); border-bottom-width: 3px; }
+
+/* ---------- Map: route nodes become 3D tokens ---------- */
+.app[data-theme] .atlasRoute {
+  border: 2px solid var(--tk-paper-edge);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 10% 16%, rgba(255, 200, 61, .18), transparent 46%),
+    radial-gradient(ellipse at 84% 82%, color-mix(in srgb, var(--stage-light) 72%, transparent), transparent 62%),
+    #fbf9ec;
+  box-shadow: inset 0 2px 0 #fff, 0 6px 0 #e1dcbb;
+}
+/* The hand-drawn thread crossed the cards on some widths; cards alternate sides instead */
+.app[data-theme] .atlasRoute .atlasThread { display: none; }
+.app[data-theme] .node,
+.app[data-theme] .atlasRoute .node {
+  border: 2px solid var(--tk-lip);
+  border-bottom-width: 5px;
+  border-bottom-color: var(--tk-lip-dark);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fffef7 0%, #faf6e3 100%);
+  box-shadow: 0 4px 10px rgba(63, 73, 35, .1);
+}
+.app[data-theme] .nodeSeal,
+.app[data-theme] .atlasRoute .nodeSeal {
+  border: 3px solid #fffdf2;
+  background: radial-gradient(circle at 34% 26%, #fffbe0 0%, #ffd766 55%, #e0a12a 100%);
+  color: #6b4300;
+  box-shadow: inset 0 -4px 0 rgba(160, 96, 10, .28), 0 4px 0 #b98524, 0 7px 12px rgba(74, 60, 10, .22);
+}
+.app[data-theme] .done .nodeSeal,
+.app[data-theme] .atlasRoute .done .nodeSeal {
+  border-color: #fffdf2;
+  background: radial-gradient(circle at 34% 26%, #eaf7c8 0%, #8ec447 60%, #4f8f2a 100%);
+  color: #1f4a12;
+  box-shadow: inset 0 -4px 0 rgba(30, 80, 20, .28), 0 4px 0 #3f7a26, 0 7px 12px rgba(40, 84, 24, .22);
+}
+.app[data-theme] .current .node,
+.app[data-theme] .atlasRoute .current .node {
+  border-color: #3f9e3c;
+  border-bottom-color: #2a7430;
+  background: linear-gradient(180deg, #fcfff0 0%, #f0f7dd 100%);
+  box-shadow: 0 5px 0 #a9ce86, 0 0 0 4px rgba(127, 179, 44, .22);
+}
+.app[data-theme] .locked .node,
+.app[data-theme] .atlasRoute .locked .node {
+  background: #f1eedb;
+  border-color: #dcd8bc;
+  border-bottom-color: #c9c5a7;
+  box-shadow: 0 3px 0 #d5d1b4;
+}
+.app[data-theme] .atlasRoute .locked .nodeSeal {
+  background: radial-gradient(circle at 34% 26%, #f4f1e0, #ddd8bd 60%, #bfb999 100%);
+  border-color: #f4f1e2;
+  box-shadow: 0 3px 0 #a9a482;
+  color: #7c7a5e;
+}
+.app[data-theme] .passport {
+  background: #fffdf3;
+  border: 2px solid var(--tk-paper-edge);
+  border-bottom-width: 5px;
+  border-bottom-color: var(--tk-lip);
+  border-radius: 18px;
+}
+.app[data-theme] .sealTrack i { border-radius: 2px; width: 12px; height: 9px; box-shadow: 2px 2px 0 rgba(60, 66, 38, .16); }
+.app[data-theme] .stageLandmarkGoal {
+  background: color-mix(in srgb, var(--stage-light) 48%, #fffdf3);
+  border: 2px dashed var(--stage-ink);
+  border-radius: 16px;
+  color: var(--pa-ink);
+}
+
+/* ---------- Lesson: progress, sparks, coach, feedback ---------- */
+.app[data-theme] .playTop { border-bottom: 2px dashed #d9d5b3; }
+.app[data-theme] .progress {
+  height: 16px;
+  padding: 2px;
+  border-radius: 999px;
+  background: #e6e1c4;
+  border: 2px solid #cfcaa6;
+  box-shadow: inset 0 2px 0 rgba(120, 110, 60, .12);
+}
+.app[data-theme] .progress i {
+  background: linear-gradient(180deg, #a5d95a 0%, #5fae38 100%);
+  border-radius: 999px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45);
+}
+.app[data-theme] .storySparks {
+  background: linear-gradient(180deg, #fffef4 0%, #f3efd3 100%);
+  border: 2px solid #dcd7b6;
+  border-radius: 16px;
+  box-shadow: 0 3px 0 #d5d0ad;
+}
+.app[data-theme] .storySparks__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #dedabf;
+  box-shadow: 2px 2px 0 rgba(60, 66, 38, .14);
+}
+.app[data-theme] .storySparks__dot.lit {
+  background: #ffc83d;
+  box-shadow: inset 0 0 0 2px #fff3c4, 2px 2px 0 #b98524;
+  animation: none;
+}
+.app[data-theme] .storySparks__streak {
+  background: #e8f2cf;
+  color: #3a560c;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.app[data-theme] .coachBanner {
+  background: linear-gradient(180deg, #fff6df 0%, #ffedc4 100%);
+  border: 2px solid #e8b25c;
+  border-bottom-width: 4px;
+  border-radius: 18px;
+  color: #4a3a18;
+}
+.app[data-theme] .coachBtn {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffd766 0%, #ffb93d 100%);
+  border: 2px solid #c88a08;
+  border-bottom-width: 4px;
+  color: #4a3200;
+  font-weight: 800;
+}
+.app[data-theme] :is(.feedback.good, .hint, .teach, .good) { border-radius: 18px; border-width: 2px; }
+.app[data-theme] .good {
+  background: #e9f5d3;
+  border-color: #a9d37a;
+  color: #2f5216;
+  box-shadow: 0 4px 0 #cfe4ae;
+}
+.app[data-theme] :is(.teach, .hint) {
+  background: #fff4d1;
+  border-color: #f0cd7c;
+  color: #5f4400;
+  box-shadow: 0 4px 0 #f0e0b0;
+}
+.app[data-theme] .teacher .takka-hoppable {
+  background: radial-gradient(circle at 50% 62%, #fffdf2 0%, #eef4d9 72%, transparent 74%);
+  border-radius: 50%;
+}
+
+/* ---------- Dialogue banner & family page ---------- */
+.app[data-theme] .dialogueBanner {
+  background: linear-gradient(180deg, #fffef7, #f8f5e3);
+  border: 2px solid var(--tk-paper-edge);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 #e4dfbf;
+}
+.app[data-theme] .dialogueBanner__speaker { background: #eef4da; color: #24632a; border-radius: 999px; }
+.app[data-theme] .dialogueBanner__choiceBtn { border-radius: 999px; border: 2px solid var(--tk-lip); background: #fffdf3; }
+.app[data-theme] .dialogueBanner__choiceBtn:hover { background: #eef4da; border-color: #7fb32c; }
+.app[data-theme] .family input,
+.app[data-theme] .family select { border-radius: 14px; border: 2px solid var(--tk-lip); background: #fffdf3; }
+.app[data-theme] .family summary { font-weight: 700; }
+
+/* ---------- Daily glow, chests, gates: honey cards ---------- */
+.app[data-theme] .stageReviewGate {
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255, 255, 255, .24), transparent 40%),
+    linear-gradient(135deg, #f2a046 0%, #e07c2e 55%, #c9621f 100%);
+  border: 2px solid #ffd0a0;
+  border-bottom-width: 6px;
+  box-shadow: 0 10px 0 #a9501a, 0 16px 28px rgba(160, 84, 20, .24);
+}
+.app[data-theme] .chestModal,
+.app[data-theme] .cutsceneFrame {
+  border-radius: 28px;
+  border: 3px solid #ffc83d;
+  background: linear-gradient(180deg, #fffdf4 0%, #fff7df 100%);
+  box-shadow: 0 8px 0 #d99a12, 0 30px 60px rgba(70, 50, 10, .34);
+}
+.app[data-theme] .chestActionBtn,
+.app[data-theme] .sceneActions .sceneGo { border-radius: 999px; }
+.app[data-theme] .shopSheet,
+.app[data-theme] .stageReviewSheet { border-radius: 28px; border: 2px solid var(--tk-paper-edge); box-shadow: 0 8px 0 #d6d2ad, 0 26px 50px rgba(63, 73, 35, .28); }
+
+/* ---------- Floating shop dock: 3D green button ---------- */
+.app[data-theme] .sideShopDock {
+  border-radius: 22px;
+  border: 3px solid #fffdf2;
+  background: linear-gradient(180deg, #7ac24b 0%, #479a32 100%);
+  color: #ffffff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4), 0 6px 0 #246327, 0 14px 24px rgba(36, 99, 42, .3);
+}
+.app[data-theme] .sideShopDock:hover { border-color: #fffdf2; background: linear-gradient(180deg, #86cc56 0%, #4ea837 100%); }
+.app[data-theme] .sideShopDock__label { color: #ffffff; text-shadow: 0 1px 0 rgba(18, 58, 18, .4); }
+.app[data-theme] .sideShopDock__gems { color: #fff6c8; }
+.app[data-theme] .sideShopDock__gold { color: #ffe08a; }
+
+/* ---------- Splash & loader: sunlit meadow ---------- */
+.app[data-theme] .takkaSplash {
+  background: radial-gradient(circle at 50% 22%, #a4d964 0%, #58a53c 48%, #2f6f2c 100%);
+}
+.app[data-theme] .takkaSplash__skip { border-radius: 999px; }
+.app[data-theme] .takkaSplash__barFill { background: linear-gradient(90deg, #ffd766 0%, #ffc83d 40%, #8ec447 100%); }
+.app[data-theme] .valley-loader { background: radial-gradient(ellipse at 50% 28%, #fffef6, #eef2d6 62%, #f4f2dd 100%); }
+.app[data-theme] .valley-loader__scene {
+  background: linear-gradient(180deg, #a9db6e 0%, #d9edb0 58%, #ffe8c4 100%);
+  border: 2px solid #cfe0a8;
+  box-shadow: 0 6px 0 #c5d4a0, 0 18px 30px rgba(63, 90, 36, .16);
+}
+
+/* ---------- 3D character sprites in the 2D world ---------- */
+.app[data-theme] .takka-character { filter: drop-shadow(0 4px 0 rgba(47, 74, 30, .16)); }
+.app[data-theme] .heroFriend .takka-character { filter: drop-shadow(0 10px 8px rgba(16, 48, 20, .4)); }
+
+/* ---------- Footer: pixel status lamp ---------- */
+.app[data-theme] footer { color: #5a6244; font-weight: 700; }
+.app[data-theme] footer i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #ffc83d;
+  box-shadow: 2px 2px 0 rgba(60, 66, 38, .2);
+}
+.app[data-theme] footer i.ready { background: #4c9e33; }
+
+/* Keep pixel art crisp and motion respectful */
+@media (prefers-reduced-motion: reduce) {
+  .app[data-theme] .primary,
+  .app[data-theme] :is(.listen, .lightBtn, .backBtn, .readAloudBtn),
+  .app[data-theme] .chapterCard { transition: none; }
+}

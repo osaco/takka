@@ -1,4 +1,4 @@
-.contrastExample{display:grid;justify-items:center;gap:7px;padding:12px;text-align:center;color:#153d39}
+.contrastExample{display:grid;justify-items:center;gap:7px;padding:12px;text-align:center;color:#303d15}
 .contrastExample b{font-size:1.3rem;line-height:1.8}
 .contrastExample b[dir=ltr]{unicode-bidi:isolate-override}
 .contrastExample svg{max-width:72px;height:auto}
@@ -8,7 +8,7 @@
   max-inline-size: 395px;
   padding: 10px 8px 13px;
   border-radius: 22px;
-  color: #153f39;
+  color: #333f15;
   background: linear-gradient(#e0f5ed, #f5fbf1);
   border: 1px solid #a4cec1;
   box-shadow: inset 0 -3px 0 #d0e8d9;
@@ -28,19 +28,19 @@
   min-width: 44px;
   min-height: 44px;
   padding: 5px 14px;
-  border: 1px solid #13534d;
-  background: #12685c;
+  border: 1px solid #3f5313;
+  background: #4f6812;
   color: white;
   font-weight: 700;
   border-radius: 14px;
-  box-shadow: 0 3px #0c4942;
+  box-shadow: 0 3px #36490c;
   gap: 5px;
 }
 .gradeLab-actions button[aria-pressed] { font-size: 1.25rem; padding: 3px; }
-.gradeLab-actions button[aria-pressed=false] { color: #163c37; background: #fffdf3; box-shadow: 0 3px #a3c7b3; }
+.gradeLab-actions button[aria-pressed=false] { color: #313c16; background: #fffdf3; box-shadow: 0 3px #a3c7b3; }
 .gradeLab-actions button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 4px; }
 .gradeLab-actions button:active { transform: translateY(2px); box-shadow: none; }
-.gradeLab-actions button:focus-visible { outline: 3px solid #5a3e8b; outline-offset: 2px; }
+.gradeLab-actions button:focus-visible { outline: 3px solid #3e8b4b; outline-offset: 2px; }
 .gradeLab-actions .takka-object { width: 28px; height: 28px; }
 .gradeLab-caption { flex-basis: 100%; font-size: 0.94rem; }
 
@@ -53,7 +53,7 @@
   height: 79px;
   border-radius: 14px;
   overflow: hidden;
-  background: radial-gradient(circle at 15% 30%, #ffdf7b 11px, #fff8c6 12px, transparent 26px), linear-gradient(#b6e2f4, #f6fcff);
+  background: radial-gradient(circle at 15% 30%, #ffdf7b 11px, #fff8c6 12px, transparent 26px), linear-gradient(#d3f4b6, #fafff6);
 }
 .gradeLab-hill { position: absolute; inset: 75% -12% -100%; border-radius: 50%; background: #86cba4; }
 .gradeLab-orchard .takka-object { position: relative; transform-origin: bottom; }
@@ -75,7 +75,7 @@
 .gradeLab-row { display: grid; grid-template-columns: 1.2fr 2.2fr 2.2fr 3.4fr; align-items: center; gap: 4px; }
 .gradeLab-row b { font-size: 1.23rem; }
 .gradeLab-ten, .gradeLab-units { display: grid; grid-template-columns: repeat(5,1fr); gap: 3px; padding: 5px; border-radius: 8px; }
-.gradeLab-ten { background: #176657; }
+.gradeLab-ten { background: #516617; }
 .gradeLab-ten i, .gradeLab-units i, .gradeLab-pairs i {
   display: block;
   aspect-ratio: 1;
@@ -83,9 +83,9 @@
   background: #fff7d7;
 }
 .gradeLab-units { grid-template-columns: repeat(7,1fr); background: #fffdf7; }
-.gradeLab-units i { background: #654393; }
+.gradeLab-units i { background: #935943; }
 .gradeLab-counts.ones .gradeLab-ten { background: #467468; }
-.gradeLab-counts.ones .gradeLab-units { outline: 2px solid #654393; }
+.gradeLab-counts.ones .gradeLab-units { outline: 2px solid #935943; }
 .gradeLab-counts.ones .gradeLab-units i:nth-child(n+6) {
   background: #fbc15e;
   outline: 2px solid #623701;
@@ -96,11 +96,11 @@
 .gradeLab-places > div { flex: 1; display: grid; grid-template-rows: 1fr auto; align-items: end; gap: 5px; min-width: 0; }
 .gradeLab-places span { font-size: 0.8rem; font-weight: 700; line-height: 1.28; overflow-wrap: anywhere; }
 .gradeLab-places b { border: 2px solid #93c2b5; border-radius: 10px; background: white; font-size: 1.55rem; }
-.gradeLab-places .special b { background: #654393; color: white; border-color: #462b72; }
-.gradeLab-places .blank b { color: transparent; border: 2px dashed #316558; background: #ecf5e9; }
+.gradeLab-places .special b { background: #935943; color: white; border-color: #2b7238; }
+.gradeLab-places .blank b { color: transparent; border: 2px dashed #596531; background: #ecf5e9; }
 
 .gradeLab-groups { width: 100%; flex-wrap: wrap; gap: 4px; }
-.gradeLab-groups span { background: #fff; padding: 5px 2px; border: 2px solid #2b7362; border-radius: 11px; }
+.gradeLab-groups span { background: #fff; padding: 5px 2px; border: 2px solid #62732b; border-radius: 11px; }
 .gradeLab-groups .leftover { border: 2px dashed #95470d; background: #fff2c6; }
 .gradeLab-groups .takka-object { width: clamp(27px,8vw,38px); height: auto; }
 
@@ -108,9 +108,9 @@
 .gradeLab-sum b { display: block; font-size: 1.38rem; margin-bottom: 7px; }
 .gradeLab-sum strong { background: #ffdc82; border-radius: 7px; padding: 0 6px; }
 .gradeLab-pairs { gap: 6px; }
-.gradeLab-pairs span { padding: 5px; border: 1px solid #609d91; border-radius: 8px; gap: 3px; background: white; }
-.gradeLab-pairs i { width: clamp(8px,2.5vw,14px); background: #186658; }
-.gradeLab-pairs.step0 i:nth-child(n+5) { background: #75469a; }
+.gradeLab-pairs span { padding: 5px; border: 1px solid #8d9d60; border-radius: 8px; gap: 3px; background: white; }
+.gradeLab-pairs i { width: clamp(8px,2.5vw,14px); background: #516618; }
+.gradeLab-pairs.step0 i:nth-child(n+5) { background: #9a6246; }
 .gradeLab-pairs.step0 i:nth-child(5) { margin-left: 5px; }
 .gradeLab-pairs.step2 { gap: 0; }
 .gradeLab-pairs.step2 span:first-child { border-radius: 8px 0 0 8px; border-right: 0; }

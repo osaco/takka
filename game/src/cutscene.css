@@ -20,7 +20,7 @@
   position: fixed;
   inset: 0;
   z-index: 9600;
-  background: rgba(10, 15, 30, 0.84);
+  background: rgba(14, 30, 10, 0.84);
   display: grid;
   place-items: center;
   padding: 16px;
@@ -31,7 +31,7 @@
   width: min(100%, 560px);
   border-radius: 26px;
   overflow: hidden;
-  background: #1b2744;
+  background: #24441b;
   color: #fff8e3;
   border: 2.5px solid #f2ba63;
   box-shadow: 0 26px 70px rgba(0, 0, 0, 0.58);
@@ -123,7 +123,7 @@
   padding: 14px 16px;
   margin-block: 14px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #25365d, #195b5c);
+  background: linear-gradient(135deg, #325d25, #435c19);
   color: #fff7e0;
   border: 2px solid #f2ba63;
 }

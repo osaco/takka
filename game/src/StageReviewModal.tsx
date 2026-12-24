@@ -39,7 +39,6 @@ export function StageReviewModal({
   const [done, setDone] = useState(false)
 
   const current = round.questions[idx]
-  const outOfHearts = hearts <= 0 && !done
 
   const scene: ActivityScene | null = current ? {
     kind: current.activity.kind,
@@ -89,16 +88,6 @@ export function StageReviewModal({
     setFeedback(null)
   }
 
-  function restart(){
-    playSfx('hero-hop', settings)
-    setIdx(0)
-    setSelection([])
-    setFeedback(null)
-    setHearts(3)
-    setCorrectCount(0)
-    setDone(false)
-  }
-
   return <div className="shopOverlay" role="dialog" aria-modal="true" aria-label={`المراجعة الشاملة — ${round.stageTitle}`}>
     <div className="stageReviewSheet">
       <header className="stageReviewHead">
@@ -106,7 +95,7 @@ export function StageReviewModal({
           <small>{round.includesPreviousStage ? 'مراجعة شاملة + أسئلة من المرحلة السابقة' : 'مراجعة شاملة لمستويات المرحلة الخمسة'}</small>
           <h2>{round.stageTitle}</h2>
         </div>
-        <div className="heartsRow" aria-label={`القلوب المتبقية ${n(hearts)} من ٣`}>
+        <div className="heartsRow" role="img" aria-label={`قلوب التشجيع المضيئة ${n(hearts)} من ٣`}>
           {[0, 1, 2].map(i => <HeartIcon key={i} filled={i < hearts} size={22}/>)}
         </div>
         <button type="button" className="shopClose" aria-label="إغلاق المراجعة" onClick={() => { playSfx('tap', settings); onClose() }}>×</button>
@@ -121,21 +110,19 @@ export function StageReviewModal({
           <span className="xpBadge">+٨٠ XP خبرة</span>
         </div>
         <button type="button" className="primary" onClick={onClose}>العودة للخريطة ★</button>
-      </div> : outOfHearts ? <div className="stageReviewResult">
-        <Character hero="mowja" pose="encouraging" skin={skin} pet={pet}/>
-        <h3>انتهت القلوب الثلاثة!</h3>
-        <p>لا بأس يا بطل — كل خطأ يعلّمنا أكثر. يمكنك الإعادة مجانًا أو استخدام قلب احتياطي من المتجر.</p>
-        <div className="stageReviewActions">
-          {extraHearts > 0 && <button type="button" className="primary" onClick={() => {
-            onUseExtraHeart()
-            setHearts(1)
-            setSelection([])
-            setFeedback(null)
-            playSfx('unlock', settings)
-          }}>استخدم قلبًا احتياطيًا ({n(extraHearts)})</button>}
-          <button type="button" className="lightBtn" onClick={restart}>إعادة جولة المراجعة</button>
-        </div>
       </div> : current && scene ? <div className="stageReviewBody">
+        {hearts <= 0 && (
+          <div className="shieldNotice" role="status">
+            <span>درع التعلّم الهادئ نشط — واصل الأسئلة بثقة بلا توقّف!</span>
+            {extraHearts > 0 && (
+              <button type="button" className="lightBtn" onClick={() => {
+                onUseExtraHeart()
+                setHearts(3)
+                playSfx('unlock', settings)
+              }}>جدّد قلوب التشجيع ({n(extraHearts)})</button>
+            )}
+          </div>
+        )}
         <div className="stageReviewMeta">
           <span>سؤال {n(idx + 1)} من {n(round.questions.length)} · {current.lessonTitle}</span>
           {current.fromPreviousStage && <span className="prevStageTag">تثبيت من: {current.stageTitle}</span>}

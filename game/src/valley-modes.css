@@ -18,9 +18,9 @@
   gap: 12px;
   padding: 14px 16px;
   border-radius: 20px;
-  border: 2px solid rgba(25, 42, 72, 0.16);
+  border: 2px solid rgba(38, 72, 25, 0.16);
   background: linear-gradient(145deg, rgba(255, 252, 244, 0.94), rgba(244, 236, 218, 0.9));
-  color: #1e2c48;
+  color: #28481e;
   text-align: start;
   font: inherit;
   cursor: pointer;
@@ -29,14 +29,14 @@
 
 .arenaCard:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(20, 34, 62, 0.14);
+  box-shadow: 0 10px 22px rgba(30, 62, 20, 0.14);
 }
 
 .arenaCard.is-active {
-  background: linear-gradient(145deg, var(--card-accent, #1e4d5c), #162442);
+  background: linear-gradient(145deg, var(--card-accent, #3d5c1e), #214216);
   color: #fff8e6;
   border-color: #f4c162;
-  box-shadow: 0 14px 28px rgba(20, 34, 62, 0.28);
+  box-shadow: 0 14px 28px rgba(30, 62, 20, 0.28);
 }
 
 .arenaCard__art {
@@ -68,8 +68,8 @@
   padding: 18px;
   border-radius: 22px;
   background: linear-gradient(155deg, rgba(255, 251, 240, 0.96), rgba(243, 235, 214, 0.92));
-  border: 2px solid rgba(28, 43, 74, 0.16);
-  box-shadow: 0 12px 28px rgba(18, 30, 56, 0.1);
+  border: 2px solid rgba(39, 74, 28, 0.16);
+  box-shadow: 0 12px 28px rgba(27, 56, 18, 0.1);
 }
 
 .modeTabs {
@@ -84,9 +84,9 @@
   min-height: 46px;
   padding: 8px 14px;
   border-radius: 14px;
-  border: 1.5px solid rgba(28, 43, 74, 0.22);
+  border: 1.5px solid rgba(39, 74, 28, 0.22);
   background: #fff;
-  color: #1f2e4d;
+  color: #2a4d1f;
   font: inherit;
   font-size: 0.96rem;
   font-weight: 800;
@@ -95,7 +95,7 @@
 
 .modeTabs button[aria-pressed="true"],
 .modeTabs button.riddleWin {
-  background: linear-gradient(135deg, #27385f, #1a545d);
+  background: linear-gradient(135deg, #345f27, #405d1a);
   color: #ffe69a;
   border-color: #f0bc63;
 }
@@ -111,7 +111,7 @@
   gap: 14px;
   padding: 12px 14px;
   border-radius: 16px;
-  background: rgba(26, 84, 93, 0.08);
+  background: rgba(64, 93, 26, 0.08);
 }
 
 .labCoach svg {
@@ -193,8 +193,8 @@
 .miniRemove {
   min-height: 36px;
   border-radius: 10px;
-  border: 1px solid rgba(28, 43, 74, 0.2);
-  background: rgba(28, 43, 74, 0.06);
+  border: 1px solid rgba(39, 74, 28, 0.2);
+  background: rgba(39, 74, 28, 0.06);
   font: inherit;
   font-weight: 800;
   cursor: pointer;
@@ -210,9 +210,9 @@
 
 .fractionSlice {
   border-radius: 14px;
-  border: 2px solid #2b456d;
+  border: 2px solid #3e6d2b;
   background: #fff;
-  color: #1f2e4d;
+  color: #2a4d1f;
   font: inherit;
   font-size: 1.15rem;
   font-weight: 900;
@@ -228,7 +228,7 @@
 .rhythmWord {
   font-size: clamp(2rem, 5vw, 2.7rem);
   font-weight: 900;
-  color: #1a2947;
+  color: #25471a;
   text-align: center;
 }
 
@@ -242,7 +242,7 @@
 .syllableChip {
   padding: 8px 16px;
   border-radius: 14px;
-  background: #1f4f5c;
+  background: #3f5c1f;
   color: #ffe69a;
   font-size: 1.25rem;
   font-weight: 900;
@@ -255,7 +255,7 @@
   padding: 12px 24px;
   border-radius: 999px;
   border: 3px solid #f4c162;
-  background: linear-gradient(135deg, #27385f, #1a545d);
+  background: linear-gradient(135deg, #345f27, #405d1a);
   color: #ffe8a3;
   font: inherit;
   font-size: 1.15rem;
@@ -291,7 +291,7 @@
 .modeStatus {
   margin: 0;
   font-weight: 800;
-  color: #1c535e;
+  color: #405e1c;
 }
 
 .modeActions {
@@ -304,7 +304,7 @@
   min-height: 44px;
   padding: 8px 18px;
   border-radius: 12px;
-  border: 1.5px solid rgba(28, 43, 74, 0.2);
+  border: 1.5px solid rgba(39, 74, 28, 0.2);
   background: #fff;
   font: inherit;
   font-weight: 800;
@@ -312,7 +312,7 @@
 }
 
 .modeActions button.primary {
-  background: linear-gradient(135deg, #27385f, #1a545d);
+  background: linear-gradient(135deg, #345f27, #405d1a);
   color: #ffe69a;
   border-color: #f0bc63;
 }
@@ -329,7 +329,7 @@
   gap: 6px;
   padding: 12px 8px;
   border-radius: 16px;
-  border: 2px solid rgba(28, 43, 74, 0.16);
+  border: 2px solid rgba(39, 74, 28, 0.16);
   background: #fff;
   font: inherit;
   cursor: pointer;
@@ -337,7 +337,7 @@
 
 .stickerTile.locked {
   opacity: 0.62;
-  background: rgba(28, 43, 74, 0.06);
+  background: rgba(39, 74, 28, 0.06);
 }
 
 .stickerBadge {
@@ -346,7 +346,7 @@
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: rgba(26, 84, 93, 0.1);
+  background: rgba(64, 93, 26, 0.1);
   font-weight: 900;
   font-size: 1.2rem;
 }
@@ -407,7 +407,7 @@
   border-style: dashed;
 }
 .drawCanvasWrap {
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(21, 42, 15, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
   padding: 12px;

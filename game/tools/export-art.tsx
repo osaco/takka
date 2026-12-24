@@ -12,6 +12,7 @@ const heroes: Record<Hero, { name: string; identity: string }> = {
   mowja: { name: 'موجة', identity: 'Sea-glass turtle · spiral shell · satchel' },
   nuqta: { name: 'نقطة', identity: 'Floating ink drop · golden point' },
   addoud: { name: 'عدّود', identity: 'Brass clockwork · winding key · glazed face' },
+  aamer: { name: 'عامر', identity: 'Sprout-cap kid · sky-blue overalls · valley friend' },
 }
 
 await mkdir(sheetDir, { recursive: true })

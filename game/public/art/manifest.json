@@ -32,7 +32,8 @@
   "characterRigs": [
     "mowja",
     "nuqta",
-    "addoud"
+    "addoud",
+    "aamer"
   ],
   "characterPoses": [
     "idle",
@@ -44,7 +45,11 @@
     "encouraging",
     "listening",
     "surprised",
-    "dialogue"
+    "dialogue",
+    "eating",
+    "sleepy",
+    "happy",
+    "curious"
   ],
   "objectKeys": [
     "crystal",
@@ -147,5 +152,17 @@
     "circle": "دائرة",
     "square": "مربّع",
     "triangle": "مثلّث"
+  },
+  "characterSprites": {
+    "directory": "../characters",
+    "pattern": "<hero>/<pose>.png",
+    "width": 544,
+    "height": 480,
+    "heroes": [
+      "mowja",
+      "nuqta",
+      "addoud",
+      "aamer"
+    ]
   }
 }

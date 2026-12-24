@@ -1,10 +1,10 @@
 .gradeRail{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:12px auto}
-.gradeRail button,.sceneGo{font:inherit;font-weight:bold;border:1px solid #d4c7aa;border-bottom-width:4px;background:#fffdf5;color:#314155;border-radius:14px;min-height:46px;padding:4px 12px}
-.gradeRail button[aria-pressed=true]{background:#2d695b;border-color:#184338;color:#fffbe7}
+.gradeRail button,.sceneGo{font:inherit;font-weight:bold;border:1px solid #d4c7aa;border-bottom-width:4px;background:#fffdf5;color:#3c5531;border-radius:14px;min-height:46px;padding:4px 12px}
+.gradeRail button[aria-pressed=true]{background:#5a692d;border-color:#184338;color:#fffbe7}
 .gradeRail button:active,.sceneGo:active{transform:translateY(2px)}
 .sceneActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;z-index:1}
 .sceneActions .stageScene__replay{margin:0;max-width:none}
-.sceneActions .sceneGo{background:#ffda80;border-color:#d59642;color:#352937;padding-inline:22px}
+.sceneActions .sceneGo{background:#ffda80;border-color:#d59642;color:#373029;padding-inline:22px}
 .tabs.atlasTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:740px}
 .homeStages .chapterCard:only-child{grid-column:1/-1}
 .homeStages .chapterCard{transition:transform .18s,box-shadow .18s}

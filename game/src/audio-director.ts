@@ -1,3 +1,11 @@
+import {
+  chapterAmbienceProfile,
+  computeBusGains,
+  intensityGainScale,
+  nextSoundVariation,
+  VoicePool,
+} from './audio-mixer'
+import type { MusicIntensity, SfxPriorityTier } from './audio-mixer'
 import type { Settings } from './store'
 
 export type SfxName =
@@ -123,6 +131,12 @@ export type GirlVoiceId =
 export type MusicTrack = 'theme' | 'valley' | 'none'
 
 const VOICED_SET = new Set<string>(VOICED_STORY_LESSONS)
+const FEEDBACK_SFX = new Set<SfxName>([
+  'correct', 'try-again', 'chest-open', 'stage-stamp',
+  'lesson-complete', 'unlock', 'streak-up', 'scale-balance', 'lantern-glow',
+])
+const VARIED_SFX = new Set<SfxName>(['tap', 'drag-pick', 'drag-drop', 'scale-tilt', 'hero-hop', 'panel-reveal'])
+const CRYSTAL_NOTES_HZ = [523.25, 587.33, 659.25, 783.99, 880.0] as const
 
 const sfxCache = new Map<SfxName, HTMLAudioElement>()
 let musicEl: HTMLAudioElement | null = null
@@ -130,19 +144,167 @@ let activeTrack: MusicTrack = 'none'
 let voiceEl: HTMLAudioElement | null = null
 let voiceSerial = 0
 let ducked = false
+let englishListening = false
 let speaking = false
+let volumeRampRaf: number | null = null
+let currentChapter: 1 | 2 | 3 = 1
+let currentIntensity: MusicIntensity = 'calm'
+let lastSettings: Settings | null = null
+
 const speakingListeners = new Set<(active: boolean) => void>()
+const themeListeners = new Set<(playing: boolean) => void>()
+
+const sfxPool = new VoicePool<HTMLAudioElement>(stolen => {
+  try {
+    stolen.pause()
+    stolen.currentTime = 0
+  } catch { /* ignore */ }
+})
+
+// ============================================================================
+// Web Audio Layering & Smooth Mixing Context (offline-safe, zero network)
+// ============================================================================
+
+let sharedAudioCtx: AudioContext | null = null
+let ambienceNodes: {
+  gain: GainNode
+  brightGain: GainNode
+  oscs: OscillatorNode[]
+  chapter: 1 | 2 | 3
+} | null = null
+
+function getAudioContext(): AudioContext | null {
+  if (typeof window === 'undefined') return null
+  const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+  if (!Ctor) return null
+  if (!sharedAudioCtx) {
+    try {
+      sharedAudioCtx = new Ctor()
+    } catch {
+      return null
+    }
+  }
+  if (sharedAudioCtx.state === 'suspended') {
+    void sharedAudioCtx.resume().catch(() => {})
+  }
+  return sharedAudioCtx
+}
+
+function playLayeredTone(
+  startOffset: number,
+  dur: number,
+  freqStart: number,
+  freqEnd: number,
+  type: OscillatorType,
+  peak: number,
+) {
+  const ctx = getAudioContext()
+  if (!ctx || peak <= 0.0005) return
+  const now = ctx.currentTime + startOffset
+  const osc = ctx.createOscillator()
+  const gain = ctx.createGain()
+  osc.type = type
+  osc.frequency.setValueAtTime(freqStart, now)
+  if (freqEnd !== freqStart) {
+    osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + dur)
+  }
+  gain.gain.setValueAtTime(0.0001, now)
+  gain.gain.linearRampToValueAtTime(peak, now + Math.min(0.02, dur * 0.25))
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + dur)
+  osc.connect(gain)
+  gain.connect(ctx.destination)
+  osc.start(now)
+  osc.stop(now + dur + 0.02)
+}
+
+function teardownAmbience() {
+  if (!ambienceNodes) return
+  for (const osc of ambienceNodes.oscs) {
+    try { osc.stop() } catch { /* ignore */ }
+    try { osc.disconnect() } catch { /* ignore */ }
+  }
+  try { ambienceNodes.gain.disconnect() } catch { /* ignore */ }
+  try { ambienceNodes.brightGain.disconnect() } catch { /* ignore */ }
+  ambienceNodes = null
+}
+
+function syncAmbienceBed(settings: Settings) {
+  const gains = computeBusGains(settings, {
+    track: activeTrack,
+    speaking: speaking || ducked,
+    englishListening,
+  })
+  if (gains.ambient <= 0.001 || activeTrack !== 'valley') {
+    if (ambienceNodes && sharedAudioCtx) {
+      const t = sharedAudioCtx.currentTime
+      ambienceNodes.gain.gain.setTargetAtTime(0.0001, t, 0.12)
+      ambienceNodes.brightGain.gain.setTargetAtTime(0.0001, t, 0.12)
+    }
+    return
+  }
+
+  const ctx = getAudioContext()
+  if (!ctx) return
+  const profile = chapterAmbienceProfile(currentChapter)
+
+  if (!ambienceNodes || ambienceNodes.chapter !== currentChapter) {
+    teardownAmbience()
+    const masterGain = ctx.createGain()
+    const brightGain = ctx.createGain()
+    masterGain.gain.setValueAtTime(0.0001, ctx.currentTime)
+    brightGain.gain.setValueAtTime(0.0001, ctx.currentTime)
+    brightGain.connect(masterGain)
+    masterGain.connect(ctx.destination)
+
+    const oscs: OscillatorNode[] = []
+    for (const freq of profile.baseNotesHz) {
+      const osc = ctx.createOscillator()
+      const partial = ctx.createGain()
+      osc.type = profile.waveform
+      osc.frequency.setValueAtTime(freq, ctx.currentTime)
+      partial.gain.value = 0.5 / profile.baseNotesHz.length
+      osc.connect(partial)
+      partial.connect(masterGain)
+      osc.start()
+      oscs.push(osc)
+    }
+    for (const freq of profile.brightNotesHz) {
+      const osc = ctx.createOscillator()
+      const partial = ctx.createGain()
+      osc.type = 'sine'
+      osc.frequency.setValueAtTime(freq, ctx.currentTime)
+      partial.gain.value = 0.35 / profile.brightNotesHz.length
+      osc.connect(partial)
+      partial.connect(brightGain)
+      osc.start()
+      oscs.push(osc)
+    }
+    ambienceNodes = { gain: masterGain, brightGain, oscs, chapter: currentChapter }
+  }
+
+  const scale = intensityGainScale(currentIntensity)
+  const targetBed = Math.min(0.045, gains.ambient * 0.45 * scale)
+  const targetBright =
+    currentIntensity === 'bright' || currentIntensity === 'celebrate'
+      ? targetBed * 0.45
+      : 0.0001
+  ambienceNodes.gain.gain.setTargetAtTime(targetBed, ctx.currentTime, 0.25)
+  ambienceNodes.brightGain.gain.setTargetAtTime(targetBright, ctx.currentTime, 0.3)
+}
 
 function audioUrl(file: string) {
   return import.meta.env.BASE_URL + file
 }
 
-const effects = new Set<HTMLAudioElement>()
 export function stopEffects() {
-  for (const effect of effects) effect.pause()
-  effects.clear()
+  for (const effect of sfxPool.clear()) {
+    try {
+      effect.pause()
+      effect.currentTime = 0
+    } catch { /* ignore */ }
+  }
 }
-const themeListeners = new Set<(playing: boolean) => void>()
+
 export function subscribeTheme(fn: (playing: boolean) => void) {
   themeListeners.add(fn)
   return () => { themeListeners.delete(fn) }
@@ -167,39 +329,95 @@ export function musicLevel(settings: Settings) {
   return settings.music ?? 0.35
 }
 
-function applyMusicVolume(settings: Settings) {
+function rampMusicVolume(target: number, durationMs = 180) {
   if (!musicEl) return
-  const base = musicLevel(settings)
-  if (settings.muted || settings.quiet || base <= 0) {
-    musicEl.volume = 0
+  if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') {
+    musicEl.volume = target
     return
   }
-  const factor = activeTrack === 'theme' ? 0.85 : 0.45
-  musicEl.volume = Math.min(1, Math.max(0, base * factor * (ducked ? 0.22 : 1)))
+  if (volumeRampRaf !== null) {
+    window.cancelAnimationFrame(volumeRampRaf)
+    volumeRampRaf = null
+  }
+  const el = musicEl
+  const startVol = el.volume
+  if (Math.abs(target - startVol) < 0.015 || durationMs <= 0) {
+    el.volume = target
+    return
+  }
+  const startTime = performance.now()
+  const tick = (now: number) => {
+    if (musicEl !== el) return
+    const t = Math.min(1, (now - startTime) / durationMs)
+    const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2
+    el.volume = Math.min(1, Math.max(0, startVol + (target - startVol) * eased))
+    if (t < 1) {
+      volumeRampRaf = window.requestAnimationFrame(tick)
+    } else {
+      volumeRampRaf = null
+    }
+  }
+  volumeRampRaf = window.requestAnimationFrame(tick)
+}
+
+function applyMusicVolume(settings: Settings, durationMs = 200) {
+  lastSettings = settings
+  if (musicEl) {
+    const gains = computeBusGains(settings, {
+      track: activeTrack,
+      speaking: speaking || ducked,
+      englishListening,
+    })
+    rampMusicVolume(gains.music, durationMs)
+  }
+  syncAmbienceBed(settings)
 }
 
 export function setMusicDucked(isDucked: boolean, settings: Settings) {
   ducked = isDucked
-  applyMusicVolume(settings)
+  applyMusicVolume(settings, isDucked ? 130 : 380)
+}
+
+export function setEnglishListeningMode(active: boolean, settings: Settings) {
+  if (englishListening === active) return
+  englishListening = active
+  applyMusicVolume(settings, active ? 160 : 340)
+}
+
+export function setAdaptiveMusicState(
+  chapter: 1 | 2 | 3,
+  intensity: MusicIntensity,
+  settings: Settings,
+) {
+  currentChapter = chapter
+  currentIntensity = intensity
+  lastSettings = settings
+  syncAmbienceBed(settings)
 }
 
 export function stopMusic() {
+  if (volumeRampRaf !== null && typeof window !== 'undefined') {
+    window.cancelAnimationFrame(volumeRampRaf)
+    volumeRampRaf = null
+  }
   if (musicEl) {
     musicEl.pause()
     musicEl.currentTime = 0
     musicEl = null
   }
+  teardownAmbience()
   notifyTheme(false)
   activeTrack = 'none'
 }
 
 export function syncMusic(track: MusicTrack, settings: Settings) {
+  lastSettings = settings
   if (settings.muted || settings.quiet || musicLevel(settings) <= 0 || track === 'none') {
     stopMusic()
     return
   }
   if (activeTrack === track && musicEl) {
-    applyMusicVolume(settings)
+    applyMusicVolume(settings, 260)
     if (musicEl.paused) musicEl.play().catch(() => {})
     return
   }
@@ -207,6 +425,7 @@ export function syncMusic(track: MusicTrack, settings: Settings) {
   const file = track === 'theme' ? 'audio/music/theme.mp3' : 'audio/music/valley-loop.mp3'
   const player = new Audio(audioUrl(file))
   player.loop = track === 'valley'
+  player.volume = 0
   player.onended = () => {
     if (musicEl === player && track === 'theme') {
       notifyTheme(false)
@@ -216,7 +435,7 @@ export function syncMusic(track: MusicTrack, settings: Settings) {
   }
   musicEl = player
   activeTrack = track
-  applyMusicVolume(settings)
+  applyMusicVolume(settings, 320)
   player.play().catch(() => {})
 }
 
@@ -231,6 +450,7 @@ export function toggleThemeSong(settings: Settings): boolean {
   player.onplaying = () => notifyTheme(true)
   player.onerror = () => { if (musicEl === player) stopMusic() }
   player.loop = false
+  player.volume = 0
   player.onended = () => {
     if (musicEl === player) {
       notifyTheme(false)
@@ -240,7 +460,7 @@ export function toggleThemeSong(settings: Settings): boolean {
   }
   musicEl = player
   activeTrack = 'theme'
-  applyMusicVolume({ ...settings, quiet: false })
+  applyMusicVolume({ ...settings, quiet: false }, 220)
   player.play().catch(() => { if (musicEl === player) stopMusic() })
   return true
 }
@@ -260,6 +480,7 @@ export function stopGirlVoice(settings?: Settings) {
   }
   setSpeaking(false)
   if (settings) setMusicDucked(false, settings)
+  else if (lastSettings) setMusicDucked(false, lastSettings)
 }
 
 export async function playGirlVoice(id: GirlVoiceId, settings: Settings) {
@@ -322,7 +543,8 @@ export function speakArabicPrompt(text: string, settings: Settings): boolean {
 let cheerToggle = 0
 export function playRandomCheer(settings: Settings) {
   if (settings.muted || settings.quiet || settings.voice <= 0) return
-  cheerToggle = (cheerToggle + 1) % 2; const id: GirlVoiceId = cheerToggle === 0 ? 'cheer-1' : 'cheer-2'
+  cheerToggle = (cheerToggle + 1) % 2
+  const id: GirlVoiceId = cheerToggle === 0 ? 'cheer-1' : 'cheer-2'
   void playGirlVoice(id, settings)
 }
 
@@ -342,20 +564,58 @@ export function consequenceVoiceId(lessonId: string): GirlVoiceId | null {
   return VOICED_SET.has(lessonId) ? (`consequence-${lessonId}` as GirlVoiceId) : null
 }
 
-export function playSfx(name: SfxName, settings: Settings) {
-  if (settings.muted || settings.quiet || settings.effects <= 0) return
+function playSfxSweetener(name: SfxName, baseVol: number, streak = 1) {
+  const v = baseVol * 0.11
+  if (name === 'correct' || name === 'streak-up') {
+    const notes = streak >= 3 ? [523.25, 659.25, 783.99, 1046.5] : streak >= 2 ? [523.25, 659.25, 783.99] : [523.25, 783.99]
+    notes.forEach((f, idx) => playLayeredTone(idx * 0.055, 0.18, f, f * 1.01, 'sine', v))
+  } else if (name === 'try-again') {
+    // Soft warm marimba reassurance (never harsh)
+    playLayeredTone(0.0, 0.12, 349.23, 293.66, 'triangle', v * 0.85)
+  } else if (name.startsWith('crystal-')) {
+    const idx = Math.max(1, Math.min(5, Number(name.slice('crystal-'.length)) || 1)) - 1
+    const hz = CRYSTAL_NOTES_HZ[idx]
+    playLayeredTone(0.0, 0.16, hz, hz * 1.005, 'sine', v * 0.9)
+  }
+}
+
+export function playSfx(name: SfxName, settings: Settings, opts?: { streak?: number }) {
+  lastSettings = settings
+  const tier: SfxPriorityTier = FEEDBACK_SFX.has(name) ? 'feedback' : 'tactile'
+  const gains = computeBusGains(settings, {
+    track: activeTrack,
+    speaking: speaking || ducked,
+    englishListening,
+  })
+  const busVol = tier === 'feedback' ? gains.feedback : gains.tactile
+  if (busVol <= 0.005) return
+
   let audio = sfxCache.get(name)
   if (!audio) {
     audio = new Audio(audioUrl('audio/sfx/' + name + '.mp3'))
     sfxCache.set(name, audio)
   }
   const clone = audio.cloneNode(true) as HTMLAudioElement
-  clone.volume = Math.min(1, Math.max(0, settings.effects))
-  effects.add(clone)
-  const release = () => { effects.delete(clone) }
+  const variation = VARIED_SFX.has(name)
+    ? nextSoundVariation(`sfx:${name}`, false)
+    : nextSoundVariation(`sfx:${name}`, true)
+
+  clone.volume = Math.min(1, Math.max(0, busVol * variation.gainMultiplier))
+  if (VARIED_SFX.has(name)) {
+    try {
+      clone.playbackRate = variation.playbackRate
+      if ('preservesPitch' in clone) (clone as HTMLMediaElement & { preservesPitch: boolean }).preservesPitch = false
+    } catch { /* ignore */ }
+  }
+
+  const slotId = sfxPool.acquire(tier, clone)
+  if (slotId === null) return
+
+  const release = () => { sfxPool.release(slotId) }
   clone.onended = release
   clone.onerror = release
   clone.play().catch(release)
+  playSfxSweetener(name, busVol, opts?.streak ?? 1)
 }
 
 export function playCrystalCount(step: number, settings: Settings) {

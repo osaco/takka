@@ -400,12 +400,12 @@ export function StickerAlbum({openedCount,doneCount,settings}:{openedCount:numbe
 type ModeKey='olive'|'rhythm'|'riddle'|'sprint'|'stickers'|'drawing'
 
 const arenaCards:{key:ModeKey;title:string;subtitle:string;art:string;accent:string}[]=[
-  {key:'olive',title:'مختبر الزيتون والكسور',subtitle:'توزيع متساوٍ وتلوين كسور تفاعلي',art:'sparks-olive',accent:'#2d6a4f'},
-  {key:'rhythm',title:'ورشة الإيقاع الصوتي',subtitle:'استمع لصوت موجة وقطّع الكلمات',art:'light-bird',accent:'#1b5c6e'},
-  {key:'riddle',title:'لغز الفانوس اليومي',subtitle:'تحدّي منطقي يومي بجواهر إضافية',art:'star-crown',accent:'#7a4818'},
-  {key:'sprint',title:'سباق العقل السريع',subtitle:'٥ أسئلة ذكية في الحساب والعربية',art:'xp-boost',accent:'#4a2c7a'},
-  {key:'stickers',title:'ألبوم ملصقات موجة',subtitle:'اجمع أختام وملصقات رحلتك',art:'lighthouse-cape',accent:'#244b7a'},
-  {key:'drawing',title:'دفتر التلوين',subtitle:'لوّن صفحات الوادي بألوانك المفضّلة',art:'palette-classic',accent:'#6d3b8e'},
+  {key:'olive',title:'مختبر الزيتون والكسور',subtitle:'توزيع متساوٍ وتلوين كسور تفاعلي',art:'sparks-olive',accent:'#7fb32c'},
+  {key:'rhythm',title:'ورشة الإيقاع الصوتي',subtitle:'استمع لصوت موجة وقطّع الكلمات',art:'light-bird',accent:'#3f9e3c'},
+  {key:'riddle',title:'لغز الفانوس اليومي',subtitle:'تحدّي منطقي يومي بجواهر إضافية',art:'star-crown',accent:'#FFC83D'},
+  {key:'sprint',title:'سباق العقل السريع',subtitle:'٥ أسئلة ذكية في الحساب والعربية',art:'xp-boost',accent:'#e9893c'},
+  {key:'stickers',title:'ألبوم ملصقات موجة',subtitle:'اجمع أختام وملصقات رحلتك',art:'lighthouse-cape',accent:'#FF765F'},
+  {key:'drawing',title:'دفتر التلوين',subtitle:'لوّن صفحات الوادي بألوانك المفضّلة',art:'palette-classic',accent:'#c9922a'},
 ]
 
 export function ValleyPlayHub({profileId,day,openedCount,doneCount,settings,economy,solvedRiddles,onSolveRiddle,onWorkshopWin,onOpenShop}:{

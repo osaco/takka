@@ -1,0 +1,485 @@
+/* ==========================================================================
+   Takka · Playful Adventure theme (ages 7–12)
+   Blue #3f9e3c   → identity, navigation, primary buttons
+   Gold #FFC83D   → rewards, stars, achievements
+   Mint #7fb32c   → success, progress, correct answers
+   Purple #e9893c → challenge cards
+   Coral #FF765F  → icons & small details
+   Background #f4f2dd · Cards #FFFFFF · Text #2b3320
+   Loaded last in App.tsx; selectors use .app[data-theme] so they also win
+   against lazily loaded component stylesheets (room, school, workshops).
+   ========================================================================== */
+
+:root {
+  --pa-blue: #3f9e3c;
+  --pa-blue-strong: #5dbb55;
+  --pa-blue-dark: #2f7f2d;
+  --pa-blue-soft: #f0ffea;
+  --pa-blue-line: #cbe2a8;
+  --pa-gold: #FFC83D;
+  --pa-gold-dark: #E3A10A;
+  --pa-gold-ink: #7A5200;
+  --pa-gold-soft: #FFF6D9;
+  --pa-gold-line: #FFE08F;
+  --pa-mint: #7fb32c;
+  --pa-mint-dark: #5e6b17;
+  --pa-mint-ink: #435213;
+  --pa-mint-soft: #eef6dc;
+  --pa-mint-line: #c9e09c;
+  --pa-purple: #e9893c;
+  --pa-purple-dark: #c9641f;
+  --pa-purple-ink: #8c3f0f;
+  --pa-purple-soft: #fff1df;
+  --pa-purple-line: #ffcf9e;
+  --pa-coral: #FF765F;
+  --pa-coral-dark: #E2553E;
+  --pa-coral-ink: #9E2F1C;
+  --pa-coral-soft: #FFEDEA;
+  --pa-coral-line: #FFC4B9;
+  --pa-bg: #f4f2dd;
+  --pa-card: #FFFFFF;
+  --pa-ink: #2b3320;
+  --pa-muted: #6c7359;
+  --pa-line: #e4e8cd;
+  --pa-line-strong: #cfd8b1;
+  --pa-shadow: 0 14px 36px rgba(38, 77, 25, 0.09);
+}
+
+/* ---------- Base canvas ---------- */
+html { background: #f4f2dd; }
+body {
+  color: var(--pa-ink);
+  background:
+    radial-gradient(620px 420px at 6% 2%, rgba(102, 246, 52, 0.12), transparent 68%),
+    radial-gradient(560px 400px at 96% 6%, rgba(120, 245, 141, 0.12), transparent 68%),
+    radial-gradient(520px 380px at 84% 92%, rgba(160, 199, 36, 0.10), transparent 70%),
+    radial-gradient(420px 320px at 10% 90%, rgba(255, 200, 61, 0.10), transparent 70%),
+    #f4f2dd;
+  background-attachment: fixed;
+}
+.app[data-theme] { color: var(--pa-ink); background: transparent; box-shadow: none; }
+.app[data-theme="theme-starlight"] { background: linear-gradient(180deg, #f1efe0 0%, rgba(246, 255, 244, 0) 46%, #f4f2e4 100%); }
+.app[data-theme="theme-orchard"] { background: linear-gradient(180deg, #E8FAF3 0%, rgba(246, 255, 244, 0) 46%, #EEFAF5 100%); }
+.app[data-theme="theme-royal"] { background: linear-gradient(180deg, #fff1df 0%, rgba(246, 255, 244, 0) 46%, #e9ffeb 100%); }
+.app[data-theme] :is(button, input, select, summary, textarea):focus-visible { outline: 3px solid #3f9e3c; outline-offset: 3px; }
+.app[data-theme] footer { color: var(--pa-muted); }
+.app[data-theme] footer i { background: var(--pa-gold); }
+.app[data-theme] footer i.ready { background: var(--pa-mint); }
+
+/* ---------- Top bar ---------- */
+.app[data-theme] .top { color: var(--pa-ink); }
+.app[data-theme] .brandDivider { border-inline-start: 1.5px solid var(--pa-line-strong); }
+.app[data-theme] .region { color: var(--pa-muted); font-weight: 700; }
+.app[data-theme] .familyBtn {
+  margin-inline-start: auto;
+  background: #FFFFFF;
+  border: 1.5px solid var(--pa-blue-line);
+  color: var(--pa-blue-dark);
+  box-shadow: 0 4px 12px rgba(38, 77, 25, 0.08);
+}
+.app[data-theme] .familyBtn:hover { background: var(--pa-blue-soft); border-color: #c6e2a4; }
+.app[data-theme] .gemBtn {
+  background: #FFFFFF;
+  border: 1.5px solid #ffd9ba;
+  color: var(--pa-blue-dark);
+  box-shadow: 0 4px 12px rgba(102, 246, 52, 0.14);
+}
+.app[data-theme] .gemBtn:hover { background: var(--pa-blue-soft); }
+.app[data-theme] .goldHeaderBtn {
+  background: #FFFFFF;
+  border: 1.5px solid var(--pa-gold-line);
+  color: #8A5A00;
+  box-shadow: 0 4px 12px rgba(255, 200, 61, 0.2);
+}
+.app[data-theme] .goldHeaderBtn:hover { background: var(--pa-gold-soft); }
+
+/* ---------- Home hero ---------- */
+.app[data-theme] .hero {
+  background: #348a30;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 18px 40px rgba(52, 140, 25, 0.20);
+}
+.app[data-theme] .heroShade {
+  background:
+    linear-gradient(270deg, rgba(34, 100, 13, 0.92) 4%, rgba(40, 116, 16, 0.62) 33%, rgba(40, 116, 16, 0.04) 72%),
+    linear-gradient(0deg, rgba(27, 84, 10, 0.58), transparent 30%);
+}
+.app[data-theme] .heroText { color: #FFFFFF; }
+.app[data-theme] .eyebrow { color: #FFE08A; }
+.app[data-theme] .eyebrow svg { color: #FFC83D; }
+.app[data-theme] .hero h1 { color: #FFFFFF; text-shadow: 0 3px 14px rgba(23, 76, 8, 0.35); }
+.app[data-theme] .hero h1 em { color: #FFC83D; }
+.app[data-theme] .hero p { color: #f0ffea; }
+.app[data-theme] .hero .listen {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  color: #FFFFFF;
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+}
+.app[data-theme] .hero .listen:hover { background: rgba(255, 255, 255, 0.27); }
+.app[data-theme] .sceneTag { background: rgba(30, 90, 11, 0.74); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28); }
+.app[data-theme] .sceneTag i { background: #FFC83D; }
+.app[data-theme] .heroFriend { filter: drop-shadow(0 12px 10px rgba(24, 78, 9, 0.42)); }
+.app[data-theme] .heroFriend .loadoutBadges { background: rgba(255, 255, 255, 0.24); border: 1px solid rgba(255, 255, 255, 0.62); }
+.app[data-theme] .mowjaHouseCta {
+  background: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  color: var(--pa-blue-dark);
+  box-shadow: 0 8px 18px rgba(24, 78, 9, 0.28);
+}
+.app[data-theme] .mowjaHouseCta:hover { background: var(--pa-blue-soft); }
+.app[data-theme] .mowjaRoomDot { background: var(--pa-coral); border: 2px solid #FFFFFF; box-shadow: 0 0 0 4px rgba(255, 118, 95, 0.28); }
+.app[data-theme] .audioPill {
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  backdrop-filter: blur(6px);
+}
+.app[data-theme] .audioPill:hover { background: rgba(255, 255, 255, 0.27); }
+.app[data-theme] .audioPill[aria-pressed="true"] { background: var(--pa-gold); color: #3A2A05; border-color: var(--pa-gold-line); }
+
+/* ---------- Panels & shared controls ---------- */
+.app[data-theme] .panel {
+  background: #FFFFFF;
+  border: 1px solid #edf2d6;
+  box-shadow: var(--pa-shadow);
+  color: var(--pa-ink);
+}
+.app[data-theme] .primary {
+  background: linear-gradient(180deg, var(--pa-blue-strong), var(--pa-blue));
+  border: 1px solid var(--pa-blue-dark);
+  border-bottom: 4px solid var(--pa-blue-dark);
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(102, 246, 52, 0.28);
+}
+.app[data-theme] .primary:hover:not(:disabled) { background: linear-gradient(180deg, #6ac05f, #4aa845); }
+.app[data-theme] .primary:focus-visible { outline-color: #2f7f2d; }
+.app[data-theme] .primary:disabled { background: #e8ecd2; border-color: #d8e2bd; color: #7c8666; box-shadow: none; }
+.app[data-theme] .listen,
+.app[data-theme] .lightBtn,
+.app[data-theme] .backBtn {
+  background: #FFFFFF;
+  border: 1.5px solid var(--pa-blue-line);
+  color: var(--pa-blue-dark);
+  box-shadow: 0 2px 0 #eef1da;
+}
+.app[data-theme] .listen:hover,
+.app[data-theme] .lightBtn:hover,
+.app[data-theme] .backBtn:hover { background: #f6f4e6; border-color: #c6e2a4; }
+.app[data-theme] .textButton { color: var(--pa-blue-dark); }
+.app[data-theme] .badge { background: var(--pa-blue-soft); border: 1px solid #d8e7bc; color: var(--pa-blue-dark); font-weight: 800; }
+.app[data-theme] .kicker { color: var(--pa-blue); font-weight: 800; }
+.app[data-theme] .sectionTitle h2 { color: var(--pa-ink); }
+
+/* ---------- Tabs, trail & nodes (map) ---------- */
+.app[data-theme] .tabs { background: #edfce7; border: 1px solid #e8efce; }
+.app[data-theme] .tabs button { color: #55603f; }
+.app[data-theme] .tabs [aria-current] { background: linear-gradient(180deg, var(--pa-blue-strong), var(--pa-blue)); color: #FFFFFF; }
+.app[data-theme] .trail::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 400' preserveAspectRatio='none'%3E%3Cpath d='M170 0 C170 45 52 48 52 100 S172 155 172 200 S52 255 52 300 S172 355 172 400' fill='none' stroke='%23c7f3b6' stroke-width='7' stroke-dasharray='4 7' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100%;
+}
+.app[data-theme] .node { background: #FFFFFF; border: 1.5px solid #e7eed0; box-shadow: 0 3px 0 #e8eed1; color: var(--pa-ink); }
+.app[data-theme] .nodeSeal { background: var(--pa-blue-soft); color: var(--pa-blue); }
+.app[data-theme] .current .node { border: 2px solid var(--pa-blue); background: #f3f1e2; }
+.app[data-theme] .current .nodeSeal { background: #FFF1CC; }
+.app[data-theme] .done .nodeSeal { background: #e6f1d8; color: var(--pa-mint-ink); }
+.app[data-theme] .locked .node { background: #f7f5e7; color: #7c8666; border-color: #eef0dd; box-shadow: 0 3px 0 #eef0dd; }
+.app[data-theme] .nodeLabel small,
+.app[data-theme] .nodeLabel > span { color: var(--pa-muted); }
+.app[data-theme] .nodeLabel > strong { color: var(--pa-ink); }
+.app[data-theme] .locked .nodeLabel small,
+.app[data-theme] .locked .nodeLabel > span,
+.app[data-theme] .locked .nodeLabel > strong { color: #7f896a; }
+.app[data-theme] .storyLink,
+.app[data-theme] .reviewCard { color: var(--pa-blue-dark); border: 1.5px solid var(--pa-blue-line); background: #f6f4e6; }
+
+/* ---------- Play (lesson) ---------- */
+.app[data-theme] .playTop { color: var(--pa-muted); border-bottom: 1px solid #edf2d6; }
+.app[data-theme] .playTop > span { color: #55603f; font-weight: 800; }
+.app[data-theme] .progress { background: #e5fadd; height: 10px; }
+.app[data-theme] .progress i { background: linear-gradient(90deg, #7fb32c, #b5cf5c); }
+.app[data-theme] .teacher small { color: var(--pa-muted); }
+.app[data-theme] .teacher h1 { color: var(--pa-ink); }
+.app[data-theme] .prompt { color: var(--pa-ink); }
+.app[data-theme] .readAloudBtn { border: 1.5px solid var(--pa-blue-line); background: #f3f1e2; color: var(--pa-blue-dark); }
+.app[data-theme] .feedback,
+.app[data-theme] .hint,
+.app[data-theme] .storyRecap,
+.app[data-theme] .reviewCard,
+.app[data-theme] .alert,
+.app[data-theme] .notice { border: 1.5px solid transparent; }
+.app[data-theme] .good { background: var(--pa-mint-soft); color: #435213; border-color: var(--pa-mint-line); }
+.app[data-theme] .good strong { color: var(--pa-mint-ink); }
+.app[data-theme] .teach,
+.app[data-theme] .hint { background: var(--pa-gold-soft); color: #5F4400; border-color: var(--pa-gold-line); }
+.app[data-theme] .teach strong { color: var(--pa-gold-ink); }
+.app[data-theme] .hint .listen { background: #FFFFFF; border-color: var(--pa-gold-line); color: var(--pa-gold-ink); box-shadow: none; }
+.app[data-theme] .storyRecap { background: #faf8ee; border-color: #e9f0d0; }
+.app[data-theme] .storyRecap h3 { color: var(--pa-ink); }
+.app[data-theme] .playGuide { background: #fcfaf2; border: 1.5px solid #e9f0d0; }
+.app[data-theme] .guideCrystal { background: #FFFFFF; border: 2px solid var(--pa-blue-line); }
+.app[data-theme] .guideCrystal[aria-pressed="true"] { border-color: var(--pa-mint); background: var(--pa-mint-soft); }
+.app[data-theme] .coachBanner { background: var(--pa-purple-soft); border: 1.5px solid var(--pa-purple-line); color: #2f4a22; animation: none; }
+.app[data-theme] .coachBanner strong { color: var(--pa-purple-ink); }
+.app[data-theme] .coachBtn { background: var(--pa-purple); border: 1.5px solid var(--pa-purple-dark); color: #FFFFFF; }
+.app[data-theme] .coachBtn:hover { background: #e9893c; }
+.app[data-theme] .storySparks { background: linear-gradient(90deg, var(--pa-blue-soft), var(--pa-mint-soft)); border: 1px solid #e8efd1; }
+.app[data-theme] .storySparks__dot { background: #d9f3cf; }
+.app[data-theme] .storySparks__dot.lit { background: radial-gradient(circle at 35% 35%, #FFF4C2, #FFC83D 65%, #E3A10A); box-shadow: 0 0 8px rgba(255, 200, 61, 0.7); }
+.app[data-theme] .storySparks__streak { color: var(--pa-mint-ink); background: #e3efd1; }
+.app[data-theme] .feedback__spark { background: var(--sc, #FFC83D); box-shadow: 0 0 8px rgba(255, 200, 61, 0.7); }
+.app[data-theme] .storyBody h1,
+.app[data-theme] .storyBody p { color: var(--pa-ink); }
+.app[data-theme] .storyBody .actions { color: inherit; }
+
+/* ---------- Family ---------- */
+.app[data-theme] .family { color: var(--pa-ink); }
+.app[data-theme] .family input,
+.app[data-theme] .family select { border: 1.5px solid var(--pa-blue-line); border-radius: 10px; background: #FFFFFF; color: var(--pa-ink); padding: 8px 10px; }
+.app[data-theme] .family summary span { color: var(--pa-muted); }
+.app[data-theme] .records details { border-bottom: 1px solid #edf2d6; }
+.app[data-theme] .notice { background: var(--pa-gold-soft); color: #5F4400; border-color: var(--pa-gold-line); }
+.app[data-theme] .alert { background: var(--pa-coral-soft); color: #8E2A1D; border-color: var(--pa-coral-line); }
+.app[data-theme] .notice button,
+.app[data-theme] .alert button { background: #FFFFFF; border: 1.5px solid var(--pa-blue-line); color: var(--pa-blue-dark); }
+
+/* ---------- Home strips: XP, tabs, grades, stage cards ---------- */
+.app[data-theme] .homeNavTabs { background: #f0eedf; border: 1.5px solid #e8efce; }
+.app[data-theme] .homeNavTabs button { color: #55603f; }
+.app[data-theme] .homeNavTabs button:hover:not([aria-selected="true"]) { background: #f8fff6; }
+.app[data-theme] .homeNavTabs button[aria-selected="true"] {
+  background: linear-gradient(180deg, var(--pa-blue-strong), var(--pa-blue));
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(102, 246, 52, 0.32);
+}
+.app[data-theme] .xpStrip {
+  background: linear-gradient(135deg, #f8f6ea, #f3f1e3);
+  color: var(--pa-ink);
+  border: 1.5px solid #d8e7bc;
+  box-shadow: 0 6px 16px rgba(102, 246, 52, 0.08);
+}
+.app[data-theme] .xpStrip__row strong { color: var(--pa-ink); }
+.app[data-theme] .xpStrip__row span { color: var(--pa-blue-dark); font-weight: 800; }
+.app[data-theme] .xpStrip .questBar { background: #e7efcf; }
+.app[data-theme] .xpStrip .questBar i { background: linear-gradient(90deg, var(--pa-mint), #b5cf5c); }
+.app[data-theme] .sideShopDock {
+  background: #FFFFFF;
+  border: 2px solid var(--pa-blue);
+  color: var(--pa-ink);
+  box-shadow: 0 12px 26px rgba(38, 77, 25, 0.18);
+}
+.app[data-theme] .sideShopDock:hover { border-color: var(--pa-blue-dark); }
+.app[data-theme] .sideShopDock__label { color: var(--pa-ink); }
+.app[data-theme] .sideShopDock__gems { color: var(--pa-blue-dark); }
+.app[data-theme] .sideShopDock__gold { color: #8A5A00; }
+.app[data-theme] .sideShopDock__badge { background: var(--pa-coral); border-color: #FFFFFF; }
+.app[data-theme] .gradeRail button {
+  background: #FFFFFF;
+  border: 1.5px solid #e6edcc;
+  border-bottom-width: 4px;
+  color: #55603f;
+  box-shadow: none;
+}
+.app[data-theme] .gradeRail button:hover { background: #faf8ee; border-color: #d7e8bc; }
+.app[data-theme] .gradeRail button[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--pa-blue-strong), var(--pa-blue));
+  border-color: var(--pa-blue-dark);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(102, 246, 52, 0.28);
+}
+.app[data-theme] .chapterCard {
+  background: #FFFFFF;
+  background: color-mix(in srgb, var(--stage-light, #f0ffea) 38%, #FFFFFF);
+  border: 1.5px solid color-mix(in srgb, var(--stage-ink, #3f9e3c) 28%, #FFFFFF);
+  color: var(--pa-ink);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--stage-ink, #3f9e3c) 18%, #FFFFFF);
+}
+.app[data-theme] .chapterCard:hover {
+  border-color: var(--stage-ink, #3f9e3c);
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--stage-ink, #3f9e3c) 22%, transparent);
+}
+.app[data-theme] .chapterCard small { color: var(--pa-muted); }
+.app[data-theme] .chapterCard strong { color: var(--pa-ink); }
+.app[data-theme] .chapterCard > svg { color: var(--stage-ink, #3f9e3c); }
+.app[data-theme] .homeStages .thumbnail .atlasSeal { filter: drop-shadow(0 3px 3px rgba(38, 77, 25, 0.25)); }
+
+/* ---------- Daily challenge card (purple) ---------- */
+.app[data-theme] .daily {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.22), transparent 42%),
+    linear-gradient(135deg, #e9893c 0%, #f09a55 55%, #c9641f 100%);
+  color: #FFFFFF;
+  border: 2px solid #f09a55;
+  box-shadow: 0 14px 30px rgba(77, 224, 98, 0.28);
+}
+.app[data-theme] .daily h2 { color: #FFFFFF; }
+.app[data-theme] .daily__mission { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28); color: #FFFFFF; }
+.app[data-theme] .daily progress { background: rgba(255, 255, 255, 0.24); color: #bee34c; }
+.app[data-theme] .daily progress::-webkit-progress-bar { background: rgba(255, 255, 255, 0.24); }
+.app[data-theme] .daily progress::-webkit-progress-value { background: linear-gradient(90deg, #7fb32c, #c0d85e); }
+.app[data-theme] .daily progress::-moz-progress-bar { background: linear-gradient(90deg, #7fb32c, #c0d85e); }
+.app[data-theme] .daily__tally { color: #FFE9A8; }
+.app[data-theme] .daily .daily__streak { color: #FFF3CD; }
+.app[data-theme] .daily__open {
+  background: linear-gradient(180deg, #FFD766, #FFC83D);
+  border: 1px solid #FFE08F;
+  border-bottom: 3px solid #D99A12;
+  color: #3A2A05;
+  box-shadow: 0 6px 16px rgba(10, 60, 17, 0.25);
+}
+.app[data-theme] .daily__open:focus-visible { outline-color: #FFFFFF; }
+.app[data-theme] .daily__reward,
+.app[data-theme] .daily__collection { color: #FFF3CD; }
+
+/* ---------- Map: atlas tabs, passport, route board ---------- */
+.app[data-theme] .tabs.atlasTabs { background: #f2f0e1; border: 1.5px solid #ddf8d3; }
+.app[data-theme] .atlasTabs button { color: #55603f; border-radius: 12px; }
+.app[data-theme] .atlasTabs button:hover:not([aria-current]) { background: #fbf9f1; }
+.app[data-theme] .tabs.atlasTabs button[aria-current] {
+  background: var(--stage-light);
+  border: 2px solid var(--stage-ink);
+  color: var(--stage-ink);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--stage-ink) 30%, transparent);
+}
+.app[data-theme] .passport { background: #fbf9f1; border: 1.5px solid #e9f0d0; color: #4d5a3a; }
+.app[data-theme] .passport.stageStamp {
+  background: color-mix(in srgb, var(--stage-light) 55%, #FFFFFF);
+  border-color: var(--stage-ink);
+  color: var(--stage-ink);
+}
+.app[data-theme] .passportText small { color: var(--pa-muted); }
+.app[data-theme] .passport.stageStamp .passportText small { color: color-mix(in srgb, var(--stage-ink) 78%, #2b3320); }
+.app[data-theme] .passportText > span { color: var(--pa-muted); }
+.app[data-theme] .passport.stageStamp .passportText > span { color: color-mix(in srgb, var(--stage-ink) 80%, #2b3320); }
+.app[data-theme] .sealTrack i { border: 1.5px solid #c6e8b9; background: #FFFFFF; }
+.app[data-theme] .sealTrack i.filled { background: var(--stage-ink); border-color: var(--stage-ink); }
+.app[data-theme] .atlasRoute {
+  background:
+    radial-gradient(ellipse at 10% 16%, rgba(255, 200, 61, 0.16), transparent 46%),
+    radial-gradient(ellipse at 84% 82%, color-mix(in srgb, var(--stage-light) 78%, transparent), transparent 62%),
+    #fcfaf2;
+  border: 1.5px solid #e9f0d0;
+  box-shadow: 0 8px 22px rgba(38, 77, 25, 0.05);
+}
+.app[data-theme] .atlasThreadBed { stroke: var(--stage-ink); opacity: 0.26; }
+.app[data-theme] .atlasThreadEdge { stroke: var(--stage-light); opacity: 0.95; }
+.app[data-theme] .atlasThreadLight { stroke: var(--stage-ink); opacity: 0.85; }
+.app[data-theme] .atlasRoute .node { background: #FFFFFF; border: 1.5px solid #e7eed0; box-shadow: 0 3px 0 #e8eed1; }
+.app[data-theme] .atlasRoute .nodeSeal { background: var(--stage-light); border: 2px solid var(--stage-ink); color: var(--stage-ink); }
+.app[data-theme] .atlasRoute .done .nodeSeal { background: #e6f1d8; border-color: var(--pa-mint-dark); color: var(--pa-mint-ink); }
+.app[data-theme] .atlasRoute .locked .node { background: #f7f5ea; border-color: #eef0dd; box-shadow: 0 3px 0 #f0f1de; }
+.app[data-theme] .atlasRoute .locked .nodeSeal { background: #f6f4e4; border-color: #d8e2be; color: #7c8666; }
+.app[data-theme] .atlasRoute .current .node {
+  border: 2px solid var(--stage-ink);
+  background: color-mix(in srgb, var(--stage-light) 52%, #FFFFFF);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--stage-ink) 36%, #FFFFFF);
+}
+.app[data-theme] .atlasRoute .current .nodeSeal { background: var(--stage-light); }
+.app[data-theme] .atlasRoute .storyLink { padding: 2px 9px; border: 1.5px solid var(--pa-blue-line); background: #f6f4e6; color: var(--pa-blue-dark); }
+.app[data-theme] .atlasRoute .node:focus-visible { outline-color: var(--pa-blue); }
+
+/* ---------- Stage scene (map banner) ---------- */
+.app[data-theme] .stageScene { border: 1.5px solid rgba(255, 255, 255, 0.7); box-shadow: 0 14px 32px rgba(38, 77, 25, 0.16); border-radius: 24px; }
+.app[data-theme] .stageScene[data-location="crystals"] { --scene-night: #2f842c; --scene-color: #ffd6b4; }
+.app[data-theme] .stageScene[data-location="lanterns"] { --scene-night: #2f8b33; --scene-color: #FFC83D; }
+.app[data-theme] .stageScene[data-location="sprouts"] { --scene-night: #566418; --scene-color: #d4f07c; }
+.app[data-theme] .stageScene[data-location="gears"] { --scene-night: #8A3A1E; --scene-color: #FFB37A; }
+.app[data-theme] .stageScene[data-location="stars"] { --scene-night: #2f842c; --scene-color: #ffd9b8; }
+.app[data-theme] .stageScene[data-location="olives"] { --scene-night: #2A6B3F; --scene-color: #C9E87A; }
+.app[data-theme] .stageScene[data-location="oranges"] { --scene-night: #A64A14; --scene-color: #FFD06B; }
+.app[data-theme] .stageScene[data-location="bunting"] { --scene-night: #8A2F66; --scene-color: #FFB8C6; }
+.app[data-theme] .stageScene[data-location="droplets"] { --scene-night: #3a7d2b; --scene-color: #cfe5a0; }
+.app[data-theme] .stageScene[data-location="beacon"] { --scene-night: #2d7d2a; --scene-color: #FFD766; }
+.app[data-theme] .stageScene__wash {
+  background:
+    linear-gradient(270deg, var(--scene-night) 6%, color-mix(in srgb, var(--scene-night) 88%, transparent) 29%, color-mix(in srgb, var(--scene-night) 55%, transparent) 52%, transparent 84%),
+    linear-gradient(0deg, rgba(19, 64, 8, 0.58), transparent 50%);
+}
+.app[data-theme] .stageScene__text { text-shadow: 0 2px 10px rgba(16, 54, 8, 0.6); }
+.app[data-theme] .stageScene__replay {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  color: #FFFFFF;
+  backdrop-filter: blur(6px);
+}
+.app[data-theme] .stageScene__replay:hover { background: #FFFFFF; color: var(--pa-ink); border-color: #FFFFFF; }
+.app[data-theme] .sceneActions .sceneGo {
+  background: linear-gradient(180deg, var(--pa-blue-strong), var(--pa-blue));
+  border: 1px solid var(--pa-blue-dark);
+  border-bottom: 4px solid var(--pa-blue-dark);
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(25, 80, 10, 0.3);
+  padding-inline: 22px;
+}
+.app[data-theme] .stageScene__guide { filter: drop-shadow(0 10px 12px rgba(18, 56, 8, 0.55)); }
+
+/* ---------- Story comic ---------- */
+.app[data-theme] .storyArt.story-comic {
+  --comic-ink: #3b6b31;
+  --comic-paper: #FFE9B5;
+  --comic-hatch: #5aa550;
+  --comic-close-dark: #46a03f;
+  --comic-close-light: #ffd1ac;
+  --comic-action-dark: #5e9c1d;
+  --comic-action-light: #c4d980;
+  border-color: var(--pa-blue-line);
+}
+.app[data-theme] .story-comic[data-chapter="2"] {
+  --comic-ink: #3b6b31;
+  --comic-paper: #FFE3A8;
+  --comic-hatch: #C08457;
+  --comic-close-dark: #C2601F;
+  --comic-close-light: #FFC978;
+  --comic-action-dark: #3f9e44;
+  --comic-action-light: #a6ffac;
+}
+.app[data-theme] .story-comic[data-chapter="3"] {
+  --comic-ink: #44502b;
+  --comic-paper: #DFF5C8;
+  --comic-hatch: #75823f;
+  --comic-close-dark: #5e6b17;
+  --comic-close-light: #7BEBCB;
+  --comic-action-dark: #3d8f33;
+  --comic-action-light: #86c97c;
+}
+.app[data-theme] .story-comic__distance { background: linear-gradient(0deg, rgba(36, 100, 16, 0.82), rgba(36, 100, 16, 0.12) 42%, transparent 68%); }
+.app[data-theme] .story-comic__prop[data-detail="lit-lantern"]::before { background: radial-gradient(ellipse, rgba(255, 200, 61, 0.9), transparent 60%); }
+
+/* ---------- Activity tokens ---------- */
+.app[data-theme] .activity-body {
+  --activity-ink: #2b3320;
+  --activity-green: #5e6b17;
+  --activity-edge: #d4f5c7;
+  --activity-paper: #FFFFFF;
+  --activity-wash: #f7f5e8;
+}
+.app[data-theme] .activity-token { border: 2px solid var(--activity-edge); background: #FFFFFF; box-shadow: 0 3px 0 #def7d3; color: var(--pa-ink); }
+.app[data-theme] .activity-token:focus-visible,
+.app[data-theme] .activity-options:focus-visible { outline-color: var(--pa-blue); }
+.app[data-theme] .activity-token[aria-pressed="true"],
+.app[data-theme] .activity-placed { border-color: var(--activity-green); background: #eaf4dd; box-shadow: 0 3px 0 var(--activity-green); }
+.app[data-theme] .activity-token[aria-pressed="true"]::after { background: var(--activity-green); border-color: #FFFFFF; }
+.app[data-theme] .activity-token:not(:disabled):hover { border-color: var(--activity-green); background: #F1FBF8; }
+.app[data-theme] .activity-token:not(:disabled):active { box-shadow: 0 1px 0 var(--activity-green); }
+.app[data-theme] .activity-demo .activity-item-list:has(.activity-item-text bdi) .activity-display-item { border: 1px solid #d4f5c7; }
+.app[data-theme] .activity-tray { border: 2px dashed #7d8c3a; background: var(--activity-wash); box-shadow: inset 0 -5px 0 #e3fbd7; }
+.app[data-theme] .activity-empty-slot { border: 2px dashed #c7dda6; color: var(--activity-green); }
+.app[data-theme] .activity-pattern-entry { border: 2px solid var(--activity-green); background: #eaf4dd; }
+.app[data-theme] .activity-match-rows > .activity-match-current { border-color: #f6b37b; background: var(--activity-wash); }
+.app[data-theme] .activity-match-line { border-block-start: 2px dotted #c7dda6; }
+.app[data-theme] .activity-comparison .activity-display-item { border: 1px solid var(--activity-edge); background: #FFFFFF; }
+.app[data-theme] .activity-word { color: #5e6b17; }
+
+/* ---------- Math model ---------- */
+.app[data-theme] .math-model { background: #f8f6ea; color: var(--pa-ink); border: 1px solid #e9f0d0; border-radius: 18px; }
+.app[data-theme] .math-model .group { fill: #f1efdf; }
+.app[data-theme] .math-model .green { fill: #5e6b17; }
+.app[data-theme] .math-model .orange { fill: #D9741B; }
+.app[data-theme] .math-model .rose { fill: #D6538F; }
+.app[data-theme] .math-model .blue { fill: #3f9e3c; }
+.app[data-theme] .math-model .violet { fill: #c9641f; }
+.app[data-theme] .math-model .axis { stroke: #b7e0a9; }
+.app[data-theme] .math-model .jump { stroke: #c9641f; }
+.app[data-theme] .math-model .outline { stroke: #5e6b17; }
+.app[data-theme] .math-model .removed { stroke: #E2553E; }

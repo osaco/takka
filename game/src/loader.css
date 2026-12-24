@@ -8,7 +8,7 @@
   gap: 1.15rem;
   padding: 1.25rem;
   color: #fff4dc;
-  background: radial-gradient(ellipse at 50% 38%, #343859, #17213e 73%);
+  background: radial-gradient(ellipse at 50% 38%, #385934, #1f3e17 73%);
   font-family: Tahoma, "Segoe UI", Arial, sans-serif;
 }
 
@@ -18,9 +18,9 @@
   overflow: hidden;
   width: min(100%, 590px);
   height: clamp(190px, 52vw, 290px);
-  border: 1px solid #8a7799;
+  border: 1px solid #998277;
   border-radius: 1.75rem 1.75rem 1rem 1rem;
-  background: linear-gradient(178deg, #222646 8%, #51466b 57%, #ac697a 100%);
+  background: linear-gradient(178deg, #264622 8%, #466b4b 57%, #ac697a 100%);
   box-shadow: 0 1rem 2.5rem #10142b90, inset 0 0 2rem #47395670;
 }
 
@@ -60,7 +60,7 @@
 .valley-loader__ridge {
   position: absolute;
   inset: 32% 0 12%;
-  background: #5c5677;
+  background: #567758;
   clip-path: polygon(0 77%, 0 41%, 8% 16%, 21% 48%, 36% 9%, 47% 60%, 57% 32%, 68% 51%, 82% 19%, 100% 54%, 100% 100%, 0 100%);
 }
 
@@ -68,8 +68,8 @@
   position: absolute;
   inset: auto 0 0;
   height: 47%;
-  background: radial-gradient(100% 86% at 9% 110%, #234c4b 97%, transparent 99%),
-    radial-gradient(95% 110% at 90% 110%, #395e58 96%, transparent 98%);
+  background: radial-gradient(100% 86% at 9% 110%, #3d4c23 97%, transparent 99%),
+    radial-gradient(95% 110% at 90% 110%, #545e39 96%, transparent 98%);
 }
 
 .valley-loader__trail {
@@ -98,7 +98,7 @@
   position: absolute;
   inset: auto 0 0;
   height: 28%;
-  background: #244749;
+  background: #3a4924;
   clip-path: polygon(0 100%, 0 35%, 3% 10%, 4% 59%, 8% 30%, 10% 70%, 16% 47%, 19% 74%, 29% 89%, 56% 72%, 73% 90%, 87% 61%, 91% 29%, 92% 63%, 96% 16%, 97% 58%, 100% 31%, 100% 100%);
 }
 
@@ -109,7 +109,7 @@
   width: 4px;
   height: 34%;
   border-radius: 50% 50% 0 0;
-  background: #2b334a;
+  background: #314a2b;
 }
 
 .valley-loader__lantern i {
@@ -158,17 +158,17 @@
 .valley-loader__copy p {
   margin: .5rem 0 .65rem;
   min-height: 1.65em;
-  color: #e6dce9;
+  color: #e9e2dc;
 }
 
 .valley-loader__copy button {
   min-height: 44px;
   padding: .3rem .9rem;
-  border: 1px solid #b2a3b5;
+  border: 1px solid #b5aba3;
   border-radius: 1.1rem;
   font: inherit;
   color: #fff4dc;
-  background: #292d49;
+  background: #2d4929;
 }
 
 .valley-loader__copy button:focus-visible { outline: 3px solid #ffce79; outline-offset: 4px; }

@@ -12,9 +12,17 @@ export type ActivityViewProps = {
   selection: readonly number[]
   onSelectionChange: (selection: number[]) => void
   disabled?: boolean
+  quiet?: boolean
   readChoiceText?: boolean
   onPlayAudio?: (id: string) => void
   onSfx?: (kind: ActivitySfxKind, step?: number) => void
+}
+
+function pulseHaptic(ms: number, quiet?: boolean) {
+  if (quiet || typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return
+  try {
+    navigator.vibrate(ms)
+  } catch { /* ignore unsupported platforms */ }
 }
 
 const arabicNumber = new Intl.NumberFormat('ar-EG', { useGrouping: false })
@@ -67,7 +75,7 @@ function ItemList({ items, className = '', onPlayAudio }: {
   </ul>
 }
 
-export function ActivityView({ scene, selection, onSelectionChange, disabled = false, readChoiceText = false, onPlayAudio, onSfx }: ActivityViewProps) {
+export function ActivityView({ scene, selection, onSelectionChange, disabled = false, quiet = false, readChoiceText = false, onPlayAudio, onSfx }: ActivityViewProps) {
   const { kind, display, items } = scene
   const limit = selectionLimit(scene)
   const ordered = kind === 'order' || kind === 'word' || kind === 'match'
@@ -99,9 +107,16 @@ export function ActivityView({ scene, selection, onSelectionChange, disabled = f
     const text = items[index].text
     if (readChoiceText && text) onPlayAudio?.(text)
     const next = replace ? [index] : [...selection, index]
-    if (kind === 'count') onSfx?.('count', next.length)
-    else if (fromDrop || tray || ordered) onSfx?.('drag-drop')
-    else onSfx?.('tap')
+    if (kind === 'count') {
+      onSfx?.('count', next.length)
+      pulseHaptic(12, quiet)
+    } else if (fromDrop || tray || ordered) {
+      onSfx?.('drag-drop')
+      pulseHaptic(14, quiet)
+    } else {
+      onSfx?.('tap')
+      pulseHaptic(8, quiet)
+    }
     onSelectionChange(next)
   }
 

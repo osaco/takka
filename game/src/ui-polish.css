@@ -1,9 +1,21 @@
 /* Senior UI/UX Visual Polish — Mobile (360–650px), iPad/Tablet (651–1024px), Desktop (1025px+) */
 
-/* 1. Crisp Top Bar — zero horizontal crowding on phones */
+/* 1. Crisp Top Bar & Safe-Area Support — zero horizontal crowding on phones */
+.app {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  padding-inline: max(clamp(12px, 3vw, 44px), env(safe-area-inset-left, 0px));
+}
+
 .top {
   gap: 0.5rem;
   flex-wrap: nowrap;
+}
+
+.storyLink,
+.coachBtn,
+.readAloudBtn {
+  min-height: 44px;
 }
 
 .brand b {
@@ -56,7 +68,7 @@
   pointer-events: auto;
   padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(16, 26, 52, 0.65);
+  background: rgba(24, 52, 16, 0.65);
   border: 1px solid rgba(242, 186, 99, 0.55);
   backdrop-filter: blur(6px);
 }
@@ -95,7 +107,7 @@
 .chapterCard:hover {
   transform: translateY(-2px);
   border-color: #d6a456;
-  box-shadow: 0 10px 22px rgba(24, 38, 66, 0.1);
+  box-shadow: 0 10px 22px rgba(34, 66, 24, 0.1);
 }
 
 .gradeRail {
@@ -115,12 +127,12 @@
   flex-wrap: wrap;
   gap: 8px;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(28, 43, 74, 0.1);
+  border-bottom: 1px solid rgba(39, 74, 28, 0.1);
 }
 
 .playTop > span {
   font-weight: 800;
-  color: #364155;
+  color: #3e5536;
 }
 
 /* 6. Theme Seamless Edge Framing on Wide Desktops */
@@ -246,6 +258,10 @@
   }
 }
 
+.heroShade {
+  pointer-events: none;
+}
+
 .goldHeaderBtn {
   display: inline-flex;
   align-items: center;
@@ -265,11 +281,12 @@
   background: linear-gradient(135deg, rgba(245, 197, 66, 0.34), rgba(245, 158, 11, 0.2));
 }
 .mowjaHouseCta {
+  pointer-events: auto;
   margin-top: 6px;
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid rgba(245, 197, 66, 0.55);
-  background: rgba(15, 23, 42, 0.78);
+  background: rgba(21, 42, 15, 0.78);
   color: #fde68a;
   font-weight: 800;
   font-size: 0.86rem;
@@ -279,7 +296,127 @@
 }
 .mowjaHouseCta:hover {
   transform: translateY(-1px);
-  background: rgba(30, 41, 59, 0.92);
+  background: rgba(38, 59, 30, 0.92);
+}
+
+/* Dialogue Banner (Data-Driven Companion Presence) */
+.dialogueBanner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 12px 15px;
+  border-radius: 18px;
+  border: 1.5px solid #dffad5;
+  background: linear-gradient(135deg, #f9fff6, #FFFDF5);
+  box-shadow: 0 6px 18px rgba(38, 77, 25, 0.06);
+}
+.dialogueBanner--compact {
+  margin: 10px 0 12px;
+  padding: 9px 12px;
+  border-radius: 14px;
+}
+.dialogueBanner__avatar {
+  flex: none;
+  width: 56px;
+}
+.dialogueBanner--compact .dialogueBanner__avatar {
+  width: 44px;
+}
+.dialogueBanner__avatar .takka-character {
+  width: 100%;
+  display: block;
+}
+.dialogueBanner__content {
+  min-width: 0;
+  flex: 1;
+}
+.dialogueBanner__speaker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #50cc24;
+  background: #f0ffea;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+.dialogueBanner__text {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #264d19;
+}
+.dialogueBanner--compact .dialogueBanner__text {
+  font-size: 0.9rem;
+}
+.dialogueBanner__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.dialogueBanner__choiceBtn {
+  min-height: 44px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid #d7ffc9;
+  background: #FFFFFF;
+  color: #264d19;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+.dialogueBanner__choiceBtn:hover {
+  background: #f0ffea;
+  border-color: #7aff4a;
+}
+.dialogueBanner__choiceBtn.is-picked {
+  background: #50cc24;
+  border-color: #3fa61d;
+  color: #FFFFFF;
+}
+
+/* Non-punitive Shield Notice & Play Audio Toggle */
+.shieldNotice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #A6EBD9;
+  background: #E1F9F2;
+  color: #526b0a;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.playTopTools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.playMuteBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1px solid #d5cebd;
+  background: #fffdf6;
+  color: #354829;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.playMuteBtn[aria-pressed="true"] {
+  background: #FFEDEA;
+  border-color: #FFC4B9;
+  color: #9E2F1C;
 }
 
 @media (prefers-reduced-motion: reduce) {

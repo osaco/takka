@@ -80,22 +80,7 @@
   100% { opacity: 1; transform: translateY(0); }
 }
 
-/* Living character motion */
-.takka-character .takka-character__body {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: takka-breathe 3.4s ease-in-out infinite;
-}
-
-.takka-character[data-pose="celebrating"] .takka-character__body {
-  animation: takka-celebrate-bounce 0.85s ease-in-out infinite;
-}
-
-.takka-character[data-talking="true"] .takka-character__mouth {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: takka-talk-mouth 0.28s ease-in-out infinite;
-}
+/* Living character motion: pose-driven PNG sprite animations live in art.css */
 
 /* Interactive tap-to-hop wrapper */
 .takka-hoppable {
@@ -203,7 +188,8 @@
 
 /* Respect quiet mode & reduced motion everywhere */
 .app.quiet .takka-character .takka-character__body,
-.app.quiet .takka-character .takka-character__mouth,
+.app.quiet .takka-character .takka-character__sprite,
+.app.quiet .takka-character .takka-character__pet,
 .app.quiet .takka-hoppable.is-hopping,
 .app.quiet .story-comic .story-comic__pane,
 .app.quiet .story-comic .story-comic__vista > svg:first-child,
@@ -220,7 +206,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .takka-character .takka-character__body,
-  .takka-character .takka-character__mouth,
+  .takka-character .takka-character__sprite,
+  .takka-character .takka-character__pet,
   .takka-hoppable.is-hopping,
   .story-comic .story-comic__pane,
   .story-comic .story-comic__vista > svg:first-child,
@@ -251,7 +238,7 @@
   padding: 0.45rem 0.9rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 224, 158, 0.45);
-  background: rgba(24, 34, 62, 0.72);
+  background: rgba(32, 62, 24, 0.72);
   color: #fff6e1;
   font: inherit;
   font-size: 0.88rem;
@@ -261,13 +248,13 @@
 }
 
 .audioPill:hover {
-  background: rgba(38, 52, 92, 0.9);
+  background: rgba(49, 92, 38, 0.9);
   transform: translateY(-1px);
 }
 
 .audioPill[aria-pressed="true"] {
   background: #f6be77;
-  color: #1f2544;
+  color: #24441f;
   border-color: #f6be77;
 }
 
@@ -281,7 +268,7 @@
   padding: 0.45rem 0.75rem;
   border-radius: 14px;
   background: linear-gradient(90deg, rgba(246, 190, 119, 0.14), rgba(129, 223, 181, 0.14));
-  border: 1px solid rgba(35, 36, 60, 0.08);
+  border: 1px solid rgba(37, 60, 35, 0.08);
 }
 
 .storySparks__dots {
@@ -295,7 +282,7 @@
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: rgba(35, 36, 60, 0.14);
+  background: rgba(37, 60, 35, 0.14);
   transition: background 0.25s ease, transform 0.25s ease;
 }
 
@@ -326,7 +313,7 @@
   border-radius: 14px;
   background: #fff7e4;
   border: 1.5px solid #f0c27b;
-  color: #2b2944;
+  color: #294429;
   font-size: 0.92rem;
   animation: takka-coach-pulse 2.4s ease-in-out infinite;
 }
@@ -347,7 +334,7 @@
   border-radius: 999px;
   border: 1px solid #d99b43;
   background: #ffd791;
-  color: #23243c;
+  color: #253c23;
   font: inherit;
   font-size: 0.85rem;
   font-weight: 700;

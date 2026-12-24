@@ -10,14 +10,14 @@ export function GemIcon({ size = 18 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="takka-gem-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#9bf6e6" />
-          <stop offset="50%" stopColor="#38c6d9" />
-          <stop offset="100%" stopColor="#1b6fa8" />
+          <stop offset="0%" stopColor="#e6f8b6" />
+          <stop offset="50%" stopColor="#8cc84a" />
+          <stop offset="100%" stopColor="#3f7a2a" />
         </linearGradient>
       </defs>
-      <polygon points="14,2 24,10 14,26 4,10" fill="url(#takka-gem-g)" stroke="#e6fffa" strokeWidth="1.5" strokeLinejoin="round" />
-      <polygon points="14,2 19,10 14,14 9,10" fill="#d9fff8" opacity=".75" />
-      <polygon points="14,14 24,10 14,26" fill="#134e7c" opacity=".35" />
+      <polygon points="14,2 24,10 14,26 4,10" fill="url(#takka-gem-g)" stroke="#f6ffdc" strokeWidth="1.5" strokeLinejoin="round" />
+      <polygon points="14,2 19,10 14,14 9,10" fill="#f6ffdc" opacity=".75" />
+      <polygon points="14,14 24,10 14,26" fill="#2c5a1c" opacity=".35" />
     </svg>
   )
 }
@@ -44,7 +44,7 @@ export function HeartIcon({ filled = true, size = 22 }: { filled?: boolean; size
     <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden="true" focusable="false">
       <path
         d="M14 24.2 C13.3 23.6 3.5 16.7 3.5 9.8 C3.5 6.2 6.3 3.6 9.6 3.6 C11.7 3.6 13.2 4.7 14 6.1 C14.8 4.7 16.3 3.6 18.4 3.6 C21.7 3.6 24.5 6.2 24.5 9.8 C24.5 16.7 14.7 23.6 14 24.2 Z"
-        fill={filled ? '#ff5470' : 'rgba(255,255,255,0.14)'}
+        fill={filled ? '#f0674b' : 'rgba(255,255,255,0.14)'}
         stroke={filled ? '#ffd1dc' : 'rgba(255,255,255,0.32)'}
         strokeWidth="1.8"
         strokeLinejoin="round"

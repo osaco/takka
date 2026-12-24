@@ -184,6 +184,7 @@ export type EconomyState = {
   solvedRiddles?: string[]
   stageReviewsDone?: number[]
   seenCutscenes: string[]
+  dialogueTags?: string[]
 }
 
 export const SHOP_ITEMS: ShopItem[] = [
@@ -200,7 +201,7 @@ export const SHOP_ITEMS: ShopItem[] = [
   { id: 'wisdom-owl', category: 'pet', rarity: 'legendary', name: 'بومة الحكمة', description: 'حارسة مكتبة الفوانيس ورفيقة المتفوّقين.', price: 540, accent: '#c77dff' },
 
   // Power-ups & Gameplay Boosts
-  { id: 'extra-heart', category: 'boost', rarity: 'common', name: 'قلب احتياطي', description: 'ينقذك داخل المحطة إذا نفدت القلوب الثلاثة دون إعادة.', price: 18, accent: '#ff5d73', consumable: true },
+  { id: 'extra-heart', category: 'boost', rarity: 'common', name: 'قلب تشجيع احتياطي', description: 'يعيد إضاءة قلوب التشجيع الثلاثة فورًا داخل المحطة ليحفظ سطوع تقدمك بلا إعادة.', price: 18, accent: '#ff5d73', consumable: true },
   { id: 'xp-boost', category: 'boost', rarity: 'rare', name: 'مضاعف الخبرة ×٢', description: 'يضاعف نقاط الخبرة (XP) في المحطات الثلاث القادمة.', price: 35, accent: '#7bead6', consumable: true },
   { id: 'streak-shield', category: 'boost', rarity: 'epic', name: 'درع السلسلة', description: 'يحمي سلسلة أيام تدريبك إذا فاتك يوم واحد.', price: 50, accent: '#ffca5e', consumable: true },
 
@@ -468,6 +469,7 @@ export function defaultEconomy(): EconomyState {
     solvedRiddles: [],
     stageReviewsDone: [],
     seenCutscenes: [],
+    dialogueTags: [],
   }
 }
 
@@ -563,6 +565,7 @@ export function normalizeEconomy(raw?: Partial<EconomyState> | null): EconomySta
     solvedRiddles: strArray(raw.solvedRiddles),
     stageReviewsDone: numArray(raw.stageReviewsDone),
     seenCutscenes: strArray(raw.seenCutscenes),
+    dialogueTags: strArray(raw.dialogueTags).slice(0, 48),
   }
 }
 

@@ -2,6 +2,7 @@
  * Procedural Web Audio API sound effects for Mowja's House (100% offline, zero external files).
  * Replaces quiz cheer voices during feeding/bathing/napping so Mowja never says "إجابة صحيحة" when eating!
  */
+import { nextSoundVariation } from './audio-mixer'
 import type { Settings } from './store'
 
 export type CareSfxKind = 'chomp' | 'bubbles' | 'lullaby' | 'giggle' | 'place-decor'
@@ -57,19 +58,21 @@ export function playCareSfx(kind: CareSfxKind, settings: Settings) {
   const ctx = getCtx()
   if (!ctx) return
   const now = ctx.currentTime + 0.01
-  const v = vol * 0.22
+  const variation = nextSoundVariation(`care:${kind}`, kind === 'lullaby')
+  const v = vol * 0.22 * variation.gainMultiplier
+  const pitchScale = variation.playbackRate
 
   if (kind === 'chomp') {
     // 3 warm playful munch/crunch bites ("همم - نَم - نَم") + happy yum chime
-    tone(ctx, now + 0.0, 0.09, 260, 140, 'triangle', v * 1.1)
-    tone(ctx, now + 0.14, 0.09, 290, 155, 'triangle', v * 1.1)
-    tone(ctx, now + 0.28, 0.1, 320, 170, 'triangle', v)
+    tone(ctx, now + 0.0, 0.09, 260 * pitchScale, 140 * pitchScale, 'triangle', v * 1.1)
+    tone(ctx, now + 0.14, 0.09, 290 * pitchScale, 155 * pitchScale, 'triangle', v * 1.1)
+    tone(ctx, now + 0.28, 0.1, 320 * pitchScale, 170 * pitchScale, 'triangle', v)
     tone(ctx, now + 0.42, 0.22, 523.25, 659.25, 'sine', v * 0.8)
     return
   }
 
   if (kind === 'bubbles') {
-    // Rising playful water bubble pops
+    // Rising playful water bubble pops with organic pitch variation
     const pops = [
       [0.0, 340, 680],
       [0.09, 420, 820],
@@ -78,7 +81,7 @@ export function playCareSfx(kind: CareSfxKind, settings: Settings) {
       [0.4, 580, 1120],
     ] as const
     for (const [offset, f1, f2] of pops) {
-      tone(ctx, now + offset, 0.085, f1, f2, 'sine', v * 0.9)
+      tone(ctx, now + offset, 0.085, f1 * pitchScale, f2 * pitchScale, 'sine', v * 0.9)
     }
     return
   }
@@ -87,22 +90,22 @@ export function playCareSfx(kind: CareSfxKind, settings: Settings) {
     // Soft warm 4-note music-box lullaby
     const notes = [523.25, 440, 392, 329.63]
     notes.forEach((f, idx) => {
-      tone(ctx, now + idx * 0.22, 0.32, f, f, 'sine', v * 0.65)
+      tone(ctx, now + idx * 0.22, 0.32, f * pitchScale, f * pitchScale, 'sine', v * 0.65)
     })
     return
   }
 
   if (kind === 'giggle') {
     // Cute ascending 3-note tickle chirp
-    tone(ctx, now + 0.0, 0.09, 440, 587, 'sine', v * 0.85)
-    tone(ctx, now + 0.1, 0.09, 523, 698, 'sine', v * 0.9)
-    tone(ctx, now + 0.2, 0.13, 659, 880, 'sine', v * 0.85)
+    tone(ctx, now + 0.0, 0.09, 440 * pitchScale, 587 * pitchScale, 'sine', v * 0.85)
+    tone(ctx, now + 0.1, 0.09, 523 * pitchScale, 698 * pitchScale, 'sine', v * 0.9)
+    tone(ctx, now + 0.2, 0.13, 659 * pitchScale, 880 * pitchScale, 'sine', v * 0.85)
     return
   }
 
   if (kind === 'place-decor') {
     // Crisp wooden thump + sparkle
-    tone(ctx, now + 0.0, 0.08, 220, 120, 'triangle', v)
-    tone(ctx, now + 0.07, 0.18, 587.33, 783.99, 'sine', v * 0.75)
+    tone(ctx, now + 0.0, 0.08, 220 * pitchScale, 120 * pitchScale, 'triangle', v)
+    tone(ctx, now + 0.07, 0.18, 587.33 * pitchScale, 783.99 * pitchScale, 'sine', v * 0.75)
   }
 }

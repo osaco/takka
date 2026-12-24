@@ -1,7 +1,7 @@
 import type {Stage} from './stages'
 import {Icon} from './Icon'
 import type {CSSProperties} from 'react'
-export const stageStyle=(s:Stage)=>({'--stage-ink':['#394579','#784622','#236453','#7c3d38','#4b3a75','#42592c','#8a3c1c','#733654','#17546b','#343975'][s.index],'--stage-light':['#cdcffa','#ffe0a0','#b8ecd2','#ffd0b2','#ead0ff','#deefa1','#ffe2ac','#ffd5de','#adedea','#ffedaa'][s.index]} as CSSProperties)
+export const stageStyle=(s:Stage)=>({'--stage-ink':['#24632a','#8A5200','#086E57','#A93620','#B85A12','#3E6B12','#964100','#A82C62','#3F8A2E','#A85A14'][s.index],'--stage-light':['#DCEFC0','#FFE8AE','#C6F5E6','#FFD6CB','#FFE2C2','#DDF2B0','#FFDEB0','#FFD4E4','#D9F0C2','#FFE2BA'][s.index]} as CSSProperties)
 const shapes=[
  'M11 39h42M14 35q18-27 36 0M15 30q17-20 34 0M20 26v7m12-13v6m12 0v7M27 14l5-7 5 7-5 6z',
  'M22 22h20l3 7-5 17H24l-5-17zM19 29h26M27 21v-3a5 5 0 0 1 10 0v3M32 31l3 6-3 4-3-4zM21 50h22',

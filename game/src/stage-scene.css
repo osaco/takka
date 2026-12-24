@@ -1,6 +1,6 @@
 .stageScene {
-  --scene-night: #211e45;
-  --scene-color: #f5c3fd;
+  --scene-night: #1e451e;
+  --scene-color: #fddfc3;
   --scene-light: #fff3bf;
   position: relative;
   isolation: isolate;
@@ -18,15 +18,15 @@
   background: var(--scene-night);
 }
 
-.stageScene[data-location="lanterns"] { --scene-night: #382242; --scene-color: #ffbd5c; }
-.stageScene[data-location="sprouts"] { --scene-night: #123947; --scene-color: #9ee79d; }
+.stageScene[data-location="lanterns"] { --scene-night: #422f22; --scene-color: #ffbd5c; }
+.stageScene[data-location="sprouts"] { --scene-night: #2c4712; --scene-color: #9ee79d; }
 .stageScene[data-location="gears"] { --scene-night: #4b2637; --scene-color: #ffab81; }
-.stageScene[data-location="stars"] { --scene-night: #20204b; --scene-color: #c7b4ff; }
+.stageScene[data-location="stars"] { --scene-night: #224b20; --scene-color: #b4ffbc; }
 .stageScene[data-location="olives"] { --scene-night: #253720; --scene-color: #b7cc6e; }
 .stageScene[data-location="oranges"] { --scene-night: #462c26; --scene-color: #ffb960; }
 .stageScene[data-location="bunting"] { --scene-night: #442743; --scene-color: #ffb4ae; }
-.stageScene[data-location="droplets"] { --scene-night: #103a50; --scene-color: #9ce6ff; }
-.stageScene[data-location="beacon"] { --scene-night: #202341; --scene-color: #ffe69a; }
+.stageScene[data-location="droplets"] { --scene-night: #2c5010; --scene-color: #cdff9c; }
+.stageScene[data-location="beacon"] { --scene-night: #234120; --scene-color: #ffe69a; }
 
 .stageScene__art,
 .stageScene__art > .takka-landscape,
@@ -137,14 +137,14 @@
   border: 1px solid #ffffffe0;
   border-radius: 100px;
   color: #fff;
-  background: #1d1938;
+  background: #19381a;
   font: inherit;
   font-size: .84rem;
   font-weight: 700;
   cursor: pointer;
 }
 
-.stageScene__replay:hover { color: #231d38; background: var(--scene-light); }
+.stageScene__replay:hover { color: #1d381f; background: var(--scene-light); }
 .stageScene__replay:focus-visible { outline: 2px solid var(--scene-light); outline-offset: 3px; }
 .stageScene__replay span { font-size: 1.2rem; line-height: 1; }
 

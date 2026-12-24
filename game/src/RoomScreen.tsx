@@ -31,6 +31,9 @@ import type { EconomyState, ShopCategory } from './gems-store'
 import { QuickQuestion } from './QuickQuestion'
 import type { Lesson } from './schema'
 import { GemIcon, GoldCoinIcon, HeartIcon, ShopItemArt } from './ShopArt'
+import { buildDialogueTags } from './dialogue-engine'
+import { resolveDialogue } from './dialogue-scripts'
+import { stages } from './stages'
 import type { Settings } from './store'
 import './room.css'
 
@@ -77,7 +80,9 @@ export function RoomScreen({
   const [activeRoom, setActiveRoom] = useState<HouseRoomId>('living')
   const [drawer, setDrawer] = useState<'none' | 'food' | 'decor' | 'quick'>('none')
   const [pose, setPose] = useState<Pose>(status.mood)
-  const [bubble, setBubble] = useState<string>(status.subtitle)
+  const roomTags = buildDialogueTags({ learning, economy, stages, lessons: lessonsList, day, roomId: activeRoom, profileId })
+  const roomGreeting = resolveDialogue('room.greeting', roomTags)
+  const [bubble, setBubble] = useState<string>(roomGreeting.text)
   const [burstText, setBurstText] = useState<string | null>(null)
   const [hopTick, setHopTick] = useState(0)
   const [roomFx, setRoomFx] = useState<'none' | 'eat' | 'bubbles' | 'sleep'>('none')
@@ -105,9 +110,10 @@ export function RoomScreen({
     playSfx('tap', settings)
     setActiveRoom(roomId)
     setRoomFx('none')
-    const meta = HOUSE_ROOMS.find(r => r.id === roomId)!
-    setBubble(meta.welcome)
-    setPose(roomId === 'bedroom' ? 'sleepy' : status.mood)
+    const nextTags = buildDialogueTags({ learning, economy, stages, lessons: lessonsList, day, roomId, profileId })
+    const resolved = resolveDialogue('room.greeting', nextTags)
+    setBubble(resolved.text)
+    setPose(roomId === 'bedroom' ? 'sleepy' : resolved.mood)
     if (roomId === 'kitchen') setDrawer('food')
     else setDrawer('none')
   }
@@ -245,10 +251,10 @@ export function RoomScreen({
         </div>
 
         <div className="roomWallet">
-          <span className="roomCurrency roomCurrency--gold" aria-label={`رصيدك ${n(economy.gold ?? 0)} ذهب`}>
+          <span className="roomCurrency roomCurrency--gold" role="group" aria-label={`رصيدك ${n(economy.gold ?? 0)} ذهب`}>
             <GoldCoinIcon size={18} /> {n(economy.gold ?? 0)}
           </span>
-          <span className="roomCurrency roomCurrency--gem" aria-label={`رصيدك ${n(economy.gems)} جوهرة`}>
+          <span className="roomCurrency roomCurrency--gem" role="group" aria-label={`رصيدك ${n(economy.gems)} جوهرة`}>
             <GemIcon size={16} /> {n(economy.gems)}
           </span>
           <button

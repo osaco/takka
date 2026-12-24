@@ -1,31 +1,31 @@
 .schoolEntry,.schoolDesk .schoolTop,.schoolTop button,.schoolSubject small,.schoolReview,.schoolBadge,.schoolPicture>span{display:flex;align-items:center;gap:9px}
-.schoolEntry{width:100%;background:#d5f3da;border:2px solid #a2d8b0;border-radius:20px;padding:12px 20px;margin:15px 0 0;color:#173f3a;text-align:start;box-shadow:0 4px #77ac94}
+.schoolEntry{width:100%;background:#d5f3da;border:2px solid #a2d8b0;border-radius:20px;padding:12px 20px;margin:15px 0 0;color:#333f17;text-align:start;box-shadow:0 4px #77ac94}
 .schoolEntry strong,.schoolEntry small{display:block;line-height:1.55}
 .schoolEntry strong{font-size:1.25rem}
-.schoolBadge{padding:9px;border-radius:15px;box-shadow:0 3px #143942;color:white;background:#236453;transform:rotate(6deg)}
+.schoolBadge{padding:9px;border-radius:15px;box-shadow:0 3px #2c4214;color:white;background:#236453;transform:rotate(6deg)}
 .schoolTag{margin-inline-start:auto;border-radius:16px;padding:2px 12px;color:#563806;background:#ffdf86;font-size:.86rem}
 .schoolDesk{max-width:890px;margin:auto}
 .schoolTop{justify-content:space-between;font-size:.85rem;margin-bottom:12px}
-.schoolVista,.schoolPicture{display:block;position:relative;overflow:hidden;border-radius:20px;background:#212d48;isolation:isolate}
+.schoolVista,.schoolPicture{display:block;position:relative;overflow:hidden;border-radius:20px;background:#2a4821;isolation:isolate}
 .schoolVista{padding:26px;min-height:200px;color:#fff9dc;display:flex;align-items:center}
 .schoolVista>.takka-landscape,.schoolPicture>.takka-landscape{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
-.schoolVista:after,.schoolPicture:after{position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(270deg,#142336 2%,#142336ec 32%,#14233618 80%)}
+.schoolVista:after,.schoolPicture:after{position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(270deg,#1f3614 2%,#142336ec 32%,#14233618 80%)}
 .schoolVista>div:not(.takka-landscape){width:63%}
 .schoolVista h1{line-height:1.4;font-size:clamp(1.7rem,5vw,2.6rem);color:#ffdf88}
 .schoolVista p{margin:4px 0;max-width:24em}
 .schoolVista>.takka-character,.schoolPicture>.takka-character{position:absolute;bottom:2%;left:7%;width:32%;max-width:172px;filter:drop-shadow(0 7px 4px #15223e55);animation:schoolRise .46s ease-out both}
 .schoolGrades,.schoolTerms,.schoolDoors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
 .schoolGrades{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
-.schoolGrades button,.schoolTerms button{border-radius:14px;min-height:46px;font-weight:bold;border:1px solid #d3c3a1;background:#fffcf2;box-shadow:0 3px #ddcfae;color:#263d48}
-.schoolGrades button[aria-pressed=true],.schoolTerms button[aria-pressed=true]{color:#fff;background:#255b4e;box-shadow:0 3px #173e37;border-color:#255b4e}
+.schoolGrades button,.schoolTerms button{border-radius:14px;min-height:46px;font-weight:bold;border:1px solid #d3c3a1;background:#fffcf2;box-shadow:0 3px #ddcfae;color:#364826}
+.schoolGrades button[aria-pressed=true],.schoolTerms button[aria-pressed=true]{color:#fff;background:#4e5b25;box-shadow:0 3px #333e17;border-color:#4e5b25}
 .schoolTerms{border-radius:15px;background:#eee3c8;padding:5px;gap:4px}
 .schoolTerms button{border:none;background:transparent;box-shadow:none}
 .schoolReview{border:1px solid #bb934c;background:#ffedb8;color:#593610;padding:12px;width:100%;border-radius:16px;justify-content:center}
-.schoolSubject{display:block;padding:6px 6px 13px;border:2px solid #98c2b5;border-radius:23px;text-align:start;background:#f6fff4;box-shadow:0 5px #78a79a;color:#183d36}
-.schoolSubject[data-domain=ar]{border-color:#ccb5db;box-shadow:0 5px #ae90c2;color:#49325e;background:#fff9ff}
+.schoolSubject{display:block;padding:6px 6px 13px;border:2px solid #98c2b5;border-radius:23px;text-align:start;background:#f6fff4;box-shadow:0 5px #78a79a;color:#333d18}
+.schoolSubject[data-domain=ar]{border-color:#dbc3b5;box-shadow:0 5px #c2a290;color:#5e4032;background:#fffcf9}
 .schoolPicture{height:158px;border-radius:15px}
 .schoolPicture:after{background:linear-gradient(0deg,#14233666,transparent 56%)}
-.schoolPicture>span{position:absolute;right:10px;top:10px;border-radius:12px;background:#132d43;color:white;font-size:.87rem;padding:5px 10px}
+.schoolPicture>span{position:absolute;right:10px;top:10px;border-radius:12px;background:#254313;color:white;font-size:.87rem;padding:5px 10px}
 .schoolPicture>.takka-character{width:130px;bottom:0;left:10%}
 .schoolSubject>strong,.schoolSubject small{margin-inline:11px}
 .schoolSubject>strong{display:block;font-size:1.25rem;margin-top:10px;line-height:1.6}
@@ -49,7 +49,7 @@
 }
 .subjectRoute{min-width:0;display:grid;gap:14px;align-content:start}
 .subjectRoute h2{display:flex;justify-content:space-between;align-items:center;font-size:1.14rem;padding:0 5px}
-.subjectRoute h2 small{font-size:.81rem;color:#385b54}
+.subjectRoute h2 small{font-size:.81rem;color:#525b38}
 .subjectRoute .schoolSubject{width:100%;min-width:0}
 .subjectRoute .schoolSubject:disabled{opacity:1;background:#f3eee3;box-shadow:0 4px #cbbfae;border-color:#cbbfae;color:#514d47}
 .subjectRoute .schoolSubject:disabled .schoolPicture{filter:saturate(.45)}

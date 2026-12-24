@@ -29,7 +29,12 @@ import {domainNames,opening,roles} from './copy'
 import {commitSave,empty,importCopies,loadSave,localDay,newProfile,parseBackup,MAX_BACKUP_BYTES,SAVE_KEY} from './store'
 import type {Save, Settings} from './store'
 import {speak,stopVoice} from './voice'
-import {consequenceVoiceId,isThemePlaying,musicLevel,playCrystalCount,playGirlVoice,playRandomCheer,playSfx,setMusicDucked,speakArabicPrompt,stopGirlVoice,stopMusic,stopEffects,storyVoiceId,subscribeSpeaking,subscribeTheme,syncMusic,toggleThemeSong} from './audio-director'
+import {consequenceVoiceId,isThemePlaying,musicLevel,playCrystalCount,playGirlVoice,playRandomCheer,playSfx,setAdaptiveMusicState,setEnglishListeningMode,setMusicDucked,speakArabicPrompt,stopGirlVoice,stopMusic,stopEffects,storyVoiceId,subscribeSpeaking,subscribeTheme,syncMusic,toggleThemeSong} from './audio-director'
+import {applyDialogueChoiceTags,buildDialogueTags} from './dialogue-engine'
+import {resolveDialogue} from './dialogue-scripts'
+import {DialogueBanner} from './DialogueCard'
+import type {DialogueChoiceSelection} from './DialogueCard'
+import {stopPacingBeat,trailLitPercent} from './level-flow'
 import {Icon} from './Icon'
 import {Balance,Lanterns} from './ValleyGames'
 const ValleyPlayHub = lazy(() => import('./ValleyModes').then(m => ({default: m.ValleyPlayHub})))
@@ -40,6 +45,9 @@ import {LoadoutBadges,SideShopDock,TakkaShopModal,TakkaShopPanel} from './TakkaS
 import {StageReviewGate,StoryCutscene} from './StoryCutscene'
 import {ChestModal} from './ChestModal'
 import type {ChestRewardCard} from './ChestModal'
+import './playful-theme.css'
+import './playful-theme-screens.css'
+import './forest-theme.css'
 const SchoolPortal = lazy(() => import('./SchoolPortal').then(m => ({default: m.SchoolPortal})))
 import {StageReviewModal} from './StageReviewModal'
 import {buildStageReviewRound} from './stage-review'
@@ -86,7 +94,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  const saveRef=useRef(save)
  saveRef.current=save
  const [screen,go]=useState<Screen>('home'),[homeTab,setHomeTab]=useState<HomeTab>('journey'),[stageIndex,setStageIndex]=useState(0),[message,msg]=useState(''),[pname,name]=useState(''),[help,setHelp]=useState(false),[offline,setOffline]=useState(false)
- const [talking,setTalking]=useState(false),[themeOn,setThemeOn]=useState(false),[streak,setStreak]=useState(0),[hopping,setHopping]=useState(false)
+ const [talking,setTalking]=useState(false),[themeOn,setThemeOn]=useState(false),[streak,setStreak]=useState(0),[hopping,setHopping]=useState(false),[comeback,setComeback]=useState(false)
  const [hearts,setHearts]=useState(3)
  const [splashing,setSplashing]=useState(()=>{try{return sessionStorage.getItem('takka:splashed')!=='1'}catch{return true}})
  const [shopOpen,setShopOpen]=useState(false)
@@ -185,6 +193,11 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    updateEconomy({...economy,inventory:inv})
    return true
  }
+ function handleDialogueChoice(choice:DialogueChoiceSelection){
+  const nextTags=applyDialogueChoiceTags(economy.dialogueTags,choice)
+  updateEconomy({...economy,dialogueTags:nextTags})
+  playSfx('tap',setting)
+ }
  function change(s:LearningState){return updateProfile(isSchool?{school:s}:{learning:s})}
  function stopAllSpeech(){stopVoice();stopGirlVoice(setting)}
  function settings(s:Partial<Settings>){
@@ -214,6 +227,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  playSfx('tap',setting)
  setStreak(0)
  setHearts(3)
+ setComeback(false)
  usedHintRef.current=false
  hadMistakeRef.current=false
  hadMistakeOnActivityRef.current=false
@@ -221,21 +235,6 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  if(!a){const s=startSession(state,lesson,day,mode);if(!s.active||!change(s))return}
  if(isSchool){nav('schoolPlay');return}
  setStageIndex(stageFor(lesson).index);chooseGrade(stageFor(lesson).grade);nav('play')}
- function restartCurrentLesson(){
-   if(!l)return
-   const mode=a?.mode??'lesson'
-   const cleared=dismissSession(state)
-   const restarted=startSession(cleared,l,day,mode)
-   if(change(restarted)){
-     setHearts(3)
-     setStreak(0)
-     usedHintRef.current=false
-     hadMistakeRef.current=false
-     hadMistakeOnActivityRef.current=false
-     noHintRunRef.current=0
-     playSfx('hero-hop',setting)
-   }
- }
  const hopFrame=useRef<number>(0)
  useEffect(()=>{
    setHopping(false)
@@ -258,6 +257,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  function step(){
    if(!l||!a)return
    hadMistakeOnActivityRef.current=false
+   setComeback(false)
    playSfx(a.phase==='consequence'&&a.applied&&a.mode==='lesson'?'unlock':'tap',setting)
    const wasMastered=lessonStatus(state,l).mastered
    let s=advanceSession(state,l,day)
@@ -291,19 +291,32 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  useEffect(()=>{head.current?.focus({preventScroll:true})},[screen])
  useEffect(()=>{if(storyPreview)recap.current?.focus()},[storyPreview])
  useEffect(()=>{
-   if(setting.muted||setting.quiet||musicLevel(setting)<=0){stopMusic();setThemeOn(false);return}
-   if(screen==='family'){stopMusic();setThemeOn(false);return}
+   if(setting.muted||setting.quiet||musicLevel(setting)<=0){setEnglishListeningMode(false,setting);stopMusic();setThemeOn(false);return}
+   if(screen==='family'){setEnglishListeningMode(false,setting);stopMusic();setThemeOn(false);return}
    if(screen==='home'){
+     setEnglishListeningMode(false,setting)
      if(!isThemePlaying()){stopMusic();setThemeOn(false)}
      return
    }
    const isEnglishListening=(screen==='play'||screen==='schoolPlay')&&a?.phase==='activity'&&Boolean(scene?.audio?.startsWith('en.'))
-   if(isEnglishListening){stopMusic();setThemeOn(false);return}
+   const activeChapter=(l?l.chapter:stage.chapter) as 1|2|3
+   const intensity=a?.phase==='consequence'&&a.applied?'celebrate':streak>=2||scene?.role==='APPLY'?'bright':a?.phase==='activity'?'focused':'calm'
+   setAdaptiveMusicState(activeChapter,intensity,setting)
+   setEnglishListeningMode(isEnglishListening,setting)
    setThemeOn(false)
    syncMusic('valley',setting)
- },[screen,a?.phase,a?.index,scene?.audio,setting.muted,setting.quiet,setting.music])
+ },[screen,a?.phase,a?.applied,a?.index,scene?.audio,scene?.role,streak,l?.chapter,stage.chapter,setting.muted,setting.quiet,setting.music])
 
- const consolation='أنهيت التدريب. يمكننا العودة إلى هذه المحطة وتجربة المهمة مرة أخرى.'
+ const homeTags=buildDialogueTags({learning:state,economy,stages,lessons,day,dueCount:due.length,profileId:profile.id})
+ const homeDialogue=resolveDialogue('home.greeting',homeTags,{count:due.length||done,lesson:l?.title??''})
+ const mapTags=buildDialogueTags({learning:state,economy,stages,lessons,day,activeStage:stage,dueCount:due.length,profileId:profile.id})
+ const mapDialogue=resolveDialogue('map.arrival',mapTags,{stage:stage.title,landmark:stage.landmark})
+ const playTags=buildDialogueTags({
+   learning:state,economy,stages,lessons,day,activeLesson:l,role:scene?.role,streak,comeback,
+   hasHintVisible:Boolean(scene?.hint),perfectSoFar:!hadMistakeRef.current&&!usedHintRef.current,profileId:profile.id,
+ })
+ const playDialogue=resolveDialogue('play.bark',playTags)
+ const consolation=resolveDialogue('play.consolation',playTags).text
  const line=a?.phase==='story'?l?.story:a?.phase==='consequence'?(a.applied?l?.consequence:consolation):scene?.prompt
  useEffect(()=>{
    if((screen==='play'||screen==='schoolPlay')&&line&&!setting.quiet){
@@ -369,7 +382,8 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  {screen==='home'&&<><section className="hero"><Landscape chapter={1}/><div className="heroShade"/><div className="heroText"><span className="eyebrow"><Icon name="star" size={16}/> حكايات وادي الفوانيس</span><h1>رحلة <em>الضوء</em></h1><p>رافق موجة من جسر البلّور إلى منارة الساحل. حلّ الألغاز واجمع أختام الرحلة ونقاط الخبرة.</p><div className="actions"><button className="primary" onClick={()=>{if(a&&l)begin(l);else map()}}>{a||done?'تابع الرحلة':'ابدأ الرحلة'} <Icon name="back"/></button>{listen(opening)}</div><div className="themeAudioRow"><button type="button" className="audioPill" aria-pressed={themeOn} disabled={setting.muted||setting.quiet||!musicLevel(setting)} onClick={handleToggleTheme}><Icon name="sound" size={16}/> {themeOn?'إيقاف أغنية تكة':'أغنية تكة'}</button><button type="button" className="audioPill" onClick={()=>{triggerHop();void playGirlVoice('welcome',setting)}}><Icon name="star" size={16}/> ترحيب موجة</button></div></div><div className="heroFriend"><button type="button" style={{position:'relative'}} className={'takka-hoppable'+(!reducedMotion&&hopping?' is-hopping':'')} aria-label="افتح غرفة موجة" onClick={()=>{triggerHop();playSfx('panel-reveal',setting);nav('room')}}><Character hero="mowja" pose={talking?'dialogue':'idle'} talking={talking} skin={economy.equipped.skin} pet={economy.equipped.pet}/>{hasPendingRoomAttention(economy,profile.id,day)&&<span className="mowjaRoomDot" aria-hidden="true"/>}</button><button type="button" className="mowjaHouseCta" onClick={()=>{triggerHop();playSfx('panel-reveal',setting);nav('room')}}>ادخل بيت موجة</button><LoadoutBadges equipped={economy.equipped}/></div><span className="sceneTag"><i/> الجسر عند الغروب</span></section>
  {schoolLessons.length>0&&<SchoolEntry grade={schoolGrade} state={school} lessons={schoolLessons} day={day} enter={()=>{playSfx('hero-hop',setting);nav('school')}}/>}
  <section className="panel homeBelow">
-  <div className="xpStrip" aria-label={`المستوى ${num(xpInfo.level)} — ${xpInfo.title}`}>
+  <DialogueBanner resolution={homeDialogue} activeTags={homeTags} skin={economy.equipped.skin} pet={economy.equipped.pet} onSelectChoice={handleDialogueChoice}/>
+  <div className="xpStrip" role="region" aria-label={`المستوى ${num(xpInfo.level)} — ${xpInfo.title}`}>
    <XpShieldIcon level={xpInfo.level} size={40}/>
    <div className="xpStrip__info">
     <div className="xpStrip__row"><strong>المستوى {num(xpInfo.level)} · {xpInfo.title}</strong><span>{num(xpInfo.currentXp)} / {num(xpInfo.nextLevelXp)} XP</span></div>
@@ -394,7 +408,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
     </button>
    ))}</div>
    {daily}
-   <button className="textButton" aria-expanded={help} aria-controls={help?"play-guide":undefined} onClick={()=>{playSfx('tap',setting);setHelp(!help)}}><Icon name="help"/> كيف نلعب؟</button>{help&&<PlayGuide/>}
+   <button className="textButton" aria-expanded={help} aria-controls={help?"play-guide":undefined} onClick={()=>{playSfx('tap',setting);setHelp(!help)}}><Icon name="help"/> كيف نلعب؟</button>{help&&<PlayGuide settings={setting}/>}
   </>}
   {homeTab==='workshops'&&<>
    <Balance key={profile.id} settings={setting}/>
@@ -416,21 +430,28 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    <Lanterns state={state} day={day} due={due.length} settings={setting}/>
    {due.length>0&&!a&&<button className="reviewCard" onClick={()=>begin(due[0],'review')}><Icon name="repeat"/> أضئ فانوسًا · {due[0].title} · {num(due.length)} متبقّية</button>}
    <Passport stage={stage} count={completed} onNext={stages[stage.index+1]?()=>selectStage(stages[stage.index+1]):undefined}/>
+   <DialogueBanner resolution={mapDialogue} compact skin={economy.equipped.skin} pet={economy.equipped.pet}/>
    <StageReviewGate stage={stage} completed={completed} includesPrevious={(stage.index+1)%2===0&&stage.index>0} onStartReview={()=>{playSfx('panel-reveal',setting);setStageReview(buildStageReviewRound(stage,stages,state))}} onReplayCutscene={()=>setCutsceneStage(stage)}/>
    <div className="atlasRoute" style={stageStyle(stage)}>
     <div className="sectionTitle"><div><span className="kicker">خريطة المغامرة</span><h2>مستويات المرحلة</h2></div><span className="badge">{num(completed)} / {num(stage.levels.length)}</span></div>
+    <div className="stageLandmarkGoal">
+      <span>الوجهة: <strong>{stage.landmark}</strong></span>
+      <span>{completed===stage.levels.length?'مُضاء بالكامل ★':`متبقّي ${num(stage.levels.length-completed)} محطات`}</span>
+    </div>
+    {next&&stageFor(next).index!==stage.index&&!isSchool&&<div className="actions"><button type="button" className="lightBtn currentFrontierBtn" onClick={()=>selectStage(stageFor(next))}>انتقل إلى محطتي الحالية ({stageFor(next).short})</button></div>}
     <div className="atlasBoard">
      <svg className="atlasThread" aria-hidden="true" viewBox="0 0 100 85" preserveAspectRatio="none">
-      <path className="atlasThreadBed" d={track}/><path className="atlasThreadEdge" d={track}/><path className="atlasThreadLight" d={track}/>
+      <path className="atlasThreadBed" d={track}/><path className="atlasThreadEdge" d={track}/><path className="atlasThreadGlow" d={track} pathLength={100} strokeDasharray="100" strokeDashoffset={100-trailLitPercent(completed,stage.levels.length)}/><path className="atlasThreadLight" d={track}/>
      </svg>
      <ol className="trail">{stage.levels.map((station,i)=>{
       const ok=Object.hasOwn(state.completed,station.id)
       const available=station.prerequisite.every(id=>Object.hasOwn(state.completed,id))
       const current=available&&station.id===(a?.lessonId??stage.levels.find(missing)?.id)
+      const beat=stopPacingBeat(i)
       return <li className={(current?'current ':'')+(ok?'done ':'')+(!available?'locked':'')} key={station.id}>
        <button className="node" disabled={!available||!!a&&!current} onClick={()=>begin(station,ok?'replay':'lesson')}>
         <span className="nodeSeal">{current?<Character hero="mowja" pose="walk" skin={economy.equipped.skin}/>:<Icon name={ok?'check':available?'lantern':'lock'}/>}</span>
-        <span className="nodeLabel"><small>{num(i+1)} · {domainNames[station.domain]}</small><strong>{station.title}</strong><span>{current?'أنت هنا':ok?'اكتملت المحطة':available?'جاهزة':'بعد المحطة السابقة'}</span></span>
+        <span className="nodeLabel"><small>{num(i+1)} · {domainNames[station.domain]} <span className="nodeBeat">{beat.label}</span></small><strong>{station.title}</strong><span>{current?'أنت هنا':ok?'اكتملت المحطة':available?beat.guidance:'بعد المحطة السابقة'}</span></span>
        </button>
        {ok&&<button className="storyLink" onClick={event=>{recapTrigger.current=event.currentTarget;playSfx('panel-reveal',setting);preview(station);const sv=storyVoiceId(station.id);if(sv)void playGirlVoice(sv,setting);else voice(station.story)}}>اعرض الحكاية</button>}
       </li>
@@ -446,23 +467,18 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    {a&&l&&<button className="primary" onClick={()=>begin(l)}>تابع المحطة المحفوظة <Icon name="back"/></button>}
   </section>
  </>}
- {(screen==='play'||screen==='schoolPlay')&&l&&a&&<section className="play panel"><div className="playTop"><button className="backBtn" onClick={map}><Icon name="map"/> {isSchool?'دروس صفّي':'الخريطة'}</button><span>{isSchool?'معاينة صفّية':stageFor(l).title} · {domainNames[l.domain]}</span><div className="heartsRow" aria-label={`القلوب المتبقية ${num(hearts)} من ٣`}>{[0,1,2].map(i=><HeartIcon key={i} filled={i<hearts} size={22}/>)}</div></div>
- {hearts<=0&&a.phase==='activity'?<div className="outOfHeartsCard">
-   <Character hero={l.hero} pose="encouraging" skin={economy.equipped.skin} pet={economy.equipped.pet}/>
-   <h2>انتهت القلوب الثلاثة!</h2>
-   <p>لا تقلق يا بطل — التعلّم يحتاج محاولات! يمكنك إعادة المحطة الآن بـ ٣ قلوب جديدة، أو استخدام قلب احتياطي من المتجر والمتابعة فورًا.</p>
-   <div className="stageReviewActions">
-     {extraHearts>0&&<button type="button" className="primary" onClick={()=>{if(consumeExtraHeart()){setHearts(1);playSfx('unlock',setting)}}}>استخدم قلبًا احتياطيًا ({num(extraHearts)})</button>}
-     <button type="button" className="lightBtn" onClick={restartCurrentLesson}>إعادة المحطة بـ ٣ قلوب</button>
-   </div>
- </div>:a.phase==='activity'&&scene?<><div className="progress" role="progressbar" aria-label="تقدّم المحطة" aria-valuemin={0} aria-valuemax={a.queue.length} aria-valuenow={a.index+1}><i style={{width:(a.index+1)/a.queue.length*100+'%'}}/></div>
+ {(screen==='play'||screen==='schoolPlay')&&l&&a&&<section className="play panel"><div className="playTop"><button className="backBtn" onClick={map}><Icon name="map"/> {isSchool?'دروس صفّي':'الخريطة'}</button><span>{isSchool?'معاينة صفّية':stageFor(l).title} · {domainNames[l.domain]}</span><div className="playTopTools"><div className="heartsRow" role="img" aria-label={`قلوب التشجيع المضيئة ${num(hearts)} من ٣`}>{[0,1,2].map(i=><HeartIcon key={i} filled={i<hearts} size={22}/>)}</div><button type="button" className="playMuteBtn" aria-pressed={setting.muted} aria-label={setting.muted?'تفعيل الصوت':'كتم الصوت'} onClick={()=>settings({muted:!setting.muted})}><Icon name="sound" size={16}/>{setting.muted?'صامت':'صوت'}</button></div></div>
+ {a.phase==='activity'&&scene?<>
+ {hearts<=0&&<div className="shieldNotice" role="status"><span>درع التعلّم الهادئ نشط — تواصل المحطة مع موجة دون إعادة أو خسارة!</span>{extraHearts>0&&<button type="button" className="lightBtn" onClick={()=>{if(consumeExtraHeart()){setHearts(3);playSfx('unlock',setting)}}}>جدّد قلوب التشجيع ({num(extraHearts)})</button>}</div>}
+ <div className="progress" role="progressbar" aria-label="تقدّم المحطة" aria-valuemin={0} aria-valuemax={a.queue.length} aria-valuenow={a.index+1}><i style={{width:(a.index+1)/a.queue.length*100+'%'}}/></div>
  <div className="storySparks" role="group" aria-label="أضواء المغامرة"><div className="storySparks__dots" aria-hidden="true">{a.queue.map((id,idx)=><span key={id+'-'+idx} className={'storySparks__dot'+(idx<a.index||(idx===a.index&&a.feedback==='correct')?' lit':'')}/>)}</div>{streak>=2&&<span className="storySparks__streak">★ سلسلة {num(streak)}</span>}</div>
  <div className="teacher"><button type="button" className={'takka-hoppable'+(!reducedMotion&&hopping?' is-hopping':'')} aria-label={`شجّع ${heroNames[l.hero]}`} onClick={triggerHop}><Character hero={l.hero} pose={a.feedback==='try-again'?'encouraging':a.feedback==='correct'?'celebrating':scene.role==='MODEL'?'pointing':scene.role==='INTRODUCE'?'explaining':'listening'} talking={talking} skin={economy.equipped.skin} pet={economy.equipped.pet}/></button><div><small>{heroNames[l.hero]} · {roles[scene.role]}<LoadoutBadges equipped={economy.equipped}/></small><h1>{l.title}</h1></div>{listen(scene.prompt,...(scene.audio?[scene.audio]:[]))}</div>
+ <DialogueBanner resolution={playDialogue} compact skin={economy.equipped.skin} pet={economy.equipped.pet}/>
  {(scene.role==='INTRODUCE'||scene.role==='MODEL')&&<div className="coachBanner"><div><strong>شرح خطوة بخطوة مع {heroNames[l.hero]}</strong><span>شاهد المثال أولاً ثم اضغط متابعة لتجرّب بنفسك.</span></div><button type="button" className="coachBtn" onClick={()=>{triggerHop();void playGirlVoice('coach-model',setting)}}><Icon name="sound" size={16}/> اشرح لي</button></div>}
- <p className="prompt"><MathText text={scene.prompt}/>{!scene.audio?.startsWith('en.')&&readAloud(scene.prompt,'اقرأ لي')}</p>{scene.role==='MODEL'&&(isSchool&&TeachingLab?<Suspense fallback={null}><TeachingLab lesson={l} onSfx={kind=>playSfx(kind,setting)}/></Suspense>:<MathModel lessonId={l.id}/>)}<ActivityView key={a.id+'-'+a.index} scene={scene} selection={a.selection} disabled={!!a.feedback} onSelectionChange={v=>change(setSelection(state,l,v))} readChoiceText={false} onPlayAudio={id=>voice(id)} onSfx={handleActivitySfx}/>
+ <p className="prompt"><MathText text={scene.prompt}/>{!scene.audio?.startsWith('en.')&&readAloud(scene.prompt,'اقرأ لي')}</p>{scene.role==='MODEL'&&(isSchool&&TeachingLab?<Suspense fallback={null}><TeachingLab lesson={l} onSfx={kind=>playSfx(kind,setting)}/></Suspense>:<MathModel lessonId={l.id}/>)}<ActivityView key={a.id+'-'+a.index} scene={scene} selection={a.selection} disabled={!!a.feedback} quiet={setting.quiet} onSelectionChange={v=>change(setSelection(state,l,v))} readChoiceText={false} onPlayAudio={id=>voice(id)} onSfx={handleActivitySfx}/>
  {scene.hint&&<aside className="hint"><MathText text={scene.hint}/> {listen(scene.hint)}{readAloud(scene.hint,'اقرأ التلميح')}</aside>}
- {a.feedback&&<aside role="status" className={'feedback '+(a.feedback==='correct'?'good':'teach')}>{a.feedback==='correct'&&!setting.quiet&&<span className="feedback__burst" aria-hidden="true">{activeSparks.map((sp,idx)=><i key={idx} className="feedback__spark" style={{'--sl':sp.sl,'--sx':sp.sx,'--sy':sp.sy,'--sc':sp.sc,'--sd':sp.sd} as CSSProperties}/>)}</span>}<strong>{a.feedback==='correct'?'أحسنت!':'لنتعلّم معًا'}</strong><p><MathText text={scene.explanation}/></p>{scene.explanation&&listen(scene.explanation)}</aside>}
- <div className="controls">{a.feedback||!scene.hasAnswer?<button className="primary" onClick={step}>متابعة <Icon name="back"/></button>:<><button className="primary" disabled={!a.selection.length} onClick={()=>{let s=submitAnswer(state,l,day);const fb=s.active?.feedback;if(fb==='try-again'){const sc=currentScene(s,l);if(sc?.hasHint&&!sc.hint){s=useHint(s,l);usedHintRef.current=true}}if(change(s)){if(fb==='correct'){const nextStreak=streak+1;setStreak(nextStreak);playSfx(a.mode==='review'?'lantern-glow':nextStreak>=3?'streak-up':'correct',setting);let eco=recordDayMetric(economy,day,'correct',1,nextStreak>=3?2:0);eco=recordDayMetric(eco,day,domainToQuestMetric(l.domain),1);if(!scene.hint){noHintRunRef.current+=1;eco=recordDayMetric(eco,day,'noHintStreak',noHintRunRef.current)}else{noHintRunRef.current=0}if(!hadMistakeOnActivityRef.current&&!scene.hint){eco=rewardFirstTryCorrect(eco,day,`${l.id}:${a.queue[a.index]}`).next}if(hadMistakeOnActivityRef.current){eco={...eco,comebacksTotal:(eco.comebacksTotal??0)+1}}if(a.mode==='review')eco=recordDayMetric(eco,day,'reviews',1,3);eco=awardGoldWithKey(eco,day,`ans:${l.id}:${a.queue[a.index]}`,a.mode==='review'?GOLD_RATES.reviewCorrect:GOLD_RATES.correct).next;eco=consumeStreakShieldIfNeeded(eco,profile.learning,day);updateEconomy(eco,isSchool?profile.learning:s);playRandomCheer(setting)}else if(fb==='try-again'){hadMistakeRef.current=true;hadMistakeOnActivityRef.current=true;noHintRunRef.current=0;setStreak(0);setHearts(h=>Math.max(0,h-1));playSfx('try-again',setting);if(!setting.quiet)void playGirlVoice('coach-try-again',setting)}}}}>تحقّق <Icon name="check"/></button>{scene.hasHint&&!scene.hint&&<button className="lightBtn" onClick={()=>{usedHintRef.current=true;noHintRunRef.current=0;const s=useHint(state,l);if(change(s)){playSfx('hint',setting);const h=currentScene(s,l)?.hint;if(h)voice(h)}}}>ساعدني <Icon name="help"/></button>}</>}</div></>:<><StoryComic lesson={l} outcome={a.phase==='consequence'} applied={a.applied} quiet={setting.quiet} talking={talking}/><div className="storyBody"><span className="kicker">{a.phase==='story'?'من دفتر موجة':a.applied?'أثر مغامرتك':'استراحة تدريب'}</span><h1>{l.title}</h1><p>{line}</p><div className="actions"><button className="primary" onClick={step}>{a.phase==='story'?'انطلق':'العودة إلى الطريق'} <Icon name="back"/></button>{a.phase==='story'&&storyVoiceId(l.id)&&<button type="button" className="listen" onClick={()=>void playGirlVoice(storyVoiceId(l.id)!,setting)}><Icon name="sound" size={19}/> اسمع الحكاية</button>}{a.phase==='consequence'&&a.applied&&consequenceVoiceId(l.id)&&<button type="button" className="listen" onClick={()=>void playGirlVoice(consequenceVoiceId(l.id)!,setting)}><Icon name="sound" size={19}/> اسمع النتيجة</button>}{line&&listen(line)}{a.phase==='story'&&<button className="textButton" onClick={step}>تخطّ الحكاية</button>}</div></div></>}
+ {a.feedback&&<aside role="status" className={'feedback '+(a.feedback==='correct'?'good':'teach')}>{a.feedback==='correct'&&!setting.quiet&&<span className="feedback__burst" aria-hidden="true">{activeSparks.map((sp,idx)=><i key={idx} className="feedback__spark" style={{'--sl':sp.sl,'--sx':sp.sx,'--sy':sp.sy,'--sc':sp.sc,'--sd':sp.sd} as CSSProperties}/>)}</span>}<strong>{a.feedback==='correct'?'أحسنت!':'لنتعلّم معًا'}</strong><p><MathText text={scene.explanation}/></p>{a.feedback==='try-again'&&<p>سيتبع ذلك مثال مساعد يقرّب الفكرة بهدوء.</p>}{scene.explanation&&listen(scene.explanation)}</aside>}
+ <div className="controls">{a.feedback||!scene.hasAnswer?<button className="primary" onClick={step}>متابعة <Icon name="back"/></button>:<><button className="primary" disabled={!a.selection.length} onClick={()=>{let s=submitAnswer(state,l,day);const fb=s.active?.feedback;if(fb==='try-again'){const sc=currentScene(s,l);if(sc?.hasHint&&!sc.hint){s=useHint(s,l);usedHintRef.current=true}}if(change(s)){if(fb==='correct'){const nextStreak=streak+1;setStreak(nextStreak);playSfx(a.mode==='review'?'lantern-glow':nextStreak>=3?'streak-up':'correct',setting,{streak:nextStreak});let eco=recordDayMetric(economy,day,'correct',1,nextStreak>=3?2:0);eco=recordDayMetric(eco,day,domainToQuestMetric(l.domain),1);if(!scene.hint){noHintRunRef.current+=1;eco=recordDayMetric(eco,day,'noHintStreak',noHintRunRef.current)}else{noHintRunRef.current=0}if(!hadMistakeOnActivityRef.current&&!scene.hint){eco=rewardFirstTryCorrect(eco,day,`${l.id}:${a.queue[a.index]}`).next}if(hadMistakeOnActivityRef.current){setComeback(true);eco={...eco,comebacksTotal:(eco.comebacksTotal??0)+1}}if(a.mode==='review')eco=recordDayMetric(eco,day,'reviews',1,3);eco=awardGoldWithKey(eco,day,`ans:${l.id}:${a.queue[a.index]}`,a.mode==='review'?GOLD_RATES.reviewCorrect:GOLD_RATES.correct).next;eco=consumeStreakShieldIfNeeded(eco,profile.learning,day);updateEconomy(eco,isSchool?profile.learning:s);playRandomCheer(setting)}else if(fb==='try-again'){setComeback(false);hadMistakeRef.current=true;hadMistakeOnActivityRef.current=true;noHintRunRef.current=0;setStreak(0);setHearts(h=>Math.max(0,h-1));playSfx('try-again',setting);if(!setting.quiet)void playGirlVoice('coach-try-again',setting)}}}}>تحقّق <Icon name="check"/></button>{scene.hasHint&&!scene.hint&&<button className="lightBtn" onClick={()=>{usedHintRef.current=true;noHintRunRef.current=0;const s=useHint(state,l);if(change(s)){playSfx('hint',setting);const h=currentScene(s,l)?.hint;if(h)voice(h)}}}>ساعدني <Icon name="help"/></button>}</>}</div></>:<><StoryComic lesson={l} outcome={a.phase==='consequence'} applied={a.applied} quiet={setting.quiet} talking={talking}/><div className="storyBody"><span className="kicker">{a.phase==='story'?'من دفتر موجة':a.applied?'أثر مغامرتك':'استراحة تدريب'}</span><h1>{l.title}</h1><p>{line}</p><div className="actions"><button className="primary" onClick={step}>{a.phase==='story'?'انطلق':'العودة إلى الطريق'} <Icon name="back"/></button>{a.phase==='story'&&storyVoiceId(l.id)&&<button type="button" className="listen" onClick={()=>void playGirlVoice(storyVoiceId(l.id)!,setting)}><Icon name="sound" size={19}/> اسمع الحكاية</button>}{a.phase==='consequence'&&a.applied&&consequenceVoiceId(l.id)&&<button type="button" className="listen" onClick={()=>void playGirlVoice(consequenceVoiceId(l.id)!,setting)}><Icon name="sound" size={19}/> اسمع النتيجة</button>}{line&&listen(line)}{a.phase==='story'&&<button className="textButton" onClick={step}>تخطّ الحكاية</button>}</div></div></>}
  </section>}
  {screen==='family'&&<section className="panel family"><span className="kicker">دفتر الأسرة</span><h1>رحلة {profile.name}</h1><p>تبقى ملفات الأطفال على هذا الجهاز. لا نرسل أسماء أو نتائج إلى خادم.</p>
  <label>ملف الطفل <select value={profile.id} onChange={e=>{persist({...save,active:e.target.value});chooseGrade(null);msg('')}}>{save.profiles.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><form onSubmit={e=>{e.preventDefault();if(save.profiles.length>=64)return msg('امتلأت قائمة الملفات.');const p=newProfile(pname);if(persist({...save,active:p.id,profiles:[...save.profiles,p]})){chooseGrade(null);name('');msg('أُضيف ملف مستقل.')}}}><label>اسم مستعار <input maxLength={32} value={pname} onChange={e=>name(e.target.value)} required/></label><button className="lightBtn">إضافة طفل</button></form>

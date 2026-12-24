@@ -10,7 +10,7 @@ const locations = [
 
 const guides: Hero[] = [
   'mowja', 'nuqta', 'mowja', 'addoud', 'nuqta',
-  'addoud', 'mowja', 'nuqta', 'mowja', 'nuqta',
+  'aamer', 'mowja', 'nuqta', 'aamer', 'nuqta',
 ]
 
 const pieces = [
@@ -54,7 +54,7 @@ export function StageScene({ stage, cleared, quiet }: { stage: Stage; cleared: b
         </div>
       </div>
       <div className="stageScene__text">
-        <p className="stageScene__label">المرحلة {arabicNumber.format(stage.index + 1)} · {cleared ? 'اكتملت المرحلة' : 'الصفّ '+arabicNumber.format(stage.grade)}</p>
+        <p className="stageScene__label">المرحلة {arabicNumber.format(stage.index + 1)} · {cleared ? 'اكتملت المرحلة' : 'الصفّ '+arabicNumber.format(stage.grade)} · {stage.landmark}</p>
         <h1>{stage.title}</h1>
         <p>{cleared ? `أحسنت! أكملت جميع المحطّات وحصلت على ختم «${stage.seal}».` : stage.description}</p>
       </div>

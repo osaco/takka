@@ -8,10 +8,10 @@
 .schoolPortal__hero {
   padding: 20px;
   border-radius: 22px;
-  background: linear-gradient(145deg, #1b2a4e, #1a4959);
+  background: linear-gradient(145deg, #274e1b, #39591a);
   color: #fff6df;
   border: 2px solid #f0bc63;
-  box-shadow: 0 14px 32px rgba(15, 25, 44, 0.22);
+  box-shadow: 0 14px 32px rgba(22, 44, 15, 0.22);
   display: grid;
   gap: 10px;
 }
@@ -61,9 +61,9 @@
   min-height: 46px;
   padding: 8px 12px;
   border-radius: 14px;
-  border: 1.5px solid rgba(28, 43, 74, 0.2);
+  border: 1.5px solid rgba(39, 74, 28, 0.2);
   background: rgba(255, 255, 255, 0.72);
-  color: #1f2d4a;
+  color: #2a4a1f;
   font: inherit;
   font-weight: 800;
   cursor: pointer;
@@ -74,7 +74,7 @@
 }
 
 .schoolPortal__grades button[aria-pressed="true"] {
-  background: linear-gradient(135deg, #27385f, #1a545d);
+  background: linear-gradient(135deg, #345f27, #405d1a);
   color: #ffe69c;
   border-color: #f0bc63;
 }
@@ -83,7 +83,7 @@
   padding: 16px 18px;
   border-radius: 18px;
   background: rgba(255, 252, 244, 0.92);
-  border: 1.5px solid rgba(28, 43, 74, 0.16);
+  border: 1.5px solid rgba(39, 74, 28, 0.16);
   display: grid;
   gap: 10px;
 }
@@ -120,7 +120,7 @@
   gap: 8px;
   padding: 8px 10px;
   border-radius: 12px;
-  background: rgba(26, 84, 93, 0.07);
+  background: rgba(64, 93, 26, 0.07);
   font-weight: 700;
 }
 
@@ -133,7 +133,7 @@
 .schoolPortal__planCard {
   padding: 16px;
   border-radius: 20px;
-  background: linear-gradient(160deg, #1f2e4f, #173d4c);
+  background: linear-gradient(160deg, #2a4f1f, #304c17);
   color: #fff7e2;
   border: 1.5px solid rgba(242, 186, 99, 0.45);
   display: grid;

@@ -1,5 +1,5 @@
 .activity-body {
-  --activity-ink: #163c37;
+  --activity-ink: #313c16;
   --activity-green: #18765c;
   --activity-edge: #b5cec3;
   --activity-paper: #fffdf3;
@@ -72,7 +72,7 @@
 
 .activity-token:focus-visible,
 .activity-options:focus-visible {
-  outline: 3px solid #593ca7;
+  outline: 3px solid #3ca748;
   outline-offset: 3px;
 }
 

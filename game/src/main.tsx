@@ -4,11 +4,12 @@ import './shell.css'
 
 const base = import.meta.env.BASE_URL
 const artwork = ['crystal-bridge', 'lantern-library', 'sky-garden']
+const sprites = ['mowja', 'nuqta', 'addoud', 'aamer'].map(hero => 'characters/' + hero + '/idle.png')
 type Game = typeof import('./App')['App']
 
-function preloadArtwork(file: string) {
+function preloadImage(file: string) {
   const image = new Image()
-  image.src = base + 'art/' + file + '.webp'
+  image.src = base + file
   return image.decode().catch(() => undefined)
 }
 
@@ -19,7 +20,7 @@ function Boot() {
   useEffect(() => {
     let active = true
     // Preload hero artwork in parallel without blocking App/SplashLoader
-    void Promise.allSettled(artwork.map(preloadArtwork))
+    void Promise.allSettled([...artwork.map(file => preloadImage('art/' + file + '.webp')), ...sprites.map(preloadImage)])
     const samples = import.meta.env.MODE === 'grades'
       ? import('./school-catalog').then(module => module.schoolLessons)
       : Promise.resolve([])
@@ -47,7 +48,8 @@ function Boot() {
           placeContent: 'center',
           gap: '12px',
           textAlign: 'center',
-          color: '#fff4dc',
+          color: '#2b3320',
+          background: '#f4f2dd',
           padding: '24px',
         }}
       >
@@ -61,7 +63,7 @@ function Boot() {
   }
 
   // Instant clean canvas while JS chunk resolves — SplashLoader handles the sole loading experience
-  return <main style={{ minHeight: '100vh', background: '#121b33' }} aria-busy="true" />
+  return <main style={{ minHeight: '100vh', background: '#f4f2dd' }} aria-busy="true" />
 }
 
 createRoot(document.getElementById('root')!).render(<Boot />)

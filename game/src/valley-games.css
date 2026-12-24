@@ -1,4 +1,4 @@
-.balanceLab,.reviewLights{background:linear-gradient(145deg,#243150,#164e54);color:#fff7da;border:2px solid #daa456;border-radius:22px;padding:12px;margin-block:16px;text-align:center}
+.balanceLab,.reviewLights{background:linear-gradient(145deg,#2e5024,#3a5416);color:#fff7da;border:2px solid #daa456;border-radius:22px;padding:12px;margin-block:16px;text-align:center}
 .balanceLab summary{font-size:1.12rem;font-weight:800;cursor:pointer;padding:7px}
 .balanceLab>svg{display:block;width:min(100%,420px);margin:auto}
 .labCoach,.panControls,.labModes,.panControls div,.reviewLights div{display:flex;align-items:center;justify-content:center;gap:6px}
@@ -9,7 +9,7 @@
 .balanceLab button{background:#ffda86;color:#342030;font:inherit;font-weight:700;border-radius:15px;border:0;box-shadow:0 3px #b67640;padding:5px 10px;min-width:44px;min-height:44px}
 .balanceLab button:disabled{opacity:.58}
 .balanceLab button[aria-pressed=false]{background:#fff7df}
-.balanceLab button:focus-visible,.balanceLab summary:focus-visible{outline:3px solid #9cfce4;outline-offset:3px}
+.balanceLab button:focus-visible,.balanceLab summary:focus-visible{outline:3px solid #e6fc9c;outline-offset:3px}
 .balanceLab .primary{margin:auto}
 .reviewLights svg{width:min(16%,44px)}
 .reviewLights div{margin-bottom:6px}

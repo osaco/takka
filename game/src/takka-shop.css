@@ -6,8 +6,8 @@
   gap: 8px;
   padding: 6px;
   border-radius: 20px;
-  background: rgba(24, 38, 66, 0.08);
-  border: 1.5px solid rgba(24, 38, 66, 0.14);
+  background: rgba(34, 66, 24, 0.08);
+  border: 1.5px solid rgba(34, 66, 24, 0.14);
   margin-bottom: 16px;
 }
 
@@ -30,9 +30,9 @@
 }
 
 .homeNavTabs button[aria-selected="true"] {
-  background: linear-gradient(135deg, #27385f, #1a545d);
+  background: linear-gradient(135deg, #345f27, #405d1a);
   color: #ffe69b;
-  box-shadow: 0 6px 16px rgba(26, 84, 93, 0.24);
+  box-shadow: 0 6px 16px rgba(64, 93, 26, 0.24);
 }
 
 /* XP Progress Strip in Home / Hero */
@@ -43,7 +43,7 @@
   gap: 12px;
   padding: 10px 14px;
   border-radius: 18px;
-  background: linear-gradient(135deg, rgba(24, 38, 66, 0.92), rgba(22, 68, 76, 0.92));
+  background: linear-gradient(135deg, rgba(34, 66, 24, 0.92), rgba(52, 76, 22, 0.92));
   color: #fff6df;
   border: 1.5px solid rgba(245, 194, 98, 0.55);
   margin-bottom: 14px;
@@ -75,11 +75,11 @@
   padding: 10px 12px;
   border-radius: 22px;
   border: 2px solid #f7c768;
-  background: linear-gradient(155deg, #23355c, #174f59);
+  background: linear-gradient(155deg, #315c23, #3b5917);
   color: #fff5d6;
   font: inherit;
   cursor: pointer;
-  box-shadow: 0 14px 32px rgba(10, 18, 36, 0.42);
+  box-shadow: 0 14px 32px rgba(16, 36, 10, 0.42);
   transition: transform 0.16s ease;
 }
 
@@ -98,7 +98,7 @@
   gap: 3px;
   font-size: 0.78rem;
   font-weight: 800;
-  color: #9bf6e6;
+  color: #ddf69b;
 }
 
 .sideShopDock__badge {
@@ -125,13 +125,13 @@
   gap: 4px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(20, 31, 56, 0.12);
+  background: rgba(28, 56, 20, 0.12);
 }
 
 .outOfHeartsCard {
   padding: 24px 18px;
   border-radius: 22px;
-  background: linear-gradient(155deg, #23345a, #194854);
+  background: linear-gradient(155deg, #305a23, #385419);
   color: #fff6df;
   border: 2px solid #ff7a90;
   display: grid;
@@ -157,8 +157,8 @@
   margin-inline-start: 10px;
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1.5px solid rgba(26, 84, 93, 0.35);
-  background: rgba(123, 234, 214, 0.22);
+  border: 1.5px solid rgba(64, 93, 26, 0.35);
+  background: rgba(204, 234, 123, 0.22);
   color: inherit;
   font: inherit;
   font-size: 0.85rem;
@@ -180,7 +180,7 @@
   padding: 6px 16px;
   border-radius: 999px;
   border: 1.5px solid #f2ba63;
-  background: linear-gradient(135deg, #27385f, #1a545d);
+  background: linear-gradient(135deg, #345f27, #405d1a);
   color: #ffe599;
   font: inherit;
   font-size: 0.94rem;
@@ -195,7 +195,7 @@
   padding: 6px 12px;
   border-radius: 999px;
   border: 1.5px solid #f2ba63;
-  background: linear-gradient(135deg, #27385f, #1a545d);
+  background: linear-gradient(135deg, #345f27, #405d1a);
   color: #ffe391;
   font: inherit;
   font-size: 0.9rem;
@@ -236,7 +236,7 @@
   position: fixed;
   inset: 0;
   z-index: 9500;
-  background: rgba(10, 16, 32, 0.76);
+  background: rgba(15, 32, 10, 0.76);
   display: grid;
   place-items: center;
   padding: 14px;
@@ -254,7 +254,7 @@
   overflow-y: auto;
   border-radius: 26px;
   padding: 18px;
-  background: linear-gradient(155deg, #1b2847, #14444e);
+  background: linear-gradient(155deg, #25471b, #334e14);
   color: #fff7e1;
   border: 2px solid #e9b25c;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
@@ -274,7 +274,7 @@
 .shopSheet--inline {
   width: 100%;
   max-height: none;
-  box-shadow: 0 12px 28px rgba(15, 25, 44, 0.18);
+  box-shadow: 0 12px 28px rgba(22, 44, 15, 0.18);
 }
 
 .shopHeader {
@@ -306,9 +306,9 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(155, 246, 230, 0.16);
-  border: 1.5px solid #7bead6;
-  color: #d9fff8;
+  background: rgba(221, 246, 155, 0.16);
+  border: 1.5px solid #ccea7b;
+  color: #f5ffd9;
   font-weight: 800;
 }
 
@@ -341,7 +341,7 @@
   gap: 14px;
   padding: 12px 14px;
   border-radius: 20px;
-  background: rgba(11, 20, 38, 0.45);
+  background: rgba(18, 38, 11, 0.45);
   border: 1.5px solid rgba(255, 218, 134, 0.3);
 }
 
@@ -382,8 +382,8 @@
 }
 
 .shopBoostPills .boostActive {
-  background: rgba(123, 234, 214, 0.24);
-  color: #b7fff5;
+  background: rgba(204, 234, 123, 0.24);
+  color: #eaffb7;
   font-weight: 800;
 }
 
@@ -428,13 +428,13 @@
   gap: 12px;
   padding: 12px;
   border-radius: 16px;
-  background: rgba(15, 25, 44, 0.48);
+  background: rgba(22, 44, 15, 0.48);
   border: 1.5px solid rgba(255, 218, 134, 0.25);
 }
 
 .questCard.ready {
-  border-color: #7bead6;
-  background: rgba(25, 86, 86, 0.45);
+  border-color: #ccea7b;
+  background: rgba(64, 86, 25, 0.45);
 }
 
 .questCard.done {
@@ -467,7 +467,7 @@
 .questBar i {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #7bead6, #ffda86);
+  background: linear-gradient(90deg, #ccea7b, #ffda86);
 }
 
 .questClaimBtn,
@@ -509,23 +509,23 @@
   gap: 7px;
   padding: 14px 10px 12px;
   border-radius: 18px;
-  background: rgba(15, 25, 44, 0.55);
+  background: rgba(22, 44, 15, 0.55);
   border: 1.5px solid rgba(255, 218, 134, 0.25);
   text-align: center;
 }
 
 .shopItem.rarity--rare {
-  border-color: rgba(114, 181, 247, 0.65);
+  border-color: rgba(161, 247, 114, 0.65);
 }
 
 .shopItem.rarity--epic {
   border-color: rgba(255, 213, 79, 0.85);
-  background: linear-gradient(160deg, rgba(46, 30, 82, 0.72), rgba(18, 36, 66, 0.75));
+  background: linear-gradient(160deg, rgba(30, 82, 37, 0.72), rgba(31, 66, 18, 0.75));
 }
 
 .shopItem.equipped {
-  border-color: #7bead6;
-  box-shadow: 0 0 18px rgba(123, 234, 214, 0.28);
+  border-color: #ccea7b;
+  box-shadow: 0 0 18px rgba(204, 234, 123, 0.28);
 }
 
 .rarityTag {
@@ -537,8 +537,8 @@
 }
 
 .rarityTag--rare {
-  background: rgba(114, 181, 247, 0.24);
-  color: #bfe0ff;
+  background: rgba(161, 247, 114, 0.24);
+  color: #d6ffbf;
 }
 
 .rarityTag--epic {
@@ -563,7 +563,7 @@
 }
 
 .itemQty {
-  color: #7bead6;
+  color: #ccea7b;
   font-weight: 800;
 }
 
@@ -585,7 +585,7 @@
   position: fixed;
   inset: 0;
   z-index: 9700;
-  background: rgba(8, 13, 28, 0.86);
+  background: rgba(12, 28, 8, 0.86);
   display: grid;
   place-items: center;
   padding: 16px;
@@ -598,7 +598,7 @@
   width: min(100%, 460px);
   padding: 26px 20px;
   border-radius: 28px;
-  background: linear-gradient(160deg, #25365f, #184958);
+  background: linear-gradient(160deg, #325f25, #395818);
   border: 2.5px solid #ffd56b;
   color: #fff6df;
   display: grid;
@@ -661,7 +661,7 @@
 .chestRewardCard {
   padding: 12px 8px;
   border-radius: 16px;
-  background: rgba(11, 20, 40, 0.65);
+  background: rgba(18, 40, 11, 0.65);
   border: 1.5px solid #ffd56b;
   display: grid;
   justify-items: center;
@@ -700,7 +700,7 @@
   border-radius: 26px;
   padding: 18px;
   background: #fbf7ed;
-  color: #1e2a45;
+  color: #27451e;
   border: 2.5px solid #f0bc63;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   display: grid;
@@ -733,8 +733,8 @@
 .prevStageTag {
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(139, 92, 246, 0.16);
-  color: #4c1d95;
+  background: rgba(92, 246, 113, 0.16);
+  color: #1d9533;
   font-size: 0.8rem;
 }
 
@@ -756,7 +756,7 @@
 
 /* Valley Themes applied on .app[data-theme] */
 .app[data-theme="theme-starlight"] {
-  background: linear-gradient(180deg, #101830 0%, #1b284d 45%, #16203c 100%);
+  background: linear-gradient(180deg, #163010 0%, #254d1b 45%, #1e3c16 100%);
 }
 
 .app[data-theme="theme-orchard"] {
@@ -764,7 +764,7 @@
 }
 
 .app[data-theme="theme-royal"] {
-  background: linear-gradient(180deg, #1f1438 0%, #2d1d54 50%, #1c1738 100%);
+  background: linear-gradient(180deg, #143819 0%, #1d5424 50%, #173818 100%);
 }
 
 /* Responsive polish for Mobile, iPad/Tablet, and Laptop */
@@ -844,14 +844,14 @@
   gap: 4px;
   padding: 10px;
   border-radius: 14px;
-  background: rgba(15, 25, 44, 0.55);
+  background: rgba(22, 44, 15, 0.55);
   border: 1.5px solid rgba(255, 218, 134, 0.24);
   text-align: center;
 }
 
 .streakPill.ready {
-  border-color: #7bead6;
-  background: rgba(25, 86, 86, 0.5);
+  border-color: #ccea7b;
+  background: rgba(64, 86, 25, 0.5);
 }
 
 .streakPill.done {
@@ -869,7 +869,7 @@
 
 .shopItem.rarity--legendary {
   border-color: #facc15;
-  background: linear-gradient(155deg, rgba(88, 28, 135, 0.72), rgba(146, 64, 14, 0.62));
+  background: linear-gradient(155deg, rgba(135, 64, 28, 0.72), rgba(146, 64, 14, 0.62));
   box-shadow: 0 0 20px rgba(250, 204, 21, 0.24);
 }
 

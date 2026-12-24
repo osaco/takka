@@ -5,9 +5,9 @@
   padding: clamp(14px, 2.5vw, 24px);
   border-radius: 26px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 18px 42px rgba(6, 10, 26, 0.45);
+  box-shadow: 0 18px 42px rgba(9, 26, 6, 0.45);
   color: #fff9ef;
-  background: radial-gradient(circle at 50% 18%, #3c2a56 0%, #1d1a36 58%, #121226 100%);
+  background: radial-gradient(circle at 50% 18%, #2a5633 0%, #1a361a 58%, #132612 100%);
   display: flex;
   flex-direction: column;
   gap: clamp(10px, 1.8vw, 16px);
@@ -15,16 +15,16 @@
 }
 
 .roomScreen--theme-sunset {
-  background: radial-gradient(circle at 50% 18%, #6d3a4b 0%, #2b1e3f 56%, #18142b 100%);
+  background: radial-gradient(circle at 50% 18%, #6d3a4b 0%, #1e3f24 56%, #142b15 100%);
 }
 .roomScreen--theme-starlight {
-  background: radial-gradient(circle at 50% 18%, #253b6e 0%, #131d3d 60%, #0b1024 100%);
+  background: radial-gradient(circle at 50% 18%, #366e25 0%, #1b3d13 60%, #0f240b 100%);
 }
 .roomScreen--theme-orchard {
-  background: radial-gradient(circle at 50% 18%, #2c614c 0%, #1a3a35 58%, #102424 100%);
+  background: radial-gradient(circle at 50% 18%, #2c614c 0%, #313a1a 58%, #1d2410 100%);
 }
 .roomScreen--theme-royal {
-  background: radial-gradient(circle at 50% 18%, #542d7c 0%, #261646 58%, #140d29 100%);
+  background: radial-gradient(circle at 50% 18%, #7c452d 0%, #16461d 58%, #0d2910 100%);
 }
 
 .roomTopBar {
@@ -71,7 +71,7 @@
   border-radius: 999px;
   font-weight: 800;
   font-size: 0.95rem;
-  background: rgba(15, 22, 42, 0.55);
+  background: rgba(21, 42, 15, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
@@ -81,8 +81,8 @@
 }
 
 .roomCurrency--gem {
-  color: #8ce9f5;
-  border-color: rgba(56, 198, 217, 0.45);
+  color: #c8f58c;
+  border-color: rgba(148, 217, 56, 0.45);
 }
 
 .roomNavBtn {
@@ -107,7 +107,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 12px;
-  background: rgba(16, 22, 44, 0.45);
+  background: rgba(21, 44, 16, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 18px;
   padding: 12px 16px;
@@ -154,7 +154,7 @@
   min-height: clamp(230px, 34vh, 330px);
   border-radius: 26px;
   padding: 20px 16px 22px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 20, 42, 0.42) 66%, rgba(88, 56, 42, 0.45) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(20, 42, 16, 0.42) 66%, rgba(88, 56, 42, 0.45) 100%);
   border: 1px solid rgba(255, 255, 255, 0.15);
   display: flex;
   flex-direction: column;
@@ -187,7 +187,7 @@
   z-index: 2;
   max-width: 460px;
   background: rgba(255, 250, 238, 0.96);
-  color: #241d35;
+  color: #1d3520;
   padding: 10px 16px;
   border-radius: 20px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
@@ -291,7 +291,7 @@
   padding: 10px 8px;
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(22, 30, 56, 0.72);
+  background: rgba(28, 56, 22, 0.72);
   color: #fff;
   font: inherit;
   cursor: pointer;
@@ -314,7 +314,7 @@
 }
 
 .roomDrawer {
-  background: rgba(16, 22, 44, 0.85);
+  background: rgba(21, 44, 16, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 22px;
   padding: 16px;
@@ -361,8 +361,8 @@
 }
 
 .roomCard.is-placed {
-  border-color: #7bead6;
-  background: rgba(123, 234, 214, 0.12);
+  border-color: #ccea7b;
+  background: rgba(204, 234, 123, 0.12);
 }
 
 .roomCard__meta {
@@ -560,7 +560,7 @@
 }
 
 .roomGoals {
-  background: rgba(16, 22, 44, 0.55);
+  background: rgba(21, 44, 16, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 18px;
   padding: 14px 16px;
@@ -668,7 +668,7 @@
   padding: 6px 10px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(16, 22, 44, 0.58);
+  background: rgba(21, 44, 16, 0.58);
   color: #fff6e5;
   font: inherit;
   font-weight: 800;
@@ -707,7 +707,7 @@
 }
 
 .roomStage--living .roomBackdrop__wall {
-  background: linear-gradient(180deg, rgba(255, 214, 153, 0.12), rgba(74, 48, 86, 0.25));
+  background: linear-gradient(180deg, rgba(255, 214, 153, 0.12), rgba(86, 63, 48, 0.25));
 }
 .roomStage--living .roomBackdrop__floor {
   background: linear-gradient(180deg, rgba(133, 84, 54, 0.52), rgba(82, 48, 30, 0.72));
@@ -722,19 +722,19 @@
 }
 
 .roomStage--bath .roomBackdrop__wall {
-  background: repeating-linear-gradient(0deg, rgba(125, 211, 252, 0.1) 0 22px, transparent 22px 44px),
-              linear-gradient(180deg, rgba(56, 189, 248, 0.2), rgba(14, 116, 144, 0.26));
+  background: repeating-linear-gradient(0deg, rgba(183, 252, 125, 0.1) 0 22px, transparent 22px 44px),
+              linear-gradient(180deg, rgba(145, 248, 56, 0.2), rgba(81, 144, 14, 0.26));
 }
 .roomStage--bath .roomBackdrop__floor {
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.26), rgba(12, 74, 110, 0.55));
+  background: linear-gradient(180deg, rgba(145, 248, 56, 0.26), rgba(54, 110, 12, 0.55));
 }
 
 .roomStage--bedroom .roomBackdrop__wall {
   background: radial-gradient(circle at 22% 24%, rgba(253, 224, 71, 0.18), transparent 36%),
-              linear-gradient(180deg, rgba(49, 46, 129, 0.36), rgba(30, 27, 75, 0.48));
+              linear-gradient(180deg, rgba(48, 129, 46, 0.36), rgba(28, 75, 27, 0.48));
 }
 .roomStage--bedroom .roomBackdrop__floor {
-  background: linear-gradient(180deg, rgba(76, 55, 118, 0.48), rgba(36, 25, 68, 0.75));
+  background: linear-gradient(180deg, rgba(55, 118, 64, 0.48), rgba(25, 68, 29, 0.75));
 }
 
 .roomStage.is-night {
@@ -755,7 +755,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fff, rgba(125, 211, 252, 0.55));
+  background: radial-gradient(circle at 30% 30%, #fff, rgba(183, 252, 125, 0.55));
   border: 1px solid rgba(255, 255, 255, 0.7);
   animation: roomBubbleRise 1.8s ease-out forwards;
 }

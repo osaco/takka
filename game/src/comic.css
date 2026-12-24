@@ -1,11 +1,11 @@
 .storyArt.story-comic {
-  --comic-ink: #252944;
+  --comic-ink: #294425;
   --comic-paper: #f7dcad;
-  --comic-hatch: #65577d;
-  --comic-close-dark: #755b91;
+  --comic-hatch: #577d5e;
+  --comic-close-dark: #916b5b;
   --comic-close-light: #d6a1b6;
-  --comic-action-dark: #455677;
-  --comic-action-light: #ab87aa;
+  --comic-action-dark: #527745;
+  --comic-action-light: #ab9b87;
   --comic-entry: 620ms;
   --comic-ease: cubic-bezier(.21, .72, .29, 1);
   height: clamp(250px, 33vw, 332px);
@@ -21,7 +21,7 @@
   gap: 5px;
   isolation: isolate;
   background: var(--comic-ink);
-  border: 1px solid #8f77a0;
+  border: 1px solid #a08577;
 }
 
 .story-comic[data-chapter='2'] {
@@ -29,17 +29,17 @@
   --comic-hatch: #8b604f;
   --comic-close-dark: #75556b;
   --comic-close-light: #e7ab81;
-  --comic-action-dark: #534164;
-  --comic-action-light: #a580a6;
+  --comic-action-dark: #644c41;
+  --comic-action-light: #a69480;
 }
 
 .story-comic[data-chapter='3'] {
   --comic-paper: #e6ebbf;
-  --comic-hatch: #4d6f73;
-  --comic-close-dark: #4e7880;
+  --comic-hatch: #63734d;
+  --comic-close-dark: #69804e;
   --comic-close-light: #a8c49b;
-  --comic-action-dark: #386875;
-  --comic-action-light: #81b4a8;
+  --comic-action-dark: #587538;
+  --comic-action-light: #a8b481;
 }
 
 .story-comic .story-comic__pane {
@@ -128,7 +128,7 @@
   background-size: 5px 5px;
   content: '';
   opacity: .39;
-  mask-image: linear-gradient(125deg, #252944, transparent 66%);
+  mask-image: linear-gradient(125deg, #294425, transparent 66%);
   pointer-events: none;
 }
 
@@ -165,7 +165,7 @@
 }
 
 .story-comic__action::after {
-  mask-image: linear-gradient(25deg, #252944, transparent 60%);
+  mask-image: linear-gradient(25deg, #294425, transparent 60%);
 }
 
 .story-comic__action .story-effect,
