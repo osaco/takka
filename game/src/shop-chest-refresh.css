@@ -1,0 +1,398 @@
+/* ==========================================================================
+   Takka 2.0 · Final Coat for Redesigned Shop, Chest Modal, Daily & Dock
+   Imported after forest-theme.css so Pins 1/2/3 redesigns render faithfully
+   without clobbering legacy theme files.
+   ========================================================================== */
+
+/* ---------- Daily Chest Card (Pin 3 azure-sky & honey-gold!) ---------- */
+.app[data-theme] .daily {
+  border: 2.5px solid #2b8be0;
+  border-bottom: 6px solid #1663b3;
+  border-radius: 26px;
+  color: #fffdf3;
+  background:
+    radial-gradient(260px 160px at 14% 50%, rgba(255, 228, 102, 0.28), transparent 72%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.05) 0 12px,
+      transparent 12px 24px
+    ),
+    linear-gradient(155deg, #2b9df5 0%, #1c7cd6 62%, #1565c0 100%);
+  box-shadow: 0 12px 26px rgba(21, 101, 192, 0.24);
+}
+.app[data-theme] .daily h2 {
+  color: #fffdf3;
+  text-shadow: 0 2px 0 rgba(12, 61, 120, 0.45);
+}
+.app[data-theme] .daily__open {
+  border: 2px solid #2b2219;
+  border-bottom: 5px solid #2b2219;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff08a 0%, #ffc41f 100%);
+  color: #3d2400;
+  text-shadow: none;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.72), 0 6px 14px rgba(10, 48, 96, 0.25);
+}
+.app[data-theme] .daily__open:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* ---------- Floating Side Shop Dock (warm boutique stall!) ---------- */
+.app[data-theme] .sideShopDock {
+  border: 2.5px solid #2b2219;
+  border-bottom-width: 6px;
+  background: linear-gradient(180deg, #fff9dd 0%, #ffe58a 100%);
+  color: #3d2400;
+  box-shadow: inset 0 2px 0 #ffffff, 0 14px 28px rgba(38, 28, 10, 0.28);
+}
+.app[data-theme] .sideShopDock:hover {
+  border-color: #2b2219;
+  background: linear-gradient(180deg, #fffdf0 0%, #ffea9c 100%);
+}
+.app[data-theme] .sideShopDock__label {
+  color: #3d2400;
+  text-shadow: none;
+}
+.app[data-theme] .sideShopDock__gems { color: #1f6b24; }
+.app[data-theme] .sideShopDock__gold { color: #8c4d00; }
+
+/* ---------- Sunlit Boutique Shop Overlay & Sheet ---------- */
+.app[data-theme] .shopOverlay {
+  background: rgba(20, 44, 18, 0.62);
+  backdrop-filter: blur(4px);
+}
+.app[data-theme] .shopSheet {
+  background:
+    radial-gradient(500px 260px at 0% 0%, #e7f4c9 0%, transparent 64%),
+    radial-gradient(420px 220px at 100% 100%, #fceac2 0%, transparent 64%),
+    #f6f2db;
+  color: #26341d;
+  border: 3px solid #2b2219;
+  border-bottom-width: 7px;
+  border-radius: 28px;
+  box-shadow: 0 26px 64px rgba(14, 30, 10, 0.45);
+}
+.app[data-theme] .shopSheet--drawer {
+  border-radius: 0 28px 28px 0;
+  border-inline-end: 0;
+  border-bottom-width: 3px;
+}
+.app[data-theme] .shopSheet--inline {
+  border-width: 2.5px;
+  border-bottom-width: 6px;
+  box-shadow: 0 10px 24px rgba(34, 62, 22, 0.14);
+}
+.app[data-theme] .shopBody,
+.app[data-theme] .shopCatalog,
+.app[data-theme] .shopTabs,
+.app[data-theme] .shopCats,
+.app[data-theme] .shopGrid,
+.app[data-theme] .questList,
+.app[data-theme] .shopHeroPreview,
+.app[data-theme] .shopHeader {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.app[data-theme] .shopBody {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.app[data-theme] .shopSheet {
+  width: min(100%, 720px);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+.app[data-theme] .shopSheet--drawer {
+  width: min(100vw, 540px);
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+.app[data-theme] .shopSheet--drawer .shopGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.app[data-theme] .questCard {
+  background: #fffdf4;
+  border: 2px solid #d4d9bd;
+  border-bottom-width: 5px;
+  color: #26361c;
+}
+.app[data-theme] .questCard.ready {
+  border-color: #4db83d;
+  background: linear-gradient(135deg, #f8fff0 0%, #e7f9d4 100%);
+}
+.app[data-theme] .questCard.done {
+  opacity: 0.72;
+  background: #f2f2e4;
+}
+.app[data-theme] .questCard .questInfo small {
+  color: #4f6340;
+}
+.app[data-theme] .weeklyChestCard {
+  background:
+    radial-gradient(240px 140px at 88% 50%, rgba(255, 228, 102, 0.34), transparent 72%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.05) 0 12px,
+      transparent 12px 24px
+    ),
+    linear-gradient(135deg, #2fb861 0%, #1b8a46 100%);
+  border: 2.5px solid #145c30;
+  border-bottom-width: 6px;
+  border-bottom-color: #0e4523;
+  color: #fffdf3;
+}
+.app[data-theme] .weeklyChestCard.ready {
+  border-color: #ffd43b;
+  box-shadow: 0 8px 22px rgba(255, 212, 59, 0.32);
+}
+.app[data-theme] .weeklyChestCard .questInfo strong {
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(10, 56, 26, 0.45);
+}
+.app[data-theme] .weeklyChestCard .questInfo small {
+  color: #f4ffe8 !important;
+  font-weight: 800;
+}
+.app[data-theme] .weeklyChestCard .questBar {
+  background: rgba(0, 0, 0, 0.24);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.app[data-theme] .weeklyChestCard .questClaimBtn:disabled {
+  background: rgba(255, 255, 255, 0.24);
+  color: #eefce8;
+  border-color: rgba(255, 255, 255, 0.45);
+  opacity: 1;
+}
+.app[data-theme] .streakPill {
+  background: #fffdf4;
+  border: 2px solid #d4d9bd;
+  border-bottom-width: 4px;
+  color: #26361c;
+}
+.app[data-theme] .streakPill.ready {
+  border-color: #4db83d;
+  background: #eefce0;
+}
+.app[data-theme] .questSubheading {
+  color: #215722;
+}
+.app[data-theme] .shopHeader {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.09) 0 24px,
+      transparent 24px 48px
+    ),
+    linear-gradient(180deg, #3c9c3d 0%, #2b7a2f 100%);
+  color: #fffdf3;
+  border-bottom: 5px solid #e6a817;
+}
+.app[data-theme] .shopHeader h2 {
+  color: #fffdf3;
+  text-shadow: 0 2px 0 rgba(16, 56, 18, 0.45);
+}
+.app[data-theme] .shopHeader small {
+  color: #fff0a8;
+  font-weight: 800;
+}
+.app[data-theme] .shopClose {
+  border: 2.5px solid #2b2219;
+  border-bottom-width: 4px;
+  background: #ff6961;
+  color: #fff;
+}
+.app[data-theme] .shopClose:hover {
+  background: #ff524a;
+}
+
+/* ---------- Hero Podium ---------- */
+.app[data-theme] .shopHeroPreview {
+  background:
+    radial-gradient(180px 110px at 88% 50%, #dff5c8 0%, transparent 72%),
+    linear-gradient(135deg, #fffdf4 0%, #f1f7df 100%);
+  border: 2.5px solid #8eb868;
+  border-bottom-width: 5px;
+}
+.app[data-theme] .shopHeroPreview__lvl small { color: #5b6d4e; }
+.app[data-theme] .shopBoostPills span {
+  background: #eaf1d5;
+  color: #364e24;
+  border: 1.5px solid #c9d9a7;
+}
+.app[data-theme] .shopBoostPills .boostActive {
+  background: #d5f5b8;
+  border-color: #5ca834;
+  color: #1b5916;
+}
+
+/* ---------- Tabs & Category Rail ---------- */
+.app[data-theme] .shopTabs {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.app[data-theme] .shopTabs button {
+  background: #fffdf4;
+  color: #3b4b2d;
+  border: 2px solid #c6ccb0;
+  border-bottom-width: 5px;
+  border-radius: 16px;
+  box-shadow: none;
+}
+.app[data-theme] .shopTabs button:hover:not([aria-selected="true"]) {
+  background: #fff9e6;
+  border-color: #b7be9c;
+}
+.app[data-theme] .shopTabs button[aria-selected="true"] {
+  background: linear-gradient(180deg, #fff099 0%, #ffc928 100%);
+  color: #3d2400;
+  border: 2px solid #2b2219;
+  border-bottom-width: 5px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 4px 10px rgba(217, 154, 18, 0.25);
+  text-shadow: none;
+}
+.app[data-theme] .shopCats button {
+  background: #fffdf5;
+  color: #3b4f2b;
+  border: 2px solid #c9d1b3;
+  border-bottom-width: 4px;
+  border-radius: 999px;
+}
+.app[data-theme] .shopCats button:hover:not([aria-pressed="true"]) {
+  background: #f0f9e2;
+  border-color: #a9c480;
+}
+.app[data-theme] .shopCats button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #4cb848 0%, #318a33 100%);
+  color: #fffdf3;
+  border: 2px solid #1f5c21;
+  border-bottom-width: 4px;
+  box-shadow: 0 4px 10px rgba(49, 138, 51, 0.22);
+}
+
+/* ---------- Shop Item Cards ---------- */
+.app[data-theme] .shopItem {
+  background: #fffdf4;
+  border: 2.5px solid #d4d8bc;
+  border-bottom-width: 6px;
+  border-radius: 22px;
+  color: #2b3820;
+  box-shadow: inset 0 2px 0 #ffffff, 0 6px 14px rgba(43, 56, 32, 0.08);
+}
+.app[data-theme] .shopItem p { color: #5a6949; }
+.app[data-theme] .shopItem.rarity--rare {
+  border-color: #4aa8eb;
+  background: linear-gradient(180deg, #f7fcff 0%, #eaf6ff 100%);
+}
+.app[data-theme] .shopItem.rarity--epic {
+  border-color: #9c6bf5;
+  background: linear-gradient(180deg, #fcf9ff 0%, #f1e9ff 100%);
+}
+.app[data-theme] .shopItem.rarity--legendary {
+  border-color: #e69d12;
+  background: linear-gradient(180deg, #fffdf0 0%, #fff0b8 100%);
+  box-shadow: inset 0 2px 0 #ffffff, 0 8px 20px rgba(230, 157, 18, 0.22);
+}
+.app[data-theme] .shopItem.equipped {
+  border-color: #2e9a34;
+  box-shadow: inset 0 2px 0 #ffffff, 0 0 0 3px rgba(76, 184, 72, 0.25), 0 8px 18px rgba(46, 154, 52, 0.18);
+}
+.app[data-theme] .shopIcon {
+  width: 82px;
+  height: 82px;
+  border-radius: 20px;
+  border: 2px solid rgba(43, 34, 25, 0.12);
+}
+.app[data-theme] .shopItem .shopBuyBtn {
+  border: 2px solid #2b2219;
+  border-bottom-width: 5px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffeb73 0%, #ffc21f 100%);
+  color: #3b2300;
+  text-shadow: none;
+}
+.app[data-theme] .shopItem .shopBuyBtn.is-owned {
+  background: linear-gradient(180deg, #74d9ff 0%, #2697f0 100%);
+  color: #0b2c4f;
+}
+.app[data-theme] .shopItem .shopBuyBtn.is-equipped {
+  background: linear-gradient(180deg, #7de368 0%, #3aa839 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(16, 62, 16, 0.45);
+}
+.app[data-theme] .shopItem .shopBuyBtn:disabled {
+  background: #e4e4d6;
+  color: #7c826e;
+  border-color: #b5b9a6;
+  border-bottom-width: 3px;
+}
+
+/* ---------- Pin-3 Chest Modal (Azure-Sky & Radiant Emerald!) ---------- */
+.app[data-theme] .chestOverlay {
+  background: rgba(12, 34, 62, 0.72);
+  backdrop-filter: blur(5px);
+}
+.app[data-theme] .chestModal {
+  border: 4px solid #fffdf3;
+  border-radius: 32px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.055) 0 18px,
+      transparent 18px 36px
+    ),
+    radial-gradient(circle at 50% 44%, #7ed4ff 0%, #48b8fc 56%, #2993e8 100%);
+  box-shadow: 0 10px 0 #1b70ba, 0 28px 60px rgba(8, 28, 56, 0.55);
+  color: #ffffff;
+}
+.app[data-theme] .chestOverlay.is-weekly .chestModal {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.055) 0 18px,
+      transparent 18px 36px
+    ),
+    radial-gradient(circle at 50% 44%, #6ce897 0%, #2eb861 56%, #188a45 100%);
+  box-shadow: 0 10px 0 #126131, 0 28px 60px rgba(6, 36, 18, 0.55);
+}
+.app[data-theme] .chestRays {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 244, 158, 0.28) 0deg 14deg,
+    transparent 14deg 28deg
+  );
+}
+.app[data-theme] .chestKicker { color: #eef9ff; }
+.app[data-theme] .chestModal h2 {
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(12, 61, 120, 0.45);
+}
+.app[data-theme] .chestRewardCard {
+  background: #fffdf3;
+  border: 2.5px solid #ffd43b;
+  border-bottom-width: 5px;
+  border-bottom-color: #d99500;
+  color: #2b3820;
+}
+.app[data-theme] .chestRewardCard strong { color: #b86800; }
+.app[data-theme] .chestRewardCard span { color: #4b5c3e; }
+.app[data-theme] .chestActionBtn {
+  border: 2.5px solid #2b2219;
+  border-bottom-width: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff08a 0%, #ffc41f 100%);
+  color: #3d2400;
+  text-shadow: none;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.75), 0 8px 18px rgba(10, 48, 96, 0.28);
+}
+
+@media (max-width: 720px) {
+  .app[data-theme] .shopSheet--drawer { border-radius: 0; }
+}
