@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { playSfx } from './audio-director'
+import { playCompanionVoice, playSfx } from './audio-director'
+import { Character } from './Character'
 import { SHOP_ITEMS } from './gems-store'
 import type { EconomyState } from './gems-store'
 import type { Settings } from './store'
@@ -12,6 +13,9 @@ type ColoringPage = {
 
 const COLORING_PAGES: ColoringPage[] = [
   { id: 'draw-starter-lantern', title: 'فانوس الوادي (مجانية)', free: true },
+  { id: 'draw-olive-harvest', title: 'موسم قطاف الزيتون (مجانية)', free: true },
+  { id: 'draw-souq-arch', title: 'قوس السوق القديم (مجانية)', free: true },
+  { id: 'draw-orange-fountain', title: 'نافورة بيارة البرتقال (مجانية)', free: true },
   { id: 'draw-mowja-bridge', title: 'لوحة جسر البلّور' },
   { id: 'draw-nuqta-library', title: 'لوحة مكتبة الفوانيس' },
   { id: 'draw-addoud-garden', title: 'لوحة بستان السحاب' },
@@ -65,6 +69,8 @@ export function DrawingNotebook({
   const [selectedColor, setSelectedColor] = useState(swatches[0])
   const [pageId, setPageId] = useState<string>('draw-starter-lantern')
   const [fillsByPage, setFillsByPage] = useState<Record<string, Record<string, string>>>(() => loadColorMap(profileId))
+  const [aamerCheering, setAamerCheering] = useState(false)
+  const [celebratedPages, setCelebratedPages] = useState<Record<string, boolean>>({})
 
   useEffect(() => {
     setFillsByPage(loadColorMap(profileId))
@@ -75,19 +81,32 @@ export function DrawingNotebook({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paletteId])
 
+  useEffect(() => {
+    if (!aamerCheering) return
+    const timer = window.setTimeout(() => setAamerCheering(false), 1800)
+    return () => window.clearTimeout(timer)
+  }, [aamerCheering])
+
   const pageFills = fillsByPage[pageId] ?? {}
   const fillFor = (region: string, fallback = '#f8f4ea') => pageFills[region] ?? fallback
 
+  function greetAamer() {
+    setAamerCheering(true)
+    playCompanionVoice('aamer', 'hi', settings)
+  }
+
   function paint(region: string) {
     playSfx('tap', settings)
-    setFillsByPage(prev => {
-      const next = {
-        ...prev,
-        [pageId]: { ...(prev[pageId] ?? {}), [region]: selectedColor },
-      }
-      saveColorMap(profileId, next)
-      return next
-    })
+    const prevPageMap = fillsByPage[pageId] ?? {}
+    const nextPageMap = { ...prevPageMap, [region]: selectedColor }
+    const next = { ...fillsByPage, [pageId]: nextPageMap }
+    setFillsByPage(next)
+    saveColorMap(profileId, next)
+    if (!celebratedPages[pageId] && Object.keys(nextPageMap).length >= 5) {
+      setCelebratedPages(prev => ({ ...prev, [pageId]: true }))
+      setAamerCheering(true)
+      playCompanionVoice('aamer', 'win', settings)
+    }
   }
 
   function resetPage() {
@@ -105,9 +124,35 @@ export function DrawingNotebook({
   return (
     <div className="modeCard drawingCard" dir="rtl">
       <div className="modeHead">
-        <div>
-          <small>دفتر التلوين التفاعلي · أوفلاين بالكامل</small>
-          <h3>{activePage.title}</h3>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={greetAamer}
+            aria-label="تحية عامر الفنان"
+            title="اضغط لسماع عامر"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '4px 10px 4px 12px',
+              borderRadius: '999px',
+              border: '1.5px solid rgba(217, 161, 91, 0.55)',
+              background: 'rgba(255, 248, 232, 0.92)',
+              cursor: 'pointer',
+              color: '#3f2e1d',
+              fontWeight: 700,
+              fontSize: '0.82rem',
+            }}
+          >
+            <span style={{ width: '42px', height: '38px', display: 'inline-flex', flexShrink: 0 }}>
+              <Character hero="aamer" pose={aamerCheering ? 'celebrating' : 'happy'} talking={aamerCheering} />
+            </span>
+            <span>{aamerCheering ? 'أبدعت بالألوان!' : 'عامر · لوّن بذوقك'}</span>
+          </button>
+          <div>
+            <small>دفتر التلوين التفاعلي · 8 لوحات أوفلاين</small>
+            <h3>{activePage.title}</h3>
+          </div>
         </div>
         <div className="drawingHeadActions">
           {isPageUnlocked && (
@@ -225,7 +270,48 @@ export function DrawingNotebook({
               </>
             )}
 
-            {/* Scene 2: Mowja Crystal Bridge */}
+            {/* Scene 2 (Free): Olive Harvest Terraces */}
+            {pageId === 'draw-olive-harvest' && (
+              <>
+                <path d="M0 140 Q120 118 240 138 T360 134 V220 H0 Z" fill={fillFor('terrace-back', '#ecfdf5')} stroke="#2d3748" strokeWidth="2.5" onClick={() => paint('terrace-back')} />
+                <path d="M0 168 Q180 146 360 170 V220 H0 Z" fill={fillFor('terrace-front', '#f5ebe0')} stroke="#2d3748" strokeWidth="2.5" onClick={() => paint('terrace-front')} />
+                <path d="M108 170 Q114 134 106 112 L128 112 Q122 136 130 170 Z" fill={fillFor('olive-trunk', '#ede0d4')} stroke="#2d3748" strokeWidth="2.5" onClick={() => paint('olive-trunk')} />
+                <ellipse cx="118" cy="86" rx="54" ry="36" fill={fillFor('olive-canopy', '#f0fdf4')} stroke="#2d3748" strokeWidth="2.5" onClick={() => paint('olive-canopy')} />
+                <path d="M214 148 H274 L264 186 H224 Z" fill={fillFor('basket', '#fff5e4')} stroke="#2d3748" strokeWidth="2.5" onClick={() => paint('basket')} />
+                <circle cx="232" cy="144" r="7" fill={fillFor('olive-1', '#e8f5e9')} stroke="#2d3748" strokeWidth="2" onClick={() => paint('olive-1')} />
+                <circle cx="246" cy="140" r="7" fill={fillFor('olive-2', '#e8f5e9')} stroke="#2d3748" strokeWidth="2" onClick={() => paint('olive-2')} />
+                <circle cx="258" cy="145" r="7" fill={fillFor('olive-3', '#e8f5e9')} stroke="#2d3748" strokeWidth="2" onClick={() => paint('olive-3')} />
+              </>
+            )}
+
+            {/* Scene 3 (Free): Old Souq Stone Arch */}
+            {pageId === 'draw-souq-arch' && (
+              <>
+                <rect x="0" y="156" width="360" height="64" fill={fillFor('cobbles', '#f5ebe0')} stroke="#2d3748" strokeWidth="2" onClick={() => paint('cobbles')} />
+                <rect x="44" y="42" width="272" height="122" rx="6" fill={fillFor('stone-wall', '#fff8eb')} stroke="#2d3748" strokeWidth="2.5" onClick={() => paint('stone-wall')} />
+                <path d="M124 164 V104 Q180 56 236 104 V164 Z" fill={fillFor('arch-opening', '#e0f2fe')} stroke="#2d3748" strokeWidth="3" onClick={() => paint('arch-opening')} />
+                <path d="M164 84 H196 L202 104 L180 116 L158 104 Z" fill={fillFor('souq-lantern', '#fffbe6')} stroke="#2d3748" strokeWidth="2.2" onClick={() => paint('souq-lantern')} />
+                <rect x="64" y="122" width="44" height="42" rx="4" fill={fillFor('stall-left', '#fee2e2')} stroke="#2d3748" strokeWidth="2.2" onClick={() => paint('stall-left')} />
+                <rect x="252" y="122" width="44" height="42" rx="4" fill={fillFor('stall-right', '#fef3c7')} stroke="#2d3748" strokeWidth="2.2" onClick={() => paint('stall-right')} />
+              </>
+            )}
+
+            {/* Scene 4 (Free): Orange Grove Fountain */}
+            {pageId === 'draw-orange-fountain' && (
+              <>
+                <rect x="0" y="148" width="360" height="72" fill={fillFor('courtyard', '#f5ebe0')} stroke="#2d3748" strokeWidth="2" onClick={() => paint('courtyard')} />
+                <path d="M108 164 H252 L240 192 H120 Z" fill={fillFor('basin', '#fff8eb')} stroke="#2d3748" strokeWidth="2.5" onClick={() => paint('basin')} />
+                <ellipse cx="180" cy="164" rx="64" ry="12" fill={fillFor('water', '#e0f2fe')} stroke="#2d3748" strokeWidth="2.2" onClick={() => paint('water')} />
+                <rect x="168" y="116" width="24" height="46" rx="6" fill={fillFor('pillar', '#fff')} stroke="#2d3748" strokeWidth="2.2" onClick={() => paint('pillar')} />
+                <path d="M148 116 Q180 86 212 116 Z" fill={fillFor('splash', '#e0f2fe')} stroke="#2d3748" strokeWidth="2.2" onClick={() => paint('splash')} />
+                <circle cx="66" cy="108" r="32" fill={fillFor('orange-tree-left', '#ecfdf5')} stroke="#2d3748" strokeWidth="2.2" onClick={() => paint('orange-tree-left')} />
+                <circle cx="62" cy="104" r="7" fill={fillFor('orange-1', '#ffedd5')} stroke="#2d3748" strokeWidth="1.8" onClick={() => paint('orange-1')} />
+                <circle cx="294" cy="108" r="32" fill={fillFor('orange-tree-right', '#ecfdf5')} stroke="#2d3748" strokeWidth="2.2" onClick={() => paint('orange-tree-right')} />
+                <circle cx="296" cy="106" r="7" fill={fillFor('orange-2', '#ffedd5')} stroke="#2d3748" strokeWidth="1.8" onClick={() => paint('orange-2')} />
+              </>
+            )}
+
+            {/* Scene 5: Mowja Crystal Bridge */}
             {pageId === 'draw-mowja-bridge' && (
               <>
                 <rect x="0" y="145" width="360" height="75" fill={fillFor('river', '#e0f2fe')} stroke="#2d3748" strokeWidth="2" onClick={() => paint('river')} />
@@ -235,7 +321,7 @@ export function DrawingNotebook({
               </>
             )}
 
-            {/* Scene 3: Nuqta Library */}
+            {/* Scene 6: Nuqta Library */}
             {pageId === 'draw-nuqta-library' && (
               <>
                 <rect x="0" y="145" width="360" height="75" fill={fillFor('floor', '#f5ebe0')} stroke="#2d3748" strokeWidth="2" onClick={() => paint('floor')} />
@@ -247,7 +333,7 @@ export function DrawingNotebook({
               </>
             )}
 
-            {/* Scene 4: Addoud Olive Garden */}
+            {/* Scene 7: Addoud Olive Garden */}
             {pageId === 'draw-addoud-garden' && (
               <>
                 <path d="M0 150 Q120 120 240 150 T360 145 V220 H0 Z" fill={fillFor('hill', '#ecfdf5')} stroke="#2d3748" strokeWidth="2.5" onClick={() => paint('hill')} />
@@ -258,7 +344,7 @@ export function DrawingNotebook({
               </>
             )}
 
-            {/* Scene 5: Coastal Lighthouse */}
+            {/* Scene 8: Coastal Lighthouse */}
             {pageId === 'draw-coastal-lighthouse' && (
               <>
                 <path d="M0 152 Q90 136 180 152 T360 152 V220 H0 Z" fill={fillFor('sea', '#e0f2fe')} stroke="#2d3748" strokeWidth="2.5" onClick={() => paint('sea')} />
