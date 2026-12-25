@@ -31,7 +31,7 @@ export type BusGainState = {
 export function computeBusGains(
   settings: Settings,
   opts: {
-    track: 'theme' | 'valley' | 'none'
+    track: 'theme' | 'valley' | 'room' | 'minigames' | 'none'
     speaking: boolean
     englishListening?: boolean
   },
@@ -48,7 +48,7 @@ export function computeBusGains(
   const voiceDuck = opts.speaking ? 0.22 : 1
   const listeningDuck = opts.englishListening ? 0.05 : 1
   const musicDuck = Math.min(voiceDuck, listeningDuck)
-  const trackFactor = opts.track === 'theme' ? 0.85 : opts.track === 'valley' ? 0.45 : 0
+  const trackFactor = opts.track === 'theme' ? 0.85 : opts.track === 'valley' ? 0.45 : opts.track === 'room' ? 0.38 : opts.track === 'minigames' ? 0.42 : 0
 
   return {
     voice: voiceBase,

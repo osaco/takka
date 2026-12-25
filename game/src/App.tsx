@@ -310,7 +310,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    setAdaptiveMusicState(activeChapter,intensity,setting)
    setEnglishListeningMode(isEnglishListening,setting)
    setThemeOn(false)
-   syncMusic('valley',setting)
+   syncMusic(screen==='room'?'room':'valley',setting)
  },[screen,a?.phase,a?.applied,a?.index,scene?.audio,scene?.role,streak,l?.chapter,stage.chapter,setting.muted,setting.quiet,setting.music])
 
  const homeTags=buildDialogueTags({learning:state,economy,stages,lessons,day,dueCount:due.length,profileId:profile.id})

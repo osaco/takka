@@ -33,4 +33,10 @@ describe('local voiced stories',()=>{
       expect(statSync(new URL('../public/audio/voice/'+clip+'.mp3',import.meta.url)).size).toBeGreaterThan(1000)
     }
   })
+  it('includes Mowja room music loop and all 10 stage cutscene voice clips',()=>{
+    expect(statSync(new URL('../public/audio/music/room-loop.mp3',import.meta.url)).size).toBeGreaterThan(10000)
+    for(let i=0;i<10;i++){
+      expect(statSync(new URL(`../public/audio/voice/cutscene-stage-${i}.mp3`,import.meta.url)).size).toBeGreaterThan(1000)
+    }
+  })
 })

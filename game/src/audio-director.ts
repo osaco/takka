@@ -134,6 +134,16 @@ export type GirlVoiceId =
   | 'shop-buy'
   | 'quest-claim'
   | 'cutscene-stage-clear'
+  | 'cutscene-stage-0'
+  | 'cutscene-stage-1'
+  | 'cutscene-stage-2'
+  | 'cutscene-stage-3'
+  | 'cutscene-stage-4'
+  | 'cutscene-stage-5'
+  | 'cutscene-stage-6'
+  | 'cutscene-stage-7'
+  | 'cutscene-stage-8'
+  | 'cutscene-stage-9'
   | 'rhythm-bayt'
   | 'rhythm-qamar'
   | 'rhythm-zaytun'
@@ -154,7 +164,7 @@ export type GirlVoiceId =
   | `story-${VoicedLessonId}`
   | `consequence-${VoicedLessonId}`
 
-export type MusicTrack = 'theme' | 'valley' | 'none'
+export type MusicTrack = 'theme' | 'valley' | 'room' | 'none'
 
 const VOICED_SET = new Set<string>(VOICED_STORY_LESSONS)
 const FEEDBACK_SFX = new Set<SfxName>([
@@ -453,9 +463,13 @@ export function syncMusic(track: MusicTrack, settings: Settings) {
     return
   }
   stopMusic()
-  const file = track === 'theme' ? 'audio/music/theme.mp3' : 'audio/music/valley-loop.mp3'
+  const file = track === 'theme'
+    ? 'audio/music/theme.mp3'
+    : track === 'room'
+      ? 'audio/music/room-loop.mp3'
+      : 'audio/music/valley-loop.mp3'
   const player = new Audio(audioUrl(file))
-  player.loop = track === 'valley'
+  player.loop = track === 'valley' || track === 'room'
   player.volume = 0
   player.onended = () => {
     if (musicEl === player && track === 'theme') {
@@ -682,4 +696,12 @@ export function playMowjaHouseVoice(kind: MowjaHouseVoiceKind, settings: Setting
   mowjaHouseCounters[kind] = idx + 1
   stopGirlVoice(settings)
   void playGirlVoice(clips[idx], settings)
+}
+
+/** Returns the dedicated Arabic cutscene celebration clip for stages 0..9, with fallback. */
+export function stageCutsceneVoiceId(stageIndex: number): GirlVoiceId {
+  if (stageIndex >= 0 && stageIndex <= 9) {
+    return `cutscene-stage-${stageIndex}` as GirlVoiceId
+  }
+  return 'cutscene-stage-clear'
 }
