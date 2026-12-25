@@ -39,4 +39,15 @@ describe('local voiced stories',()=>{
       expect(statSync(new URL(`../public/audio/voice/cutscene-stage-${i}.mp3`,import.meta.url)).size).toBeGreaterThan(1000)
     }
   })
+  it('includes minigames music loop and 6 companion character voice clips',()=>{
+    expect(statSync(new URL('../public/audio/music/minigames-loop.mp3',import.meta.url)).size).toBeGreaterThan(10000)
+    const clips=[
+      'companion-addoud-hi','companion-addoud-win',
+      'companion-nuqta-hi','companion-nuqta-win',
+      'companion-aamer-hi','companion-aamer-win',
+    ]
+    for(const clip of clips){
+      expect(statSync(new URL('../public/audio/voice/'+clip+'.mp3',import.meta.url)).size).toBeGreaterThan(1000)
+    }
+  })
 })

@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {Character} from './Art'
-import {playCrystalCount,playGirlVoice,playSfx,speakArabicPrompt,stopGirlVoice,subscribeSpeaking} from './audio-director'
+import {playCompanionVoice,playCrystalCount,playGirlVoice,playSfx,speakArabicPrompt,stopGirlVoice,subscribeSpeaking} from './audio-director'
 import type {GirlVoiceId} from './audio-director'
 import {DrawingNotebook} from './DrawingNotebook'
 import type {EconomyState} from './gems-store'
@@ -326,6 +326,7 @@ function QuickSprint({settings,onWin}:{settings:Settings;onWin?:()=>void}){
     if(idx+1>=sprintQuestions.length){
       setFinished(true)
       playSfx('stage-stamp',settings)
+      playCompanionVoice('addoud','win',settings)
       onWin?.()
     }else{
       setIdx(idx+1)

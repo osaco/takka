@@ -161,10 +161,16 @@ export type GirlVoiceId =
   | 'mowja-sleep-yawn'
   | 'mowja-wake-up'
   | 'mowja-decor-love'
+  | 'companion-addoud-hi'
+  | 'companion-addoud-win'
+  | 'companion-nuqta-hi'
+  | 'companion-nuqta-win'
+  | 'companion-aamer-hi'
+  | 'companion-aamer-win'
   | `story-${VoicedLessonId}`
   | `consequence-${VoicedLessonId}`
 
-export type MusicTrack = 'theme' | 'valley' | 'room' | 'none'
+export type MusicTrack = 'theme' | 'valley' | 'room' | 'minigames' | 'none'
 
 const VOICED_SET = new Set<string>(VOICED_STORY_LESSONS)
 const FEEDBACK_SFX = new Set<SfxName>([
@@ -467,9 +473,11 @@ export function syncMusic(track: MusicTrack, settings: Settings) {
     ? 'audio/music/theme.mp3'
     : track === 'room'
       ? 'audio/music/room-loop.mp3'
-      : 'audio/music/valley-loop.mp3'
+      : track === 'minigames'
+        ? 'audio/music/minigames-loop.mp3'
+        : 'audio/music/valley-loop.mp3'
   const player = new Audio(audioUrl(file))
-  player.loop = track === 'valley' || track === 'room'
+  player.loop = track === 'valley' || track === 'room' || track === 'minigames'
   player.volume = 0
   player.onended = () => {
     if (musicEl === player && track === 'theme') {
@@ -704,4 +712,15 @@ export function stageCutsceneVoiceId(stageIndex: number): GirlVoiceId {
     return `cutscene-stage-${stageIndex}` as GirlVoiceId
   }
   return 'cutscene-stage-clear'
+}
+
+/** Plays a character-specific greeting or win cheer for Addoud, Nuqta, or Aamer. */
+export function playCompanionVoice(
+  hero: 'addoud' | 'nuqta' | 'aamer',
+  kind: 'hi' | 'win',
+  settings: Settings,
+): void {
+  if (settings.muted || settings.quiet) return
+  stopGirlVoice(settings)
+  void playGirlVoice(`companion-${hero}-${kind}` as GirlVoiceId, settings)
 }

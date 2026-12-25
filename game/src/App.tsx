@@ -301,7 +301,9 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    if(screen==='family'){setEnglishListeningMode(false,setting);stopMusic();setThemeOn(false);return}
    if(screen==='home'){
      setEnglishListeningMode(false,setting)
-     if(!isThemePlaying()){stopMusic();setThemeOn(false)}
+     if(homeTab==='workshops'){
+       if(!isThemePlaying())syncMusic('minigames',setting)
+     }else if(!isThemePlaying()){stopMusic();setThemeOn(false)}
      return
    }
    const isEnglishListening=(screen==='play'||screen==='schoolPlay')&&a?.phase==='activity'&&Boolean(scene?.audio?.startsWith('en.'))
@@ -311,7 +313,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    setEnglishListeningMode(isEnglishListening,setting)
    setThemeOn(false)
    syncMusic(screen==='room'?'room':'valley',setting)
- },[screen,a?.phase,a?.applied,a?.index,scene?.audio,scene?.role,streak,l?.chapter,stage.chapter,setting.muted,setting.quiet,setting.music])
+ },[screen,homeTab,a?.phase,a?.applied,a?.index,scene?.audio,scene?.role,streak,l?.chapter,stage.chapter,setting.muted,setting.quiet,setting.music])
 
  const homeTags=buildDialogueTags({learning:state,economy,stages,lessons,day,dueCount:due.length,profileId:profile.id})
  const homeDialogue=resolveDialogue('home.greeting',homeTags,{count:due.length||done,lesson:l?.title??''})
