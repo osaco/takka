@@ -141,6 +141,16 @@ export type GirlVoiceId =
   | 'rhythm-madrasa'
   | 'rhythm-burtuqal'
   | 'rhythm-minara'
+  | 'mowja-welcome-home'
+  | 'mowja-eat-yum'
+  | 'mowja-eat-happy'
+  | 'mowja-tickle-1'
+  | 'mowja-tickle-2'
+  | 'mowja-bath-splash'
+  | 'mowja-bath-clean'
+  | 'mowja-sleep-yawn'
+  | 'mowja-wake-up'
+  | 'mowja-decor-love'
   | `story-${VoicedLessonId}`
   | `consequence-${VoicedLessonId}`
 
@@ -646,4 +656,30 @@ export function playSfx(name: SfxName, settings: Settings, opts?: { streak?: num
 export function playCrystalCount(step: number, settings: Settings) {
   const clamped = Math.min(5, Math.max(1, step)) as 1 | 2 | 3 | 4 | 5
   playSfx(`crystal-${clamped}`, settings)
+}
+
+export type MowjaHouseVoiceKind = 'welcome' | 'eat' | 'tickle' | 'bath' | 'sleep' | 'wake' | 'decor'
+
+const mowjaHouseCounters: Record<string, number> = {}
+const MOWJA_HOUSE_CLIPS: Record<MowjaHouseVoiceKind, readonly GirlVoiceId[]> = {
+  welcome: ['mowja-welcome-home'],
+  eat: ['mowja-eat-yum', 'mowja-eat-happy'],
+  tickle: ['mowja-tickle-1', 'mowja-tickle-2'],
+  bath: ['mowja-bath-splash', 'mowja-bath-clean'],
+  sleep: ['mowja-sleep-yawn'],
+  wake: ['mowja-wake-up'],
+  decor: ['mowja-decor-love'],
+}
+
+/**
+ * Deterministic, anti-overlap living Arabic voice clips for Mowja in her 4-room house.
+ * Respects muted/quiet settings and automatically ducks background music.
+ */
+export function playMowjaHouseVoice(kind: MowjaHouseVoiceKind, settings: Settings): void {
+  if (settings.muted || settings.quiet) return
+  const clips = MOWJA_HOUSE_CLIPS[kind]
+  const idx = (mowjaHouseCounters[kind] ?? 0) % clips.length
+  mowjaHouseCounters[kind] = idx + 1
+  stopGirlVoice(settings)
+  void playGirlVoice(clips[idx], settings)
 }

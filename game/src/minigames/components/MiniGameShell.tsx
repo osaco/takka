@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Icon } from '../../Icon'
-import { playSfx } from '../../audio-director'
+import { playSfx, speakArabicPrompt, stopGirlVoice } from '../../audio-director'
+import { stopVoice } from '../../voice'
 import type { Settings } from '../../store'
 import type { MiniGameLevel } from '../core/types'
 import { WORLD_NAMES } from '../core/session'
@@ -27,9 +28,23 @@ export function MiniGameShell({
   const [showHint, setShowHint] = useState(false)
   const worldInfo = WORLD_NAMES[level.world]
 
+  useEffect(() => {
+    return () => {
+      stopVoice()
+      stopGirlVoice(settings)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [level.id])
+
+  function handleReadInstruction() {
+    playSfx('tap', settings)
+    speakArabicPrompt(`${level.title}. ${level.instruction}`, settings)
+  }
+
   function handleHint() {
     playSfx('hint', settings)
     setShowHint(true)
+    if (level.hint) speakArabicPrompt(level.hint, settings)
     onHint?.()
   }
 
@@ -59,6 +74,10 @@ export function MiniGameShell({
           <strong>{level.title}</strong>
           <span>{level.instruction}</span>
         </div>
+        <button type="button" className="mg-shell__btn is-read" onClick={handleReadInstruction} aria-label="اقرأ لي التعليمات">
+          <Icon name="sound" size={18} />
+          <span>اقرأ لي</span>
+        </button>
       </div>
 
       {showHint && level.hint && (

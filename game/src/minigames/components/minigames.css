@@ -521,3 +521,17 @@
     transition: none !important;
   }
 }
+
+.mg-instruction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mg-shell__btn.is-read {
+  background: linear-gradient(135deg, rgba(245, 197, 66, 0.22), rgba(245, 158, 11, 0.12));
+  border-color: rgba(245, 197, 66, 0.55);
+  color: #fde68a;
+  flex-shrink: 0;
+}

@@ -23,4 +23,14 @@ describe('local voiced stories',()=>{
     save.settings.music=2
     expect(()=>parseBackup(JSON.stringify(save),lessons)).toThrow()
   })
+  it('includes all 10 recorded Mowja house voice clips on disk',()=>{
+    const clips=[
+      'mowja-welcome-home','mowja-eat-yum','mowja-eat-happy',
+      'mowja-tickle-1','mowja-tickle-2','mowja-bath-splash',
+      'mowja-bath-clean','mowja-sleep-yawn','mowja-wake-up','mowja-decor-love',
+    ]
+    for(const clip of clips){
+      expect(statSync(new URL('../public/audio/voice/'+clip+'.mp3',import.meta.url)).size).toBeGreaterThan(1000)
+    }
+  })
 })

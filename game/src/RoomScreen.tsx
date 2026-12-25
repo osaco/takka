@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { playSfx } from './audio-director'
+import { playMowjaHouseVoice, playSfx, stopGirlVoice } from './audio-director'
 import { playCareSfx } from './care-audio'
 import {
   bathMowja,
@@ -94,6 +94,15 @@ export function RoomScreen({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [day])
 
+  useEffect(() => {
+    const timer = window.setTimeout(() => playMowjaHouseVoice('welcome', settings), 220)
+    return () => {
+      window.clearTimeout(timer)
+      stopGirlVoice(settings)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   function showBurst(msg: string) {
     setBurstText(msg)
     window.setTimeout(() => setBurstText(cur => (cur === msg ? null : cur)), 1700)
@@ -127,6 +136,7 @@ export function RoomScreen({
     setRoomFx('none')
     if (res.reaction === 'hop') playSfx('hero-hop', settings)
     else playCareSfx('giggle', settings)
+    playMowjaHouseVoice('tickle', settings)
     if (res.joyGained > 0 || res.goalGold > 0) {
       const parts: string[] = []
       if (res.joyGained > 0) parts.push(`+${n(res.joyGained)} سعادة`)
@@ -147,6 +157,7 @@ export function RoomScreen({
     onUpdateEconomy(res.next)
     setHopTick(t => t + 1)
     playCareSfx('chomp', settings)
+    window.setTimeout(() => playMowjaHouseVoice('eat', settings), 320)
     triggerFx('eat', 1600)
     const parts = [`+${n(res.bonusXp)} XP`]
     if (res.goalGold > 0) parts.push(`+${n(res.goalGold)} ذهب`)
@@ -159,6 +170,7 @@ export function RoomScreen({
     setPose('happy')
     setBubble(res.line)
     playCareSfx('bubbles', settings)
+    window.setTimeout(() => playMowjaHouseVoice('bath', settings), 260)
     triggerFx('bubbles', 2000)
     if (res.joyGained > 0) showBurst(`+${n(res.joyGained)} سعادة`)
   }
@@ -169,6 +181,7 @@ export function RoomScreen({
       setPose('happy')
       setBubble('صباح النشاط! موجة مستعدّة للّعب والتعلّم!')
       playCareSfx('giggle', settings)
+      playMowjaHouseVoice('wake', settings)
       return
     }
     const res = napMowja(economy, day)
@@ -176,6 +189,7 @@ export function RoomScreen({
     setPose('sleepy')
     setBubble(res.line)
     playCareSfx('lullaby', settings)
+    window.setTimeout(() => playMowjaHouseVoice('sleep', settings), 240)
     triggerFx('sleep')
     if (res.joyGained > 0) showBurst(`+${n(res.joyGained)} راحة وسعادة`)
   }
@@ -202,6 +216,7 @@ export function RoomScreen({
     const res = toggleRoomDecor(economy, decorId, day, profileId)
     onUpdateEconomy(res.next)
     playCareSfx('place-decor', settings)
+    if (res.placed) playMowjaHouseVoice('decor', settings)
     setPose(res.placed ? 'happy' : 'curious')
     setBubble(res.placed ? 'يا سلام! الغرفة أصبحت أجمل وأدفأ!' : 'أعدنا القطعة إلى الصندوق بهدوء.')
     if (res.goalGold > 0) showBurst(`+${n(res.goalGold)} ذهب`)

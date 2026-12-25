@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {Character} from './Art'
-import {playCrystalCount,playGirlVoice,playSfx,stopGirlVoice,subscribeSpeaking} from './audio-director'
+import {playCrystalCount,playGirlVoice,playSfx,speakArabicPrompt,stopGirlVoice,subscribeSpeaking} from './audio-director'
 import type {GirlVoiceId} from './audio-director'
 import {DrawingNotebook} from './DrawingNotebook'
 import type {EconomyState} from './gems-store'
@@ -286,7 +286,7 @@ export function DailyRiddle({profileId,day,settings,solvedDays,onSolveDay}:{
 
   return <div className="arenaStage">
     <div className="modeBody">
-      <p className="riddleText">{riddle.q}</p>
+      <div className="riddleHead"><p className="riddleText">{riddle.q}</p><button type="button" className="listen" onClick={()=>{playSfx('tap',settings);speakArabicPrompt(riddle.q,settings)}}>اقرأ لي</button></div>
       <div className="modeTabs" role="group" aria-label="خيارات اللغز">
         {riddle.options.map((opt,i)=><button key={opt} type="button"
           className={solved&&i===riddle.answer?'riddleWin':''}
@@ -347,7 +347,7 @@ function QuickSprint({settings,onWin}:{settings:Settings;onWin?:()=>void}){
         <div className="modeActions"><button type="button" className="primary" onClick={reset}>العب جولة جديدة</button></div>
       </>:<>
         <p className="modeStatus">سؤال {n(idx+1)} من {n(sprintQuestions.length)} · النقاط: {n(score)}</p>
-        <p className="riddleText">{q.q}</p>
+        <div className="riddleHead"><p className="riddleText">{q.q}</p><button type="button" className="listen" onClick={()=>{playSfx('tap',settings);speakArabicPrompt(q.q,settings)}}>اقرأ لي</button></div>
         <div className="modeTabs" role="group" aria-label="خيارات السباق">
           {q.options.map((opt,i)=><button key={opt} type="button" onClick={()=>choose(i)}>{opt}</button>)}
         </div>
