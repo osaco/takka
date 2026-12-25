@@ -38,7 +38,7 @@ export function StageScene({ stage, cleared, quiet }: { stage: Stage; cleared: b
     <section className="stageScene" data-cleared={cleared} data-quiet={quiet || !playing}
       data-location={locations[stage.index]}>
       <div className="stageScene__art" aria-hidden="true" key={`${stage.index}-${cleared}-${replay}`}>
-        <Landscape chapter={stage.chapter} complete={cleared} />
+        <Landscape chapter={stage.chapter} stageIndex={stage.index} complete={cleared} />
         <div className="stageScene__wash" />
         <div className="stageScene__halo" />
         <div className="stageScene__rays" />

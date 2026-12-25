@@ -1,3 +1,5 @@
+import { statSync } from 'node:fs'
+import { stageArt } from '../src/Art'
 import {expect,it} from 'vitest'
 import {stages,stageCount,stageFor} from '../src/stages'
 import {lessons} from '../src/lessons'
@@ -30,4 +32,10 @@ it('allows each grade to start from a new profile and advance within its own sto
       visited.add(level.id)
     }
   }
+  it('ships a dedicated webp landscape backdrop for all 10 stages', () => {
+    expect(stageArt.length).toBe(10)
+    for (const item of stageArt) {
+      expect(statSync(new URL('../public/art/' + item.file + '.webp', import.meta.url)).size).toBeGreaterThan(10000)
+    }
+  })
 })

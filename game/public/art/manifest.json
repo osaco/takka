@@ -27,6 +27,69 @@
       "bytes": 76258,
       "sha256": "9a12f2f965462f70e086393c3c51aa6196c04e44be2bffeb2440bbe943250c2c",
       "origin": "Original image-generation output, processed by tools/process-world-assets.py"
+    },
+    {
+      "stageIndex": 3,
+      "file": "bridge-workshop.webp",
+      "width": 1216,
+      "height": 684,
+      "bytes": 101830,
+      "sha256": "293435f489732547434d3a7834aa576ac9c0f320fe22adfce1f2229d2fe83cee",
+      "origin": "Generated to match Takka 2.0 gouache blue-hour storybook backdrops"
+    },
+    {
+      "stageIndex": 4,
+      "file": "lantern-observatory.webp",
+      "width": 1216,
+      "height": 684,
+      "bytes": 120822,
+      "sha256": "1f77fe74ad5b9268eb2b130615e336b0498285f2fc273273ef4d5cd243d302a5",
+      "origin": "Generated to match Takka 2.0 gouache blue-hour storybook backdrops"
+    },
+    {
+      "stageIndex": 5,
+      "file": "olive-season.webp",
+      "width": 1216,
+      "height": 684,
+      "bytes": 116414,
+      "sha256": "ceadb6720ad9ff7a6ca833dda2a5758b9b389ec68c9b0b26c3b96b68e638fdc9",
+      "origin": "Generated to match Takka 2.0 gouache blue-hour storybook backdrops"
+    },
+    {
+      "stageIndex": 6,
+      "file": "orange-grove.webp",
+      "width": 1216,
+      "height": 684,
+      "bytes": 126276,
+      "sha256": "7b9ced4bbedd97aadad47785b85c64e55fa65ca5a944df443eb57a9768d5d3ed",
+      "origin": "Generated to match Takka 2.0 gouache blue-hour storybook backdrops"
+    },
+    {
+      "stageIndex": 7,
+      "file": "old-market.webp",
+      "width": 1216,
+      "height": 684,
+      "bytes": 133374,
+      "sha256": "16841e81df992e90c1dbf57afcb36f52cd5acfc8d7f5e29dc9d20541aaf80988",
+      "origin": "Generated to match Takka 2.0 gouache blue-hour storybook backdrops"
+    },
+    {
+      "stageIndex": 8,
+      "file": "water-spring.webp",
+      "width": 1216,
+      "height": 684,
+      "bytes": 146556,
+      "sha256": "b6d334207b08f15601a53b3745e4c6bacbcd868b73e3490f3330b91f98cef9d5",
+      "origin": "Generated to match Takka 2.0 gouache blue-hour storybook backdrops"
+    },
+    {
+      "stageIndex": 9,
+      "file": "coastal-lighthouse.webp",
+      "width": 1216,
+      "height": 684,
+      "bytes": 108020,
+      "sha256": "c6e326ae9525240e4e6876cb00b10d876f8ed2f8115c2a963faa83616d88db9f",
+      "origin": "Generated to match Takka 2.0 gouache blue-hour storybook backdrops"
     }
   ],
   "characterRigs": [

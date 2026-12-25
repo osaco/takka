@@ -1,3 +1,4 @@
+import { stageFor } from './stages'
 import { Character, ChapterSeal, Landscape, ObjectArt } from './Art'
 import type { Lesson } from './schema'
 import { StoryEffect, storyEffectIds } from './StoryEffect'
@@ -95,7 +96,7 @@ export function StoryComic({ lesson, outcome, applied, quiet = false, talking = 
       aria-hidden="true"
     >
       <div className="story-comic__vista story-comic__pane">
-        <Landscape chapter={lesson.chapter} complete={lit} />
+        <Landscape chapter={lesson.chapter} stageIndex={stageFor(lesson)?.index} complete={lit} />
         <div className="story-comic__distance" />
         <VistaInk chapter={lesson.chapter} />
         <div className="story-comic__seal"><ChapterSeal chapter={lesson.chapter} /></div>

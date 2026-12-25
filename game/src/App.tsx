@@ -417,7 +417,7 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    )}</div>
    <div className="chapterGrid homeStages">{stages.filter(value=>value.grade===grade).map(value=>(
     <button key={value.index} className="chapterCard" onClick={()=>{selectStage(value);nav('map')}}>
-     <span className="thumbnail"><Landscape chapter={value.chapter}/><AtlasSeal stage={value}/></span>
+     <span className="thumbnail"><Landscape chapter={value.chapter} stageIndex={value.index}/><AtlasSeal stage={value}/></span>
      <span><small>{num(stageCount(value,state.completed))} من ٥ مستويات</small><strong>{value.title}</strong></span><Icon name="back" size={16}/>
     </button>
    ))}</div>

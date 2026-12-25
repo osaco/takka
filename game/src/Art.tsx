@@ -13,6 +13,19 @@ export const chapterArt = {
   3: { title: 'بستان السحاب', file: 'sky-garden', alt: 'جزر خضراء عائمة فوق السحاب مع طريق أصفر وأزهار لامعة.' },
 } satisfies Record<Chapter, { title: string; file: string; alt: string }>
 
+export const stageArt: readonly { title: string; file: string; alt: string }[] = [
+  chapterArt[1],
+  chapterArt[2],
+  chapterArt[3],
+  { title: 'ورشة جسر البلّور', file: 'bridge-workshop', alt: 'ورشة حجرية دافئة بجانب دولاب الجسر الذهبي تطل على جسر البلّور عند الغروب.' },
+  { title: 'مرصد مكتبة الفوانيس', file: 'lantern-observatory', alt: 'قبّة مرصد حجري فوق المكتبة بتلسكوب نحاسي وفوانيس مضيئة تحت سماء مليئة بالنجوم.' },
+  { title: 'موسم الزيتون', file: 'olive-season', alt: 'كروم زيتون فلسطينية مدرّجة مع الشِّباك وجرار الفخار والفوانيس الدافئة.' },
+  { title: 'بيّارة البرتقال', file: 'orange-grove', alt: 'بيّارة برتقال ساحلية تتوسّطها نافورة حجرية مضيئة وسلال البرتقال الطازج.' },
+  { title: 'سوق البلد', file: 'old-market', alt: 'أقواس سوق فلسطيني عريق مزدانة بالفوانيس الذهبية وبسطات التوابل والفخار والأقمشة.' },
+  { title: 'عين الماء', file: 'water-spring', alt: 'نبع ماء صافي يتدفق من قوس حجري عبر قنوات مدرّجة تروي الغراس وأشجار الزيتون.' },
+  { title: 'منارة الساحل', file: 'coastal-lighthouse', alt: 'منارة حجرية مضيئة تطل على بحر فلسطين وبيوت ساحلية دافئة تحت النجوم.' },
+]
+
 export function ChapterSeal({ chapter, className = '' }: { chapter: Chapter; className?: string }) {
   return (
     <svg className={'takka-seal ' + className} data-chapter={chapter} viewBox="0 0 80 80" aria-hidden="true" focusable="false" width="80" height="80">
@@ -36,8 +49,8 @@ export function ChapterSeal({ chapter, className = '' }: { chapter: Chapter; cla
   )
 }
 
-export function Landscape({ chapter, complete = false, className = '', variant = 'scene' }: { chapter: Chapter; complete?: boolean; className?: string; variant?: 'scene' | 'hero' }) {
-  const scene = chapterArt[chapter]
+export function Landscape({ chapter, stageIndex, complete = false, className = '', variant = 'scene' }: { chapter: Chapter; stageIndex?: number; complete?: boolean; className?: string; variant?: 'scene' | 'hero' }) {
+  const scene = (stageIndex !== undefined && stageArt[stageIndex]) ? stageArt[stageIndex] : chapterArt[chapter]
   const src = variant === 'hero'
     ? import.meta.env.BASE_URL + 'world/hero-keyart.webp'
     : import.meta.env.BASE_URL + 'art/' + scene.file + '.webp'

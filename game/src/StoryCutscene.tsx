@@ -30,7 +30,7 @@ export function StoryCutscene({stage,settings,reducedMotion,onClose}:{
   return <div className={'cutsceneOverlay'+(reducedMotion?' reduced':'')} role="dialog" aria-modal="true" aria-label={`لقطة إتمام ${stage.title}`}>
     <div className="cutsceneFrame" data-beat={beat}>
       <div className="cutsceneStage">
-        <div className="cutsceneBg"><Landscape chapter={stage.chapter} complete/></div>
+        <div className="cutsceneBg"><Landscape chapter={stage.chapter} stageIndex={stage.index} complete/></div>
         <div className="cutsceneRays" aria-hidden="true"/>
         <div className="cutsceneCast">
           <span className="castHero castHero--side"><Character hero="nuqta" pose="celebrating"/></span>
