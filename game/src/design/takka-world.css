@@ -1,0 +1,2150 @@
+/* ==========================================================================
+   Takka · World UI theme
+   Glossy hyper-casual storybook: sky canvas, chunky white-bordered sky panels,
+   candy-green / orange toy buttons, rounded cream cards, circular glossy icons.
+   Loaded last in App.tsx. Rules use #root .app[data-theme] so they also win
+   over lazily loaded screen stylesheets (room, school, shop, minigames).
+   ========================================================================== */
+
+/* ---------- 1. Canvas: bright sky, clouds, sunny horizon ---------- */
+html {
+  background: var(--tk-sky-top);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  color: var(--tk-navy);
+  font-family: var(--tk-font);
+  line-height: 1.6;
+  background:
+    radial-gradient(120px 54px at 12% 9%, #ffffff 0%, #f3fbff 62%, rgba(255, 255, 255, 0) 66%),
+    radial-gradient(160px 68px at 26% 13%, #ffffff 0%, #eefaff 62%, rgba(255, 255, 255, 0) 66%),
+    radial-gradient(110px 48px at 88% 7%, #ffffff 0%, #f3fbff 60%, rgba(255, 255, 255, 0) 64%),
+    radial-gradient(180px 70px at 72% 19%, #ffffff 0%, rgba(255, 255, 255, 0) 66%),
+    radial-gradient(900px 520px at 50% 116%, #eafcff 0%, rgba(234, 252, 255, 0) 62%),
+    linear-gradient(180deg, var(--tk-sky-top) 0%, var(--tk-sky-mid) 42%, #9fe2ff 72%, var(--tk-sky-low) 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  overflow-x: hidden;
+}
+
+#root .app[data-theme] {
+  max-width: 1120px;
+  padding: 0 clamp(12px, 3vw, 40px) calc(var(--tk-navbar-h) + 48px);
+  color: var(--tk-navy);
+  background: transparent;
+  font-family: var(--tk-font);
+  overflow-x: clip;
+}
+
+#root .app[data-theme] :is(h1, h2, h3, h4, strong, b) {
+  font-family: var(--tk-font);
+  letter-spacing: 0;
+}
+
+#root .app[data-theme] :is(button, input, select, summary, textarea) {
+  font-family: var(--tk-font);
+}
+
+#root .app[data-theme] :is(button, input, select, summary, textarea, a):focus-visible {
+  outline: none;
+  box-shadow: var(--tk-focus);
+}
+
+#root .app[data-theme] main {
+  min-height: 62vh;
+}
+
+#root .app[data-theme] footer {
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(8, 52, 104, 0.5);
+}
+
+/* ---------- 2. Buttons: chunky toy capsules ---------- */
+#root .app[data-theme] :is(.primary, .lightBtn, .listen, .backBtn, .audioPill, .sceneGo,
+  .daily__open, .chestActionBtn, .questClaimBtn, .shopBuyBtn, .roomActionPrimary,
+  .roomPillBtn, .mowjaHouseCta, .coachBtn, .readAloudBtn, .stageScene__replay,
+  .takkaSplash__skip, .schoolEntry button, .schoolDesk button, .roomNavBtn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tk-touch-min);
+  padding: 8px 22px;
+  border-radius: var(--tk-radius-pill);
+  border: 3px solid var(--tk-cream-line);
+  font: inherit;
+  font-weight: var(--tk-weight-bold);
+  line-height: 1.25;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--tk-motion-fast) var(--tk-ease-out),
+    filter var(--tk-motion-fast) var(--tk-ease-out),
+    box-shadow var(--tk-motion-fast) var(--tk-ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Primary = glossy orange (PLAY / Invite reference) */
+#root .app[data-theme] .primary {
+  color: #ffffff;
+  background: linear-gradient(180deg, var(--tk-orange-top) 0%, var(--tk-orange-mid) 46%, var(--tk-orange-low) 100%);
+  border-color: #fff6d8;
+  box-shadow:
+    0 5px 0 var(--tk-orange-lip),
+    0 12px 22px rgba(9, 54, 110, 0.3),
+    inset 0 4px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -5px 0 rgba(190, 80, 0, 0.32);
+  text-shadow: 0 2px 0 rgba(150, 56, 0, 0.9), 1px 0 0 rgba(150, 56, 0, 0.6), -1px 0 0 rgba(150, 56, 0, 0.6);
+  font-size: 1.12rem;
+}
+
+/* Secondary = glossy green (reference round green buttons) */
+#root .app[data-theme] :is(.lightBtn, .sceneGo, .coachBtn, .roomPillBtn:not(.roomPillBtn--ghost), .mowjaHouseCta) {
+  color: #ffffff;
+  background: linear-gradient(180deg, var(--tk-green-top) 0%, var(--tk-green-mid) 48%, var(--tk-green-low) 100%);
+  border-color: #f2ffd9;
+  box-shadow:
+    0 5px 0 var(--tk-green-lip),
+    0 10px 18px rgba(9, 54, 110, 0.26),
+    inset 0 4px 0 rgba(255, 255, 255, 0.5);
+  text-shadow: 0 2px 0 rgba(34, 98, 4, 0.75);
+}
+
+/* Sky / calm actions */
+#root .app[data-theme] :is(.backBtn, .listen, .audioPill, .stageScene__replay, .readAloudBtn, .roomNavBtn, .roomPillBtn--ghost) {
+  color: #0f3d7a;
+  background: linear-gradient(180deg, #f4fdff 0%, var(--tk-blue-top) 38%, var(--tk-blue-mid) 100%);
+  border-color: #ffffff;
+  box-shadow:
+    0 4px 0 var(--tk-blue-lip),
+    0 9px 16px rgba(8, 50, 100, 0.22),
+    inset 0 3px 0 rgba(255, 255, 255, 0.7);
+  text-shadow: none;
+}
+
+#root .app[data-theme] :is(.primary, .lightBtn, .listen, .backBtn, .sceneGo, .daily__open,
+  .chestActionBtn, .questClaimBtn, .coachBtn, .readAloudBtn, .stageScene__replay, .mowjaHouseCta):hover:not(:disabled) {
+  filter: brightness(1.06) saturate(1.05);
+  transform: translateY(-1px);
+}
+
+#root .app[data-theme] :is(.primary, .lightBtn, .listen, .backBtn, .sceneGo, .daily__open,
+  .chestActionBtn, .questClaimBtn, .coachBtn, .readAloudBtn, .stageScene__replay, .mowjaHouseCta):active:not(:disabled),
+#root .app[data-theme] .worldNav__item:active,
+#root .app[data-theme] .worldQuick__card:active,
+#root .app[data-theme] .chapterCard:active {
+  transform: translateY(3px) scale(0.99);
+}
+
+#root .app[data-theme] :is(button, .lightBtn, .primary):disabled {
+  background: linear-gradient(180deg, var(--tk-disabled-top), var(--tk-disabled-low));
+  border-color: #eef5fa;
+  color: var(--tk-disabled-ink);
+  box-shadow: 0 3px 0 #a9bdce;
+  text-shadow: none;
+  opacity: 0.92;
+  filter: none;
+  cursor: default;
+}
+
+#root .app[data-theme] .textButton {
+  background: rgba(255, 255, 255, 0.72);
+  border: 2px solid #ffffff;
+  border-radius: var(--tk-radius-pill);
+  color: #12417d;
+  padding: 8px 18px;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(10, 54, 104, 0.16);
+}
+
+#root .app[data-theme] .readAloudBtn {
+  padding: 4px 14px;
+  min-height: 38px;
+  font-size: 0.9rem;
+  margin-inline-start: 8px;
+}
+
+/* ---------- 3. Top HUD ---------- */
+#root .app[data-theme] .top {
+  height: auto;
+  min-height: var(--tk-topbar-h);
+  padding: 12px 2px 6px;
+  gap: 10px;
+  color: #ffffff;
+  flex-wrap: nowrap;
+}
+
+#root .app[data-theme] .brandBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  flex: 0 0 auto;
+}
+
+#root .app[data-theme] .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#root .app[data-theme] .brand img {
+  width: auto;
+  height: clamp(44px, 6vw, 56px);
+  object-fit: contain;
+  filter: drop-shadow(0 5px 6px rgba(7, 44, 94, 0.4));
+}
+
+#root .app[data-theme] .brand b {
+  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+  text-shadow:
+    0 3px 0 #0f4d95, 3px 0 0 #0f4d95, -3px 0 0 #0f4d95, 0 -2px 0 #0f4d95,
+    0 8px 14px rgba(5, 36, 80, 0.4);
+}
+
+#root .app[data-theme] .brandDivider {
+  display: none;
+}
+
+#root .app[data-theme] .region {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: rgba(13, 78, 150, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--tk-radius-pill);
+  padding: 2px 14px;
+  white-space: nowrap;
+}
+
+#root .app[data-theme] .topHud {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+#root .app[data-theme] :is(.gemBtn, .goldHeaderBtn) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 14px 4px 6px;
+  border-radius: var(--tk-radius-pill);
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #3f97ea 0%, #1d6cc9 55%, #1455a8 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 4px 0 #0c3f83, 0 8px 16px rgba(6, 40, 90, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  text-shadow: 0 1px 0 rgba(8, 40, 88, 0.7);
+}
+
+#root .app[data-theme] .goldHeaderBtn {
+  background: linear-gradient(180deg, #ffd85a 0%, #ffb115 55%, #e78800 100%);
+  box-shadow: 0 4px 0 #a85a00, 0 8px 16px rgba(96, 50, 0, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  text-shadow: 0 1px 0 rgba(122, 62, 0, 0.8);
+}
+
+#root .app[data-theme] .familyBtn,
+#root .app[data-theme] .sideShopDock {
+  display: none;
+}
+
+/* ---------- 4. Bottom primary navigation ---------- */
+#root .app[data-theme] .worldNav {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(600px, calc(100% - 20px));
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  gap: 4px;
+  padding: 8px 10px 9px;
+  border-radius: 34px;
+  background: linear-gradient(180deg, #ffffff 0%, #d9f4ff 42%, #92ddff 100%);
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 0 rgba(17, 83, 148, 0.35), 0 20px 36px rgba(6, 42, 92, 0.35),
+    inset 0 3px 0 rgba(255, 255, 255, 0.9);
+}
+
+#root .app[data-theme] .worldNav__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 62px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: #1c4b86;
+  font-weight: 800;
+  font-size: 0.76rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform var(--tk-motion-base) var(--tk-ease-pop), background var(--tk-motion-fast);
+}
+
+#root .app[data-theme] .worldNav__item .worldIcon {
+  transition: transform var(--tk-motion-base) var(--tk-ease-pop);
+  filter: drop-shadow(0 3px 3px rgba(10, 54, 104, 0.28));
+}
+
+#root .app[data-theme] .worldNav__item[aria-current="page"] {
+  background: linear-gradient(180deg, #ffffff 0%, #b9edff 55%, #6ccdff 100%);
+  box-shadow: inset 0 0 0 3px #ffffff, 0 5px 0 rgba(16, 83, 150, 0.35);
+  color: #0d3c78;
+}
+
+#root .app[data-theme] .worldNav__item[aria-current="page"] .worldIcon {
+  transform: translateY(-4px) scale(1.12) rotate(-4deg);
+}
+
+#root .app[data-theme] .worldNav__badge {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 8px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff867c, #ff3b30);
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  box-shadow: 0 3px 6px rgba(120, 10, 10, 0.4);
+}
+
+/* ---------- 5. Panels & generic cards ---------- */
+#root .app[data-theme] .panel {
+  margin-top: 16px;
+  padding: clamp(16px, 3.2vw, 34px);
+  border-radius: var(--tk-radius-lg);
+  border: 4px solid var(--tk-panel-line);
+  background:
+    radial-gradient(240px 120px at 12% 0%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, var(--tk-panel-top) 0%, var(--tk-panel-mid) 46%, var(--tk-panel-low) 100%);
+  color: var(--tk-navy);
+  box-shadow:
+    0 8px 0 rgba(17, 83, 148, 0.3),
+    0 24px 46px rgba(8, 48, 104, 0.26),
+    inset 0 4px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -6px 0 rgba(28, 118, 196, 0.18);
+}
+
+#root .app[data-theme] .panel :is(p, li, small, span, label, details, summary) {
+  color: inherit;
+}
+
+#root .app[data-theme] :is(.homeBelow, .pathPanel, .play, .family) {
+  overflow: visible;
+}
+
+#root .app[data-theme] :is(.sectionTitle h2, .teacher h1, .storyBody h1) {
+  color: #0f4b93;
+  font-weight: 800;
+  text-shadow: none;
+}
+
+#root .app[data-theme] .family h1 {
+  color: #0f4b93;
+  text-shadow: none;
+}
+
+#root .app[data-theme] .stageScene h1 {
+  color: #ffffff;
+  text-shadow:
+    0 4px 0 #0d4a94, 3px 0 0 #0d4a94, -3px 0 0 #0d4a94, 0 -3px 0 #0d4a94,
+    0 10px 18px rgba(4, 34, 76, 0.45);
+}
+
+#root .app[data-theme] .kicker {
+  color: #0f4b93;
+  font-weight: 800;
+}
+
+#root .app[data-theme] .badge {
+  color: #0e407e;
+  background: linear-gradient(180deg, #ffffff, #d6f2ff);
+  border: 2px solid #ffffff;
+  border-radius: var(--tk-radius-pill);
+  padding: 3px 14px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  box-shadow: 0 3px 0 rgba(16, 83, 150, 0.28);
+}
+
+#root .app[data-theme] :is(.chapterCard, .arenaCard, .mg-card, .node, .questCard, .shopItem,
+  .passport, .daily, .hint, .coachBanner, .storyRecap, .playGuide, .reviewCard, .dialogueBanner,
+  .shieldNotice, .schoolEntry, .arenaStage, .schoolPortal, .roomCard, .roomQuickCard,
+  .schoolSubject, .schoolReview, .schoolReport) {
+  border-radius: var(--tk-radius-md);
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, var(--tk-cream-top) 0%, #ecfaff 100%);
+  color: var(--tk-navy);
+  box-shadow: 0 5px 0 #b7dcf2, 0 12px 22px rgba(9, 54, 110, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+#root .app[data-theme] :is(.chapterCard, .arenaCard, .mg-card, .node, .questCard, .shopItem):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #b7dcf2, 0 16px 26px rgba(9, 54, 110, 0.22);
+}
+
+/* ---------- 6. Home ---------- */
+#root .app[data-theme] .hero {
+  position: relative;
+  height: auto;
+  min-height: clamp(360px, 42vw, 480px);
+  display: flex;
+  align-items: center;
+  border-radius: var(--tk-radius-xl);
+  border: 5px solid #ffffff;
+  background: #35a9f0;
+  overflow: hidden;
+  box-shadow:
+    0 10px 0 rgba(17, 83, 148, 0.34),
+    0 26px 46px rgba(7, 44, 96, 0.32),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+#root .app[data-theme] .hero > .takka-landscape img {
+  object-position: 50% 45%;
+}
+
+#root .app[data-theme] .heroShade {
+  background:
+    linear-gradient(270deg, rgba(11, 72, 140, 0.9) 4%, rgba(16, 92, 170, 0.56) 34%, rgba(160, 225, 255, 0.03) 68%),
+    linear-gradient(0deg, rgba(9, 58, 116, 0.55), transparent 34%);
+}
+
+#root .app[data-theme] .heroText {
+  position: relative;
+  z-index: 2;
+  width: min(56%, 560px);
+  height: auto;
+  padding: clamp(22px, 4vw, 54px);
+  gap: 4px;
+  color: #ffffff;
+}
+
+#root .app[data-theme] .eyebrow {
+  align-self: flex-start;
+  background: linear-gradient(180deg, #ffffff, #d8f3ff);
+  color: #0f4b93;
+  border: 2px solid #ffffff;
+  border-radius: var(--tk-radius-pill);
+  padding: 4px 14px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(14, 76, 140, 0.35);
+}
+
+#root .app[data-theme] .eyebrow svg {
+  color: #ffb400;
+}
+
+#root .app[data-theme] .hero h1 {
+  margin: 10px 0 0;
+  font-size: clamp(2.6rem, 6vw, 4.9rem);
+  line-height: 1.16;
+  color: #ffffff;
+  text-shadow:
+    0 4px 0 #0d4a94, 3px 0 0 #0d4a94, -3px 0 0 #0d4a94, 0 -3px 0 #0d4a94,
+    0 12px 22px rgba(4, 34, 76, 0.45);
+  letter-spacing: 0;
+}
+
+#root .app[data-theme] .hero h1 em {
+  color: #ffe04a;
+  font-style: normal;
+  text-shadow:
+    0 4px 0 #c46a00, 3px 0 0 #c46a00, -3px 0 0 #c46a00, 0 -3px 0 #c46a00,
+    0 12px 22px rgba(80, 40, 0, 0.4);
+}
+
+#root .app[data-theme] .hero p {
+  margin: 10px 0 20px;
+  font-size: clamp(0.98rem, 1.4vw, 1.16rem);
+  font-weight: 700;
+  line-height: 1.8;
+  color: #f2fbff;
+  text-shadow: 0 2px 6px rgba(6, 40, 84, 0.6);
+  max-width: 26em;
+}
+
+#root .app[data-theme] .hero .actions {
+  gap: 10px;
+}
+
+#root .app[data-theme] .heroCta {
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  padding: 12px 36px;
+  min-height: 62px;
+}
+
+#root .app[data-theme] .heroAudio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#root .app[data-theme] .heroAudio .audioPill {
+  min-height: 38px;
+  padding: 4px 14px;
+  font-size: 0.82rem;
+  border-width: 2px;
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.75);
+  color: #ffffff;
+  box-shadow: 0 3px 0 rgba(8, 44, 96, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+#root .app[data-theme] .heroAudio .audioPill:disabled {
+  color: var(--tk-disabled-ink);
+  background: linear-gradient(180deg, var(--tk-disabled-top), var(--tk-disabled-low));
+  border-color: #eef5fa;
+}
+
+#root .app[data-theme] .heroFriend {
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: 20px;
+  inset-inline-end: auto;
+  left: auto;
+  right: auto;
+  bottom: 18px;
+  width: fit-content;
+  max-width: 70%;
+  filter: none;
+  pointer-events: auto;
+}
+
+#root .app[data-theme] .mowjaHouseCta {
+  position: relative;
+  padding: 8px 20px;
+  font-size: 0.95rem;
+}
+
+#root .app[data-theme] .mowjaRoomDot {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff3b30;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(120, 10, 10, 0.4);
+}
+
+#root .app[data-theme] .sceneTag {
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: 18px;
+  inset-inline-end: auto;
+  top: 16px;
+  bottom: auto;
+  left: auto;
+  width: auto;
+  height: auto;
+  color: #0f4b93;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #ffffff;
+  border-radius: var(--tk-radius-pill);
+  padding: 4px 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(8, 48, 100, 0.25);
+}
+
+#root .app[data-theme] .sceneTag i {
+  background: #ffb400;
+}
+
+#root .app[data-theme] .homeBelow {
+  margin-top: 20px;
+}
+
+/* Home: welcome illustration, quick destinations, XP strip */
+#root .app[data-theme] .worldWelcome {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.4vw, 24px);
+  margin: 4px 0 14px;
+  padding: 12px 16px;
+  border-radius: var(--tk-radius-lg);
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #fffdf0 0%, #e2f8ff 100%);
+  box-shadow: 0 6px 0 #b7dcf2, 0 14px 24px rgba(9, 54, 110, 0.16);
+}
+
+#root .app[data-theme] .worldWelcome img {
+  flex: 0 0 auto;
+  width: clamp(110px, 20vw, 170px);
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgba(12, 60, 120, 0.22));
+}
+
+#root .app[data-theme] .worldWelcome > div {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+#root .app[data-theme] .worldWelcome strong {
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  color: #0f4b93;
+}
+
+#root .app[data-theme] .worldWelcome p {
+  margin: 0;
+  color: #2c5f9e;
+  font-weight: 700;
+}
+
+#root .app[data-theme] .worldQuick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+#root .app[data-theme] .worldQuick__card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  text-align: start;
+  border-radius: var(--tk-radius-md);
+  border: 3px solid #ffffff;
+  color: #0f3e7b;
+  box-shadow: 0 5px 0 #b7dcf2, 0 10px 18px rgba(9, 54, 110, 0.14);
+  transition: transform var(--tk-motion-base) var(--tk-ease-pop), box-shadow var(--tk-motion-fast);
+}
+
+#root .app[data-theme] .worldQuick--games {
+  background: linear-gradient(180deg, #fff4d6 0%, #ffe2ae 100%);
+  box-shadow: 0 5px 0 #d9a251, 0 10px 18px rgba(96, 56, 0, 0.16);
+}
+
+#root .app[data-theme] .worldQuick--school {
+  background: linear-gradient(180deg, #f0e7ff 0%, #d8c4ff 100%);
+  box-shadow: 0 5px 0 #8f6ed6, 0 10px 18px rgba(50, 26, 110, 0.16);
+}
+
+#root .app[data-theme] .worldQuick__card span {
+  display: grid;
+  min-width: 0;
+}
+
+#root .app[data-theme] .worldQuick__card strong {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+#root .app[data-theme] .worldQuick__card small {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #35598c;
+}
+
+#root .app[data-theme] .worldBackTab {
+  margin: 2px 0 12px;
+}
+
+#root .app[data-theme] .xpStrip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 14px;
+  padding: 10px 16px;
+  border-radius: var(--tk-radius-pill);
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #3a92e8 0%, #1d66c4 60%, #144f9f 100%);
+  color: #ffffff;
+  box-shadow: 0 5px 0 #0c3a7c, 0 12px 22px rgba(6, 38, 86, 0.28), inset 0 3px 0 rgba(255, 255, 255, 0.3);
+}
+
+#root .app[data-theme] .xpStrip__row strong {
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow: 0 2px 0 rgba(8, 44, 96, 0.7);
+}
+
+#root .app[data-theme] .xpStrip__row span {
+  color: #d6efff;
+  font-weight: 800;
+}
+
+#root .app[data-theme] .questBar {
+  height: 16px;
+  border-radius: 999px;
+  background: #0e3a78;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+#root .app[data-theme] .questBar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d6ff7a 0%, #6ddb2b 55%, #3fae13 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65);
+  transition: width var(--tk-motion-slow) var(--tk-ease-out);
+}
+
+#root .app[data-theme] .gradeRail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+#root .app[data-theme] .gradeRail button {
+  flex: 1 1 92px;
+  min-height: 44px;
+  border-radius: var(--tk-radius-pill);
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff, #d8f2ff);
+  color: #12417d;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #a8d3ec, 0 8px 14px rgba(9, 54, 110, 0.12);
+  transition: transform var(--tk-motion-fast), box-shadow var(--tk-motion-fast);
+}
+
+#root .app[data-theme] .gradeRail button[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--tk-green-top), var(--tk-green-mid) 55%, var(--tk-green-low));
+  border-color: #f2ffd9;
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(34, 98, 4, 0.75);
+  box-shadow: 0 4px 0 var(--tk-green-lip), 0 8px 14px rgba(20, 84, 6, 0.26);
+  transform: translateY(-2px);
+}
+
+#root .app[data-theme] .chapterGrid {
+  gap: 12px;
+  margin: 10px 0 12px;
+}
+
+#root .app[data-theme] .chapterCard {
+  padding: 10px 12px;
+  gap: 12px;
+}
+
+#root .app[data-theme] .thumbnail {
+  width: 76px;
+  height: 64px;
+  border-radius: 16px;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 8px rgba(9, 54, 110, 0.24);
+}
+
+#root .app[data-theme] .chapterCard strong {
+  font-size: 1.06rem;
+  color: #0f407e;
+}
+
+#root .app[data-theme] .chapterCard small {
+  color: #3d6a9c;
+  font-weight: 700;
+}
+
+/* ---------- 7. Dialogue banner ---------- */
+#root .app[data-theme] .dialogueBanner {
+  padding: 10px 14px;
+  margin-block: 10px;
+}
+
+#root .app[data-theme] .dialogueBanner__speaker {
+  color: #0f4b93;
+  font-weight: 800;
+}
+
+#root .app[data-theme] .dialogueBanner__text {
+  color: #234f86;
+  font-weight: 700;
+}
+
+#root .app[data-theme] .dialogueBanner__choices button {
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #d6f6ff, #7bd5ff);
+  color: #0f3d7a;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #1c79c2;
+  padding: 6px 16px;
+}
+
+/* ---------- 8. Daily mission card ---------- */
+#root .app[data-theme] .daily {
+  padding: 14px;
+  gap: 12px;
+  margin-block: 14px;
+}
+
+#root .app[data-theme] .daily__tasks h2 {
+  color: #0f4b93;
+  font-size: 1.2rem;
+  margin: 0 0 6px;
+}
+
+#root .app[data-theme] .daily__mission span,
+#root .app[data-theme] .daily__tally {
+  color: #234f86;
+  font-weight: 700;
+}
+
+#root .app[data-theme] .daily progress {
+  accent-color: var(--tk-green-mid);
+  height: 14px;
+}
+
+#root .app[data-theme] .daily__open {
+  background: linear-gradient(180deg, var(--tk-orange-top), var(--tk-orange-mid) 46%, var(--tk-orange-low));
+  color: #fff;
+  border: 3px solid #fff6d8;
+  box-shadow: 0 5px 0 var(--tk-orange-lip), 0 10px 18px rgba(9, 54, 110, 0.25);
+  text-shadow: 0 2px 0 rgba(150, 56, 0, 0.9);
+  font-weight: 800;
+  border-radius: 999px;
+  min-height: 48px;
+  padding: 6px 22px;
+}
+
+#root .app[data-theme] .daily__hint,
+#root .app[data-theme] .daily__collection,
+#root .app[data-theme] .daily__streak {
+  color: #2c5f9e;
+  font-weight: 700;
+}
+
+/* ---------- 9. Map / stage ---------- */
+#root .app[data-theme] .stageScene {
+  border-radius: var(--tk-radius-lg);
+  border: 5px solid #ffffff;
+  overflow: hidden;
+  box-shadow: 0 10px 0 rgba(17, 83, 148, 0.3), 0 24px 44px rgba(7, 44, 96, 0.28);
+}
+
+#root .app[data-theme] .stageScene__text {
+  color: #ffffff;
+}
+
+#root .app[data-theme] .stageScene__text h1 {
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow:
+    0 4px 0 #0d4a94, 3px 0 0 #0d4a94, -3px 0 0 #0d4a94, 0 -3px 0 #0d4a94,
+    0 10px 18px rgba(4, 34, 76, 0.45);
+}
+
+#root .app[data-theme] .stageScene__label {
+  background: linear-gradient(180deg, #ffffff, #d8f3ff);
+  color: #0f4b93;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(14, 76, 140, 0.3);
+}
+
+#root .app[data-theme] .stageScene__text p:not(.stageScene__label) {
+  color: #f2fbff;
+  font-weight: 700;
+  text-shadow: 0 2px 6px rgba(6, 40, 84, 0.65);
+}
+
+#root .app[data-theme] .atlasTabs {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 3px solid #ffffff;
+  border-radius: var(--tk-radius-pill);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  max-width: 100%;
+  margin: 0 auto 14px;
+}
+
+#root .app[data-theme] .atlasTabs button {
+  flex: 0 0 auto;
+  min-width: 62px;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  background: transparent;
+  color: #1c4b86;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 5px 6px;
+}
+
+#root .app[data-theme] .atlasTabs button[aria-current] {
+  background: linear-gradient(180deg, #ffffff, #c8f0ff 55%, #74d0ff);
+  border-color: #ffffff;
+  color: #0f3d7a;
+  box-shadow: 0 4px 0 rgba(16, 83, 150, 0.32);
+  transform: translateY(-2px);
+}
+
+#root .app[data-theme] .passport {
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+#root .app[data-theme] .passport.stageStamp {
+  background: linear-gradient(180deg, #fff7cc 0%, #ffe58a 100%);
+  box-shadow: 0 5px 0 #d3a63c, 0 12px 22px rgba(96, 56, 0, 0.18);
+}
+
+#root .app[data-theme] .passportText strong {
+  color: #0f407e;
+}
+
+#root .app[data-theme] .atlasRoute {
+  border-radius: var(--tk-radius-lg);
+  padding: clamp(12px, 2vw, 20px);
+  background: linear-gradient(180deg, #f6fdff 0%, #cdefff 100%);
+  border: 3px solid #ffffff;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.9), 0 5px 0 #acd9f1;
+}
+
+#root .app[data-theme] .atlasRoute h2 {
+  color: #0f4b93;
+  text-shadow: none;
+}
+
+#root .app[data-theme] .stageLandmarkGoal {
+  color: #234f86;
+  font-weight: 700;
+}
+
+#root .app[data-theme] .trail li {
+  width: min(84%, 470px);
+}
+
+#root .app[data-theme] .node {
+  padding: 8px 12px;
+  gap: 12px;
+}
+
+#root .app[data-theme] .nodeSeal {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #eef7ff, #b9d6ee);
+  color: #4a6485;
+  box-shadow: 0 4px 0 #93b3d0, 0 8px 12px rgba(9, 54, 110, 0.18);
+}
+
+#root .app[data-theme] .current .node {
+  border-color: #ffffff;
+  background: linear-gradient(180deg, #fffbe2 0%, #ffeaa8 100%);
+  box-shadow: 0 5px 0 #d9a94a, 0 14px 24px rgba(96, 56, 0, 0.22);
+}
+
+#root .app[data-theme] .current .nodeSeal {
+  background: linear-gradient(180deg, #fff3a6, #ffc02e 55%, #e08d00);
+  box-shadow: 0 4px 0 #a86400, 0 8px 12px rgba(96, 56, 0, 0.24);
+}
+
+#root .app[data-theme] .done .nodeSeal {
+  background: linear-gradient(180deg, var(--tk-green-top), var(--tk-green-mid) 55%, var(--tk-green-low));
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--tk-green-lip), 0 8px 12px rgba(20, 84, 6, 0.24);
+}
+
+#root .app[data-theme] .locked .node {
+  background: linear-gradient(180deg, #eef4fa, #d5e2ef);
+  color: #4a6485;
+  box-shadow: 0 4px 0 #b4c6d8;
+}
+
+#root .app[data-theme] .nodeLabel strong {
+  color: #0f407e;
+  font-size: 1.02rem;
+}
+
+#root .app[data-theme] .nodeLabel small,
+#root .app[data-theme] .nodeLabel span {
+  color: #3d6a9c;
+  font-weight: 700;
+}
+
+#root .app[data-theme] .nodeBeat {
+  background: #ffffff;
+  color: #0f4b93;
+  border-radius: 999px;
+  padding: 0 8px;
+  font-weight: 800;
+  border: 1px solid #bfe3f8;
+}
+
+#root .app[data-theme] :is(.storyLink, .reviewCard) {
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff, #d3f2ff);
+  color: #0f4b93;
+  font-weight: 800;
+  padding: 4px 14px;
+  box-shadow: 0 3px 0 #9fcfec;
+}
+
+/* ---------- 10. Play / activity screen ---------- */
+#root .app[data-theme] .playTop {
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #0f4b93;
+  font-weight: 800;
+}
+
+#root .app[data-theme] .playTop > span {
+  color: #0f407e;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  padding: 3px 14px;
+  font-weight: 800;
+}
+
+#root .app[data-theme] .playTopTools {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#root .app[data-theme] .heartsRow {
+  display: flex;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+#root .app[data-theme] .playMuteBtn {
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff, #cdefff);
+  color: #0f4b93;
+  font-weight: 800;
+  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 3px 0 #9fcfec;
+}
+
+#root .app[data-theme] .progress {
+  height: 20px;
+  border-radius: 999px;
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #2265ba, #143f86);
+  box-shadow: 0 4px 0 #0b3470, inset 0 3px 5px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+#root .app[data-theme] .progress i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d6ff7a 0%, #6ddb2b 55%, #3fae13 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7);
+  transition: width var(--tk-motion-slow) var(--tk-ease-out);
+}
+
+#root .app[data-theme] .teacher {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--tk-radius-lg);
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #d9f4ff 100%);
+  box-shadow: 0 5px 0 #aad8f1, 0 12px 20px rgba(9, 54, 110, 0.16);
+}
+
+#root .app[data-theme] .teacher .takka-hoppable,
+#root .app[data-theme] .teacher > button {
+  flex: 0 0 auto;
+  width: 86px;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+#root .app[data-theme] .teacher h1 {
+  color: #0f407e;
+  font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  text-shadow: none;
+}
+
+#root .app[data-theme] .teacher small {
+  color: #2c5f9e;
+  font-weight: 800;
+}
+
+#root .app[data-theme] .prompt {
+  margin: 14px 0;
+  padding: 14px 18px;
+  border-radius: var(--tk-radius-md);
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #fffdf3, #e6f8ff);
+  color: #0f407e;
+  font-size: clamp(1.05rem, 1.9vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.85;
+  box-shadow: 0 5px 0 #b7dcf2, 0 10px 18px rgba(9, 54, 110, 0.12);
+}
+
+#root .app[data-theme] .coachBanner {
+  padding: 10px 14px;
+  margin-block: 10px;
+}
+
+#root .app[data-theme] .coachBanner strong {
+  color: #0f4b93;
+}
+
+#root .app[data-theme] .activity-body {
+  --activity-ink: #14396d;
+  --activity-green: #2c7fd6;
+  --activity-edge: #a5dcf7;
+  --activity-paper: #fffdf4;
+  --activity-wash: #e3f7ff;
+  gap: 12px;
+}
+
+#root .app[data-theme] :is(.activity-demo, .activity-pattern, .activity-comparison, .activity-tray, .activity-slots) {
+  border-radius: 20px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #f4fdff, #d9f2ff);
+  box-shadow: inset 0 2px 0 #ffffff, 0 4px 0 #b9e0f4;
+}
+
+#root .app[data-theme] .activity-token {
+  border-radius: 18px;
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff, #eaf9ff);
+  color: #0f407e;
+  font-weight: 800;
+  box-shadow: 0 5px 0 #a6d5ee, 0 8px 14px rgba(9, 54, 110, 0.14);
+  transition: transform var(--tk-motion-fast) var(--tk-ease-pop), box-shadow var(--tk-motion-fast);
+}
+
+#root .app[data-theme] .activity-token:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+}
+
+#root .app[data-theme] .activity-token[aria-pressed="true"],
+#root .app[data-theme] .activity-token.is-selected,
+#root .app[data-theme] .activity-placed {
+  background: linear-gradient(180deg, #fff6c9, #ffd45e);
+  border-color: #ffffff;
+  box-shadow: 0 5px 0 #d19a1f, 0 8px 14px rgba(96, 56, 0, 0.2);
+}
+
+#root .app[data-theme] .hint {
+  padding: 10px 14px;
+  margin-block: 10px;
+  background: linear-gradient(180deg, #fffbe2, #ffe9a6);
+  border-color: #ffffff;
+  box-shadow: 0 5px 0 #d9b25c, 0 10px 16px rgba(96, 56, 0, 0.14);
+}
+
+#root .app[data-theme] .hint,
+#root .app[data-theme] .hint * {
+  color: #5a3d05;
+  font-weight: 700;
+}
+
+#root .app[data-theme] .feedback {
+  border-radius: var(--tk-radius-md);
+  border: 4px solid #ffffff;
+  padding: 14px 18px;
+  margin-block: 12px;
+  color: #ffffff;
+  box-shadow: 0 6px 0 rgba(16, 70, 30, 0.3), 0 14px 24px rgba(6, 42, 84, 0.22);
+  animation: tk-pop var(--tk-motion-slow) var(--tk-ease-pop);
+}
+
+#root .app[data-theme] .feedback strong {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+#root .app[data-theme] .feedback p {
+  margin: 4px 0 0;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+#root .app[data-theme] .feedback.good {
+  background: linear-gradient(180deg, #8ee94c 0%, #4cc018 60%, #359a0c 100%);
+}
+
+#root .app[data-theme] .feedback.teach {
+  background: linear-gradient(180deg, #7fd8ff 0%, #2fa8f2 60%, #157fd0 100%);
+}
+
+#root .app[data-theme] .feedback .listen {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.8);
+  color: #ffffff;
+  box-shadow: none;
+  margin-top: 6px;
+}
+
+#root .app[data-theme] .shieldNotice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #fff7d1, #ffe58a);
+  color: #5a3d05;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+#root .app[data-theme] .controls {
+  margin-top: 16px;
+  justify-content: center;
+  gap: 12px;
+}
+
+#root .app[data-theme] .controls .primary {
+  min-width: min(260px, 100%);
+  min-height: 60px;
+  font-size: 1.25rem;
+}
+
+/* ---------- 11. Family & settings ---------- */
+#root .app[data-theme] .family label {
+  display: grid;
+  gap: 4px;
+  margin-block: 8px;
+  font-weight: 800;
+  color: #0f4b93;
+}
+
+#root .app[data-theme] .family :is(input[type="text"], input:not([type]), select) {
+  min-height: 46px;
+  border-radius: 16px;
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff, #e8f8ff);
+  color: #14396d;
+  padding: 6px 14px;
+  font-weight: 700;
+  box-shadow: inset 0 3px 5px rgba(10, 54, 104, 0.12);
+}
+
+#root .app[data-theme] .family input[type="range"] {
+  accent-color: var(--tk-green-mid);
+}
+
+#root .app[data-theme] .family input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--tk-green-mid);
+}
+
+#root .app[data-theme] .shopCats {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+#root .app[data-theme] .family form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  margin: 10px 0 18px;
+}
+
+#root .app[data-theme] .family h2 {
+  margin: 22px 0 8px;
+  color: #0f4b93;
+  font-size: 1.3rem;
+}
+
+#root .app[data-theme] .family p {
+  color: #234f86;
+  font-weight: 600;
+}
+
+#root .app[data-theme] .records {
+  max-height: min(62vh, 560px);
+  overflow-y: auto;
+  padding: 4px 6px 8px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 2px solid #ffffff;
+  overscroll-behavior: contain;
+}
+
+#root .app[data-theme] .records details {
+  border: 0;
+  border-radius: 18px;
+  border-bottom: 0;
+  background: linear-gradient(180deg, #ffffff, #ebf9ff);
+  margin-bottom: 8px;
+  padding: 4px 14px;
+  box-shadow: 0 4px 0 #c2e2f4;
+  color: #14396d;
+}
+
+#root .app[data-theme] .records summary {
+  font-weight: 800;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#root .app[data-theme] .records summary span {
+  float: none;
+  margin-inline-start: auto;
+  background: #e3f7ff;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #0f4b93;
+}
+
+/* ---------- 12. Shop, drawers, modals ---------- */
+#root .app[data-theme] :is(.shopOverlay, .chestOverlay, .cutsceneOverlay) {
+  background: rgba(8, 42, 92, 0.62);
+  backdrop-filter: blur(4px);
+  padding-bottom: 96px;
+}
+
+#root .app[data-theme] :is(.shopSheet, .chestModal, .stageReviewSheet) {
+  border-radius: var(--tk-radius-lg);
+  border: 5px solid #ffffff;
+  color: var(--tk-navy);
+  background:
+    radial-gradient(220px 120px at 14% 0%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, var(--tk-panel-top) 0%, var(--tk-panel-mid) 46%, var(--tk-panel-low) 100%);
+  box-shadow: 0 10px 0 rgba(17, 83, 148, 0.35), 0 28px 54px rgba(4, 30, 70, 0.5), inset 0 4px 0 rgba(255, 255, 255, 0.95);
+}
+
+#root .app[data-theme] .shopSheet--inline {
+  background: linear-gradient(180deg, #f6fdff, #d6f2ff);
+}
+
+#root .app[data-theme] .shopSheet .shopHeader {
+  border-radius: var(--tk-radius-md) var(--tk-radius-md) 18px 18px;
+  background:
+    radial-gradient(200px 100px at 14% 0%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #3f97ea 0%, #1d6cc9 55%, #1455a8 100%);
+  color: #ffffff;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35), 0 5px 0 #0c3f83;
+  padding: 12px 14px;
+}
+
+#root .app[data-theme] .shopSheet .shopHeader h2 {
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(8, 44, 96, 0.7);
+}
+
+#root .app[data-theme] .shopSheet .shopHeader small,
+#root .app[data-theme] .shopSheet .shopHeader p {
+  color: #d9f2ff;
+  font-weight: 700;
+}
+
+#root .app[data-theme] :is(.shopHeader h2, .chestModal h2, .stageReviewHead h2) {
+  color: #0f4b93;
+  font-weight: 800;
+}
+
+#root .app[data-theme] :is(.shopHeader small, .chestKicker, .shopHeader p) {
+  color: #2c5f9e;
+  font-weight: 700;
+}
+
+#root .app[data-theme] .shopClose {
+  border-radius: 999px;
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #ffd7d2, #ff6a5c);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #a8251c;
+}
+
+#root .app[data-theme] :is(.shopTabs button, .shopCats button, .modeTabs button, .houseRoomTab, .schoolGrades button, .schoolPortal__grades button) {
+  border-radius: var(--tk-radius-pill);
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff, #dff5ff);
+  color: #12417d;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #a6d3ec;
+}
+
+#root .app[data-theme] :is(.shopTabs button[aria-selected="true"], .shopCats button[aria-pressed="true"], .modeTabs button[aria-pressed="true"], .houseRoomTab.is-active, .schoolGrades button[aria-pressed="true"], .schoolPortal__grades button[aria-pressed="true"]) {
+  background: linear-gradient(180deg, var(--tk-green-top), var(--tk-green-mid) 55%, var(--tk-green-low));
+  border-color: #f2ffd8;
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(34, 98, 4, 0.7);
+  box-shadow: 0 3px 0 var(--tk-green-lip);
+}
+
+#root .app[data-theme] :is(.questCard, .streakPill, .shopItem, .shopHeroPreview) {
+  background: linear-gradient(180deg, #fffdf4, #eafaff);
+  border-radius: 20px;
+}
+
+#root .app[data-theme] .questCard.ready,
+#root .app[data-theme] .streakPill.ready {
+  background: linear-gradient(180deg, #f4ffd9, #c9f58e);
+  border-color: #ffffff;
+  box-shadow: 0 5px 0 #6fbf25, 0 10px 18px rgba(30, 100, 10, 0.18);
+}
+
+#root .app[data-theme] :is(.questClaimBtn, .shopBuyBtn, .chestActionBtn) {
+  border-radius: 999px;
+  border: 3px solid #fff6d8;
+  background: linear-gradient(180deg, var(--tk-orange-top), var(--tk-orange-mid) 46%, var(--tk-orange-low));
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow: 0 2px 0 rgba(150, 56, 0, 0.9);
+  box-shadow: 0 4px 0 var(--tk-orange-lip), 0 8px 14px rgba(96, 50, 0, 0.24);
+}
+
+#root .app[data-theme] :is(.questClaimBtn, .shopBuyBtn)[disabled],
+#root .app[data-theme] .shopBuyBtn.is-owned {
+  background: linear-gradient(180deg, #f0f7fc, #cfe2f0);
+  border-color: #ffffff;
+  color: #4a6485;
+  text-shadow: none;
+  box-shadow: 0 3px 0 #a9bdce;
+}
+
+#root .app[data-theme] .rarityTag {
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: #e2f7ff;
+  color: #0f4b93;
+  font-weight: 800;
+}
+
+#root .app[data-theme] .rarityTag--legendary {
+  background: linear-gradient(180deg, #fff08a, #ffbe15);
+  color: #6b3d00;
+}
+
+#root .app[data-theme] .chestRarityBadge {
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #b9a2ff, #7a46f0);
+  color: #ffffff;
+  font-weight: 800;
+  padding: 2px 16px;
+  box-shadow: 0 3px 0 #4620a4;
+}
+
+#root .app[data-theme] .chestRewardCard {
+  border-radius: 20px;
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #fffbe3, #ffe08a);
+  box-shadow: 0 5px 0 #c99523;
+  color: #5a3d05;
+}
+
+#root .app[data-theme] .chestRewardCard strong {
+  color: #7a4a00;
+}
+
+#root .app[data-theme] .chestTrophyArt {
+  display: block;
+  width: clamp(96px, 20vw, 150px);
+  height: auto;
+  margin: 6px auto -4px;
+  filter: drop-shadow(0 8px 12px rgba(96, 50, 0, 0.28));
+  animation: tk-float 3.2s ease-in-out infinite;
+}
+
+#root .app[data-theme] .outOfHeartsCard {
+  border-radius: var(--tk-radius-lg);
+  border: 4px solid #ffffff;
+  background: linear-gradient(180deg, #fffdf2, #d9f3ff);
+  color: var(--tk-navy);
+  box-shadow: 0 8px 0 #9fcfeb;
+}
+
+/* ---------- 13. Mowja's room ---------- */
+#root .app[data-theme] .roomScreen {
+  border-radius: var(--tk-radius-lg);
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 0 rgba(17, 83, 148, 0.3), 0 22px 40px rgba(7, 44, 96, 0.26);
+  overflow: hidden;
+  color: var(--tk-navy);
+}
+
+#root .app[data-theme] :is(.roomTopBar, .roomDrawer, .roomBackdrop) {
+  border-color: #ffffff;
+}
+
+#root .app[data-theme] :is(.roomCard, .roomQuickCard) {
+  border-radius: 20px;
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #fffdf4, #e8f9ff);
+  box-shadow: 0 4px 0 #b7dcf2, 0 10px 16px rgba(9, 54, 110, 0.16);
+  color: var(--tk-navy);
+}
+
+#root .app[data-theme] :is(.roomPillBtn, .roomActionBtn, .roomNavBtn, .roomChoiceBtn, .roomGoldBuyBtn) {
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff, #d5f2ff);
+  color: #0f407e;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #9fcfec;
+}
+
+#root .app[data-theme] .roomActionBtn.is-active {
+  background: linear-gradient(180deg, var(--tk-green-top), var(--tk-green-mid) 55%, var(--tk-green-low));
+  color: #ffffff;
+  box-shadow: 0 3px 0 var(--tk-green-lip);
+}
+
+#root .app[data-theme] .roomActionPrimary {
+  border-radius: 999px;
+  border: 3px solid #f2ffd9;
+  background: linear-gradient(180deg, var(--tk-green-top), var(--tk-green-mid) 55%, var(--tk-green-low));
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 4px 0 var(--tk-green-lip);
+}
+
+#root .app[data-theme] .roomStage {
+  border-radius: 24px;
+  border: 4px solid #ffffff;
+  box-shadow: 0 6px 0 rgba(17, 83, 148, 0.28);
+  overflow: hidden;
+}
+
+#root .app[data-theme] .roomGoalChip {
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: #eaf9ff;
+  color: #0f4b93;
+  font-weight: 800;
+}
+
+#root .app[data-theme] .roomGoalChip.is-done {
+  background: linear-gradient(180deg, #c9ff7c, #62cf27);
+  color: #ffffff;
+}
+
+/* ---------- 14. School & portals ---------- */
+#root .app[data-theme] :is(.schoolEntry, .schoolDesk, .schoolReport, .schoolPortal) {
+  color: var(--tk-navy);
+}
+
+#root .app[data-theme] :is(.schoolEntry h2, .schoolEntry strong, .schoolDesk h1, .schoolDesk h2, .schoolPortal h2, .schoolPortal h3, .schoolSubject h3) {
+  color: #0f4b93;
+  font-weight: 800;
+}
+
+#root .app[data-theme] :is(.schoolEntry p, .schoolDesk p, .schoolPortal p, .schoolPortal li, .schoolSubject p, .schoolReview p) {
+  color: #234f86;
+  font-weight: 600;
+}
+
+#root .app[data-theme] :is(.schoolPortal__planCard, .schoolSubject, .schoolReview, .schoolReport, .schoolVista, .schoolDoors) {
+  border-radius: var(--tk-radius-md);
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #fffdf4, #e8f9ff);
+  box-shadow: 0 5px 0 #b7dcf2, 0 12px 20px rgba(9, 54, 110, 0.14);
+  padding: 14px;
+}
+
+#root .app[data-theme] .schoolPortal__hero {
+  border-radius: var(--tk-radius-md);
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #3a92e8, #1d66c4);
+  color: #ffffff;
+  padding: 16px;
+  box-shadow: 0 6px 0 #0c3d80;
+}
+
+#root .app[data-theme] .schoolPortal__hero :is(h2, p) {
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(6, 38, 86, 0.5);
+}
+
+#root .app[data-theme] .schoolPortal__lockBadge,
+#root .app[data-theme] .schoolPortal__soonTag,
+#root .app[data-theme] .schoolPortal__planBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #fff3a6, #ffc02e);
+  color: #6b3d00;
+  font-weight: 800;
+  padding: 2px 12px;
+}
+
+#root .app[data-theme] .schoolPortal__lockedBtn {
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #eef5fb, #c7d9e9);
+  color: #4a6485;
+  font-weight: 800;
+}
+
+/* ---------- 15. Workshops, modes & mini-games ---------- */
+#root .app[data-theme] :is(.valleyHub, .mg-hub) {
+  color: var(--tk-navy);
+}
+
+#root .app[data-theme] .arenaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  padding: 4px 2px 12px;
+  overflow: visible;
+}
+
+#root .app[data-theme] .arenaCard {
+  width: auto;
+  padding: 8px 10px;
+  text-align: start;
+}
+
+#root .app[data-theme] .arenaCard.is-active {
+  background: linear-gradient(180deg, #fffbe0, #ffe695);
+  border-color: #ffffff;
+  box-shadow: 0 5px 0 #d6a53a, 0 12px 22px rgba(96, 56, 0, 0.18);
+}
+
+#root .app[data-theme] .arenaCard__text strong {
+  color: #0f407e;
+  font-weight: 800;
+}
+
+#root .app[data-theme] .arenaCard__text small {
+  color: #3d6a9c;
+  font-weight: 700;
+}
+
+#root .app[data-theme] :is(.arenaStage, .mg-shell) {
+  border-radius: var(--tk-radius-md);
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #f6fdff, #d3f1ff);
+  box-shadow: 0 5px 0 #acd9f1, 0 12px 20px rgba(9, 54, 110, 0.14);
+  padding: 14px;
+  color: var(--tk-navy);
+}
+
+#root .app[data-theme] .mg-hub__grid {
+  gap: 12px;
+}
+
+#root .app[data-theme] .mg-card {
+  padding: 12px;
+}
+
+#root .app[data-theme] .mg-card__title strong {
+  color: #0f407e;
+  font-weight: 800;
+}
+
+#root .app[data-theme] .mg-card__title small,
+#root .app[data-theme] .mg-card__meta {
+  color: #3d6a9c;
+  font-weight: 700;
+}
+
+#root .app[data-theme] :is(.mg-level-btn, .mg-choice-btn, .mg-shell__btn, .basketBtn, .drumBtn, .syllableChip, .drawPageTab, .drawSwatch) {
+  border-radius: 18px;
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff, #e4f8ff);
+  color: #0f407e;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #a6d5ee;
+}
+
+#root .app[data-theme] :is(.mg-level-btn, .mg-choice-btn):hover:not(:disabled),
+#root .app[data-theme] :is(.basketBtn, .drumBtn):hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+#root .app[data-theme] .mg-shell__bar {
+  background: linear-gradient(180deg, #3a92e8, #1d66c4);
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  color: #ffffff;
+  padding: 4px 12px;
+  font-weight: 800;
+}
+
+#root .app[data-theme] .mg-complete {
+  border-radius: var(--tk-radius-lg);
+  border: 4px solid #ffffff;
+  background: linear-gradient(180deg, #f6fdff, #9fe0ff);
+  box-shadow: 0 8px 0 #3d9fdd;
+  color: var(--tk-navy);
+}
+
+#root .app[data-theme] .mg-stars {
+  color: #ffb400;
+  filter: drop-shadow(0 3px 0 #b66d00);
+}
+
+#root .app[data-theme] .labCoach {
+  border-radius: 20px;
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #fffdf4, #e8f9ff);
+  box-shadow: 0 4px 0 #b7dcf2;
+  padding: 8px 12px;
+  color: #0f407e;
+  font-weight: 700;
+}
+
+#root .app[data-theme] .modeHint,
+#root .app[data-theme] .modeStatus {
+  border-radius: 18px;
+  border: 2px solid #ffffff;
+  background: #fff7d6;
+  color: #5a3d05;
+  font-weight: 700;
+}
+
+#root .app[data-theme] .stickerTile.open {
+  background: linear-gradient(180deg, #fffbe3, #ffe08a);
+  border-color: #ffffff;
+}
+
+/* ---------- 16. Splash loader ---------- */
+#root .app[data-theme] .takkaSplash {
+  background: linear-gradient(180deg, var(--tk-sky-top), #8fdcff 60%, #d8f6ff);
+  color: #ffffff;
+}
+
+#root .app[data-theme] .takkaSplash__shade {
+  background: linear-gradient(180deg, rgba(10, 70, 140, 0.1) 0%, rgba(8, 58, 120, 0.45) 100%);
+}
+
+#root .app[data-theme] .takkaSplash__card {
+  border-radius: var(--tk-radius-lg);
+  border: 5px solid #ffffff;
+  background:
+    radial-gradient(240px 130px at 16% 0%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, var(--tk-panel-top) 0%, var(--tk-panel-mid) 48%, var(--tk-panel-low) 100%);
+  color: var(--tk-navy);
+  box-shadow: 0 10px 0 rgba(17, 83, 148, 0.32), 0 28px 52px rgba(4, 30, 70, 0.42), inset 0 4px 0 rgba(255, 255, 255, 0.95);
+}
+
+#root .app[data-theme] .takkaSplash__ribbon {
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, var(--tk-green-top), var(--tk-green-mid) 55%, var(--tk-green-low));
+  color: #ffffff;
+  font-weight: 800;
+  padding: 3px 16px;
+  box-shadow: 0 3px 0 var(--tk-green-lip);
+  text-shadow: 0 1px 0 rgba(34, 98, 4, 0.7);
+}
+
+#root .app[data-theme] .takkaSplash__emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+#root .app[data-theme] .takkaSplash__crest {
+  width: clamp(130px, 24vw, 188px);
+  height: auto;
+  filter: drop-shadow(0 8px 10px rgba(9, 54, 110, 0.25));
+  animation: tk-float 3.4s ease-in-out infinite;
+}
+
+#root .app[data-theme] .takkaSplash__emblem h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow:
+    0 4px 0 #0d4a94, 3px 0 0 #0d4a94, -3px 0 0 #0d4a94, 0 -3px 0 #0d4a94,
+    0 10px 18px rgba(4, 34, 76, 0.4);
+}
+
+#root .app[data-theme] .takkaSplash__emblem small {
+  color: #0f4b93;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+#root .app[data-theme] .takkaSplash__heroes {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+}
+
+#root .app[data-theme] .takkaSplash__hero {
+  width: auto;
+  height: clamp(72px, 14vw, 116px);
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgba(9, 54, 110, 0.26));
+}
+
+#root .app[data-theme] .takkaSplash__hero--main {
+  height: clamp(92px, 18vw, 148px);
+}
+
+#root .app[data-theme] .takkaSplash__statusRow {
+  color: #0f4b93;
+  font-weight: 800;
+}
+
+#root .app[data-theme] .takkaSplash__barWrap {
+  border: 3px solid #ffffff;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2265ba, #143f86);
+  box-shadow: 0 4px 0 #0b3470, inset 0 3px 5px rgba(0, 0, 0, 0.35);
+  height: 22px;
+}
+
+#root .app[data-theme] .takkaSplash__barFill {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d6ff7a 0%, #6ddb2b 55%, #3fae13 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+#root .app[data-theme] .takkaSplash__tip {
+  color: #234f86;
+  font-weight: 700;
+}
+
+/* ---------- 17. Notices & alerts ---------- */
+#root .app[data-theme] :is(.notice, .alert) {
+  border-radius: 20px;
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #fff9d8, #ffe08a);
+  color: #5a3d05;
+  font-weight: 800;
+  padding: 10px 14px;
+  box-shadow: 0 5px 0 #d3a63c;
+}
+
+#root .app[data-theme] :is(.notice, .alert) button {
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff, #ffe9a6);
+  color: #5a3d05;
+  font-weight: 800;
+  padding: 4px 14px;
+}
+
+/* ---------- 18. Motion ---------- */
+@keyframes tk-pop {
+  0% { transform: scale(0.92) translateY(6px); opacity: 0; }
+  60% { transform: scale(1.02) translateY(-2px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes tk-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+
+@keyframes tk-shine {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.12); }
+}
+
+@keyframes tk-nav-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#root .app[data-theme] .heroCta {
+  animation: tk-shine 3.6s ease-in-out infinite;
+}
+
+#root .app[data-theme] .worldNav {
+  animation: tk-nav-in var(--tk-motion-slow) var(--tk-ease-out);
+}
+
+#root .app[data-theme] .worldWelcome img,
+#root .app[data-theme] .empty-art {
+  animation: tk-float 4s ease-in-out infinite;
+}
+
+#root .app[data-theme] .nav,
+#root .app[data-theme] .panel {
+  animation: tk-nav-in var(--tk-motion-slow) var(--tk-ease-out);
+}
+
+#root .app[data-theme][data-motion="reduced"] *,
+#root .app[data-theme][data-motion="reduced"] *::before,
+#root .app[data-theme][data-motion="reduced"] *::after,
+#root .app.quiet *,
+#root .app.quiet *::before,
+#root .app.quiet *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .app[data-theme] *,
+  #root .app[data-theme] *::before,
+  #root .app[data-theme] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- 19. Responsive: mobile first, no overflow ---------- */
+@media (max-width: 1024px) {
+  #root .app[data-theme] .heroText {
+    width: min(60%, 520px);
+  }
+}
+
+@media (max-width: 680px) {
+  #root .app[data-theme] {
+    padding-inline: 10px;
+    padding-bottom: calc(var(--tk-navbar-h) + 34px);
+  }
+
+  #root .app[data-theme] .top {
+    min-height: 60px;
+    padding-top: 8px;
+    gap: 6px;
+  }
+
+  #root .app[data-theme] .region {
+    display: none;
+  }
+
+  #root .app[data-theme] .brand img {
+    height: 42px;
+  }
+
+  #root .app[data-theme] .brand b {
+    font-size: 1.6rem;
+  }
+
+  #root .app[data-theme] :is(.gemBtn, .goldHeaderBtn) {
+    padding: 3px 10px 3px 4px;
+    min-height: 40px;
+    font-size: 0.9rem;
+    gap: 4px;
+  }
+
+  #root .app[data-theme] .hero {
+    min-height: 430px;
+    border-width: 4px;
+    border-radius: 30px;
+    align-items: flex-end;
+  }
+
+  #root .app[data-theme] .hero > .takka-landscape img {
+    object-position: 58% 30%;
+  }
+
+  #root .app[data-theme] .heroShade {
+    background:
+      linear-gradient(0deg, rgba(8, 56, 114, 0.95) 4%, rgba(10, 70, 140, 0.72) 36%, rgba(12, 80, 150, 0.08) 68%),
+      linear-gradient(180deg, rgba(8, 56, 114, 0.36), transparent 30%);
+  }
+
+  #root .app[data-theme] .heroText {
+    position: relative;
+    width: 100%;
+    padding: 20px 18px 22px;
+  }
+
+  #root .app[data-theme] .hero h1 {
+    font-size: clamp(2.3rem, 11vw, 3.1rem);
+    margin-top: 6px;
+  }
+
+  #root .app[data-theme] .hero p {
+    font-size: 0.95rem;
+    margin: 6px 0 14px;
+    line-height: 1.7;
+  }
+
+  #root .app[data-theme] .heroCta {
+    min-height: 54px;
+    padding: 10px 26px;
+    font-size: 1.08rem;
+  }
+
+  #root .app[data-theme] .heroFriend {
+    top: 12px;
+    bottom: auto;
+    inset-inline-start: 12px;
+  }
+
+  #root .app[data-theme] .sceneTag {
+    display: none;
+  }
+
+  #root .app[data-theme] .panel {
+    padding: 14px;
+    border-width: 3px;
+    border-radius: 26px;
+  }
+
+  #root .app[data-theme] .worldQuick {
+    grid-template-columns: 1fr;
+  }
+
+  #root .app[data-theme] .worldWelcome {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  #root .app[data-theme] .worldWelcome > div {
+    justify-items: center;
+  }
+
+  #root .app[data-theme] .worldWelcome img {
+    width: min(64vw, 200px);
+  }
+
+  #root .app[data-theme] .gradeRail button {
+    flex: 1 1 30%;
+    font-size: 0.88rem;
+    padding: 4px 6px;
+  }
+
+  #root .app[data-theme] .chapterGrid {
+    grid-template-columns: 1fr;
+  }
+
+  #root .app[data-theme] .xpStrip {
+    border-radius: 24px;
+    padding: 8px 12px;
+  }
+
+  #root .app[data-theme] .trail li {
+    width: 100%;
+  }
+
+  #root .app[data-theme] .node {
+    padding: 6px 8px;
+    gap: 8px;
+  }
+
+  #root .app[data-theme] .nodeSeal {
+    width: 48px;
+    height: 48px;
+  }
+
+  #root .app[data-theme] .worldNav {
+    width: calc(100% - 14px);
+    padding: 6px 6px 7px;
+    border-radius: 28px;
+    border-width: 3px;
+  }
+
+  #root .app[data-theme] .worldNav__item {
+    min-height: 56px;
+    font-size: 0.7rem;
+  }
+
+  #root .app[data-theme] .worldNav__item .worldIcon {
+    width: 36px;
+    height: 36px;
+  }
+
+  #root .app[data-theme] .teacher {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  #root .app[data-theme] .teacher .takka-hoppable,
+  #root .app[data-theme] .teacher > button {
+    width: 66px;
+  }
+
+  #root .app[data-theme] .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #root .app[data-theme] .controls .primary {
+    width: 100%;
+  }
+
+  #root .app[data-theme] .playTopTools {
+    margin-inline-start: 0;
+  }
+
+  #root .app[data-theme] .takkaSplash__card {
+    padding: 18px 14px;
+  }
+
+  #root .app[data-theme] .takkaSplash__heroes {
+    gap: 0;
+  }
+
+  #root .app[data-theme] .atlasTabs {
+    border-radius: 22px;
+    padding: 4px;
+  }
+
+  #root .app[data-theme] .arenaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #root .app[data-theme] .arenaCard {
+    width: auto;
+    padding: 7px 8px;
+  }
+
+  #root .app[data-theme] .stageScene {
+    border-width: 4px;
+    border-radius: 26px;
+  }
+}
+
+@media (max-width: 380px) {
+  #root .app[data-theme] .brand b {
+    font-size: 1.35rem;
+  }
+
+  #root .app[data-theme] :is(.gemBtn, .goldHeaderBtn) {
+    padding-inline: 8px 4px;
+    font-size: 0.82rem;
+  }
+
+  #root .app[data-theme] .worldNav__item {
+    font-size: 0.64rem;
+  }
+}

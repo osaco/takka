@@ -11,6 +11,7 @@ import {
 } from './care-store'
 import type { CareState, RoomDecorState } from './care-store'
 import { FOOD_CATALOG, ROOM_DECOR_CATALOG } from './food-catalog'
+import type { MiniGameProgressMap } from './minigames/core/types'
 
 export const XP_MODEL_VERSION = 2
 
@@ -185,6 +186,7 @@ export type EconomyState = {
   stageReviewsDone?: number[]
   seenCutscenes: string[]
   dialogueTags?: string[]
+  miniGames?: MiniGameProgressMap
 }
 
 export const SHOP_ITEMS: ShopItem[] = [
@@ -566,6 +568,7 @@ export function normalizeEconomy(raw?: Partial<EconomyState> | null): EconomySta
     stageReviewsDone: numArray(raw.stageReviewsDone),
     seenCutscenes: strArray(raw.seenCutscenes),
     dialogueTags: strArray(raw.dialogueTags).slice(0, 48),
+    miniGames: raw.miniGames && typeof raw.miniGames === 'object' && !Array.isArray(raw.miniGames) ? raw.miniGames : undefined,
   }
 }
 

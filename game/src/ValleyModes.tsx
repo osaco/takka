@@ -4,6 +4,8 @@ import {playCrystalCount,playGirlVoice,playSfx,stopGirlVoice,subscribeSpeaking} 
 import type {GirlVoiceId} from './audio-director'
 import {DrawingNotebook} from './DrawingNotebook'
 import type {EconomyState} from './gems-store'
+import {MiniGameHub} from './minigames/components/MiniGameHub'
+import type {GameResult} from './minigames/core/types'
 import {ShopItemArt} from './ShopArt'
 import type {Settings} from './store'
 import './valley-modes.css'
@@ -397,9 +399,10 @@ export function StickerAlbum({openedCount,doneCount,settings}:{openedCount:numbe
   </div>
 }
 
-type ModeKey='olive'|'rhythm'|'riddle'|'sprint'|'stickers'|'drawing'
+type ModeKey='adventures'|'olive'|'rhythm'|'riddle'|'sprint'|'stickers'|'drawing'
 
 const arenaCards:{key:ModeKey;title:string;subtitle:string;art:string;accent:string}[]=[
+  {key:'adventures',title:'مغامرات تِكّة المصغرة',subtitle:'١٠ ألعاب تعليمية عبر ٥ عوالم',art:'sparks-gold',accent:'#f5b452'},
   {key:'olive',title:'مختبر الزيتون والكسور',subtitle:'توزيع متساوٍ وتلوين كسور تفاعلي',art:'sparks-olive',accent:'#7fb32c'},
   {key:'rhythm',title:'ورشة الإيقاع الصوتي',subtitle:'استمع لصوت موجة وقطّع الكلمات',art:'light-bird',accent:'#3f9e3c'},
   {key:'riddle',title:'لغز الفانوس اليومي',subtitle:'تحدّي منطقي يومي بجواهر إضافية',art:'star-crown',accent:'#FFC83D'},
@@ -408,11 +411,12 @@ const arenaCards:{key:ModeKey;title:string;subtitle:string;art:string;accent:str
   {key:'drawing',title:'دفتر التلوين',subtitle:'لوّن صفحات الوادي بألوانك المفضّلة',art:'palette-classic',accent:'#c9922a'},
 ]
 
-export function ValleyPlayHub({profileId,day,openedCount,doneCount,settings,economy,solvedRiddles,onSolveRiddle,onWorkshopWin,onOpenShop}:{
+export function ValleyPlayHub({profileId,day,openedCount,doneCount,settings,economy,solvedRiddles,onSolveRiddle,onWorkshopWin,onOpenShop,onCompleteMiniGame}:{
   profileId:string; day:string; openedCount:number; doneCount:number; settings:Settings
   economy?:EconomyState; solvedRiddles?:string[]; onSolveRiddle?:(day:string)=>void; onWorkshopWin?:()=>void; onOpenShop?:()=>void
+  onCompleteMiniGame?:(result:GameResult)=>{awardedGems:number;awardedXp:number}
 }){
-  const [activeMode,setActiveMode]=useState<ModeKey>('olive')
+  const [activeMode,setActiveMode]=useState<ModeKey>('adventures')
 
   function openMode(k:ModeKey){
     stopGirlVoice(settings)
@@ -436,6 +440,7 @@ export function ValleyPlayHub({profileId,day,openedCount,doneCount,settings,econ
       ))}
     </div>
 
+    {activeMode==='adventures'&&<MiniGameHub economy={economy} settings={settings} onCompleteGame={onCompleteMiniGame}/>}
     {activeMode==='olive'&&<OliveFractionLab settings={settings} onWin={onWorkshopWin}/>}
     {activeMode==='rhythm'&&<RhythmLab settings={settings} onWin={onWorkshopWin}/>}
     {activeMode==='riddle'&&<DailyRiddle profileId={profileId} day={day} settings={settings} solvedDays={solvedRiddles} onSolveDay={onSolveRiddle}/>}

@@ -113,6 +113,10 @@ export function ChestModal({
           </div>
         )}
 
+        {allShown && (
+          <img className="chestTrophyArt" src="./world/reward-trophy.webp" alt="" width={150} height={182} />
+        )}
+
         {stage >= 2 && (
           <div className="chestRewardsGrid">
             {rewards.slice(0, revealed).map((r, i) => (

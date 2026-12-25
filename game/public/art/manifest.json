@@ -4,29 +4,29 @@
     {
       "chapter": 1,
       "file": "crystal-bridge.webp",
-      "width": 1440,
-      "height": 960,
-      "bytes": 205682,
-      "sha256": "04628e1990ca48ce97ab502f318884ef0b1589f5ffcaddb94158d676a0339e23",
-      "origin": "Original OpenAI built-in ImageGen output"
+      "width": 1184,
+      "height": 880,
+      "bytes": 56932,
+      "sha256": "95d6aa779b50a5c8134c5fb67e3aadd94613318338e2808f463cfb9a7a12639e",
+      "origin": "Original image-generation output, processed by tools/process-world-assets.py"
     },
     {
       "chapter": 2,
       "file": "lantern-library.webp",
-      "width": 1440,
-      "height": 960,
-      "bytes": 151162,
-      "sha256": "1550c60adb8c216a04d3f3a2defd1e1d3912189f84c43052f8384ee7b4085830",
-      "origin": "Original OpenAI built-in ImageGen output"
+      "width": 1184,
+      "height": 880,
+      "bytes": 80018,
+      "sha256": "a1fd98d02ed80c69f076484e70a4fb9974a485572880403cfab455149afdbfe5",
+      "origin": "Original image-generation output, processed by tools/process-world-assets.py"
     },
     {
       "chapter": 3,
       "file": "sky-garden.webp",
-      "width": 1440,
-      "height": 960,
-      "bytes": 200522,
-      "sha256": "117df076d7d58355bf55b68f698d33025e494b99bd2c882fc3779c9cc5d33dd5",
-      "origin": "Original OpenAI built-in ImageGen output"
+      "width": 1184,
+      "height": 880,
+      "bytes": 76258,
+      "sha256": "9a12f2f965462f70e086393c3c51aa6196c04e44be2bffeb2440bbe943250c2c",
+      "origin": "Original image-generation output, processed by tools/process-world-assets.py"
     }
   ],
   "characterRigs": [

@@ -8,9 +8,9 @@ export { ObjectArt, objectArtKeys, objectLabel } from './ObjectArt'
 type Chapter = Lesson['chapter']
 
 export const chapterArt = {
-  1: { title: 'جسر البلور', file: 'crystal-bridge', alt: 'جسر من البلور الوردي يعبر الجدول بين أشجار الغابة.' },
-  2: { title: 'مكتبة الفوانيس', file: 'lantern-library', alt: 'باب ذهبي وسط رفوف الكتب والفوانيس المضيئة.' },
-  3: { title: 'بستان السحاب', file: 'sky-garden', alt: 'بستان أخضر على جزر تتصل عبر السحاب.' },
+  1: { title: 'جسر البلور', file: 'crystal-bridge', alt: 'جسر من البلور الوردي يعبر جدولًا فيروزيًا بين تلال خضراء زجاجية.' },
+  2: { title: 'مكتبة الفوانيس', file: 'lantern-library', alt: 'مكتبة ساحرة برفوف مستديرة وفوانيس ذهبية متوهجة.' },
+  3: { title: 'بستان السحاب', file: 'sky-garden', alt: 'جزر خضراء عائمة فوق السحاب مع طريق أصفر وأزهار لامعة.' },
 } satisfies Record<Chapter, { title: string; file: string; alt: string }>
 
 export function ChapterSeal({ chapter, className = '' }: { chapter: Chapter; className?: string }) {
@@ -36,11 +36,14 @@ export function ChapterSeal({ chapter, className = '' }: { chapter: Chapter; cla
   )
 }
 
-export function Landscape({ chapter, complete = false, className = '' }: { chapter: Chapter; complete?: boolean; className?: string }) {
+export function Landscape({ chapter, complete = false, className = '', variant = 'scene' }: { chapter: Chapter; complete?: boolean; className?: string; variant?: 'scene' | 'hero' }) {
   const scene = chapterArt[chapter]
+  const src = variant === 'hero'
+    ? import.meta.env.BASE_URL + 'world/hero-keyart.webp'
+    : import.meta.env.BASE_URL + 'art/' + scene.file + '.webp'
   return (
-    <div className={'takka-landscape ' + className} data-chapter={chapter} data-complete={complete} aria-hidden="true">
-      <img className="takka-landscape__picture" src={import.meta.env.BASE_URL + 'art/' + scene.file + '.webp'} alt="" width="1440" height="960" decoding="async" />
+    <div className={'takka-landscape ' + className} data-chapter={chapter} data-complete={complete} data-variant={variant} aria-hidden="true">
+      <img className="takka-landscape__picture" src={src} alt="" width={variant === 'hero' ? 1280 : 1184} height={variant === 'hero' ? 691 : 880} decoding="async" />
       {complete && (
         <div className="takka-landscape__glow">
           <svg className="takka-landscape__lights" viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice" focusable="false">

@@ -67,7 +67,7 @@ function ItemList({ items, className = '', onPlayAudio }: {
         {voice && onPlayAudio
           ? <button type="button" className="activity-token activity-audio-item" aria-label={`استمع. ${name}`} onClick={() => onPlayAudio(voice)}>
             <ItemContent item={item} />
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="activity-play-icon" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z M16 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14" /></svg>
+            <img src={`${import.meta.env.BASE_URL}icons/ui/sound.png`} alt="" width={20} height={20} draggable={false} decoding="async" aria-hidden="true" className="activity-play-icon" style={{ objectFit: 'contain' }} />
           </button>
           : <span className="activity-static-item" role="img" aria-label={name}><ItemContent item={item} /></span>}
       </li>

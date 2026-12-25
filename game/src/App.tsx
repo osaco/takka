@@ -38,6 +38,8 @@ import {stopPacingBeat,trailLitPercent} from './level-flow'
 import {Icon} from './Icon'
 import {Balance,Lanterns} from './ValleyGames'
 const ValleyPlayHub = lazy(() => import('./ValleyModes').then(m => ({default: m.ValleyPlayHub})))
+import {recordMiniGameCompletion} from './minigames/progression/takka-bridge'
+import type {GameResult} from './minigames/core/types'
 import {SplashLoader} from './SplashLoader'
 import {awardGoldWithKey,GOLD_RATES,hasPendingRoomAttention} from './care-store'
 const RoomScreen = lazy(() => import('./RoomScreen').then(m => ({default: m.RoomScreen})))
@@ -81,6 +83,9 @@ import {
   XP_RATES,
 } from './gems-store'
 import type {EconomyState,ShopCategory} from './gems-store'
+import './design/tokens.css'
+import './design/takka-world.css'
+import {WorldIcon} from './design/WorldIcon'
 
 type Screen='home'|'map'|'play'|'family'|'school'|'schoolPlay'|'room'
 type HomeTab='journey'|'workshops'|'schoolPortal'|'shop'
@@ -368,6 +373,11 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    const nextEco=recordDayMetric(economy,day,'workshops',1,4,XP_RATES.workshop,Math.round(4*GOLD_RATES.gemRewardMultiplier))
    updateEconomy(nextEco)
  }
+ function handleMiniGameComplete(result:GameResult){
+   const {next,awardedGems,awardedXp}=recordMiniGameCompletion(economy,day,result)
+   updateEconomy(next)
+   return {awardedGems,awardedXp}
+ }
  function handleActivitySfx(kind:ActivitySfxKind,stepNum?:number){
    if(kind==='count')playCrystalCount(stepNum??1,setting)
    else playSfx(kind,setting)
@@ -378,11 +388,11 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    setThemeOn(playingNow)
  }
  const daily=<Daily key={profile.id+day} learning={state} day={day} opened={profile.opened??[]} onOpen={openChest}/>
- const brand=<span className="brand"><img src="./icons/compass.png" alt=""/><b>تِكّة</b></span>
- return <div className={'app '+(setting.quiet?'quiet':'')} data-motion={reducedMotion?'reduced':undefined} data-theme={economy.equipped.theme}>{splashing&&<SplashLoader reducedMotion={reducedMotion} onDone={()=>{try{sessionStorage.setItem('takka:splashed','1')}catch{/* ignore */}setSplashing(false)}}/>}<header className="top"><button className="brandBtn" onClick={()=>{playSfx('tap',setting);nav('home')}} aria-label="الرئيسية">{brand}</button><span className="brandDivider"/><span className="region">وادي الفوانيس</span><button type="button" className="gemBtn" aria-label={`المتجر والمهام، رصيدك ${num(economy.gems)} جوهرة`} onClick={()=>{playSfx('shop-open',setting);setShopOpen(true)}}><GemIcon size={18}/> {num(economy.gems)}</button><button type="button" className="goldHeaderBtn" aria-label={`بيت موجة، رصيدك ${num(economy.gold??0)} ذهب`} onClick={()=>{playSfx('coin-collect',setting);nav('room')}}><GoldCoinIcon size={18}/> {num(economy.gold??0)}</button><button className="familyBtn" onClick={()=>{playSfx('tap',setting);nav(screen==='family'?'home':'family')}}><Icon name={screen==='family'?'home':'person'} size={18}/>{screen==='family'?'الرئيسية':'للأسرة'}</button></header>
+ const brand=<span className="brand"><img src="./world/mowja-idle.webp" alt=""/><b>تِكّة</b></span>
+ return <div className={'app '+(setting.quiet?'quiet':'')} data-motion={reducedMotion?'reduced':undefined} data-theme={economy.equipped.theme}>{splashing&&<SplashLoader reducedMotion={reducedMotion} onDone={()=>{try{sessionStorage.setItem('takka:splashed','1')}catch{/* ignore */}setSplashing(false)}}/>}<header className="top"><button className="brandBtn" onClick={()=>{playSfx('tap',setting);nav('home')}} aria-label="الرئيسية">{brand}</button><span className="region">عالم تِكّة</span><div className="topHud"><button type="button" className="gemBtn" aria-label={`المتجر والمهام، رصيدك ${num(economy.gems)} جوهرة`} onClick={()=>{playSfx('shop-open',setting);setShopOpen(true)}}><GemIcon size={22}/> <span>{num(economy.gems)}</span></button><button type="button" className="goldHeaderBtn" aria-label={`بيت موجة، رصيدك ${num(economy.gold??0)} ذهب`} onClick={()=>{playSfx('coin-collect',setting);nav('room')}}><GoldCoinIcon size={22}/> <span>{num(economy.gold??0)}</span></button></div></header>
  <main tabIndex={-1} ref={head}>
  {problem&&<div className="alert" role="alert">{problem} <button onClick={()=>{try{download(localStorage.getItem(SAVE_KEY)??JSON.stringify(save),'takka-recovery.json')}catch{download(JSON.stringify(save),'takka-recovery.json')}}}>تنزيل نسخة للاستعادة</button><button onClick={()=>location.reload()}>إعادة فتح</button></div>}
- {screen==='home'&&<><section className="hero"><Landscape chapter={1}/><div className="heroShade"/><div className="heroText"><span className="eyebrow"><Icon name="star" size={16}/> حكايات وادي الفوانيس</span><h1>رحلة <em>الضوء</em></h1><p>رافق موجة من جسر البلّور إلى منارة الساحل. حلّ الألغاز واجمع أختام الرحلة ونقاط الخبرة.</p><div className="actions"><button className="primary" onClick={()=>{if(a&&l)begin(l);else map()}}>{a||done?'تابع الرحلة':'ابدأ الرحلة'} <Icon name="back"/></button>{listen(opening)}</div><div className="themeAudioRow"><button type="button" className="audioPill" aria-pressed={themeOn} disabled={setting.muted||setting.quiet||!musicLevel(setting)} onClick={handleToggleTheme}><Icon name="sound" size={16}/> {themeOn?'إيقاف أغنية تكة':'أغنية تكة'}</button><button type="button" className="audioPill" onClick={()=>{triggerHop();void playGirlVoice('welcome',setting)}}><Icon name="star" size={16}/> ترحيب موجة</button></div></div><div className="heroFriend"><button type="button" style={{position:'relative'}} className={'takka-hoppable'+(!reducedMotion&&hopping?' is-hopping':'')} aria-label="افتح غرفة موجة" onClick={()=>{triggerHop();playSfx('panel-reveal',setting);nav('room')}}><Character hero="mowja" pose={talking?'dialogue':'idle'} talking={talking} skin={economy.equipped.skin} pet={economy.equipped.pet}/>{hasPendingRoomAttention(economy,profile.id,day)&&<span className="mowjaRoomDot" aria-hidden="true"/>}</button><button type="button" className="mowjaHouseCta" onClick={()=>{triggerHop();playSfx('panel-reveal',setting);nav('room')}}>ادخل بيت موجة</button><LoadoutBadges equipped={economy.equipped}/></div><span className="sceneTag"><i/> الجسر عند الغروب</span></section>
+ {screen==='home'&&<><section className="hero"><Landscape chapter={1} variant="hero"/><div className="heroShade"/><div className="heroText"><span className="eyebrow"><Icon name="star" size={16}/> مغامرة تعليمية للأطفال</span><h1>تِكّة <em>والضوء</em></h1><p>العب وتعلّم مع موجة في جسر البلور ومكتبة الفوانيس وبستان السحاب. اجمع النجوم والأختام وارتقِ بمغامرتك.</p><div className="actions"><button className="primary heroCta" onClick={()=>{if(a&&l)begin(l);else map()}}>{a||done?'تابع المغامرة':'ابدأ المغامرة'} <Icon name="back"/></button></div><div className="heroAudio"><button type="button" className="audioPill" aria-pressed={themeOn} disabled={setting.muted||setting.quiet||!musicLevel(setting)} onClick={handleToggleTheme}><Icon name="sound" size={16}/> {themeOn?'إيقاف أغنية تكة':'أغنية تكة'}</button><button type="button" className="audioPill" onClick={()=>{triggerHop();void playGirlVoice('welcome',setting)}}><Icon name="star" size={16}/> ترحيب موجة</button></div></div><div className="heroFriend"><button type="button" className={'mowjaHouseCta takka-hoppable'+(!reducedMotion&&hopping?' is-hopping':'')} onClick={()=>{triggerHop();playSfx('panel-reveal',setting);nav('room')}}><Icon name="home" size={20}/> بيت موجة{hasPendingRoomAttention(economy,profile.id,day)&&<span className="mowjaRoomDot" aria-hidden="true"/>}</button></div><span className="sceneTag"><i/> جسر البلور</span></section>
  {schoolLessons.length>0&&<SchoolEntry grade={schoolGrade} state={school} lessons={schoolLessons} day={day} enter={()=>{playSfx('hero-hop',setting);nav('school')}}/>}
  <section className="panel homeBelow">
   <DialogueBanner resolution={homeDialogue} activeTags={homeTags} skin={economy.equipped.skin} pet={economy.equipped.pet} onSelectChoice={handleDialogueChoice}/>
@@ -393,13 +403,12 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
     <div className="questBar"><i style={{width:`${xpInfo.progressPct}%`}}/></div>
    </div>
   </div>
-  <nav className="homeNavTabs" role="tablist" aria-label="أقسام الرئيسية">
-   <button type="button" role="tab" aria-selected={homeTab==='journey'} onClick={()=>{playSfx('tap',setting);setHomeTab('journey')}}>رحلتي</button>
-   <button type="button" role="tab" aria-selected={homeTab==='workshops'} onClick={()=>{playSfx('tap',setting);setHomeTab('workshops')}}>الورش والألعاب</button>
-   <button type="button" role="tab" aria-selected={homeTab==='schoolPortal'} onClick={()=>{playSfx('tap',setting);setHomeTab('schoolPortal')}}><Icon name="lock" size={14}/> المدرسة</button>
-   <button type="button" role="tab" aria-selected={homeTab==='shop'} onClick={()=>{playSfx('tap',setting);setHomeTab('shop')}}>المتجر والمهام</button>
-  </nav>
   {homeTab==='journey'&&<>
+   {done===0&&!a&&<div className="worldWelcome"><img src="./world/empty-map.webp" alt="" width={553} height={520}/><div><strong>جاهز لأول مغامرة؟</strong><p>اختر صفّك ثم افتح الخريطة. موجة سيرشدك في كل محطة.</p><button type="button" className="primary" onClick={()=>{playSfx('tap',setting);map()}}>إلى الخريطة <Icon name="back"/></button></div></div>}
+   <nav className="worldQuick" aria-label="وجهات سريعة">
+    <button type="button" className="worldQuick__card worldQuick--games" onClick={()=>{playSfx('tap',setting);setHomeTab('workshops')}}><WorldIcon name="games" size={48}/><span><strong>الألعاب والورش</strong><small>مغامرات ومختبرات ممتعة</small></span></button>
+    <button type="button" className="worldQuick__card worldQuick--school" onClick={()=>{playSfx('tap',setting);setHomeTab('schoolPortal')}}><WorldIcon name="lock" size={48}/><span><strong>المدرسة</strong><small>مناهج الصفوف ١ إلى ٦</small></span></button>
+   </nav>
    <div className="sectionTitle"><h2>اختر صفّك</h2><span className="badge">{num(done)} من {num(lessons.length)} مستوى</span></div>
    <div className="gradeRail" role="group" aria-label="صفوف التأسيس">{grades.map((title,i)=>
     <button key={title} aria-pressed={grade===i+1} onClick={()=>{playSfx('tap',setting);chooseGrade(i+1)}}>{title}</button>
@@ -413,9 +422,10 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
    {daily}
    <button className="textButton" aria-expanded={help} aria-controls={help?"play-guide":undefined} onClick={()=>{playSfx('tap',setting);setHelp(!help)}}><Icon name="help"/> كيف نلعب؟</button>{help&&<PlayGuide settings={setting}/>}
   </>}
+  {homeTab!=='journey'&&<button type="button" className="lightBtn worldBackTab" onClick={()=>{playSfx('tap',setting);setHomeTab('journey')}}><WorldIcon name="back" size={24}/> رجوع للمغامرة</button>}
   {homeTab==='workshops'&&<>
    <Balance key={profile.id} settings={setting}/>
-   <Suspense fallback={<div className="panel" style={{padding:'28px',textAlign:'center'}}>جارٍ فتح الورش...</div>}><ValleyPlayHub key={profile.id+'-hub'} profileId={profile.id} day={day} openedCount={openedCount} doneCount={done} settings={setting} solvedRiddles={economy.solvedRiddles} economy={economy} onOpenShop={()=>{setShopInitialCat('drawing');setShopOpen(true)}} onSolveRiddle={handleSolveRiddle} onWorkshopWin={handleWorkshopWin}/></Suspense>
+   <Suspense fallback={<div className="panel" style={{padding:'28px',textAlign:'center'}}>جارٍ فتح الورش...</div>}><ValleyPlayHub key={profile.id+'-hub'} profileId={profile.id} day={day} openedCount={openedCount} doneCount={done} settings={setting} solvedRiddles={economy.solvedRiddles} economy={economy} onOpenShop={()=>{setShopInitialCat('drawing');setShopOpen(true)}} onSolveRiddle={handleSolveRiddle} onWorkshopWin={handleWorkshopWin} onCompleteMiniGame={handleMiniGameComplete}/></Suspense>
   </>}
   {homeTab==='schoolPortal'&&<Suspense fallback={<div className="panel" style={{padding:'28px',textAlign:'center'}}>جارٍ فتح المنهاج...</div>}><SchoolPortal settings={setting}/></Suspense>}
   {homeTab==='shop'&&<TakkaShopPanel profileId={profile.id} day={day} learning={profile.learning} openedChestsCount={openedCount} economy={economy} settings={setting} lessonsList={lessons} onUpdate={updateEconomy}/>}
@@ -494,6 +504,13 @@ export function App({schoolLessons=[]}:{schoolLessons?:Lesson[]}){
  {message&&<div role="status" className="notice">{message}<button onClick={()=>msg('')} aria-label="إغلاق">×</button></div>}
  {screen==='room'&&<Suspense fallback={<div className="panel" style={{padding:'28px',textAlign:'center'}}>جارٍ فتح بيت موجة...</div>}><RoomScreen profileId={profile.id} day={day} learning={profile.learning} lessonsList={lessons} economy={economy} settings={setting} onUpdateEconomy={next=>updateEconomy(next)} onBackHome={()=>nav('home')} onGoMap={map} onOpenShop={initialCat=>{setShopInitialCat(initialCat);setShopOpen(true)}}/></Suspense>}
  </main>
+ {screen!=='play'&&screen!=='schoolPlay'&&<nav className="worldNav" aria-label="التنقل الرئيسي">
+  <button type="button" className="worldNav__item" aria-current={screen==='home'&&homeTab!=='workshops'?'page':undefined} onClick={()=>{playSfx('tap',setting);setHomeTab('journey');nav('home')}}><WorldIcon name="home" size={42}/><span>الرئيسية</span></button>
+  <button type="button" className="worldNav__item" aria-current={screen==='map'?'page':undefined} onClick={()=>{playSfx('tap',setting);map()}}><WorldIcon name="map" size={42}/><span>المغامرة</span></button>
+  <button type="button" className="worldNav__item" aria-current={screen==='home'&&homeTab==='workshops'?'page':undefined} onClick={()=>{playSfx('tap',setting);setHomeTab('workshops');nav('home')}}><WorldIcon name="games" size={42}/><span>الألعاب</span></button>
+  <button type="button" className="worldNav__item" aria-current={shopOpen?'page':undefined} onClick={()=>{playSfx('shop-open',setting);setShopInitialCat(undefined);setShopOpen(true)}}>{readyBadgeCount>0&&<span className="worldNav__badge">{num(readyBadgeCount)}</span>}<WorldIcon name="shop" size={42}/><span>المتجر</span></button>
+  <button type="button" className="worldNav__item" aria-current={screen==='family'?'page':undefined} onClick={()=>{playSfx('tap',setting);nav('family')}}><WorldIcon name="family" size={42}/><span>للأسرة</span></button>
+ </nav>}
  {(screen==='home'||screen==='map'||screen==='school')&&<SideShopDock gems={economy.gems} gold={economy.gold??0} readyCount={readyBadgeCount} onOpen={()=>{playSfx('shop-open',setting);setShopInitialCat(undefined);setShopOpen(true)}}/>}
  {shopOpen&&<TakkaShopModal profileId={profile.id} day={day} learning={profile.learning} openedChestsCount={openedCount} economy={economy} settings={setting} lessonsList={lessons} initialCategory={shopInitialCat} onUpdate={updateEconomy} onClose={()=>{setShopOpen(false);setShopInitialCat(undefined)}}/>}
  {cutsceneStage&&<StoryCutscene stage={cutsceneStage} settings={setting} reducedMotion={reducedMotion} onClose={()=>setCutsceneStage(null)}/>}

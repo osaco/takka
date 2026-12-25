@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Takka · World Design Tokens
+   Single source of truth for the glossy storybook world.
+   Derived from the reference art direction (see docs/design/TAKKA_ART_DIRECTION.md).
+   ========================================================================== */
+
+:root {
+  /* ---- Sky & surface ---- */
+  --tk-sky-top: #2499ee;
+  --tk-sky-mid: #63c9ff;
+  --tk-sky-low: #b9ecff;
+  --tk-cloud: #ffffff;
+  --tk-navy: #14396d;
+  --tk-navy-deep: #0c2952;
+  --tk-navy-soft: #2c5f9e;
+  --tk-muted: #4d76a8;
+
+  /* ---- Glossy panels ---- */
+  --tk-panel-top: #f2fcff;
+  --tk-panel-mid: #bdeeff;
+  --tk-panel-low: #74d2ff;
+  --tk-panel-deep: #339fe8;
+  --tk-panel-line: #ffffff;
+  --tk-panel-lip: #1e79c4;
+  --tk-panel-inset: #1b4f8f;
+
+  /* ---- Action colours ---- */
+  --tk-green-top: #b6f05a;
+  --tk-green-mid: #63cc24;
+  --tk-green-low: #3f9f0f;
+  --tk-green-lip: #2b7a08;
+  --tk-green-soft: #eaffd2;
+  --tk-orange-top: #ffd84d;
+  --tk-orange-mid: #ffa10d;
+  --tk-orange-low: #ff7a00;
+  --tk-orange-lip: #c25500;
+  --tk-orange-soft: #fff3d1;
+  --tk-blue-top: #8fe3ff;
+  --tk-blue-mid: #34b5f7;
+  --tk-blue-low: #158de0;
+  --tk-blue-lip: #0d67ad;
+  --tk-blue-soft: #e2f7ff;
+  --tk-pink-top: #ffb1d6;
+  --tk-pink-mid: #ff5da4;
+  --tk-pink-low: #e52e7d;
+  --tk-pink-lip: #ad1a56;
+  --tk-pink-soft: #ffe9f3;
+  --tk-purple-top: #c3a2ff;
+  --tk-purple-mid: #8e57ff;
+  --tk-purple-low: #6b38e0;
+  --tk-purple-lip: #4a21a8;
+  --tk-purple-soft: #efe6ff;
+
+  /* ---- Reward & semantic ---- */
+  --tk-gold: #ffc83d;
+  --tk-gold-top: #fff08a;
+  --tk-gold-low: #e79a00;
+  --tk-gold-ink: #7a4a00;
+  --tk-success: #55c41a;
+  --tk-success-soft: #e8ffd4;
+  --tk-error: #ff4d42;
+  --tk-error-soft: #ffe6e2;
+  --tk-lock-top: #c8d9ea;
+  --tk-lock-low: #8ea7c1;
+  --tk-lock-ink: #4a6485;
+  --tk-disabled-top: #e4eef6;
+  --tk-disabled-low: #c2d4e3;
+  --tk-disabled-ink: #7790a8;
+
+  /* ---- Creams ---- */
+  --tk-cream-top: #fffdf2;
+  --tk-cream-low: #ffeec2;
+  --tk-cream-line: #fff6da;
+  --tk-cream-lip: #d3a94f;
+
+  /* ---- Legacy theme bridge (keeps older component rules on the new palette) ---- */
+  --pa-blue: var(--tk-blue-mid);
+  --pa-blue-strong: var(--tk-sky-mid);
+  --pa-blue-dark: var(--tk-navy);
+  --pa-blue-soft: var(--tk-blue-soft);
+  --pa-blue-line: #a5dcf7;
+  --pa-gold: var(--tk-gold);
+  --pa-gold-dark: var(--tk-gold-low);
+  --pa-gold-ink: var(--tk-gold-ink);
+  --pa-gold-soft: var(--tk-orange-soft);
+  --pa-gold-line: #ffd66b;
+  --pa-mint: var(--tk-green-mid);
+  --pa-mint-dark: var(--tk-green-low);
+  --pa-mint-ink: #2e6b09;
+  --pa-mint-soft: var(--tk-green-soft);
+  --pa-mint-line: #b9e88d;
+  --pa-purple: var(--tk-purple-mid);
+  --pa-purple-dark: var(--tk-purple-low);
+  --pa-purple-ink: #4a21a8;
+  --pa-purple-soft: var(--tk-purple-soft);
+  --pa-purple-line: #d3bcff;
+  --pa-coral: var(--tk-pink-mid);
+  --pa-coral-dark: var(--tk-pink-low);
+  --pa-coral-ink: var(--tk-pink-lip);
+  --pa-coral-soft: var(--tk-pink-soft);
+  --pa-coral-line: #ffc0da;
+  --pa-bg: var(--tk-sky-mid);
+  --pa-card: var(--tk-panel-top);
+  --pa-ink: var(--tk-navy);
+  --pa-muted: var(--tk-muted);
+  --pa-line: #b7ddf5;
+  --pa-line-strong: #8cc8ee;
+  --pa-shadow: 0 18px 40px rgba(9, 56, 110, 0.24);
+
+  /* ---- Typography ---- */
+  --tk-font: 'Takka Baloo', 'Takka Arabic', Tahoma, 'Segoe UI', sans-serif;
+  --tk-size-xs: 0.78rem;
+  --tk-size-sm: 0.9rem;
+  --tk-size-md: 1.05rem;
+  --tk-size-lg: 1.3rem;
+  --tk-size-xl: 1.7rem;
+  --tk-size-2xl: clamp(2rem, 4.4vw, 3.1rem);
+  --tk-weight-bold: 800;
+
+  /* ---- Spacing ---- */
+  --tk-space-1: 4px;
+  --tk-space-2: 8px;
+  --tk-space-3: 12px;
+  --tk-space-4: 16px;
+  --tk-space-5: 22px;
+  --tk-space-6: 30px;
+  --tk-space-7: 44px;
+
+  /* ---- Shape ---- */
+  --tk-radius-sm: 14px;
+  --tk-radius-md: 22px;
+  --tk-radius-lg: 32px;
+  --tk-radius-xl: 42px;
+  --tk-radius-pill: 999px;
+
+  /* ---- Elevation ---- */
+  --tk-shadow-chip: 0 4px 0 rgba(16, 78, 140, 0.35), 0 8px 18px rgba(12, 60, 120, 0.22);
+  --tk-shadow-panel: 0 8px 0 rgba(17, 83, 148, 0.28), 0 24px 46px rgba(8, 48, 104, 0.26);
+  --tk-shadow-toy: 0 5px 0 var(--tk-lip, #1e79c4), 0 10px 18px rgba(10, 50, 100, 0.28);
+  --tk-ring: 0 0 0 4px #ffffff;
+  --tk-focus: 0 0 0 4px #fff3a8, 0 0 0 7px #1c63b5;
+
+  /* ---- Icon sizes ---- */
+  --tk-icon-sm: 22px;
+  --tk-icon-md: 30px;
+  --tk-icon-lg: 44px;
+
+  /* ---- Component dimensions ---- */
+  --tk-touch-min: 48px;
+  --tk-topbar-h: 72px;
+  --tk-navbar-h: 76px;
+
+  /* ---- Motion ---- */
+  --tk-motion-fast: 120ms;
+  --tk-motion-base: 220ms;
+  --tk-motion-slow: 420ms;
+  --tk-motion-reward: 720ms;
+  --tk-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --tk-ease-out: cubic-bezier(0.22, 0.8, 0.3, 1);
+
+  /* ---- Breakpoints (documented; used as literal media queries below) ---- */
+  --tk-bp-mobile: 680px;
+  --tk-bp-tablet: 1024px;
+}

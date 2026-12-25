@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {Character,Landscape} from './Art'
+import {Landscape} from './Art'
 import './splash.css'
 
 const tips=[
@@ -40,21 +40,19 @@ export function SplashLoader({onDone,reducedMotion=false}:{onDone:()=>void;reduc
     <div className="takkaSplash__rays" aria-hidden="true"/>
     <div className="takkaSplash__shade" aria-hidden="true"/>
     <div className="takkaSplash__card">
-      <span className="takkaSplash__ribbon">وادي الفوانيس · الإصدار الذهبي</span>
+      <span className="takkaSplash__ribbon">عالم تِكّة · جسر البلور ومكتبة الفوانيس وبستان السحاب</span>
       <div className="takkaSplash__emblem">
-        <span className="takkaSplash__crest">
-          <img src="./compass.svg" alt="" width={54} height={54}/>
-        </span>
+        <img className="takkaSplash__crest" src="./world/emblem-cloud.webp" alt="" width={188} height={194}/>
         <div>
           <h1>تِكّة</h1>
-          <small>رحلة التعلّم واللعب الذكي</small>
+          <small>العب… تعلّم… اجمع النجوم</small>
         </div>
       </div>
 
       <div className="takkaSplash__heroes" aria-hidden="true">
-        <span className="takkaSplash__hero takkaSplash__hero--side"><Character hero="nuqta" pose="pointing"/></span>
-        <span className="takkaSplash__hero takkaSplash__hero--main"><Character hero="mowja" pose="celebrating" skin="star-crown" pet="light-bird"/></span>
-        <span className="takkaSplash__hero takkaSplash__hero--side"><Character hero="addoud" pose="explaining"/></span>
+        <img className="takkaSplash__hero takkaSplash__hero--side" src="./world/mowja-thinking.webp" alt=""/>
+        <img className="takkaSplash__hero takkaSplash__hero--main" src="./world/mowja-celebrating.webp" alt=""/>
+        <img className="takkaSplash__hero takkaSplash__hero--side" src="./world/mowja-encouraging.webp" alt=""/>
       </div>
 
       <div className="takkaSplash__progressBlock">
@@ -70,7 +68,7 @@ export function SplashLoader({onDone,reducedMotion=false}:{onDone:()=>void;reduc
       </div>
 
       <p className="takkaSplash__tip">{tips[tipIndex]}</p>
-      <button type="button" className="takkaSplash__skip" onClick={onDone}>ادخل الوادي الآن</button>
+      <button type="button" className="takkaSplash__skip primary" onClick={onDone}>ابدأ المغامرة</button>
     </div>
   </div>
 }

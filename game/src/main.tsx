@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './shell.css'
 
 const base = import.meta.env.BASE_URL
-const artwork = ['crystal-bridge', 'lantern-library', 'sky-garden']
+const artwork = ['art/crystal-bridge', 'art/lantern-library', 'art/sky-garden', 'world/hero-keyart', 'world/emblem-cloud', 'world/mowja-idle']
 const sprites = ['mowja', 'nuqta', 'addoud', 'aamer'].map(hero => 'characters/' + hero + '/idle.png')
 type Game = typeof import('./App')['App']
 
@@ -20,7 +20,7 @@ function Boot() {
   useEffect(() => {
     let active = true
     // Preload hero artwork in parallel without blocking App/SplashLoader
-    void Promise.allSettled([...artwork.map(file => preloadImage('art/' + file + '.webp')), ...sprites.map(preloadImage)])
+    void Promise.allSettled([...artwork.map(file => preloadImage(file + '.webp')), ...sprites.map(preloadImage)])
     const samples = import.meta.env.MODE === 'grades'
       ? import('./school-catalog').then(module => module.schoolLessons)
       : Promise.resolve([])
@@ -48,8 +48,8 @@ function Boot() {
           placeContent: 'center',
           gap: '12px',
           textAlign: 'center',
-          color: '#2b3320',
-          background: '#f4f2dd',
+          color: '#14396d',
+          background: '#63c9ff',
           padding: '24px',
         }}
       >
@@ -63,7 +63,7 @@ function Boot() {
   }
 
   // Instant clean canvas while JS chunk resolves — SplashLoader handles the sole loading experience
-  return <main style={{ minHeight: '100vh', background: '#f4f2dd' }} aria-busy="true" />
+  return <main style={{ minHeight: '100vh', background: '#63c9ff' }} aria-busy="true" />
 }
 
 createRoot(document.getElementById('root')!).render(<Boot />)
